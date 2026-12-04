@@ -1,0 +1,232 @@
+"""COCO dataset with OpenCV preprocessing and geometry-consistent augmentation.
+
+Coordinate convention: COCO polygons are continuous coordinates, where pixel
+(0, 0) covers [0, 1) x [0, 1). cv2.warpAffine instead places pixel *centres*
+at integer indices. All matrices here are continuous; `warp_image` converts.
+"""
+
+import json
+import random
+from pathlib import Path
+
+import cv2
+import numpy as np
+import torch
+from pycocotools import mask as mask_utils
+from torch.utils.data import DataLoader, Dataset
+
+MEAN = np.array([0.485, 0.456, 0.406], dtype=np.float32)
+STD = np.array([0.229, 0.224, 0.225], dtype=np.float32)
+PAD_VALUE = (114, 114, 114)
+
+
+def translation(tx, ty):
+    return np.array([[1, 0, tx], [0, 1, ty], [0, 0, 1]], dtype=np.float64)
+
+
+def scaling(sx, sy):
+    return np.diag([sx, sy, 1.0])
+
+
+def build_matrix(width, height, size, flip=False, angle=0.0, scale=1.0,
+                 shift=(0.0, 0.0)):
+    """3x3 matrix mapping source coordinates to a size x size canvas.
+
+    Order: letterbox fit -> centre on origin -> flip -> rotate and scale ->
+    move to canvas centre plus shift (in output pixels).
+    """
+    fit = size / max(width, height)
+    radians = np.deg2rad(angle)
+    cos, sin = np.cos(radians) * scale, np.sin(radians) * scale
+    rotate = np.array([[cos, -sin, 0], [sin, cos, 0], [0, 0, 1]])
+    return (
+        translation(size / 2 + shift[0], size / 2 + shift[1])
+        @ rotate
+        @ scaling(-1.0 if flip else 1.0, 1.0)
+        @ translation(-width * fit / 2, -height * fit / 2)
+        @ scaling(fit, fit)
+    )
+
+
+def warp_image(image, matrix, size):
+    """Warp an image with a continuous-coordinate matrix.
+
+    Large images are first shrunk with INTER_AREA, because warpAffine's
+    bilinear sampling aliases badly when downscaling by more than 2x.
+    """
+    height, width = image.shape[:2]
+    ratio = np.sqrt(abs(np.linalg.det(matrix[:2, :2])))
+    if ratio < 1:
+        new_w = max(1, round(width * ratio))
+        new_h = max(1, round(height * ratio))
+        image = cv2.resize(image, (new_w, new_h),
+                           interpolation=cv2.INTER_AREA)
+        matrix = matrix @ scaling(width / new_w, height / new_h)
+    pixel_matrix = translation(-0.5, -0.5) @ matrix @ translation(0.5, 0.5)
+    return cv2.warpAffine(image, pixel_matrix[:2], (size, size),
+                          flags=cv2.INTER_LINEAR, borderValue=PAD_VALUE)
+
+
+def transform_polygons(polygons, matrix):
+    """Apply a 3x3 affine matrix to flat COCO polygons."""
+    output = []
+    for polygon in polygons:
+        points = np.asarray(polygon, dtype=np.float64).reshape(-1, 2)
+        points = points @ matrix[:2, :2].T + matrix[:2, 2]
+        output.append(points.reshape(-1).tolist())
+    return output
+
+
+def rasterize(polygons, height, width):
+    """Rasterise polygons (clipped to the canvas) the way COCO does."""
+    rles = mask_utils.frPyObjects(polygons, height, width)
+    return mask_utils.decode(mask_utils.merge(rles))
+
+
+def mask_to_box(mask):
+    """Tight [x1, y1, x2, y2] box around a non-empty binary mask."""
+    ys, xs = np.nonzero(mask)
+    return [float(xs.min()), float(ys.min()),
+            float(xs.max() + 1), float(ys.max() + 1)]
+
+
+def transform_annotations(annotations, matrix, src_size, out_size,
+                          min_visible=0.25, min_side=2):
+    """Transform instances and drop those mostly pushed off the canvas.
+
+    Boxes are recomputed from the transformed masks. Rotating box corners
+    instead would inflate them.
+    """
+    height, width = src_size
+    area_scale = abs(np.linalg.det(matrix[:2, :2]))
+    boxes, labels, masks = [], [], []
+    for ann in annotations:
+        full_area = rasterize(ann["segmentation"], height, width).sum()
+        polygons = transform_polygons(ann["segmentation"], matrix)
+        mask = rasterize(polygons, out_size, out_size)
+        visible = mask.sum()
+        if visible == 0 or visible < min_visible * full_area * area_scale:
+            continue
+        box = mask_to_box(mask)
+        if box[2] - box[0] < min_side or box[3] - box[1] < min_side:
+            continue
+        boxes.append(box)
+        labels.append(ann["category_id"])
+        masks.append(mask)
+    return boxes, labels, masks
+
+
+def random_params(rng, size):
+    """Sample augmentation parameters."""
+    return {
+        "flip": bool(rng.random() < 0.5),
+        "angle": float(rng.uniform(-10, 10)),
+        "scale": float(rng.uniform(0.8, 1.25)),
+        "shift": tuple(rng.uniform(-0.1, 0.1, 2) * size),
+    }
+
+
+def normalize(image):
+    """RGB uint8 HWC -> normalised float CHW tensor."""
+    array = (image.astype(np.float32) / 255.0 - MEAN) / STD
+    return torch.from_numpy(array.transpose(2, 0, 1).copy())
+
+
+def denormalize(tensor):
+    """Normalised CHW tensor -> RGB uint8 HWC (for visual logging)."""
+    array = tensor.cpu().numpy().transpose(1, 2, 0) * STD + MEAN
+    return (array.clip(0, 1) * 255).round().astype(np.uint8)
+
+
+def split_by_author(images, val_fraction=0.2, seed=42):
+    """Split image ids so that one author never appears in both splits.
+
+    Photos from one shoot look nearly identical; a random split would leak.
+    """
+    groups = {}
+    for image in images:
+        key = image.get("author") or str(image["id"])
+        if key.lower() == "unknown":
+            key = f"unknown-{image['id']}"
+        groups.setdefault(key, []).append(image["id"])
+    keys = sorted(groups)
+    random.Random(seed).shuffle(keys)
+    target = round(len(images) * val_fraction)
+    train, val = [], []
+    for key in keys:
+        fits = len(val) + len(groups[key]) <= target
+        (val if fits else train).extend(groups[key])
+    return sorted(train), sorted(val)
+
+
+class CocoDetectionDataset(Dataset):
+    """Reads COCO JSON directly (no torchvision CocoDetection)."""
+
+    def __init__(self, annotation_file, image_dir, image_ids=None,
+                 size=384, augment=False):
+        coco = json.loads(Path(annotation_file).read_text(encoding="utf-8"))
+        self.image_dir = Path(image_dir)
+        self.size = size
+        self.augment = augment
+        self.class_names = [
+            c["name"]
+            for c in sorted(coco["categories"], key=lambda c: c["id"])
+        ]
+        # Category ids may be sparse; the model needs 0..C-1.
+        self.label_map = {
+            cid: index for index, cid in enumerate(
+                sorted(c["id"] for c in coco["categories"]))
+        }
+        by_id = {image["id"]: image for image in coco["images"]}
+        ids = sorted(by_id) if image_ids is None else list(image_ids)
+        self.images = [by_id[i] for i in ids]
+        self.annotations = {i: [] for i in ids}
+        for ann in coco["annotations"]:
+            if ann["image_id"] in self.annotations and not ann["iscrowd"]:
+                self.annotations[ann["image_id"]].append(ann)
+
+    def __len__(self):
+        return len(self.images)
+
+    def __getitem__(self, index):
+        info = self.images[index]
+        path = self.image_dir / info["file_name"]
+        bgr = cv2.imread(str(path))
+        if bgr is None:
+            raise FileNotFoundError(f"cannot read image: {path}")
+        image = cv2.cvtColor(bgr, cv2.COLOR_BGR2RGB)
+        height, width = image.shape[:2]
+        if (width, height) != (info["width"], info["height"]):
+            raise ValueError(f"{path}: size differs from annotation file")
+
+        params = {}
+        if self.augment:
+            # Seeded from torch, so torch.manual_seed controls augmentation.
+            seed = int(torch.randint(0, 2**31 - 1, (1,)))
+            params = random_params(np.random.default_rng(seed), self.size)
+        matrix = build_matrix(width, height, self.size, **params)
+        warped = warp_image(image, matrix, self.size)
+        boxes, labels, masks = transform_annotations(
+            self.annotations[info["id"]], matrix, (height, width), self.size)
+        empty = np.zeros((0, self.size, self.size), dtype=np.uint8)
+        target = {
+            "image_id": info["id"],
+            "boxes": torch.tensor(boxes, dtype=torch.float32).reshape(-1, 4),
+            "labels": torch.tensor(
+                [self.label_map[c] for c in labels], dtype=torch.long),
+            "masks": torch.from_numpy(np.stack(masks) if masks else empty),
+        }
+        return normalize(warped), target
+
+
+def collate(batch):
+    """Stack images; keep targets as a list (object counts vary)."""
+    images, targets = zip(*batch)
+    return torch.stack(images), list(targets)
+
+
+def build_loader(dataset, batch_size=8, shuffle=False, seed=42):
+    generator = torch.Generator().manual_seed(seed)
+    return DataLoader(dataset, batch_size=batch_size, shuffle=shuffle,
+                      collate_fn=collate, generator=generator, num_workers=0,
+                      pin_memory=torch.cuda.is_available())
