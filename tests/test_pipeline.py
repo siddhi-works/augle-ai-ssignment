@@ -19,7 +19,12 @@ from dataset import (  # noqa: E402
     warp_image,
 )
 from llm_auditor import DatasetTools, ask, build_documents  # noqa: E402
-from train import decode, detection_loss, encode_targets  # noqa: E402
+from train import (  # noqa: E402
+    decode,
+    detection_loss,
+    encode_targets,
+    frozen_split,
+)
 
 SIZE = 100
 RECT = [10, 20, 50, 20, 50, 60, 10, 60]  # x 10..50, y 20..60
@@ -116,8 +121,8 @@ def test_loss_is_finite_without_objects_and_with_huge_logits():
     empty = {"boxes": torch.zeros(0, 4), "labels": torch.zeros(0).long()}
     encoded = encode_targets([empty], 3, 16, "cpu")
     outputs = {"heatmap": torch.full((1, 3, 16, 16), 100.0),
-               "size": torch.zeros(1, 6, 16, 16),
-               "offset": torch.zeros(1, 6, 16, 16)}
+               "size": torch.zeros(1, 2, 16, 16),
+               "offset": torch.zeros(1, 2, 16, 16)}
     loss, _ = detection_loss(outputs, encoded)
     assert torch.isfinite(loss)
 
@@ -166,3 +171,41 @@ def test_agent_loop_executes_tool_calls():
     assert ask(client, "m", "q", retriever, DatasetTools(COCO), log.append) \
         == "done"
     assert any("class_distribution" in entry for entry in log)
+
+
+def test_mosaic_places_boxes_on_their_masks(tmp_path):
+    import cv2
+
+    from dataset import CocoDetectionDataset
+
+    cv2.imwrite(str(tmp_path / "a.png"), np.zeros((SIZE, SIZE, 3), np.uint8))
+    coco = {
+        "images": [{"id": 1, "file_name": "a.png",
+                    "width": SIZE, "height": SIZE}],
+        "annotations": [{"id": 1, "image_id": 1, "category_id": 1,
+                         "segmentation": [RECT], "area": 1600, "iscrowd": 0}],
+        "categories": [{"id": 1, "name": "person"}],
+    }
+    path = tmp_path / "a.json"
+    path.write_text(json.dumps(coco), encoding="utf-8")
+    torch.manual_seed(0)
+    data = CocoDetectionDataset(path, tmp_path, size=128, augment=True,
+                                mosaic=1.0)
+    image, target = data[0]
+    assert image.shape == (3, 128, 128)
+    assert len(target["boxes"]) > 1
+    for box, mask in zip(target["boxes"].tolist(), target["masks"].numpy()):
+        ys, xs = np.nonzero(mask)
+        assert box == [xs.min(), ys.min(), xs.max() + 1, ys.max() + 1]
+        # an instance never crosses its tile border
+        assert (box[0] < 64) == (box[2] <= 64)
+        assert (box[1] < 64) == (box[3] <= 64)
+
+
+def test_frozen_split_keeps_new_photos_of_val_authors_out(tmp_path):
+    path = tmp_path / "val.json"
+    path.write_text('["a.jpg"]', encoding="utf-8")
+    images = [{"id": 1, "file_name": "a.jpg", "author": "x"},
+              {"id": 2, "file_name": "b.jpg", "author": "x"},
+              {"id": 3, "file_name": "c.jpg", "author": "y"}]
+    assert frozen_split(images, path, 42) == ([3], [1])

@@ -7,8 +7,10 @@ Usage:
 
 import argparse
 import contextlib
+import copy
 import io
 import json
+import math
 import random
 from pathlib import Path
 
@@ -62,9 +64,10 @@ class ResidualBlock(nn.Module):
 class CenterDetector(nn.Module):
     """Anchor-free detector: encoder, top-down fusion, three dense heads.
 
-    Outputs at stride 4: class heatmap logits (C), box size (2C) and centre
-    offset (2C). Size and offset are per class so that a person and a vest
-    sharing a centre cell do not overwrite each other's regression target.
+    Outputs at stride 4: class heatmap logits (C), box size (2) and centre
+    offset (2). Size and offset are shared by all classes, so every object
+    trains them (more samples per weight on a small dataset). The rare
+    shared centre cell is given to the smaller object.
     """
 
     def __init__(self, num_classes, width=32):
@@ -79,8 +82,8 @@ class CenterDetector(nn.Module):
             nn.Conv2d(c, channels[2], 1) for c in channels[1:])
         self.fuse = ResidualBlock(channels[2], channels[2])
         self.heatmap = self._head(channels[2], num_classes)
-        self.size = self._head(channels[2], 2 * num_classes)
-        self.offset = self._head(channels[2], 2 * num_classes)
+        self.size = self._head(channels[2], 2)
+        self.offset = self._head(channels[2], 2)
         # Start with ~0.1 foreground probability so focal loss does not blow up.
         nn.init.constant_(self.heatmap[-1].bias, -2.19)
 
@@ -116,15 +119,15 @@ def encode_targets(targets, num_classes, grid, device):
     """Build Gaussian centre heatmaps and sparse regression targets."""
     batch = len(targets)
     heatmap = torch.zeros(batch, num_classes, grid, grid)
-    size = torch.zeros(batch, num_classes, 2, grid, grid)
+    size = torch.zeros(batch, 2, grid, grid)
     offset = torch.zeros_like(size)
-    mask = torch.zeros(batch, num_classes, 1, grid, grid)
+    mask = torch.zeros(batch, 1, grid, grid)
     ys = torch.arange(grid).view(-1, 1)
     xs = torch.arange(grid).view(1, -1)
     for b, target in enumerate(targets):
         boxes = target["boxes"] / STRIDE
         areas = (boxes[:, 2] - boxes[:, 0]) * (boxes[:, 3] - boxes[:, 1])
-        # Largest first, so the smaller object wins a same-class collision.
+        # Largest first, so the smaller object wins a shared centre cell.
         for i in torch.argsort(areas, descending=True).tolist():
             x1, y1, x2, y2 = boxes[i].tolist()
             c = int(target["labels"][i])
@@ -137,14 +140,14 @@ def encode_targets(targets, num_classes, grid, device):
                 -((xs - ix) ** 2 / (2 * sigma_x ** 2)
                   + (ys - iy) ** 2 / (2 * sigma_y ** 2)))
             heatmap[b, c] = torch.maximum(heatmap[b, c], gaussian)
-            size[b, c, :, iy, ix] = torch.tensor([x2 - x1, y2 - y1])
-            offset[b, c, :, iy, ix] = torch.tensor([cx - ix, cy - iy])
-            mask[b, c, 0, iy, ix] = 1
+            size[b, :, iy, ix] = torch.tensor([x2 - x1, y2 - y1])
+            offset[b, :, iy, ix] = torch.tensor([cx - ix, cy - iy])
+            mask[b, 0, iy, ix] = 1
     return {
         "heatmap": heatmap.to(device),
-        "size": size.flatten(1, 2).to(device),
-        "offset": offset.flatten(1, 2).to(device),
-        "mask": mask.repeat(1, 1, 2, 1, 1).flatten(1, 2).to(device),
+        "size": size.to(device),
+        "offset": offset.to(device),
+        "mask": mask.repeat(1, 2, 1, 1).to(device),
     }
 
 
@@ -181,14 +184,14 @@ def decode(outputs, top_k=100, threshold=0.01):
     scores, indices = heat.flatten(1).topk(min(top_k, heat[0].numel()))
     labels = indices // (height * width)
     cells = indices % (height * width)
-    size = outputs["size"].view(batch, num_classes, 2, -1)
-    offset = outputs["offset"].view(batch, num_classes, 2, -1)
+    size = outputs["size"].flatten(2)
+    offset = outputs["offset"].flatten(2)
     results = []
     for b in range(batch):
         keep = scores[b] > threshold
         c, cell = labels[b][keep], cells[b][keep]
-        wh = size[b, c, :, cell].clamp(min=0)
-        shift = offset[b, c, :, cell]
+        wh = size[b][:, cell].T.clamp(min=0)
+        shift = offset[b][:, cell].T
         centre = torch.stack([cell % width, cell // width], 1) + shift
         boxes = torch.cat([centre - wh / 2, centre + wh / 2], 1) * STRIDE
         results.append((boxes.cpu(), scores[b][keep].cpu(), c.cpu()))
@@ -197,7 +200,7 @@ def decode(outputs, top_k=100, threshold=0.01):
 
 # ------------------------------------------------------------------ evaluation
 def map_at_50(ground_truth, detections, class_names):
-    """mAP@0.5 with pycocotools. Inputs use [x1, y1, x2, y2] boxes."""
+    """mAP@0.5 and per-class AP@0.5. Boxes are [x1, y1, x2, y2]."""
     gt_anns, det_anns = [], []
     for image_id, target in enumerate(ground_truth, start=1):
         for box, label in zip(target["boxes"].tolist(),
@@ -216,7 +219,7 @@ def map_at_50(ground_truth, detections, class_names):
                 "image_id": image_id, "category_id": label + 1,
                 "bbox": [x1, y1, x2 - x1, y2 - y1], "score": score})
     if not det_anns or not gt_anns:
-        return 0.0
+        return 0.0, {name: 0.0 for name in class_names}
     with contextlib.redirect_stdout(io.StringIO()):
         truth = COCO()
         truth.dataset = {
@@ -230,7 +233,14 @@ def map_at_50(ground_truth, detections, class_names):
         evaluator.evaluate()
         evaluator.accumulate()
         evaluator.summarize()
-    return max(float(evaluator.stats[1]), 0.0)
+    # precision: [iou, recall, class, area, max detections]
+    precision = evaluator.eval["precision"][0, :, :, 0, -1]
+    per_class = {}
+    for index, name in enumerate(class_names):
+        values = precision[:, index]
+        values = values[values > -1]  # -1 marks "no ground truth"
+        per_class[name] = round(float(values.mean()), 4) if values.size else 0.0
+    return max(float(evaluator.stats[1]), 0.0), per_class
 
 
 @torch.no_grad()
@@ -239,6 +249,7 @@ def evaluate(model, loader, class_names, device):
     total, count, truths, detections = 0.0, 0, [], []
     for images, targets in loader:
         outputs = model(images.to(device, non_blocking=True))
+        outputs = {k: v.float() for k, v in outputs.items()}
         grid = images.shape[-1] // STRIDE
         encoded = encode_targets(targets, len(class_names), grid, device)
         loss, _ = detection_loss(outputs, encoded)
@@ -246,10 +257,13 @@ def evaluate(model, loader, class_names, device):
         count += len(images)
         truths += targets
         detections += decode(outputs)
-    return total / count, map_at_50(truths, detections, class_names)
+    val_map, per_class = map_at_50(truths, detections, class_names)
+    return total / count, val_map, per_class
 
 
-def train_one_epoch(model, loader, optimizer, num_classes, device):
+def train_one_epoch(model, loader, optimizer, scheduler, scaler, ema,
+                    num_classes, device):
+    """One pass: forward, loss, backward, clip, step, scheduler, EMA."""
     model.train()
     total, count = 0.0, 0
     for images, targets in loader:
@@ -257,29 +271,71 @@ def train_one_epoch(model, loader, optimizer, num_classes, device):
         encoded = encode_targets(
             targets, num_classes, images.shape[-1] // STRIDE, device)
         optimizer.zero_grad(set_to_none=True)
-        loss, _ = detection_loss(model(images), encoded)
+        with torch.autocast(device.type, enabled=scaler.is_enabled()):
+            outputs = model(images)
+        # The loss is computed in float32 for numerical safety.
+        outputs = {k: v.float() for k, v in outputs.items()}
+        loss, _ = detection_loss(outputs, encoded)
         if not torch.isfinite(loss):
             raise RuntimeError("loss is not finite; lower the learning rate")
-        loss.backward()
+        scaler.scale(loss).backward()
+        scaler.unscale_(optimizer)
         torch.nn.utils.clip_grad_norm_(model.parameters(), 10.0)
-        optimizer.step()
+        scaler.step(optimizer)
+        scaler.update()
+        scheduler.step()
+        if ema is not None:
+            ema.update(model)
         total += loss.item() * len(images)
         count += len(images)
     return total / count
 
 
-class EarlyStopping:
-    """Stop after `patience` epochs without an improvement in val loss."""
+def warmup_cosine(total_steps, warmup_steps, floor=0.02):
+    """LR multiplier: linear warm-up, then cosine decay to `floor`."""
+    def factor(step):
+        if step < warmup_steps:
+            return (step + 1) / warmup_steps
+        progress = (step - warmup_steps) / max(1, total_steps - warmup_steps)
+        return floor + (1 - floor) * 0.5 * (1 + math.cos(
+            math.pi * min(progress, 1.0)))
+    return factor
 
-    def __init__(self, patience=8, min_delta=1e-3):
+
+class ModelEMA:
+    """Exponential moving average of the weights, used for evaluation."""
+
+    def __init__(self, model, decay=0.995):
+        self.model = copy.deepcopy(model).eval()
+        self.decay = decay
+        self.steps = 0
+        for parameter in self.model.parameters():
+            parameter.requires_grad_(False)
+
+    @torch.no_grad()
+    def update(self, model):
+        self.steps += 1
+        decay = min(self.decay, self.steps / (self.steps + 10))
+        for average, current in zip(self.model.parameters(),
+                                    model.parameters()):
+            average.lerp_(current, 1 - decay)
+
+
+class EarlyStopping:
+    """Stop after `patience` epochs without a higher validation mAP."""
+
+    def __init__(self, patience=40, min_delta=1e-3, min_epochs=60):
         self.patience = patience
         self.min_delta = min_delta
-        self.best = float("inf")
+        self.min_epochs = min_epochs
+        self.best = float("-inf")
         self.stale = 0
+        self.epoch = 0
 
     def step(self, value):
         """Record a value; return True if it is a new best."""
-        if value < self.best - self.min_delta:
+        self.epoch += 1
+        if value > self.best + self.min_delta:
             self.best, self.stale = value, 0
             return True
         self.stale += 1
@@ -287,7 +343,32 @@ class EarlyStopping:
 
     @property
     def should_stop(self):
-        return self.stale >= self.patience
+        return self.epoch >= self.min_epochs and self.stale >= self.patience
+
+
+def frozen_split(images, path, seed):
+    """Author-grouped split whose validation files are saved and reused.
+
+    Keeps experiments comparable when more images are added later.
+    """
+    path = Path(path)
+    if path.exists():
+        names = set(json.loads(path.read_text(encoding="utf-8")))
+        val = [i["id"] for i in images if i["file_name"] in names]
+        if val:
+            # Newly added photos by a validation author must not be trained on.
+            authors = {i.get("author") for i in images
+                       if i["file_name"] in names}
+            authors -= {None, "", "unknown"}
+            train = [i["id"] for i in images
+                     if i["file_name"] not in names
+                     and i.get("author") not in authors]
+            return train, val
+    train, val = split_by_author(images, seed=seed)
+    held = set(val)
+    path.write_text(json.dumps(sorted(
+        i["file_name"] for i in images if i["id"] in held)), encoding="utf-8")
+    return train, val
 
 
 def draw_boxes(images, targets, limit=4):
@@ -320,7 +401,11 @@ def train(args):
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     validate(args.annotations)  # schema compliance before training
     coco = json.loads(Path(args.annotations).read_text(encoding="utf-8"))
-    train_ids, val_ids = split_by_author(coco["images"], seed=args.seed)
+    out = Path(args.out)
+    out.mkdir(parents=True, exist_ok=True)
+    split_file = (out / "val_files.json" if args.overfit
+                  else Path(args.annotations).with_name("val_files.json"))
+    train_ids, val_ids = frozen_split(coco["images"], split_file, args.seed)
     augment = True
     if args.overfit:
         train_ids = val_ids = train_ids[:args.overfit]
@@ -328,23 +413,27 @@ def train(args):
     common = {"annotation_file": args.annotations,
               "image_dir": args.images, "size": args.size}
     train_set = CocoDetectionDataset(
-        image_ids=train_ids, augment=augment, **common)
+        image_ids=train_ids, augment=augment,
+        mosaic=args.mosaic if augment else 0.0, **common)
     val_set = CocoDetectionDataset(image_ids=val_ids, **common)
     train_loader = build_loader(
-        train_set, args.batch_size, shuffle=True, seed=args.seed)
+        train_set, args.batch_size, shuffle=True, seed=args.seed,
+        num_workers=args.workers)
     val_loader = build_loader(val_set, args.batch_size)
     names = train_set.class_names
 
     model = CenterDetector(len(names)).to(device)
     optimizer = torch.optim.AdamW(
         model.parameters(), lr=args.lr, weight_decay=1e-4)
-    scheduler = torch.optim.lr_scheduler.ReduceLROnPlateau(
-        optimizer, factor=0.5, patience=3)
+    steps = len(train_loader) * args.epochs
+    warmup = min(len(train_loader) * 5, max(1, steps // 10))
+    scheduler = torch.optim.lr_scheduler.LambdaLR(
+        optimizer, warmup_cosine(steps, warmup))
+    scaler = torch.amp.GradScaler(enabled=device.type == "cuda")
+    ema = None if args.overfit else ModelEMA(model)
     patience = args.epochs if args.overfit else args.patience
     stopper = EarlyStopping(patience)
 
-    out = Path(args.out)
-    out.mkdir(parents=True, exist_ok=True)
     log_path = out / "metrics.jsonl"
     log_path.write_text("", encoding="utf-8")
     writer = SummaryWriter(str(out / "tb"))
@@ -354,15 +443,22 @@ def train(args):
 
     for epoch in range(1, args.epochs + 1):
         lr = optimizer.param_groups[0]["lr"]
+        if epoch > 0.85 * args.epochs:
+            train_set.mosaic = 0.0  # finish on realistic, whole images
         train_loss = train_one_epoch(
-            model, train_loader, optimizer, len(names), device)
-        val_loss, val_map = evaluate(model, val_loader, names, device)
-        scheduler.step(val_loss)
-        improved = stopper.step(val_loss)
+            model, train_loader, optimizer, scheduler, scaler, ema,
+            len(names), device)
+        scored = model if ema is None else ema.model
+        val_loss, val_map, per_class = evaluate(
+            scored, val_loader, names, device)
+        improved = stopper.step(val_map)
 
         record = {"epoch": epoch, "train_loss": round(train_loss, 4),
                   "val_loss": round(val_loss, 4),
-                  "val_map50": round(val_map, 4), "lr": lr}
+                  "val_map50": round(val_map, 4), "lr": lr,
+                  "ap50_per_class": per_class,
+                  "train_images": len(train_set),
+                  "val_images": len(val_set)}
         with log_path.open("a", encoding="utf-8") as handle:
             handle.write(json.dumps(record) + "\n")
         for key in ("train_loss", "val_loss", "val_map50", "lr"):
@@ -372,12 +468,13 @@ def train(args):
             torch.manual_seed(args.seed + epoch)
             samples = [train_set[i] for i in range(min(4, len(train_set)))]
         canvases = draw_boxes(*zip(*samples))
-        writer.add_images("augmented", canvases, epoch, dataformats="NHWC")
+        small = np.stack([cv2.resize(c, (256, 256)) for c in canvases])
+        writer.add_images("augmented", small, epoch, dataformats="NHWC")
         grid = cv2.cvtColor(np.hstack(canvases), cv2.COLOR_RGB2BGR)
         cv2.imwrite(str(out / "augmented_latest.jpg"), grid)
         writer.flush()
 
-        state = {"model": model.state_dict(), "classes": names,
+        state = {"model": scored.state_dict(), "classes": names,
                  "size": args.size, "epoch": epoch}
         torch.save(state, out / "last.pt")
         if improved:
@@ -394,12 +491,14 @@ def main():
     parser.add_argument("--annotations", default="data/annotations.json")
     parser.add_argument("--images", default="data/images")
     parser.add_argument("--out", default="runs")
-    parser.add_argument("--size", type=int, default=384)
-    parser.add_argument("--epochs", type=int, default=40)
+    parser.add_argument("--size", type=int, default=512)
+    parser.add_argument("--epochs", type=int, default=200)
     parser.add_argument("--batch-size", type=int, default=8)
     parser.add_argument("--lr", type=float, default=1e-3)
-    parser.add_argument("--patience", type=int, default=8)
+    parser.add_argument("--patience", type=int, default=40)
     parser.add_argument("--seed", type=int, default=42)
+    parser.add_argument("--mosaic", type=float, default=0.5)
+    parser.add_argument("--workers", type=int, default=2)
     parser.add_argument("--overfit", type=int, default=0)
     train(parser.parse_args())
 
