@@ -101,7 +101,9 @@ def transform_annotations(annotations, matrix, src_size, out_size,
     area_scale = abs(np.linalg.det(matrix[:2, :2]))
     boxes, labels, masks = [], [], []
     for ann in annotations:
-        full_area = rasterize(ann["segmentation"], height, width).sum()
+        # COCO "area" is the mask area; rasterise only if it is missing.
+        full_area = (ann.get("area")
+                     or rasterize(ann["segmentation"], height, width).sum())
         polygons = transform_polygons(ann["segmentation"], matrix)
         mask = rasterize(polygons, out_size, out_size)
         visible = mask.sum()
@@ -121,9 +123,19 @@ def random_params(rng, size):
     return {
         "flip": bool(rng.random() < 0.5),
         "angle": float(rng.uniform(-10, 10)),
-        "scale": float(rng.uniform(0.8, 1.25)),
-        "shift": tuple(rng.uniform(-0.1, 0.1, 2) * size),
+        "scale": float(rng.uniform(0.6, 1.5)),  # >1 zooms in on small hats
+        "shift": tuple(rng.uniform(-0.2, 0.2, 2) * size),
     }
+
+
+def color_jitter(image, rng):
+    """Random hue, saturation and brightness/contrast (geometry unchanged)."""
+    hsv = cv2.cvtColor(image, cv2.COLOR_RGB2HSV).astype(np.float32)
+    hsv[..., 0] = (hsv[..., 0] + rng.uniform(-8, 8)) % 180
+    hsv[..., 1] = (hsv[..., 1] * rng.uniform(0.6, 1.4)).clip(0, 255)
+    image = cv2.cvtColor(hsv.astype(np.uint8), cv2.COLOR_HSV2RGB)
+    return cv2.convertScaleAbs(
+        image, alpha=rng.uniform(0.7, 1.3), beta=rng.uniform(-25, 25))
 
 
 def normalize(image):
@@ -163,11 +175,13 @@ class CocoDetectionDataset(Dataset):
     """Reads COCO JSON directly (no torchvision CocoDetection)."""
 
     def __init__(self, annotation_file, image_dir, image_ids=None,
-                 size=384, augment=False):
+                 size=512, augment=False, mosaic=0.0):
         coco = json.loads(Path(annotation_file).read_text(encoding="utf-8"))
         self.image_dir = Path(image_dir)
         self.size = size
         self.augment = augment
+        self.mosaic = mosaic  # probability of a 4-image mosaic
+        self._cache = {}  # decoded images; ~4 MB each, avoids re-reading
         self.class_names = [
             c["name"]
             for c in sorted(coco["categories"], key=lambda c: c["id"])
@@ -188,26 +202,66 @@ class CocoDetectionDataset(Dataset):
     def __len__(self):
         return len(self.images)
 
-    def __getitem__(self, index):
+    def _load(self, index):
         info = self.images[index]
         path = self.image_dir / info["file_name"]
-        bgr = cv2.imread(str(path))
-        if bgr is None:
-            raise FileNotFoundError(f"cannot read image: {path}")
-        image = cv2.cvtColor(bgr, cv2.COLOR_BGR2RGB)
+        image = self._cache.get(index)
+        if image is None:
+            bgr = cv2.imread(str(path))
+            if bgr is None:
+                raise FileNotFoundError(f"cannot read image: {path}")
+            image = cv2.cvtColor(bgr, cv2.COLOR_BGR2RGB)
+            self._cache[index] = image
         height, width = image.shape[:2]
         if (width, height) != (info["width"], info["height"]):
             raise ValueError(f"{path}: size differs from annotation file")
+        return image
 
-        params = {}
+    def _render(self, index, size, params):
+        """One image and its instances warped onto a size x size canvas."""
+        image = self._load(index)
+        height, width = image.shape[:2]
+        matrix = build_matrix(width, height, size, **params)
+        boxes, labels, masks = transform_annotations(
+            self.annotations[self.images[index]["id"]], matrix,
+            (height, width), size)
+        return warp_image(image, matrix, size), boxes, labels, masks
+
+    def _mosaic(self, index, rng):
+        """2x2 grid of augmented images: more objects and context per step."""
+        size, half = self.size, self.size // 2
+        canvas = np.zeros((size, size, 3), np.uint8)
+        boxes, labels, masks = [], [], []
+        indices = [index, *rng.integers(0, len(self), 3).tolist()]
+        for tile, source in enumerate(indices):
+            oy, ox = (half * v for v in divmod(tile, 2))
+            params = random_params(rng, half)
+            params["scale"] = float(rng.uniform(1.0, 1.8))  # keep hats visible
+            warped, tile_boxes, tile_labels, tile_masks = self._render(
+                source, half, params)
+            canvas[oy:oy + half, ox:ox + half] = warped
+            for (x1, y1, x2, y2), mask in zip(tile_boxes, tile_masks):
+                full = np.zeros((size, size), np.uint8)
+                full[oy:oy + half, ox:ox + half] = mask
+                masks.append(full)
+                boxes.append([x1 + ox, y1 + oy, x2 + ox, y2 + oy])
+            labels += tile_labels
+        return canvas, boxes, labels, masks
+
+    def __getitem__(self, index):
+        info = self.images[index]
         if self.augment:
             # Seeded from torch, so torch.manual_seed controls augmentation.
             seed = int(torch.randint(0, 2**31 - 1, (1,)))
-            params = random_params(np.random.default_rng(seed), self.size)
-        matrix = build_matrix(width, height, self.size, **params)
-        warped = warp_image(image, matrix, self.size)
-        boxes, labels, masks = transform_annotations(
-            self.annotations[info["id"]], matrix, (height, width), self.size)
+            rng = np.random.default_rng(seed)
+            if rng.random() < self.mosaic:
+                warped, boxes, labels, masks = self._mosaic(index, rng)
+            else:
+                warped, boxes, labels, masks = self._render(
+                    index, self.size, random_params(rng, self.size))
+            warped = color_jitter(warped, rng)
+        else:
+            warped, boxes, labels, masks = self._render(index, self.size, {})
         empty = np.zeros((0, self.size, self.size), dtype=np.uint8)
         target = {
             "image_id": info["id"],
@@ -225,8 +279,10 @@ def collate(batch):
     return torch.stack(images), list(targets)
 
 
-def build_loader(dataset, batch_size=8, shuffle=False, seed=42):
+def build_loader(dataset, batch_size=8, shuffle=False, seed=42,
+                 num_workers=0):
     generator = torch.Generator().manual_seed(seed)
     return DataLoader(dataset, batch_size=batch_size, shuffle=shuffle,
-                      collate_fn=collate, generator=generator, num_workers=0,
+                      collate_fn=collate, generator=generator,
+                      num_workers=num_workers,
                       pin_memory=torch.cuda.is_available())
