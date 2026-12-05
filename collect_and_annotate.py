@@ -40,6 +40,23 @@ SEED_CATEGORIES = [
     "High-visibility_vests",
     "High-visibility_clothing",
     "Hard_hats",
+    "High-visibility_work_clothing",
+    "Construction_workers_in_the_United_Kingdom",
+    "Construction_workers_in_Canada",
+    "Construction_workers_in_Australia",
+    "Construction_workers_in_Germany",
+    "Construction_workers_in_the_Netherlands",
+    "Construction_workers_in_Japan",
+    "Construction_workers_in_Norway",
+    "Construction_workers_in_Sweden",
+    "Construction_workers_in_Switzerland",
+    "Construction_workers_in_Taiwan",
+    "Construction_workers_in_France",
+    "Construction_workers_in_China",
+    "Construction_workers_in_Poland",
+    "Construction_workers_in_the_United_Arab_Emirates",
+    "Road_workers_in_Spain",
+    "Road_workers_in_Taiwan",
 ]
 CLASSES = ["person", "hard hat", "safety vest"]
 MANIFEST_FIELDS = ["file_name", "page_url", "image_url", "author", "license"]
@@ -310,7 +327,8 @@ def detect(image, processor, model, device, threshold):
     labels = torch.tensor(
         [CLASSES.index(result["text_labels"][i]) + 1 for i in keep])
     order = batched_nms(boxes, scores, labels, 0.5)
-    return boxes[order].tolist(), scores[order].tolist(), labels[order].tolist()
+    return (boxes[order].tolist(), scores[order].tolist(),
+            labels[order].tolist())
 
 
 def segment(image, boxes, processor, model, device):
