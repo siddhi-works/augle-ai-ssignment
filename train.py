@@ -423,6 +423,9 @@ def train(args):
     names = train_set.class_names
 
     model = CenterDetector(len(names)).to(device)
+    if args.init:  # continue from one of our own checkpoints
+        model.load_state_dict(
+            torch.load(args.init, map_location=device)["model"])
     optimizer = torch.optim.AdamW(
         model.parameters(), lr=args.lr, weight_decay=1e-4)
     steps = len(train_loader) * args.epochs
@@ -500,6 +503,7 @@ def main():
     parser.add_argument("--mosaic", type=float, default=0.5)
     parser.add_argument("--workers", type=int, default=2)
     parser.add_argument("--overfit", type=int, default=0)
+    parser.add_argument("--init", help="checkpoint to fine-tune from")
     train(parser.parse_args())
 
 

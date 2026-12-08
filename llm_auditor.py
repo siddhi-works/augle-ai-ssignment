@@ -302,7 +302,7 @@ def main():
     from google import genai
     from google.genai import types
 
-    coco =json.loads(Path(args.annotations).read_text(encoding="utf-8"))
+    coco = json.loads(Path(args.annotations).read_text(encoding="utf-8"))
     metrics_path = Path(args.metrics)
     if not metrics_path.exists():
         raise SystemExit(f"{metrics_path} not found; run train.py first.")

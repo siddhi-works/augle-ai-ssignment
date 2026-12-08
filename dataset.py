@@ -181,7 +181,6 @@ class CocoDetectionDataset(Dataset):
         self.size = size
         self.augment = augment
         self.mosaic = mosaic  # probability of a 4-image mosaic
-        self._cache = {}  # decoded images; ~4 MB each, avoids re-reading
         self.class_names = [
             c["name"]
             for c in sorted(coco["categories"], key=lambda c: c["id"])
@@ -205,13 +204,10 @@ class CocoDetectionDataset(Dataset):
     def _load(self, index):
         info = self.images[index]
         path = self.image_dir / info["file_name"]
-        image = self._cache.get(index)
-        if image is None:
-            bgr = cv2.imread(str(path))
-            if bgr is None:
-                raise FileNotFoundError(f"cannot read image: {path}")
-            image = cv2.cvtColor(bgr, cv2.COLOR_BGR2RGB)
-            self._cache[index] = image
+        bgr = cv2.imread(str(path))
+        if bgr is None:
+            raise FileNotFoundError(f"cannot read image: {path}")
+        image = cv2.cvtColor(bgr, cv2.COLOR_BGR2RGB)
         height, width = image.shape[:2]
         if (width, height) != (info["width"], info["height"]):
             raise ValueError(f"{path}: size differs from annotation file")
