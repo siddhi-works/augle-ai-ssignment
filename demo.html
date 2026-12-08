@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Site safety check</title>
+<style>
+:root{--ink:#15202b;--paper:#eef1f4;--card:#fff;--line:#d3dae2;--hat:#ffc61a;--ok:#12805c;--bad:#c4314b;
+--person:#ff4d6d;--helmet:#e0a100;--vest:#0fa37f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 "Segoe UI",system-ui,sans-serif}
+h1,h2,.num{font-family:Bahnschrift,"DIN Alternate","Segoe UI",sans-serif}
+header{background:var(--ink);color:#fff;padding:14px 20px;display:flex;gap:16px;align-items:baseline;flex-wrap:wrap}
+header h1{margin:0;font-size:22px}header span{color:#b8c4d0}section,aside{min-width:0}
+.stripe{height:7px;background:repeating-linear-gradient(135deg,var(--hat) 0 14px,var(--ink) 14px 28px)}
+main{max-width:1200px;margin:0 auto;padding:18px;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:14px}
+button{font:600 14px "Segoe UI",system-ui,sans-serif;color:var(--ink);background:#fff;border:2px solid var(--ink);
+border-radius:4px;padding:8px 14px;cursor:pointer}
+button.on{background:var(--ink);color:#fff}button.go{background:var(--hat);border-color:var(--hat)}
+button:focus-visible,input:focus-visible{outline:3px solid #2a78d6;outline-offset:2px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+#stage{position:relative;min-height:340px;background:#101820;border-radius:4px;display:flex;align-items:center;
+justify-content:center;overflow:hidden}
+#stage.drag{outline:4px dashed var(--hat);outline-offset:-8px}
+#view{max-width:100%;max-height:68vh;display:block}
+#empty{position:absolute;color:#c8d2dc;text-align:center;padding:20px}
+#samples{display:flex;gap:6px;overflow-x:auto;padding-top:10px}
+#samples button{padding:2px;border-color:var(--line);flex:none}#samples img{height:56px;display:block}
+.counts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.counts button{border-color:var(--line);border-width:1px 1px 5px;padding:6px;text-align:left}
+.counts .num{display:block;font-size:28px}.counts button.off{opacity:.35}
+.person{display:grid;grid-template-columns:46px 1fr 1fr;gap:6px;align-items:center;padding:7px 0;border-top:1px solid var(--line)}
+.tag{border-radius:3px;padding:3px 7px;font-size:13px;text-align:center}
+.yes{background:#e3f4ee;color:var(--ok)}.no{background:#fbe6ea;color:var(--bad);font-weight:700}.na{background:#eceff3;color:#5b6875}
+.small{font-size:13px;color:#5b6875}input[type=range]{accent-color:var(--ink);width:150px;vertical-align:middle}
+#status{min-height:22px}
+</style>
+</head>
+<body>
+<header><h1>Site safety check</h1><span>Finds people, hard hats and safety vests, live on this computer</span></header>
+<div class="stripe"></div>
+<main>
+<section class="card">
+  <div class="row">
+    <button class="go" id="camera">Start camera</button>
+    <button id="choose">Upload photo</button><input type="file" id="file" accept="image/jpeg,image/png" hidden>
+    <button id="save" disabled>Download result</button>
+    <label>Confidence <input type="range" id="conf" min="0.15" max="0.8" step="0.05" value="0.35"> <b id="confV"></b></label>
+    <button id="mode" class="on" title="Merges mirrored and resized views. Slower. The camera always uses the fast mode.">Accurate mode: on</button>
+  </div>
+  <div id="stage"><canvas id="view" width="0" height="0"></canvas>
+    <div id="empty">Start the camera, upload a photo, drop one here or paste it.<br>Or pick a sample below.</div></div>
+  <p id="status" class="small" aria-live="polite"></p>
+  <div id="samples"></div>
+</section>
+<aside>
+  <div class="card">
+    <div class="counts">
+      <button data-c="person" style="border-bottom-color:var(--person)"><span class="num">0</span>people</button>
+      <button data-c="hard hat" style="border-bottom-color:var(--helmet)"><span class="num">0</span>hard hats</button>
+      <button data-c="safety vest" style="border-bottom-color:var(--vest)"><span class="num">0</span>vests</button>
+    </div>
+    <p class="small">Click a count to hide or show its boxes.</p>
+    <div id="report" class="small">No result yet.</div>
+  </div>
+  <p class="small">The model is a small network trained from scratch and it makes mistakes
+  (mAP@0.5 about 0.43 on hard photos). "Not detected" can mean the item is missing, or that the
+  model missed it. Nothing you show it is saved.</p>
+</aside>
+</main>
+<script>
+const $ = s => document.querySelector(s);
+const COLOURS = {'person': '#ff4d6d', 'hard hat': '#ffc61a', 'safety vest': '#1fd1a5'};
+const view = $('#view'), ctx = view.getContext('2d');
+const hidden = new Set();
+let source = null, blob = null, result = null, stream = null, busy = false, accurate = true;
+$('#confV').textContent = (+$('#conf').value).toFixed(2);
+
+function draw() {
+  if (!source) return;
+  const width = source.videoWidth || source.width, height = source.videoHeight || source.height;
+  if (view.width !== width) view.width = width;
+  if (view.height !== height) view.height = height;
+  $('#empty').style.display = 'none';
+  ctx.drawImage(source, 0, 0, width, height);
+  if (!result) return;
+  const line = Math.max(2, width / 350);
+  ctx.lineWidth = line;
+  ctx.font = 'bold ' + Math.max(13, width / 55) + 'px Segoe UI';
+  result.detections.filter(d => !hidden.has(d.label)).forEach(d => {
+    const [a, b, c, e] = d.box, text = d.label + ' ' + Math.round(d.score * 100) + '%';
+    ctx.strokeStyle = COLOURS[d.label];
+    ctx.strokeRect(a, b, c - a, e - b);
+    const h = Math.max(17, width / 42), y = Math.max(0, b - h);
+    ctx.fillStyle = COLOURS[d.label];
+    ctx.fillRect(a, y, ctx.measureText(text).width + 10, h);
+    ctx.fillStyle = '#15202b';
+    ctx.fillText(text, a + 5, y + h * 0.76);
+  });
+  ctx.fillStyle = '#fff';
+  result.report.forEach(p => ctx.fillText('P' + p.person, p.box[0] + 6, p.box[3] - 8));
+}
+
+function summarise() {
+  document.querySelectorAll('[data-c]').forEach(b => {
+    b.querySelector('.num').textContent = result.detections.filter(d => d.label === b.dataset.c).length;
+  });
+  const tag = (name, v) => '<span class="tag ' + (v === 'detected' ? 'yes' : v === 'not detected' ? 'no' : 'na') +
+    '">' + name + ': ' + (v === 'detected' ? 'yes' : v === 'not detected' ? 'not seen' : 'too small') + '</span>';
+  $('#report').innerHTML = result.report.length
+    ? result.report.map(p => '<div class="person"><b>P' + p.person + '</b>' + tag('Hat', p.hat) + tag('Vest', p.vest) + '</div>').join('')
+    : 'No person detected.';
+}
+
+async function analyse(image, tta) {
+  const response = await fetch('/detect?threshold=' + $('#conf').value + '&tta=' + (tta ? 1 : 0), {method: 'POST', body: image});
+  const data = await response.json();
+  if (!response.ok) throw new Error(data.error);
+  return data;
+}
+
+async function showPhoto(image) {
+  stopCamera();
+  $('#status').textContent = 'Checking...';
+  try {
+    const bitmap = await createImageBitmap(image);
+    const data = await analyse(image, accurate);
+    source = bitmap; blob = image; result = data;
+    draw(); summarise(); $('#save').disabled = false;
+    $('#status').textContent = data.detections.length + ' objects found in ' + (data.ms / 1000).toFixed(1) + ' s.';
+  } catch (error) {
+    $('#status').textContent = error.message || 'Could not read that image.';
+  }
+}
+
+async function cameraLoop(video, frame) {
+  while (stream) {
+    const scale = Math.min(1, 640 / video.videoWidth);
+    frame.width = video.videoWidth * scale; frame.height = video.videoHeight * scale;
+    frame.getContext('2d').drawImage(video, 0, 0, frame.width, frame.height);
+    const shot = await new Promise(r => frame.toBlob(r, 'image/jpeg', 0.8));
+    try {
+      const started = performance.now(), data = await analyse(shot, false);
+      if (!stream) break;
+      source = frame; result = data; draw(); summarise();
+      $('#status').textContent = 'Live: ' + (1000 / (performance.now() - started)).toFixed(1) + ' frames per second.';
+    } catch (error) {
+      $('#status').textContent = 'Lost contact with the demo server.';
+      stopCamera();
+    }
+    await new Promise(r => setTimeout(r, 30));
+  }
+}
+
+function stopCamera() {
+  if (!stream) return;
+  stream.getTracks().forEach(t => t.stop());
+  stream = null;
+  $('#camera').textContent = 'Start camera';
+}
+
+$('#camera').onclick = async () => {
+  if (stream) { stopCamera(); $('#status').textContent = 'Camera stopped.'; return; }
+  if (busy) return;
+  busy = true;
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({video: {width: {ideal: 1280}}, audio: false});
+    const video = document.createElement('video');
+    video.muted = true; video.playsInline = true; video.srcObject = stream;
+    await video.play();
+    $('#camera').textContent = 'Stop camera';
+    $('#save').disabled = false; blob = null;
+    cameraLoop(video, document.createElement('canvas'));
+  } catch (error) {
+    stopCamera();
+    $('#status').textContent = 'The camera is not available. Allow camera access, or upload a photo.';
+  }
+  busy = false;
+};
+$('#choose').onclick = () => $('#file').click();
+$('#file').onchange = () => { if ($('#file').files[0]) showPhoto($('#file').files[0]); $('#file').value = ''; };
+const stage = $('#stage');
+stage.ondragover = e => { e.preventDefault(); stage.classList.add('drag'); };
+stage.ondragleave = () => stage.classList.remove('drag');
+stage.ondrop = e => { e.preventDefault(); stage.classList.remove('drag'); if (e.dataTransfer.files[0]) showPhoto(e.dataTransfer.files[0]); };
+addEventListener('paste', e => { const f = [...e.clipboardData.files][0]; if (f) showPhoto(f); });
+$('#conf').oninput = () => $('#confV').textContent = (+$('#conf').value).toFixed(2);
+$('#conf').onchange = () => { if (blob && !stream) showPhoto(blob); };
+$('#mode').onclick = () => {
+  accurate = !accurate;
+  $('#mode').classList.toggle('on', accurate);
+  $('#mode').textContent = 'Accurate mode: ' + (accurate ? 'on' : 'off');
+  if (blob && !stream) showPhoto(blob);
+};
+document.querySelectorAll('[data-c]').forEach(b => b.onclick = () => {
+  const name = b.dataset.c;
+  hidden.has(name) ? hidden.delete(name) : hidden.add(name);
+  b.classList.toggle('off', hidden.has(name));
+  draw();
+});
+$('#save').onclick = () => {
+  const link = document.createElement('a');
+  link.download = 'safety_check.png';
+  link.href = view.toDataURL('image/png');
+  link.click();
+};
+fetch('/samples').then(r => r.json()).then(names => names.forEach(name => {
+  const button = document.createElement('button');
+  button.setAttribute('aria-label', 'Sample photo ' + name);
+  button.innerHTML = '<img alt="" src="/sample/' + encodeURIComponent(name) + '">';
+  button.onclick = async () => showPhoto(await (await fetch('/sample/' + encodeURIComponent(name))).blob());
+  $('#samples').appendChild(button);
+}));
+</script>
+</body>
+</html>

@@ -1,11 +1,14 @@
-"""Local demo: upload a photo, see detections and a helmet / vest check.
+"""Local live demo: webcam, upload or sample photos, with a helmet / vest check.
 
 Usage: python demo.py            then open http://localhost:8770
-Needs runs/best.pt. Listens on this computer only.
+Needs runs/best.pt. Listens on this computer only; nothing is stored.
 """
 import argparse
 import json
+import time
 from http.server import BaseHTTPRequestHandler, HTTPServer
+from pathlib import Path
+from urllib.parse import parse_qs, urlsplit
 
 import cv2
 import numpy as np
@@ -17,24 +20,31 @@ from train import CenterDetector, decode
 
 NAMES = ["person", "hard hat", "safety vest"]
 MAX_BYTES = 15 * 1024 * 1024
+IMAGES = Path("data/images")
+VAL_LIST = Path("data/val_files.json")
+PAGE_FILE = Path(__file__).with_name("demo.html")
 
 
 @torch.no_grad()
-def detect(model, image, threshold=0.3):
-    """RGB image -> [{label, score, box}] in original pixels, using TTA."""
+def detect(model, image, threshold=0.3, tta=True):
+    """RGB image -> [{label, score, box}] in original pixels.
+
+    tta=True merges mirrored and rescaled views (more accurate, about six
+    times slower). tta=False is a single pass, used for the live camera.
+    """
     height, width = image.shape[:2]
     parts = []
-    for size in SIZES:
+    for size in (SIZES if tta else (BASE,)):
         matrix = build_matrix(width, height, size)
         tensor = normalize(warp_image(image, matrix, size))
-        for flip in (False, True):
+        for flip in ((False, True) if tta else (False,)):
             view = tensor.flip(-1) if flip else tensor
             boxes, scores, labels = decode(model(view[None]))[0]
             if flip:
                 boxes = torch.stack([size - boxes[:, 2], boxes[:, 1],
                                      size - boxes[:, 0], boxes[:, 3]], 1)
             parts.append((boxes * (BASE / size), scores, labels))
-    boxes, scores, labels = fuse(parts)
+    boxes, scores, labels = fuse(parts) if tta else parts[0]
     back = np.linalg.inv(build_matrix(width, height, BASE))
     found = []
     for box, score, label in zip(boxes.tolist(), scores.tolist(),
@@ -107,74 +117,69 @@ def safety_check(detections, min_height=80):
     return report
 
 
-PAGE = """<!doctype html><html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1"><title>PPE photo check</title><style>
-body{margin:0;background:#0e2a47;color:#eef5fb;font:16px/1.5 "Segoe UI",system-ui,sans-serif}
-main{max-width:900px;margin:0 auto;padding:22px}h1{font-family:Bahnschrift,"Segoe UI",sans-serif;margin:0 0 6px}
-.box{background:#12365c;border:1px solid #2d5a86;padding:16px;margin-top:14px}
-canvas{max-width:100%;height:auto;display:block}table{border-collapse:collapse;width:100%}
-th,td{text-align:left;padding:7px;border-bottom:1px solid #2d5a86}.no{color:#ff9aa6;font-weight:700}.yes{color:#4fe0b0}
-input,button{font:inherit;color:inherit}</style></head><body><main>
-<h1>PPE photo check</h1><p>Upload a construction photo. The model is small and often wrong (mAP@0.5 about 0.43 on hard photos),
-so treat every result as a suggestion, not a safety decision.</p>
-<div class="box"><input type="file" id="file" accept="image/jpeg,image/png">
-<label>Confidence at least <input type="range" id="t" min="0.15" max="0.7" step="0.05" value="0.3"> <b id="tv">0.30</b></label>
-<p id="status" aria-live="polite"></p></div>
-<div class="box"><canvas id="c" width="0" height="0"></canvas></div><div class="box" id="report">No photo yet.</div></main><script>
-const $=s=>document.querySelector(s),COL={'person':'#ff7a8a','hard hat':'#ffd23f','safety vest':'#4fe0b0'};
-async function run(){const f=$('#file').files[0];if(!f)return;$('#status').textContent='Checking...';
-const r=await fetch('/detect?threshold='+$('#t').value,{method:'POST',body:f});const d=await r.json();
-if(!r.ok){$('#status').textContent=d.error;return;}
-const img=await createImageBitmap(f),c=$('#c');c.width=img.width;c.height=img.height;
-const x=c.getContext('2d');x.drawImage(img,0,0);const lw=Math.max(2,img.width/400);x.lineWidth=lw;x.font=(lw*6)+'px Segoe UI';
-d.detections.forEach(o=>{const [a,b,e,g]=o.box;x.strokeStyle=x.fillStyle=COL[o.label];x.strokeRect(a,b,e-a,g-b);
-x.fillText(o.label+' '+o.score.toFixed(2),a+lw,Math.max(lw*6,b-lw));});
-d.report.forEach(p=>{x.fillStyle='#fff';x.fillText('P'+p.person,p.box[0]+lw*2,p.box[1]+lw*8);});
-const cell=v=>'<td class="'+(v==='detected'?'yes':v==='not detected'?'no':'')+'">'+v+'</td>';
-$('#report').innerHTML=d.report.length?'<table><tr><th>Person</th><th>Hard hat</th><th>Safety vest</th></tr>'+
-d.report.map(p=>'<tr><td>P'+p.person+'</td>'+cell(p.hat)+cell(p.vest)+'</tr>').join('')+
-'</table><p>"Not detected" can mean the item is missing, or the model missed it.</p>':'No person detected.';
-$('#status').textContent=d.detections.length+' objects found.';}
-$('#file').onchange=run;$('#t').oninput=()=>$('#tv').textContent=(+$('#t').value).toFixed(2);$('#t').onchange=run;
-</script></body></html>"""
+def sample_names(limit=12):
+    """Validation photos available on this computer (not part of the repo)."""
+    if not VAL_LIST.exists():
+        return []
+    names = json.loads(VAL_LIST.read_text(encoding="utf-8"))
+    return [n for n in names if (IMAGES / n).exists()][:limit]
 
 
 def make_handler(model):
     class Handler(BaseHTTPRequestHandler):
-        def reply(self, status, body, kind="application/json"):
-            data = body.encode("utf-8")
+        def log_message(self, *_):
+            pass
+
+        def reply(self, status, data, kind="application/json"):
             self.send_response(status)
-            self.send_header("Content-Type", f"{kind}; charset=utf-8")
+            self.send_header("Content-Type", kind)
             self.send_header("Content-Length", str(len(data)))
             self.end_headers()
             self.wfile.write(data)
 
+        def error(self, message, status=400):
+            self.reply(status, json.dumps({"error": message}).encode())
+
         def do_GET(self):
-            self.reply(200, PAGE, "text/html")
+            path = urlsplit(self.path).path
+            if path == "/samples":
+                self.reply(200, json.dumps(sample_names()).encode())
+            elif path.startswith("/sample/"):
+                name = path[len("/sample/"):]
+                if name not in sample_names():  # only these files are served
+                    self.error("Unknown sample.", 404)
+                    return
+                self.reply(200, (IMAGES / name).read_bytes(), "image/jpeg")
+            else:
+                self.reply(200, PAGE_FILE.read_bytes(),
+                           "text/html; charset=utf-8")
 
         def do_POST(self):
-            path, _, query = self.path.partition("?")
+            url = urlsplit(self.path)
             length = int(self.headers.get("Content-Length", 0))
-            if path != "/detect" or not 0 < length <= MAX_BYTES:
-                self.reply(400, json.dumps(
-                    {"error": "Send one image up to 15 MB."}))
+            if url.path != "/detect" or not 0 < length <= MAX_BYTES:
+                self.error("Send one image up to 15 MB.")
                 return
             raw = np.frombuffer(self.rfile.read(length), np.uint8)
             # OpenCV and the browser both apply EXIF rotation
             image = cv2.imdecode(raw, cv2.IMREAD_COLOR)
             if image is None:
-                self.reply(400, json.dumps(
-                    {"error": "That file is not a JPEG or PNG image."}))
+                self.error("That file is not a JPEG or PNG image.")
                 return
+            query = parse_qs(url.query)
             try:
-                threshold = float(query.partition("=")[2] or 0.3)
+                threshold = float(query.get("threshold", ["0.3"])[0])
             except ValueError:
                 threshold = 0.3
+            tta = query.get("tta", ["1"])[0] == "1"
+            start = time.perf_counter()
             found = detect(model, cv2.cvtColor(image, cv2.COLOR_BGR2RGB),
-                           min(max(threshold, 0.05), 0.95))
+                           min(max(threshold, 0.05), 0.95), tta)
             found = drop_duplicate_people(found)
-            self.reply(200, json.dumps(
-                {"detections": found, "report": safety_check(found)}))
+            self.reply(200, json.dumps({
+                "detections": found, "report": safety_check(found),
+                "ms": round(1000 * (time.perf_counter() - start)),
+            }).encode())
 
     return Handler
 
