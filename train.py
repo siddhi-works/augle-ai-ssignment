@@ -22,6 +22,7 @@ from pycocotools.cocoeval import COCOeval
 from torch import nn
 from torch.nn import functional as F
 from torch.utils.tensorboard import SummaryWriter
+from torchvision.ops import batched_nms
 
 from collect_and_annotate import validate
 from dataset import (
@@ -175,8 +176,12 @@ def detection_loss(outputs, encoded, size_weight=0.1):
                    "offset": offset.item()}
 
 
-def decode(outputs, top_k=100, threshold=0.01):
-    """Turn network outputs into per-image (boxes, scores, labels)."""
+def decode(outputs, top_k=100, threshold=0.01, nms_iou=0.5):
+    """Turn network outputs into per-image (boxes, scores, labels).
+
+    Large objects can give several heatmap peaks, so overlapping boxes of the
+    same class are also removed with non-maximum suppression.
+    """
     heat = torch.sigmoid(outputs["heatmap"])
     # 3x3 max-pooling keeps local peaks only (a cheap form of NMS).
     heat = heat * (heat == F.max_pool2d(heat, 3, 1, 1))
@@ -194,7 +199,10 @@ def decode(outputs, top_k=100, threshold=0.01):
         shift = offset[b][:, cell].T
         centre = torch.stack([cell % width, cell // width], 1) + shift
         boxes = torch.cat([centre - wh / 2, centre + wh / 2], 1) * STRIDE
-        results.append((boxes.cpu(), scores[b][keep].cpu(), c.cpu()))
+        kept_scores = scores[b][keep]
+        unique = batched_nms(boxes, kept_scores, c, nms_iou)
+        results.append((boxes[unique].cpu(), kept_scores[unique].cpu(),
+                        c[unique].cpu()))
     return results
 
 
@@ -414,7 +422,8 @@ def train(args):
               "image_dir": args.images, "size": args.size}
     train_set = CocoDetectionDataset(
         image_ids=train_ids, augment=augment,
-        mosaic=args.mosaic if augment else 0.0, **common)
+        mosaic=args.mosaic if augment else 0.0,
+        copy_paste=args.copy_paste if augment else 0.0, **common)
     val_set = CocoDetectionDataset(image_ids=val_ids, **common)
     train_loader = build_loader(
         train_set, args.batch_size, shuffle=True, seed=args.seed,
@@ -448,6 +457,7 @@ def train(args):
         lr = optimizer.param_groups[0]["lr"]
         if epoch > 0.85 * args.epochs:
             train_set.mosaic = 0.0  # finish on realistic, whole images
+            train_set.copy_paste = 0.0
         train_loss = train_one_epoch(
             model, train_loader, optimizer, scheduler, scaler, ema,
             len(names), device)
@@ -501,6 +511,7 @@ def main():
     parser.add_argument("--patience", type=int, default=40)
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--mosaic", type=float, default=0.5)
+    parser.add_argument("--copy-paste", type=float, default=0.0)
     parser.add_argument("--workers", type=int, default=2)
     parser.add_argument("--overfit", type=int, default=0)
     parser.add_argument("--init", help="checkpoint to fine-tune from")

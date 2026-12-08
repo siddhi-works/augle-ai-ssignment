@@ -16,6 +16,7 @@ import torch
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import collect_and_annotate as collect  # noqa: E402
+import dataset  # noqa: E402
 import label_tool  # noqa: E402
 from dataset import (  # noqa: E402
     CocoDetectionDataset,
@@ -30,6 +31,7 @@ from train import (  # noqa: E402
     CenterDetector,
     EarlyStopping,
     ModelEMA,
+    decode,
     map_at_50,
     train_one_epoch,
     warmup_cosine,
@@ -257,3 +259,45 @@ def test_env_file_does_not_override_real_variables(tmp_path, monkeypatch):
     assert os.environ["DEMO_A"] == "real"
     assert os.environ["DEMO_B"] == "quoted"
     monkeypatch.delenv("DEMO_B")
+
+
+def test_decode_removes_duplicate_boxes_of_one_object():
+    heat = torch.full((1, 3, 16, 16), -10.0)
+    heat[0, 0, 8, 6] = 4.0   # two peaks on the same large object
+    heat[0, 0, 8, 9] = 3.0
+    heat[0, 1, 8, 6] = 2.0   # another class at the same place stays
+    outputs = {"heatmap": heat, "size": torch.full((1, 2, 16, 16), 12.0),
+               "offset": torch.zeros(1, 2, 16, 16)}
+    _, _, labels = decode(outputs, threshold=0.5)[0]
+    assert sorted(labels.tolist()) == [0, 1]
+
+
+def test_copy_paste_brings_equipment_and_keeps_boxes_on_masks(
+        tmp_path, monkeypatch):
+    # no random shift, so nothing leaves the canvas in this test
+    monkeypatch.setattr(dataset, "random_params", lambda rng, size: {})
+    cv2.imwrite(str(tmp_path / "a.png"), np.zeros((64, 64, 3), np.uint8))
+    person = [10, 10, 30, 10, 34, 30, 30, 50, 10, 50, 8, 30]
+    coco = {
+        "images": [{"id": 1, "file_name": "a.png",
+                    "width": 64, "height": 64}],
+        "annotations": [
+            {"id": 1, "image_id": 1, "category_id": 1, "iscrowd": 0,
+             "bbox": [8, 10, 26, 40], "area": 960, "segmentation": [person]},
+            {"id": 2, "image_id": 1, "category_id": 2, "iscrowd": 0,
+             "bbox": [14, 10, 12, 8], "area": 96,
+             "segmentation": [[14, 10, 26, 10, 26, 18, 14, 18]]}],
+        "categories": [{"id": i + 1, "name": n}
+                       for i, n in enumerate(NAMES)]}
+    path = tmp_path / "a.json"
+    path.write_text(json.dumps(coco), encoding="utf-8")
+    data = CocoDetectionDataset(path, tmp_path, size=64, augment=True,
+                                copy_paste=1.0)
+    assert data.donors == [0]
+    empty = np.zeros((64, 64, 3), np.uint8)
+    _, boxes, labels, masks = data._paste_people(
+        empty, [], [], [], np.random.default_rng(3))
+    assert sorted(set(labels)) == [1, 2]  # the hat travels with the person
+    for box, mask in zip(boxes, masks):
+        ys, xs = np.nonzero(mask)
+        assert box == [xs.min(), ys.min(), xs.max() + 1, ys.max() + 1]

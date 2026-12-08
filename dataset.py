@@ -175,12 +175,13 @@ class CocoDetectionDataset(Dataset):
     """Reads COCO JSON directly (no torchvision CocoDetection)."""
 
     def __init__(self, annotation_file, image_dir, image_ids=None,
-                 size=512, augment=False, mosaic=0.0):
+                 size=512, augment=False, mosaic=0.0, copy_paste=0.0):
         coco = json.loads(Path(annotation_file).read_text(encoding="utf-8"))
         self.image_dir = Path(image_dir)
         self.size = size
         self.augment = augment
         self.mosaic = mosaic  # probability of a 4-image mosaic
+        self.copy_paste = copy_paste  # probability of pasting extra people
         self.class_names = [
             c["name"]
             for c in sorted(coco["categories"], key=lambda c: c["id"])
@@ -197,6 +198,63 @@ class CocoDetectionDataset(Dataset):
         for ann in coco["annotations"]:
             if ann["image_id"] in self.annotations and not ann["iscrowd"]:
                 self.annotations[ann["image_id"]].append(ann)
+        # Copy-paste donors: people with a real outline (more than a box).
+        self.person_id = next(
+            (c["id"] for c in coco["categories"] if c["name"] == "person"),
+            None)
+        self.donors = [
+            index for index, info in enumerate(self.images)
+            if any(self._has_outline(a) for a in self.annotations[info["id"]])
+        ]
+
+    def _has_outline(self, ann):
+        return (ann["category_id"] == self.person_id
+                and max(len(p) for p in ann["segmentation"]) > 8)
+
+    def _paste_people(self, canvas, boxes, labels, masks, rng):
+        """Copy up to two people, with their hat and vest, onto the canvas.
+
+        Their equipment comes along, otherwise pasted pixels would show an
+        unlabelled hat. Covered objects lose that part of their mask, and are
+        dropped when less than a quarter of them stays visible.
+        """
+        source = self.donors[int(rng.integers(len(self.donors)))]
+        anns = self.annotations[self.images[source]["id"]]
+        people = [a for a in anns if self._has_outline(a)]
+        order = rng.permutation(len(people))[:2]
+        chosen = []
+        for person in (people[i] for i in order):
+            x, y, w, h = person["bbox"]
+            chosen.append(person)
+            chosen += [
+                a for a in anns if a["category_id"] != self.person_id
+                and x <= a["bbox"][0] + a["bbox"][2] / 2 <= x + w
+                and y <= a["bbox"][1] + a["bbox"][3] / 2 <= y + h
+                and a not in chosen]
+        image = self._load(source)
+        height, width = image.shape[:2]
+        matrix = build_matrix(width, height, self.size,
+                              **random_params(rng, self.size))
+        new_boxes, new_labels, new_masks = transform_annotations(
+            chosen, matrix, (height, width), self.size)
+        if not new_masks:
+            return canvas, boxes, labels, masks
+        pasted = np.any(np.stack(new_masks), axis=0)
+        canvas = canvas.copy()
+        canvas[pasted] = warp_image(image, matrix, self.size)[pasted]
+        kept = ([], [], [])
+        for label, mask in zip(labels, masks):
+            visible = mask * ~pasted
+            if visible.sum() < max(4, 0.25 * mask.sum()):
+                continue
+            box = mask_to_box(visible)
+            if box[2] - box[0] < 2 or box[3] - box[1] < 2:
+                continue
+            kept[0].append(box)
+            kept[1].append(label)
+            kept[2].append(visible.astype(np.uint8))
+        return (canvas, kept[0] + new_boxes, kept[1] + new_labels,
+                kept[2] + new_masks)
 
     def __len__(self):
         return len(self.images)
@@ -255,6 +313,9 @@ class CocoDetectionDataset(Dataset):
             else:
                 warped, boxes, labels, masks = self._render(
                     index, self.size, random_params(rng, self.size))
+            if self.donors and rng.random() < self.copy_paste:
+                warped, boxes, labels, masks = self._paste_people(
+                    warped, boxes, labels, masks, rng)
             warped = color_jitter(warped, rng)
         else:
             warped, boxes, labels, masks = self._render(index, self.size, {})
