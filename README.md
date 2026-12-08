@@ -80,7 +80,11 @@ person is the weakest class.
 
 ## Sample output and run log
 
-![Augmented training samples](outputs/augmented_sample.jpg)
+![Augmented samples](outputs/sample_checked.jpg)
+
+The augmentation pipeline on hand-checked photos: boxes and masks follow the
+pixels. Automatic training labels do contain errors; a training-time sample is in
+`outputs/augmented_sample.jpg`.
 
 ```
 VALID: 1423 images, 9217 annotations
