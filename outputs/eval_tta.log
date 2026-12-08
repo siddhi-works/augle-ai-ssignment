@@ -1,0 +1,2 @@
+{"checkpoint": "init.pt", "val_images": 31, "single_pass": {"map50": 0.3155, "per_class": {"person": 0.2642, "hard hat": 0.3223, "safety vest": 0.3599}}, "tta": {"map50": 0.3709, "per_class": {"person": 0.3207, "hard hat": 0.3755, "safety vest": 0.4164}}}
+{"checkpoint": "runs/best.pt", "val_images": 31, "single_pass": {"map50": 0.3702, "per_class": {"person": 0.3467, "hard hat": 0.3941, "safety vest": 0.37}}, "tta": {"map50": 0.4368, "per_class": {"person": 0.4031, "hard hat": 0.4644, "safety vest": 0.443}}}
