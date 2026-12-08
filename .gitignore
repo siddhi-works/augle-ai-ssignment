@@ -4,3 +4,4 @@ data/images/
 runs/
 *.pt
 *.tmp
+data_ext/

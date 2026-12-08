@@ -115,7 +115,7 @@ main{max-width:900px;margin:0 auto;padding:22px}h1{font-family:Bahnschrift,"Sego
 canvas{max-width:100%;height:auto;display:block}table{border-collapse:collapse;width:100%}
 th,td{text-align:left;padding:7px;border-bottom:1px solid #2d5a86}.no{color:#ff9aa6;font-weight:700}.yes{color:#4fe0b0}
 input,button{font:inherit;color:inherit}</style></head><body><main>
-<h1>PPE photo check</h1><p>Upload a construction photo. The model is small and often wrong (mAP@0.5 about 0.37),
+<h1>PPE photo check</h1><p>Upload a construction photo. The model is small and often wrong (mAP@0.5 about 0.43 on hard photos),
 so treat every result as a suggestion, not a safety decision.</p>
 <div class="box"><input type="file" id="file" accept="image/jpeg,image/png">
 <label>Confidence at least <input type="range" id="t" min="0.15" max="0.7" step="0.05" value="0.3"> <b id="tv">0.30</b></label>
