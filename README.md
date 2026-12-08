@@ -22,6 +22,13 @@ python demo.py                                              # upload a photo
 python -m pytest tests
 ```
 
+## Tests
+
+44 offline tests (no downloads, GPU or API key) cover scraping filters, COCO
+validation, image and mask geometry, data loading, targets, loss, a training
+step, mAP, test-time augmentation, label correction, the safety check and the
+auditor's tools and call limit.
+
 ## Architecture
 
 * **Data:** Playwright on Wikimedia Commons (open licences, see
