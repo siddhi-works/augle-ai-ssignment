@@ -17,6 +17,9 @@ python collect_and_annotate.py scrape --target 500
 python collect_and_annotate.py annotate
 python train.py --epochs 100 --batch-size 8 --mosaic 0.5 --workers 2
 python train.py --init runs/best.pt --epochs 30 --lr 5e-4   # after adding photos
+python prepare_atharion.py <folder>                         # add the Atharion set
+python train.py --annotations data_ext/annotations.json --init runs/best.pt --epochs 50 --lr 3e-4 --copy-paste 0.5
+python evaluate.py runs/best.pt
 python llm_auditor.py --demo
 python demo.py                                              # upload a photo
 python -m pytest tests
@@ -24,7 +27,7 @@ python -m pytest tests
 
 ## Tests
 
-44 offline tests (no downloads, GPU or API key) cover scraping filters, COCO
+46 offline tests (no downloads, GPU or API key) cover scraping filters, COCO
 validation, image and mask geometry, data loading, targets, loss, a training
 step, mAP, test-time augmentation, label correction, the safety check and the
 auditor's tools and call limit.
@@ -39,6 +42,7 @@ auditor's tools and call limit.
   pretrained backbone. Residual stages with top-down fusion to stride 4 keep
   small hard hats visible; GroupNorm suits batch size 8; heatmap, size and
   offset heads.
+* **Inference:** heatmap peaks, then per-class non-maximum suppression.
 * **Training:** focal + L1 loss, AdamW, warm-up and cosine schedule, EMA, early
   stopping on mAP, TensorBoard. Split by photographer.
 * **Auditor:** Chroma retrieval over annotations and training log, with Python
@@ -46,44 +50,50 @@ auditor's tools and call limit.
 
 ## Results
 
-500 photos, 5078 labelled objects, 462 training and 31 validation photos.
+The final model trains on 462 own photos plus 791 images of the public
+**Atharion PPE v1.0** set (human labels, from Ultralytics Construction-PPE,
+AGPL-3.0, and Construction Site Safety, CC BY 4.0). The detector is the same
+custom CNN with no pretrained backbone. Atharion images are not in this
+repository.
 
-| mAP@0.5 on the same 31 photos | 155 photos | 239 photos | 500 photos |
+| mAP@0.5 | 500 own photos | + Atharion | + copy-paste (final) |
 |---|---|---|---|
-| Automatic labels | 0.198 | 0.316 | **0.370** |
-| Hand-corrected labels | | 0.287 | **0.342** |
-| Automatic labels, test-time augmentation* | | 0.371 | 0.437 |
+| Atharion test, 169 human-labelled images | 0.306 | 0.699 | **0.710** |
+| Own 31 photos, hand-corrected labels | 0.357 | 0.418 | **0.428** |
+| Own 31 photos, automatic labels | 0.391 | 0.452 | **0.468** |
 
-| Class, final model | Automatic | Hand-corrected |
+| Final model, AP@0.5 | Atharion test | Own, hand-corrected |
 |---|---|---|
-| person | 0.347 | 0.303 |
-| hard hat | 0.396 | 0.282 |
-| safety vest | 0.370 | 0.442 |
+| person | 0.555 | 0.404 |
+| hard hat | 0.772 | 0.343 |
+| safety vest | 0.804 | 0.536 |
 
-\* Mirrored and resized views merged (`eval_tta.py`). Its settings were chosen on
-these photos, so it is optimistic.
+* The Atharion test images were never trained on, but come from the same
+  sources as the added training data. The own photos are the harder, separate check.
+* Duplicate removal (NMS, IoU 0.5) accounts for a large part of the gain: before
+  it, most person boxes were duplicates. Values from 0.4 to 0.6 scored alike.
+* Earlier runs, scored without it: 0.198 (155 photos), 0.316 (239), 0.370 (500).
+* Copy-paste added little (about 0.01).
 
-Separate human-labelled test set (Atharion PPE v1.0, 169 images, not used in
-training): 0.208 with the 239-photo model, 0.281 with the final model.
-
-**Limits:** labels are mostly automatic and contain errors; the validation set
-is small and was also used to pick the best epoch.
+**Limits:** own-photo scores remain modest; their 31 images are a small sample;
+person is the weakest class.
 
 ## Sample output and run log
 
 ![Augmented training samples](outputs/augmented_sample.jpg)
 
 ```
-VALID: 500 images, 5078 annotations
-device=cuda train=462 val=31 parameters=2.55M
-epoch  1  train_loss 2.3316  val_loss 3.3651  mAP@0.5 0.2719
-epoch 10  train_loss 2.1049  val_loss 3.1027  mAP@0.5 0.3202
-epoch 20  train_loss 1.8423  val_loss 3.0634  mAP@0.5 0.358
-epoch 29  train_loss 2.0509  val_loss 3.0654  mAP@0.5 0.3702
-epoch 30  train_loss 2.036  val_loss 3.0686  mAP@0.5 0.37
+VALID: 1423 images, 9217 annotations
+device=cuda train=1253 val=170 parameters=2.55M
+epoch  1  train_loss 1.9982  val_loss 3.3747  mAP@0.5 0.6808
+epoch 10  train_loss 1.95  val_loss 3.3503  mAP@0.5 0.6762
+epoch 20  train_loss 1.8143  val_loss 3.3632  mAP@0.5 0.677
+epoch 30  train_loss 1.7128  val_loss 3.3445  mAP@0.5 0.688
+epoch 40  train_loss 1.6427  val_loss 3.2991  mAP@0.5 0.6958
+epoch 50  train_loss 1.9331  val_loss 3.2725  mAP@0.5 0.7212
 ```
 
-Auditor tool calls from the demo run (full answers in
+Auditor tool calls from the demo run on the 500 own photos (full answers in
 [outputs/auditor_demo.md](outputs/auditor_demo.md)):
 
 * *Find suspiciously small bounding boxes (under 0.5% of the image area). Which class is worst affected?*
