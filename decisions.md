@@ -26,7 +26,7 @@ mAP = score from 0 to 1 for finding objects. NMS = removing overlapping duplicat
 9. Extra data and staged training (D51 to D55)
 10. Auditor (D56 to D62)
 11. Demo and hosting (D63 to D70)
-12. Engineering habits (D71 to D76)
+12. Engineering habits (D71 to D79)
 
 ---
 
@@ -683,12 +683,36 @@ mAP = score from 0 to 1 for finding objects. NMS = removing overlapping duplicat
 * **Later:** kept.
 
 ### D76. Tests that run offline
-* **Decision:** 48 tests, no downloads, GPU or key. Fake models stand in for the LLM.
+* **Decision:** 77 tests, no downloads, GPU or key. Fake models stand in for the LLM.
 * **Why:** quick checks that nothing silently breaks the geometry, labels, scoring or tools.
 * **Not chosen:** testing only by running the whole pipeline.
 * **Evidence:** all pass [log].
 * **Risk:** they do not test model quality.
 * **Later:** kept.
+
+### D77. Live camera at 384 px, photos stay at 512
+* **Decision:** the camera loop sends `size=384`; uploads and samples keep 512. The server accepts only 384 or 512.
+* **Why:** at 512 the camera managed about 2 to 3 checks per second on a laptop CPU; the goal is 5.
+* **Not chosen:** 320 (score on the 31 hand-checked photos fell from 0.429 to 0.392); 384 for photos too (not yet confirmed on the Atharion test).
+* **Evidence:** model time 266 ms at 512 against 165 ms at 384 (shuffled, repeated runs). Over HTTP from a light client, 3.0 against 6.5 checks per second. In the browser camera loop, counted from the server log, 3.9 per second: the browser and the server share one laptop CPU (server time rose from about 150 to 250 ms per frame). Score on the 31 hand-checked photos 0.440 at 384, 0.429 at 512; the best cut-offs were the same at both sizes [run].
+* **Risk:** 31 photos is a small set; the Atharion test photos are no longer on this computer, so it is unconfirmed there. The goal of 5 per second is not met in the browser on the same laptop.
+* **Later:** confirm on the Atharion test; try ONNX Runtime; capture frames on the server (roadmap section 3) so the browser no longer encodes them.
+
+### D78. ONNX Runtime for the single pass, checked against the weights
+* **Decision:** `export_onnx.py` writes `best_384.onnx` and `best_512.onnx`, each stamped with the weights' version. The app uses them only if the stamp matches, otherwise PyTorch. The 640 px view of the careful check stays on PyTorch.
+* **Why:** the browser camera loop reached only 3.9 checks per second with PyTorch.
+* **Not chosen:** loading ONNX files without a check (after retraining they would silently run the old model).
+* **Evidence:** model time 101 against 134 ms at 384, 190 against 241 ms at 512 (shuffled, repeated runs). Largest output difference 0.00017. Score on the 31 hand-checked photos unchanged (0.4403 against 0.4402 at 384, 0.4295 both at 512). Browser camera loop 7.0 checks per second, counted from the server log; light client 7.7 [run].
+* **Risk:** one more file to rebuild after training; the onnx package is needed only to export.
+* **Later:** kept.
+
+### D79. No more manual labelling: a pretrained teacher labels, my CNN learns (planned)
+* **Decision:** a pretrained detector (RT-DETR-R18, Apache-2.0) is fine-tuned on public, human-labelled PPE datasets. It relabels my photos together with DINO (agreement kept, disagreement ignored). My from-scratch CNN then trains on that data. The teacher is also the side-by-side comparison.
+* **Why:** auto labels on my photos missed 41% of hats and 43% of vests. My own model as a second opinion found only about 20% of those. Manual labelling was ruled out.
+* **Not chosen:** hand-labelling a tuning set; Ultralytics/YOLO (AGPL); Cleanlab alone (it ranks likely errors and misses many).
+* **Evidence:** none yet; this is the plan. Each step has a check that needs no manual labels (next_steps.md, section B).
+* **Risk:** my CNN is still built and trained from scratch, but part of its labels now come from a pretrained model. This must be said plainly. Public sets differ in class meaning and licence.
+* **Later:** to be measured against round 1 A.
 
 ---
 

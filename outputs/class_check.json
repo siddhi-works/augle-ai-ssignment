@@ -1,0 +1,342 @@
+{
+ "own_auto": {
+  "images": 500,
+  "person": {
+   "boxes": 2780,
+   "per image": 5.56,
+   "size (share of photo side), median": 0.115,
+   "height / width, median": 2.36,
+   "height / width, middle half": [
+    1.75,
+    3.0
+   ]
+  },
+  "safety vest": {
+   "boxes": 845,
+   "per image": 1.69,
+   "size (share of photo side), median": 0.092,
+   "height / width, median": 1.32,
+   "height / width, middle half": [
+    1.11,
+    1.53
+   ]
+  },
+  "hard hat": {
+   "boxes": 1453,
+   "per image": 2.91,
+   "size (share of photo side), median": 0.031,
+   "height / width, median": 0.71,
+   "height / width, middle half": [
+    0.6,
+    0.85
+   ]
+  }
+ },
+ "own_hand31": {
+  "images": 31,
+  "person": {
+   "boxes": 178,
+   "per image": 5.74,
+   "size (share of photo side), median": 0.142,
+   "height / width, median": 2.56,
+   "height / width, middle half": [
+    1.92,
+    3.35
+   ]
+  },
+  "safety vest": {
+   "boxes": 75,
+   "per image": 2.42,
+   "size (share of photo side), median": 0.096,
+   "height / width, median": 1.38,
+   "height / width, middle half": [
+    1.08,
+    1.62
+   ]
+  },
+  "hard hat": {
+   "boxes": 102,
+   "per image": 3.29,
+   "size (share of photo side), median": 0.066,
+   "height / width, median": 0.71,
+   "height / width, middle half": [
+    0.6,
+    0.87
+   ]
+  }
+ },
+ "atharion": {
+  "images": 961,
+  "hard hat": {
+   "boxes": 1467,
+   "per image": 1.53,
+   "size (share of photo side), median": 0.104,
+   "height / width, median": 0.79,
+   "height / width, middle half": [
+    0.57,
+    1.04
+   ]
+  },
+  "person": {
+   "boxes": 1646,
+   "per image": 1.71,
+   "size (share of photo side), median": 0.44,
+   "height / width, median": 1.92,
+   "height / width, middle half": [
+    1.54,
+    2.82
+   ]
+  },
+  "safety vest": {
+   "boxes": 1357,
+   "per image": 1.41,
+   "size (share of photo side), median": 0.243,
+   "height / width, median": 1.27,
+   "height / width, middle half": [
+    0.95,
+    1.83
+   ]
+  }
+ },
+ "chv_test": {
+  "images": 133,
+  "hard hat": {
+   "boxes": 417,
+   "per image": 3.14,
+   "size (share of photo side), median": 0.056,
+   "height / width, median": 0.7,
+   "height / width, middle half": [
+    0.61,
+    0.81
+   ]
+  },
+  "safety vest": {
+   "boxes": 217,
+   "per image": 1.63,
+   "size (share of photo side), median": 0.129,
+   "height / width, median": 1.36,
+   "height / width, middle half": [
+    1.13,
+    1.58
+   ]
+  },
+  "person": {
+   "boxes": 450,
+   "per image": 3.38,
+   "size (share of photo side), median": 0.221,
+   "height / width, median": 2.58,
+   "height / width, middle half": [
+    1.76,
+    3.37
+   ]
+  }
+ },
+ "chv_train": {
+  "images": 1064,
+  "hard hat": {
+   "boxes": 2762,
+   "per image": 2.6,
+   "size (share of photo side), median": 0.069,
+   "height / width, median": 0.7,
+   "height / width, middle half": [
+    0.61,
+    0.83
+   ]
+  },
+  "safety vest": {
+   "boxes": 1396,
+   "per image": 1.31,
+   "size (share of photo side), median": 0.17,
+   "height / width, median": 1.33,
+   "height / width, middle half": [
+    1.08,
+    1.53
+   ]
+  },
+  "person": {
+   "boxes": 3050,
+   "per image": 2.87,
+   "size (share of photo side), median": 0.257,
+   "height / width, median": 2.36,
+   "height / width, middle half": [
+    1.66,
+    3.17
+   ]
+  }
+ },
+ "chv_valid": {
+  "images": 133,
+  "hard hat": {
+   "boxes": 359,
+   "per image": 2.7,
+   "size (share of photo side), median": 0.062,
+   "height / width, median": 0.7,
+   "height / width, middle half": [
+    0.61,
+    0.8
+   ]
+  },
+  "person": {
+   "boxes": 387,
+   "per image": 2.91,
+   "size (share of photo side), median": 0.261,
+   "height / width, median": 2.49,
+   "height / width, middle half": [
+    1.77,
+    3.25
+   ]
+  },
+  "safety vest": {
+   "boxes": 171,
+   "per image": 1.29,
+   "size (share of photo side), median": 0.166,
+   "height / width, median": 1.41,
+   "height / width, middle half": [
+    1.21,
+    1.61
+   ]
+  }
+ },
+ "hh_test": {
+  "images": 2001,
+  "hard hat": {
+   "boxes": 4480,
+   "per image": 2.24,
+   "size (share of photo side), median": 0.081,
+   "height / width, median": 1.06,
+   "height / width, middle half": [
+    0.83,
+    1.57
+   ]
+  }
+ },
+ "hh_train": {
+  "images": 13782,
+  "hard hat": {
+   "boxes": 28996,
+   "per image": 2.1,
+   "size (share of photo side), median": 0.087,
+   "height / width, median": 1.42,
+   "height / width, middle half": [
+    0.94,
+    1.78
+   ]
+  }
+ },
+ "hh_valid": {
+  "images": 3962,
+  "hard hat": {
+   "boxes": 8952,
+   "per image": 2.26,
+   "size (share of photo side), median": 0.079,
+   "height / width, median": 1.05,
+   "height / width, middle half": [
+    0.82,
+    1.59
+   ]
+  }
+ },
+ "sfchd_train": {
+  "images": 9897,
+  "person": {
+   "boxes": 13527,
+   "per image": 1.37,
+   "size (share of photo side), median": 0.092,
+   "height / width, median": 2.47,
+   "height / width, middle half": [
+    2.02,
+    2.86
+   ]
+  },
+  "safety vest": {
+   "boxes": 11780,
+   "per image": 1.19,
+   "size (share of photo side), median": 0.057,
+   "height / width, median": 1.22,
+   "height / width, middle half": [
+    1.04,
+    1.43
+   ]
+  },
+  "hard hat": {
+   "boxes": 11377,
+   "per image": 1.15,
+   "size (share of photo side), median": 0.03,
+   "height / width, median": 1.08,
+   "height / width, middle half": [
+    1.0,
+    1.17
+   ]
+  }
+ },
+ "sfchd_val": {
+  "images": 2475,
+  "hard hat": {
+   "boxes": 2920,
+   "per image": 1.18,
+   "size (share of photo side), median": 0.029,
+   "height / width, median": 1.07,
+   "height / width, middle half": [
+    1.0,
+    1.17
+   ]
+  },
+  "safety vest": {
+   "boxes": 3032,
+   "per image": 1.23,
+   "size (share of photo side), median": 0.056,
+   "height / width, median": 1.23,
+   "height / width, middle half": [
+    1.06,
+    1.43
+   ]
+  },
+  "person": {
+   "boxes": 3482,
+   "per image": 1.41,
+   "size (share of photo side), median": 0.089,
+   "height / width, median": 2.49,
+   "height / width, middle half": [
+    2.06,
+    2.88
+   ]
+  }
+ },
+ "near-duplicate pairs": {
+  "images hashed": 34908,
+  "pairs": 493817,
+  "by sets": {
+   "sfchd_train": 227528,
+   "sfchd_train & sfchd_val": 116508,
+   "hh_train": 80655,
+   "hh_train & hh_valid": 30033,
+   "sfchd_val": 15030,
+   "hh_test & hh_train": 14361,
+   "hh_valid": 2821,
+   "hh_test & hh_valid": 2739,
+   "atharion & hh_train": 1333,
+   "chv_train & hh_train": 888,
+   "hh_test": 639,
+   "atharion": 342,
+   "atharion & hh_valid": 216,
+   "chv_train & hh_valid": 168,
+   "chv_valid & hh_train": 137,
+   "atharion & hh_test": 107,
+   "chv_test & hh_train": 103,
+   "chv_train & hh_test": 80,
+   "chv_valid & hh_valid": 28,
+   "chv_test & hh_valid": 27,
+   "chv_train": 20,
+   "chv_train & chv_valid": 19,
+   "chv_valid & hh_test": 9,
+   "chv_test & hh_test": 9,
+   "chv_valid": 6,
+   "atharion & chv_train": 4,
+   "chv_test & chv_train": 2,
+   "atharion & chv_valid": 2,
+   "own_auto": 1,
+   "atharion & chv_test": 1,
+   "hh_train & own_auto": 1
+  }
+ }
+}

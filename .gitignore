@@ -5,3 +5,10 @@ runs/
 *.pt
 *.tmp
 data_ext/
+!app/model.pt
+
+# app logs
+logs/
+ext_src/
+data_pub/
+outputs/class_check/

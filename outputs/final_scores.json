@@ -1,0 +1,63 @@
+{
+ "sets": {
+  "atharion_test_human": "Atharion test, 169 human-labelled images",
+  "our31_hand_corrected": "Own 31 photos, hand-corrected labels",
+  "our31_automatic": "Own 31 photos, automatic labels"
+ },
+ "progress": [
+  {
+   "model": "155 own photos",
+   "our31_automatic": 0.198
+  },
+  {
+   "model": "239 own photos",
+   "our31_automatic": 0.316,
+   "our31_hand_corrected": 0.287,
+   "atharion_test_human": 0.208
+  },
+  {
+   "model": "500 own photos (with duplicate removal)",
+   "our31_automatic": 0.391,
+   "our31_hand_corrected": 0.357,
+   "atharion_test_human": 0.306
+  },
+  {
+   "model": "+ Atharion training data",
+   "our31_automatic": 0.452,
+   "our31_hand_corrected": 0.418,
+   "atharion_test_human": 0.699
+  },
+  {
+   "model": "+ copy-paste (final)",
+   "atharion_test_human": 0.7103,
+   "our31_hand_corrected": 0.4277,
+   "our31_automatic": 0.4675
+  }
+ ],
+ "final": {
+  "atharion_test_human": {
+   "map50": 0.7103,
+   "per_class": {
+    "person": 0.5547,
+    "hard hat": 0.772,
+    "safety vest": 0.8042
+   }
+  },
+  "our31_hand_corrected": {
+   "map50": 0.4277,
+   "per_class": {
+    "person": 0.404,
+    "hard hat": 0.3428,
+    "safety vest": 0.5362
+   }
+  },
+  "our31_automatic": {
+   "map50": 0.4675,
+   "per_class": {
+    "person": 0.4491,
+    "hard hat": 0.4547,
+    "safety vest": 0.4987
+   }
+  }
+ }
+}

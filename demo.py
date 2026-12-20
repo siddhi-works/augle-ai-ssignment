@@ -1,12 +1,21 @@
-"""Local live demo: webcam, upload or sample photos, with a helmet / vest check.
+"""Local app: live detection with a helmet / vest check, a data auditor chat
+and the results.
 
 Usage: python demo.py            then open http://localhost:8770
 Needs runs/best.pt. Listens on this computer only; nothing is stored.
 """
 import argparse
+import faulthandler
+import hashlib
 import json
+import logging
+import math
+import os
+import sys
+import threading
 import time
-from http.server import BaseHTTPRequestHandler, HTTPServer
+from logging.handlers import RotatingFileHandler
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
 
@@ -23,18 +32,34 @@ MAX_BYTES = 15 * 1024 * 1024
 IMAGES = Path("data/images")
 VAL_LIST = Path("data/val_files.json")
 PAGE_FILE = Path(__file__).with_name("demo.html")
+SCORES = Path("outputs/final_scores.json")
+METRICS = Path("outputs/final_metrics.jsonl")
+ANNOTATIONS = Path("data/annotations.json")
+MAX_QUESTION = 400
+REPORT_DIR = Path(__file__).with_name("report")
+LOG_DIR = Path("logs")
+log = logging.getLogger("safety_app")
+_crash_log = None  # stays open for faulthandler while the app runs
+# The slider sets one base cut-off; each class moves a little from it. Measured
+# on the final model (analysis/cutoff_study.py, outputs/final_cutoff_study.json):
+# the best precision/recall balance sat near 0.3 for person and 0.4 for hat and
+# vest on all three test sets, so at the default 0.35 these give 0.30 / 0.40 / 0.40.
+CLASS_SHIFT = {"person": -0.05, "hard hat": 0.05, "safety vest": 0.05}
 
 
 @torch.no_grad()
-def detect(model, image, threshold=0.3, tta=True):
+def detect(model, image, threshold=0.3, tta=True, size=BASE):
     """RGB image -> [{label, score, box}] in original pixels.
 
     tta=True merges mirrored and rescaled views (more accurate, about six
-    times slower). tta=False is a single pass, used for the live camera.
+    times slower). tta=False is a single pass at `size`: the live camera uses
+    384 (about 1.6 times faster than 512, same score on the 31 hand-checked
+    photos). Boxes are first mapped to BASE coordinates, so the inverse
+    BASE matrix below is right for every size.
     """
     height, width = image.shape[:2]
     parts = []
-    for size in (SIZES if tta else (BASE,)):
+    for size in (SIZES if tta else (size,)):
         matrix = build_matrix(width, height, size)
         tensor = normalize(warp_image(image, matrix, size))
         for flip in ((False, True) if tta else (False,)):
@@ -49,7 +74,7 @@ def detect(model, image, threshold=0.3, tta=True):
     found = []
     for box, score, label in zip(boxes.tolist(), scores.tolist(),
                                  labels.tolist()):
-        if score < threshold:
+        if score < threshold + CLASS_SHIFT[NAMES[label]]:
             continue
         x1, y1 = (back @ [box[0], box[1], 1])[:2]
         x2, y2 = (back @ [box[2], box[3], 1])[:2]
@@ -125,24 +150,282 @@ def sample_names(limit=12):
     return [n for n in names if (IMAGES / n).exists()][:limit]
 
 
-def make_handler(model):
+def stats():
+    """Scores, final training curve and class counts for the results tab."""
+    from llm_auditor import DatasetTools
+
+    curve = []
+    if METRICS.exists():
+        curve = [[r["epoch"], r["val_map50"]] for r in map(
+            json.loads, METRICS.read_text(encoding="utf-8").splitlines()) if r]
+    scores = (json.loads(SCORES.read_text(encoding="utf-8"))
+              if SCORES.exists() else {})
+    coco = json.loads(ANNOTATIONS.read_text(encoding="utf-8"))
+    return {"scores": scores, "curve": curve,
+            "classes": DatasetTools(coco).class_distribution()}
+
+
+class Auditor:
+    """The Phase 3 agent, loaded on the first question (it is slow to load)."""
+
+    def __init__(self, per_hour=0):
+        self.lock = threading.Lock()
+        self.parts = None
+        self.per_hour = per_hour  # 0 = no limit; protects a shared API key
+        self.asked = []
+
+    def _load(self):
+        from google import genai
+        from google.genai import types
+
+        from llm_auditor import (DatasetTools, Retriever, build_documents,
+                                 load_dotenv)
+
+        load_dotenv()
+        if not os.environ.get("GEMINI_API_KEY"):
+            raise RuntimeError("Set GEMINI_API_KEY (in .env or as a hosting "
+                               "secret) to ask questions.")
+        coco = json.loads(ANNOTATIONS.read_text(encoding="utf-8"))
+        metrics = [json.loads(x) for x in Path("outputs/metrics.jsonl")
+                   .read_text(encoding="utf-8").splitlines() if x]
+        client = genai.Client(http_options=types.HttpOptions(
+            retry_options=types.HttpRetryOptions(
+                attempts=4, initial_delay=2, max_delay=20,
+                http_status_codes=[429, 500, 502, 503, 504])))
+        return client, Retriever(build_documents(coco, metrics)),             DatasetTools(coco)
+
+    def ask(self, question):
+        from llm_auditor import ask
+
+        with self.lock:  # one question at a time
+            now = time.time()
+            self.asked = [t for t in self.asked if now - t < 3600]
+            if self.per_hour and len(self.asked) >= self.per_hour:
+                raise RuntimeError("the hourly question limit is reached; "
+                                   "try again later")
+            self.asked.append(now)
+            if self.parts is None:
+                self.parts = self._load()
+            client, retriever, tools = self.parts
+            calls = []
+            original = tools.call
+
+            def recording(name, arguments):
+                result = original(name, arguments)
+                calls.append({"tool": name, "arguments": arguments,
+                              "result": result})
+                return result
+
+            tools.call = recording
+            try:
+                model = os.environ.get("GEMINI_MODEL",
+                                       "gemini-flash-lite-latest")
+                answer = ask(client, model, question, retriever, tools,
+                             lambda _: None)
+            finally:
+                tools.call = original
+            return {"answer": answer or "No answer within the tool-call "
+                    "limit. Try a narrower question.", "tools": calls}
+
+
+def setup_logging(folder=LOG_DIR):
+    """Request log in logs/app.log, Python crashes there too, native crashes
+    (the kind that end with an odd exit code and no traceback) in crash.log."""
+    folder.mkdir(exist_ok=True)
+    handler = RotatingFileHandler(folder / "app.log", maxBytes=2_000_000,
+                                  backupCount=3, encoding="utf-8")
+    handler.setFormatter(logging.Formatter("%(asctime)s %(levelname)s %(message)s"))
+    log.addHandler(handler)
+    log.setLevel(logging.INFO)
+    global _crash_log
+    _crash_log = open(folder / "crash.log", "a", encoding="utf-8")
+    faulthandler.enable(_crash_log)
+
+    def on_crash(kind, value, trace):
+        log.critical("the app crashed", exc_info=(kind, value, trace))
+        sys.__excepthook__(kind, value, trace)  # still show it on screen
+    sys.excepthook = on_crash
+    threading.excepthook = lambda args: on_crash(args.exc_type, args.exc_value, args.exc_traceback)
+
+
+def model_version(path, state):
+    """Short, stable id of the weights: first 12 hex digits of the file hash."""
+    digest = hashlib.sha256(Path(path).read_bytes()).hexdigest()[:12]
+    epoch = state.get("epoch") if isinstance(state, dict) else None
+    return f"{digest}" + (f"-epoch{epoch}" if epoch else "")
+
+
+def read_threshold(values, default=0.3):
+    """Cut-off from the query string; anything odd (text, nan, inf) gives the default."""
+    try:
+        value = float(values[0]) if values else default
+    except (TypeError, ValueError):
+        return default
+    if not math.isfinite(value):
+        return default
+    return min(max(value, 0.05), 0.95)
+
+
+SINGLE_SIZES = (384, 512)
+
+
+def onnx_path(weights, size):
+    """runs/best.pt -> runs/best_384.onnx"""
+    weights = Path(weights)
+    return weights.with_name(f"{weights.stem}_{size}.onnx")
+
+
+class OnnxModel:
+    """Runs the exported ONNX files (about 20 to 25% faster on a laptop CPU).
+    Sizes without a file, such as the 640 px view of the careful check, use
+    PyTorch."""
+
+    def __init__(self, sessions, fallback):
+        self.sessions, self.fallback = sessions, fallback
+
+    def __call__(self, x):
+        session = self.sessions.get(x.shape[-1])
+        if session is None:
+            return self.fallback(x)
+        heatmap, size, offset = session.run(None, {"x": x.contiguous().numpy()})
+        return {"heatmap": torch.from_numpy(heatmap), "size": torch.from_numpy(size),
+                "offset": torch.from_numpy(offset)}
+
+
+def load_onnx(weights, version, fallback, sizes=None):
+    """The ONNX engine, or None if a file is missing, onnxruntime is missing,
+    or a file was exported from other weights (it would run an old model)."""
+    try:
+        import onnxruntime as ort
+    except ImportError:
+        log.info("onnxruntime is not installed; using PyTorch")
+        return None
+    sessions = {}
+    for size in sizes or SINGLE_SIZES:
+        path = onnx_path(weights, size)
+        if not path.exists():
+            log.info("%s not found (run export_onnx.py); using PyTorch", path)
+            return None
+        session = ort.InferenceSession(str(path), providers=["CPUExecutionProvider"])
+        found = session.get_modelmeta().custom_metadata_map.get("model_version")
+        if found != version:
+            log.warning("%s comes from other weights (%s, not %s); using PyTorch. Run export_onnx.py again.",
+                        path, found, version)
+            return None
+        sessions[size] = session
+    return OnnxModel(sessions, fallback)
+
+
+def read_size(query):
+    """Input size for the single pass. Only sizes that were measured are allowed."""
+    try:
+        value = int(query.get("size", [BASE])[0])
+    except (TypeError, ValueError):
+        return BASE
+    return value if value in SINGLE_SIZES else BASE
+
+
+def read_tta(query):
+    """The careful check (TTA) is slow, so it runs only when asked for."""
+    return query.get("tta", ["0"])[0] == "1"
+
+
+_stats_cache = {}
+
+
+def cached_stats():
+    """stats() reads and counts the whole label file; redo it only when a file changes."""
+    key = tuple(f.stat().st_mtime if f.exists() else 0 for f in (SCORES, METRICS, ANNOTATIONS))
+    if _stats_cache.get("key") != key:
+        _stats_cache.update(key=key, value=stats())
+    return _stats_cache["value"]
+
+
+def make_handler(model, auditor=None, info=None):
+    detector_lock = threading.Lock()
+    info = {"model_version": "unknown", "input_size": BASE, "engine": "pytorch", **(info or {})}
+    started = time.time()
+    counters = {"requests": 0, "errors": 0, "last_detect": None}
+    counter_lock = threading.Lock()
+
     class Handler(BaseHTTPRequestHandler):
         def log_message(self, *_):
-            pass
+            pass  # every request is logged once, with its timing, in serve()
 
-        def reply(self, status, data, kind="application/json"):
-            self.send_response(status)
-            self.send_header("Content-Type", kind)
-            self.send_header("Content-Length", str(len(data)))
-            self.end_headers()
-            self.wfile.write(data)
+        def reply(self, status, data, kind="application/json", extra=()):
+            self.status = status
+            try:
+                self.send_response(status)
+                self.send_header("Content-Type", kind)
+                for key, value in extra:
+                    self.send_header(key, value)
+                self.send_header("Content-Length", str(len(data)))
+                self.end_headers()
+                self.wfile.write(data)
+            except ConnectionError:  # also ConnectionAbortedError, common on Windows
+                pass  # the browser moved on to another photo
 
         def error(self, message, status=400):
             self.reply(status, json.dumps({"error": message}).encode())
 
-        def do_GET(self):
+        def serve(self, work):
+            self.status, self.note = None, ""
+            start = time.perf_counter()
             path = urlsplit(self.path).path
-            if path == "/samples":
+            try:
+                work()
+            except Exception:
+                log.exception("error while serving %s %s", self.command, path)
+                with counter_lock:
+                    counters["errors"] += 1
+                if self.status is None:
+                    self.error("Something went wrong on the server. The details are in logs/app.log.", 500)
+            finally:
+                with counter_lock:
+                    counters["requests"] += 1
+                log.info("%s %s %s %d ms%s", self.command, path, self.status,
+                         round(1000 * (time.perf_counter() - start)), self.note)
+
+        def do_GET(self):
+            self.serve(self.get)
+
+        def do_POST(self):
+            self.serve(self.post)
+
+        def health(self):
+            with counter_lock:
+                last = counters["last_detect"]
+                body = {
+                    "status": "ok" if model is not None else "no model loaded",
+                    "model": {"loaded": model is not None, "version": info["model_version"],
+                              "sizes": {"photos": BASE, "camera": 384, "allowed": list(SINGLE_SIZES)},
+                              "engine": info["engine"]},
+                    "helper": {"loaded": bool(auditor is not None and getattr(auditor, "parts", None) is not None)},
+                    "uptime_s": round(time.time() - started),
+                    "requests": counters["requests"], "errors": counters["errors"],
+                    "last_photo_s_ago": None if last is None else round(time.time() - last, 1),
+                }
+            self.reply(200 if model is not None else 503, json.dumps(body).encode())
+
+        def get(self):
+            path = urlsplit(self.path).path
+            if path == "/healthz":
+                self.health()
+            elif path == "/stats":
+                self.reply(200, json.dumps(cached_stats()).encode())
+            elif path in ("/report/body", "/report/data", "/report.pdf", "/report/quick.pdf"):
+                files = {"/report/body": ("report_body.html", "text/html; charset=utf-8", None),
+                         "/report/data": ("report_data.json", "application/json", None),
+                         "/report.pdf": ("Project_Report.pdf", "application/pdf", "PPE_Project_Report_Full.pdf"),
+                         "/report/quick.pdf": ("Quick_Report.pdf", "application/pdf", "PPE_Project_Quick_Sheet.pdf")}
+                name, kind, download = files[path]
+                file = REPORT_DIR / name
+                if not file.exists():
+                    self.error("Report not built. Run: python report/build_report.py", 404)
+                    return
+                self.reply(200, file.read_bytes(), kind,
+                           (("Content-Disposition", f'attachment; filename="{download}"'),) if download else ())
+            elif path == "/samples":
                 self.reply(200, json.dumps(sample_names()).encode())
             elif path.startswith("/sample/"):
                 name = path[len("/sample/"):]
@@ -154,9 +437,16 @@ def make_handler(model):
                 self.reply(200, PAGE_FILE.read_bytes(),
                            "text/html; charset=utf-8")
 
-        def do_POST(self):
+        def post(self):
             url = urlsplit(self.path)
-            length = int(self.headers.get("Content-Length", 0))
+            try:
+                length = int(self.headers.get("Content-Length", 0))
+            except ValueError:
+                self.error("Content-Length must be a number.")
+                return
+            if url.path == "/ask":
+                self.answer(length)
+                return
             if url.path != "/detect" or not 0 < length <= MAX_BYTES:
                 self.error("Send one image up to 15 MB.")
                 return
@@ -167,19 +457,41 @@ def make_handler(model):
                 self.error("That file is not a JPEG or PNG image.")
                 return
             query = parse_qs(url.query)
-            try:
-                threshold = float(query.get("threshold", ["0.3"])[0])
-            except ValueError:
-                threshold = 0.3
-            tta = query.get("tta", ["1"])[0] == "1"
+            threshold, tta, size = read_threshold(query.get("threshold")), read_tta(query), read_size(query)
             start = time.perf_counter()
-            found = detect(model, cv2.cvtColor(image, cv2.COLOR_BGR2RGB),
-                           min(max(threshold, 0.05), 0.95), tta)
+            with detector_lock:
+                found = detect(model, cv2.cvtColor(image, cv2.COLOR_BGR2RGB), threshold, tta, size)
             found = drop_duplicate_people(found)
+            with counter_lock:
+                counters["last_detect"] = time.time()
+            self.note = (f" photo={image.shape[1]}x{image.shape[0]} size={'tta' if tta else size}"
+                         f" cutoff={threshold:.2f} careful={int(tta)} boxes={len(found)}")
             self.reply(200, json.dumps({
                 "detections": found, "report": safety_check(found),
                 "ms": round(1000 * (time.perf_counter() - start)),
+                "model": info["model_version"], "size": "tta" if tta else size,
             }).encode())
+
+        def answer(self, length):
+            if not 0 < length <= 4096:
+                self.error("Type a question.")
+                return
+            try:
+                question = json.loads(self.rfile.read(length))["question"]
+            except (ValueError, KeyError, TypeError):
+                self.error("Send {\"question\": \"...\"}.")
+                return
+            question = str(question).strip()
+            if not question or len(question) > MAX_QUESTION:
+                self.error(f"Ask a question of 1 to {MAX_QUESTION} "
+                           "characters.")
+                return
+            self.note = f" question_chars={len(question)}"  # the text itself is not logged
+            try:
+                self.reply(200, json.dumps(auditor.ask(question)).encode())
+            except Exception as problem:  # show the reason, keep serving
+                log.warning("the helper failed: %s", problem)
+                self.error(f"The auditor failed: {problem}", 503)
 
     return Handler
 
@@ -187,14 +499,31 @@ def make_handler(model):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--weights", default="runs/best.pt")
-    parser.add_argument("--port", type=int, default=8770)
+    parser.add_argument("--port", type=int,
+                        default=int(os.environ.get("PORT", 8770)))
+    parser.add_argument("--host", default="127.0.0.1",
+                        help="0.0.0.0 to serve other machines (hosting)")
+    parser.add_argument("--ask-limit", type=int,
+                        default=int(os.environ.get("ASK_LIMIT_PER_HOUR", 0)),
+                        help="questions per hour, 0 for no limit")
+    parser.add_argument("--engine", choices=("auto", "onnx", "pytorch"), default="auto",
+                        help="auto: ONNX files if they match the weights, else PyTorch")
     args = parser.parse_args()
+    setup_logging()
     model = CenterDetector(len(NAMES))
     state = torch.load(args.weights, map_location="cpu")
     model.load_state_dict(state["model"])
     model.eval()
-    print(f"Open http://localhost:{args.port}", flush=True)
-    HTTPServer(("127.0.0.1", args.port), make_handler(model)).serve_forever()
+    version = model_version(args.weights, state)
+    engine = None if args.engine == "pytorch" else load_onnx(args.weights, version, model)
+    if args.engine == "onnx" and engine is None:
+        raise SystemExit("--engine onnx: no matching ONNX files. Run: python export_onnx.py")
+    log.info("app started: weights=%s version=%s engine=%s port=%s", args.weights, version,
+             "onnx" if engine else "pytorch", args.port)
+    print(f"Open http://localhost:{args.port}  (logs in {LOG_DIR / 'app.log'})", flush=True)
+    ThreadingHTTPServer((args.host, args.port), make_handler(
+        engine or model, Auditor(args.ask_limit),
+        {"model_version": version, "input_size": BASE, "engine": "onnx" if engine else "pytorch"})).serve_forever()
 
 
 if __name__ == "__main__":

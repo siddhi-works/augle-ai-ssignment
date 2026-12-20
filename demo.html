@@ -5,27 +5,32 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Site safety check</title>
 <style>
-:root{--ink:#15202b;--paper:#eef1f4;--card:#fff;--line:#d3dae2;--hat:#ffc61a;--ok:#12805c;--bad:#c4314b;
+:root{--ink:#14212b;--paper:#e8ecef;--card:#fff;--line:#d3dae2;--hat:#ffd21f;--ok:#12795a;--bad:#c4314b;--amber:#8a4b00;--amberbg:#fff0d0;--okbg:#dff3ea;--blue:#1f5fbf;
 --person:#ff4d6d;--helmet:#e0a100;--vest:#0fa37f}
 *{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 "Segoe UI",system-ui,sans-serif}
 h1,h2,.num{font-family:Bahnschrift,"DIN Alternate","Segoe UI",sans-serif}
 header{background:var(--ink);color:#fff;padding:14px 20px;display:flex;gap:16px;align-items:baseline;flex-wrap:wrap}
-header h1{margin:0;font-size:22px}header span{color:#b8c4d0}section,aside{min-width:0}
+header h1{margin:0;font-size:22px}header span{color:#c3cdd6}section,aside{min-width:0}
 .stripe{height:7px;background:repeating-linear-gradient(135deg,var(--hat) 0 14px,var(--ink) 14px 28px)}
 main{max-width:1200px;margin:0 auto;padding:18px;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px}
 @media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}}
-.card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:3px;padding:14px}
 button{font:600 14px "Segoe UI",system-ui,sans-serif;color:var(--ink);background:#fff;border:2px solid var(--ink);
 border-radius:4px;padding:8px 14px;cursor:pointer}
 button.on{background:var(--ink);color:#fff}button.go{background:var(--hat);border-color:var(--hat)}
 button:focus-visible,input:focus-visible{outline:3px solid #2a78d6;outline-offset:2px}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
-#stage{position:relative;min-height:340px;background:#101820;border-radius:4px;display:flex;align-items:center;
-justify-content:center;overflow:hidden}
+#stage{position:relative;height:min(68vh,520px);min-height:300px;background:#101820;border-radius:4px;overflow:hidden}
 #stage.drag{outline:4px dashed var(--hat);outline-offset:-8px}
-#view{max-width:100%;max-height:68vh;display:block}
-#empty{position:absolute;color:#c8d2dc;text-align:center;padding:20px}
+#view{width:100%;height:100%;object-fit:contain;display:block}
+#empty{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#c8d2dc;text-align:center;padding:20px}
+#busy{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:#101820b8;color:#fff;font-weight:600}
+#busy[hidden]{display:none}
+#busy:not([hidden]) + #empty{display:none}
+#busy:before{content:'';width:18px;height:18px;margin-right:10px;border:3px solid #fff;border-top-color:transparent;border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){#busy:before{animation:none}}
 #samples{display:flex;gap:6px;overflow-x:auto;padding-top:10px}
 #samples button{padding:2px;border-color:var(--line);flex:none}#samples img{height:56px;display:block}
 .counts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
@@ -33,50 +38,254 @@ justify-content:center;overflow:hidden}
 .counts .num{display:block;font-size:28px}.counts button.off{opacity:.35}
 .person{display:grid;grid-template-columns:46px 1fr 1fr;gap:6px;align-items:center;padding:7px 0;border-top:1px solid var(--line)}
 .tag{border-radius:3px;padding:3px 7px;font-size:13px;text-align:center}
-.yes{background:#e3f4ee;color:var(--ok)}.no{background:#fbe6ea;color:var(--bad);font-weight:700}.na{background:#eceff3;color:#5b6875}
+.yes{background:var(--okbg);color:#0d6246;font-weight:600}.no{background:var(--amberbg);color:var(--amber);font-weight:600}.na{background:#eceff3;color:#4a5866}
 .small{font-size:13px;color:#5b6875}input[type=range]{accent-color:var(--ink);width:150px;vertical-align:middle}
 #status{min-height:22px}
+nav{display:flex;gap:4px;margin-left:auto}nav button{background:transparent;color:#fff;border-color:transparent}
+nav button.on{background:var(--hat);color:var(--ink);border-color:var(--hat)}
+main[hidden]{display:none}main.single{grid-template-columns:minmax(0,1fr)}
+.chat{max-width:860px}.msg{padding:10px 12px;border-radius:6px;margin:10px 0;white-space:pre-wrap}
+.msg.me{background:var(--ink);color:#fff;margin-left:20%}.msg.bot{background:#f4f6f8;border:1px solid var(--line)}
+.tool{font:12px Consolas,monospace;background:#fff7d6;border-left:4px solid var(--hat);padding:6px 8px;margin-top:8px;
+overflow-x:auto;white-space:pre-wrap;word-break:break-word}
+#askForm{display:flex;gap:8px}#question{flex:1;font:inherit;padding:9px;border:2px solid var(--ink);border-radius:4px;min-width:0}
+.chips button{font-weight:400;border-width:1px;margin:4px 4px 0 0;font-size:13px}.chips{margin-bottom:14px}#askForm{margin-top:14px}#log{min-height:8px}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:7px 6px;border-bottom:1px solid var(--line)}
+td.n{text-align:right;font-variant-numeric:tabular-nums}.best{font-weight:700}
+.bars div{display:grid;grid-template-columns:110px 1fr 52px;gap:8px;align-items:center;margin:6px 0}
+.bars i{display:block;height:14px;border-radius:0 3px 3px 0}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+.grid2 .wide{grid-column:1/-1}
+svg text{fill:#5b6875;font-size:11px}
+
+.strict{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0 0 10px}.strict label{font-weight:600}
+.headline{font:700 19px Bahnschrift,"Segoe UI",sans-serif;margin:0 0 10px}
+.legend{display:flex;gap:10px;flex-wrap:wrap;font-size:12px;color:#5b6875;margin:0 0 8px}
+.legend i{display:inline-block;width:18px;height:0;border-top:3px solid;vertical-align:middle;margin-right:4px}
+.legend i.dash{border-top-style:dashed}
+.person{cursor:pointer;border-radius:4px;transition:background .12s}.person:hover,.person.sel{background:#fff7d6}
+.person:focus-visible{outline:3px solid #2a78d6}
+.hint{display:flex;flex-direction:column;gap:12px;align-items:center;justify-content:center;text-align:center;padding:20px}
+.hint b{font-size:18px}.hint .row{justify-content:center;margin:0}
+.reliab summary{cursor:pointer;font-weight:600}.reliab table{font-size:12px;margin-top:6px}
+/* project report */
+main#report{max-width:1400px;display:block}main#report[hidden]{display:none}
+.rbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;position:sticky;top:0;z-index:4;background:var(--card);border:1px solid var(--line);
+border-radius:8px;padding:8px 10px;margin-bottom:12px}
+.rbar input[type=search]{flex:1;min-width:160px;font:inherit;padding:7px 9px;border:2px solid var(--ink);border-radius:4px}
+.seg{display:inline-flex;border:2px solid var(--ink);border-radius:5px;overflow:hidden}.seg button{border:0;border-radius:0;padding:6px 12px}
+.rbtn{padding:6px 12px}a.rbtn{display:inline-block;text-decoration:none;font:600 14px "Segoe UI",system-ui,sans-serif;color:var(--ink);
+background:var(--hat);border:2px solid var(--hat);border-radius:4px;padding:6px 12px}
+.rlayout{display:grid;grid-template-columns:210px minmax(0,1fr);gap:14px;align-items:start}
+@media(max-width:900px){.rlayout{grid-template-columns:minmax(0,1fr)}#toc{position:static!important;max-height:none!important}}
+#toc{position:sticky;top:64px;max-height:calc(100vh - 80px);overflow:auto;padding:10px;font-size:13px}
+#toc h4{margin:6px 0 4px;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:#5b6875}
+#toc a{display:block;padding:3px 6px;border-left:3px solid transparent;color:var(--ink);text-decoration:none;border-radius:0 4px 4px 0}
+#toc a:hover{background:#f1f4f7}#toc a.on{border-left-color:var(--hat);background:#fff7d6;font-weight:600}
+.pchips{display:flex;flex-wrap:wrap;gap:4px}.pchips button{padding:2px 8px;font-size:12px;border-width:1px}
+.pchips button.on{color:#fff}
+#reportBody .dim{opacity:.28}#reportBody .hide{display:none}
+#reportBody.quick .detail{display:none}
+#reportBody .flash{animation:flash 1.3s}@keyframes flash{0%,60%{box-shadow:0 0 0 4px #ffc61a}100%{box-shadow:0 0 0 0 #ffc61a00}}
+@media(prefers-reduced-motion:reduce){#reportBody .flash{animation:none;outline:3px solid #ffc61a}}
+#reportBody .node{cursor:pointer}#reportBody .node:hover rect{filter:drop-shadow(0 2px 5px #0004);stroke-width:2.4}
+#reportBody .mile{cursor:pointer}#reportBody .mile:hover circle,#reportBody .mile.on circle{fill:#ffc61a}
+#reportBody .bar rect{transition:opacity .12s}#reportBody .bar rect:hover{opacity:.78}#reportBody .legend{cursor:pointer}
+#reportBody .pt{cursor:crosshair}
+#reportBody .tile:hover{transform:translateY(-3px);box-shadow:0 6px 14px #0002}
+#reportBody details.sec>summary:hover{background:#f4f6f8}
+#reportBody details.sec.match{border-color:#e0a100;box-shadow:0 0 0 2px #ffe27a}
+#reportBody tr.on td{background:#fff7d6}
+#reportBody tr.hl td{background:#fff7d6}
+#tip{position:fixed;z-index:9;pointer-events:none;background:var(--ink);color:#fff;font-size:12px;padding:5px 8px;border-radius:5px;max-width:280px;display:none}
+.lab,.expcard{border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:8px 0;background:#fafbfc}
+.expcard h5{margin:0 0 6px;font-size:14px}.expcard dl{display:grid;grid-template-columns:110px 1fr;gap:3px 10px;margin:0;font-size:12.5px}
+.expcard dt{font-weight:700;color:#5b6875}.expcard dd{margin:0}
+.expnav{display:flex;gap:6px;margin-top:8px}.expnav button{padding:3px 10px;font-size:12px}
+.labrow{display:grid;grid-template-columns:90px 1fr 56px;gap:8px;align-items:center;margin:4px 0;font-size:12.5px}
+.labrow i{display:block;height:12px;border-radius:0 3px 3px 0}
+.chips2{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0}.chips2 button{padding:2px 9px;font-size:12px;border-width:1px}
+
+/* ---- inspection sheet layout ---- */
+h2{font-size:21px;line-height:1.2;margin:0 0 6px}
+.intro{margin:0 0 12px;max-width:68ch}.intro h2{font-size:24px}.intro p{margin:0;color:#33414d}
+.plate{background:#101a22;border-radius:2px;padding:12px;position:relative;margin-bottom:10px}
+.plate:before,.plate:after{content:"";position:absolute;width:18px;height:18px;border:4px solid var(--hat);pointer-events:none}
+.plate:before{left:-1px;top:-1px;border-right:0;border-bottom:0}.plate:after{right:-1px;bottom:-1px;border-left:0;border-top:0}
+.plate .row{margin-bottom:10px;align-items:center}
+.plate button{background:#fff}.plate button.go{background:var(--hat);border-color:var(--hat)}
+.plate #status{color:#c3cdd6;margin:8px 0 0}
+#stage{border-radius:0}
+.settings{position:relative;margin-left:auto}
+.settings summary{cursor:pointer;list-style:none;color:#fff;font-weight:600;padding:8px 6px}.settings summary::-webkit-details-marker{display:none}
+.settings summary:before{content:"\2699\00a0"}
+.setbody{position:absolute;right:0;top:100%;z-index:3;background:#fff;color:var(--ink);border:2px solid var(--ink);padding:12px;width:min(320px,86vw);display:grid;gap:10px}
+.setbody .strict{margin:0}.setbody button{width:100%}
+.samplebar{display:flex;gap:10px;align-items:center}.samplebar b{flex:none;font-size:14px}
+#samples{padding-top:0}#samples button{border:2px solid transparent;background:#fff}#samples button.on{border-color:var(--ink);outline:2px solid var(--hat)}
+.sheet{background:#fff;border:1px solid var(--line);border-top:6px solid var(--ink);padding:14px 14px 6px}
+.sheet h2{margin:0 0 2px}
+.verdict{margin:0 0 10px;color:#33414d}
+.steps{margin:6px 0 10px;padding-left:20px}.steps li{margin:4px 0}
+.counts{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}
+.counts button{display:flex;gap:6px;align-items:baseline;padding:4px 10px;border:1px solid var(--line);border-bottom-width:4px;text-align:left;font-weight:600;font-size:13px}
+.counts .num{display:inline;font-size:20px}
+.headline{font-size:20px;margin:0 0 4px}
+.person{grid-template-columns:40px minmax(0,1fr) minmax(0,1fr);padding:8px 4px}
+.person b{font-family:Bahnschrift,"Segoe UI",sans-serif;font-size:17px}
+.tag{text-align:left;padding:4px 8px}
+.guide{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 10px}.guide span{font-weight:600}
+.guide button{padding:5px 12px;font-weight:600}
+.lead{max-width:70ch;margin:0 0 12px;color:#33414d}
+.timer{display:block;margin-top:6px;font-size:12px;color:#5b6875}
+.note{font-size:12.5px;color:#46535f;margin:0 0 8px}
+@media(max-width:700px){
+  header{padding:10px 12px;gap:6px}header span{display:none}nav{margin-left:0;width:100%;overflow-x:auto}nav button{padding:6px 10px;white-space:nowrap}
+  main{padding:10px}.intro h2{font-size:20px}
+  .rbar{position:static!important}
+  .rlayout{display:block}
+  #toc{display:flex!important;gap:4px;overflow-x:auto;white-space:nowrap;padding:6px!important;margin-bottom:10px}
+  #toc h4{display:none}#toc a{border-left:0!important;border-bottom:3px solid transparent;padding:4px 8px}#toc a.on{border-bottom-color:var(--hat)}
+  .pchips{flex-wrap:nowrap}.settings{margin-left:0}
+  .samplebar{align-items:flex-start;flex-direction:column;gap:4px}
+}
+.samplebar>div{min-width:0;max-width:100%}
+@media(max-width:700px){
+  .samplebar{width:100%}#samples{width:100%}
+  #stage{height:min(52vh,360px);min-height:220px}
+  nav{flex-wrap:wrap;overflow:visible}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.n.hl{background:#fff0a8;font-weight:700}
+.smalls{margin:4px 0}.smalls summary{cursor:pointer;padding:8px 4px;color:#33414d;font-size:13px}
+.pchips{display:grid!important;gap:4px}.pchips button{text-align:left}
+@media(max-width:700px){
+  button,summary{min-height:44px}
+  input[type=range]{height:32px}
+  .counts button{min-height:44px}
+  .pchips{display:flex!important}
+}
+
+#reportBody.m-sheet #reportDoc > :not(#qsheet){display:none}
+#reportBody:not(.m-sheet) #qsheet{display:none}
+a.rbtn.ghost{background:#fff;border-color:var(--ink)}
 </style>
 </head>
 <body>
-<header><h1>Site safety check</h1><span>Finds people, hard hats and safety vests, live on this computer</span></header>
+<header><h1>Site safety check</h1><span>Finds people, hard hats and vests in photos</span>
+<nav><button class="tab on" data-t="live">Check a photo</button><button class="tab" data-t="ask">Ask about the data</button><button class="tab" data-t="results">Scores</button><button class="tab" data-t="report">Project report</button></nav></header>
 <div class="stripe"></div>
-<main>
-<section class="card">
-  <div class="row">
-    <button class="go" id="camera">Start camera</button>
-    <button id="choose">Upload photo</button><input type="file" id="file" accept="image/jpeg,image/png" hidden>
-    <button id="save" disabled>Download result</button>
-    <label>Confidence <input type="range" id="conf" min="0.15" max="0.8" step="0.05" value="0.35"> <b id="confV"></b></label>
-    <button id="mode" class="on" title="Merges mirrored and resized views. Slower. The camera always uses the fast mode.">Accurate mode: on</button>
+<main id="live">
+<section>
+  <div class="intro">
+    <h2>Check a site photo for hard hats and safety vests</h2>
+    <p>The model finds people, hard hats and vests in a photo and checks each worker. It makes mistakes, so read "not seen" as "take a look", not as a broken rule.</p>
   </div>
-  <div id="stage"><canvas id="view" width="0" height="0"></canvas>
-    <div id="empty">Start the camera, upload a photo, drop one here or paste it.<br>Or pick a sample below.</div></div>
-  <p id="status" class="small" aria-live="polite"></p>
-  <div id="samples"></div>
+  <div class="plate">
+    <div class="row">
+      <button class="go" id="choose">Upload photo</button><input type="file" id="file" accept="image/jpeg,image/png" hidden>
+      <button id="camera">Use camera</button>
+      <button id="save" disabled>Save result sheet</button>
+      <details class="settings"><summary>Settings</summary><div class="setbody">
+        <div class="strict"><label for="conf"><b>How sure it must be</b></label>
+          <input type="range" id="conf" min="0.15" max="0.8" step="0.05" value="0.35"> <b id="confV"></b>
+          <span class="small" id="confHelp"></span></div>
+        <button id="mode" title="Checks the photo several times (mirrored and at other sizes) and combines the answers. Takes a few seconds. The camera always uses the fast check.">Careful check: off</button>
+      </div></details>
+    </div>
+    <div id="stage"><canvas id="view" width="0" height="0"></canvas>
+      <div id="busy" hidden>Checking the photo...</div>
+      <div id="empty" class="hint"><b>Drop a photo here</b>
+        <span>You can also paste one, upload, use the camera, or pick a sample below.</span></div></div>
+    <p id="status" class="small" aria-live="polite"></p>
+  </div>
+  <div class="samplebar"><b>Try a sample</b><span class="small" id="sampleHint"></span><div id="samples"></div></div>
 </section>
 <aside>
-  <div class="card">
+  <div class="sheet">
+    <h2>Inspection sheet</h2>
+    <p id="headline" class="headline">No photo checked yet</p>
+    <p id="verdict" class="verdict">Pick a photo to see the result here.</p>
     <div class="counts">
-      <button data-c="person" style="border-bottom-color:var(--person)"><span class="num">0</span>people</button>
-      <button data-c="hard hat" style="border-bottom-color:var(--helmet)"><span class="num">0</span>hard hats</button>
-      <button data-c="safety vest" style="border-bottom-color:var(--vest)"><span class="num">0</span>vests</button>
+      <button data-c="person" data-one="person" data-many="people" style="border-bottom-color:var(--person)"><span class="num">0</span><span class="lbl">people</span></button>
+      <button data-c="hard hat" data-one="hard hat" data-many="hard hats" style="border-bottom-color:var(--helmet)"><span class="num">0</span><span class="lbl">hard hats</span></button>
+      <button data-c="safety vest" data-one="vest" data-many="vests" style="border-bottom-color:var(--vest)"><span class="num">0</span><span class="lbl">vests</span></button>
     </div>
-    <p class="small">Click a count to hide or show its boxes.</p>
-    <div id="report" class="small">No result yet.</div>
+    <div class="legend"><span><i style="border-color:var(--person)"></i>person</span><span><i style="border-color:var(--helmet)"></i>hat</span>
+      <span><i style="border-color:var(--vest)"></i>vest</span><span><i class="dash" style="border-color:#5b6875"></i>not on any person found</span></div>
+    <div id="report" class="small"><ol class="steps"><li>Pick a sample or add your own photo.</li>
+      <li>Read each worker's row: hat and vest seen, not seen, or too small.</li>
+      <li>Click a worker, here or on the photo, to see only their boxes.</li></ol></div>
   </div>
-  <p class="small">The model is a small network trained from scratch and it makes mistakes
-  (mAP@0.5 about 0.43 on hard photos). "Not detected" can mean the item is missing, or that the
-  model missed it. Nothing you show it is saved.</p>
+  <details class="card reliab"><summary>How reliable are these boxes?</summary>
+    <p class="small">Measured on the final model with the default setting. "Right" = how many of the drawn boxes are correct. "Found" = how many of the real objects got a box.</p>
+    <table><tr><th></th><th>My 31 hard photos</th><th>169 outside photos</th></tr>
+    <tr><td>Person</td><td>57% right, 40% found</td><td>64% right, 51% found</td></tr>
+    <tr><td>Hard hat</td><td>53% right, 37% found</td><td>91% right, 71% found</td></tr>
+    <tr><td>Vest</td><td>80% right, 49% found</td><td>86% right, 75% found</td></tr></table>
+    <p class="small">So on hard photos many boxes are wrong and many objects are missed. "Not seen" can mean the item is missing, or that the model missed it. The model is small and trained from scratch; its score on the hard photos is about 0.43 out of 1. Nothing you show it is saved.</p>
+  </details>
 </aside>
 </main>
+<main id="ask" class="single" hidden>
+<section class="card chat">
+  <h2>Ask about the data</h2>
+  <p class="small">Ask about the photos and labels, or about how training went. The helper looks up stored facts and runs a small program for every count, then shows which one it used so you can check the number. The first question can take about 2 minutes while it loads.</p>
+  <div class="chips small">Try:
+    <button>Which of person, hard hat or vest has the most tiny boxes?</button>
+    <button>Do some items appear much more often than others?</button>
+    <button>How many labels does photo 5 have?</button>
+    <button>How did the score change during training?</button>
+  </div>
+  <div id="log"></div>
+  <form id="askForm"><input id="question" maxlength="400" placeholder="Type a question about the photos or the training" aria-label="Question">
+  <button class="go">Ask</button></form>
+</section>
+</main>
+<main id="results" class="single" hidden>
+<p class="lead"><b>Two scores matter.</b> 0.71 on 169 photos from outside my own set, labelled by people. 0.43 on my own 31 hard photos, labelled and checked by hand. Scores run from 0 to 1 (higher is better). A score is not the same as "percent correct".</p>
+<div class="grid2">
+  <section class="card wide"><h2>Scores (out of 1)</h2><div id="scoreTable" class="small">Loading...</div>
+  <p class="small">The first two rows were scored before duplicate boxes were removed. The 169 outside photos were never used for training, but they come from the same sources as the extra training photos. My own photos are the harder test. Highlighted cells are the two scores that matter.</p></section>
+  <section class="card"><h2>Final score for each item</h2><div id="classBars" class="bars small"></div></section>
+  <section class="card"><h2>Score while training (final run)</h2><div id="curve"></div></section>
+  <section class="card"><h2>My photos</h2><div id="dataset" class="bars small"></div></section>
+</div>
+</main>
+<main id="report" class="single" hidden>
+<div class="rbar">
+  <div class="seg" role="group" aria-label="Report mode"><button id="mSheet" class="on">Quick sheet</button><button id="mQuick">Short version</button><button id="mDetail">Detailed</button></div>
+  <input type="search" id="rsearch" placeholder="Search the report (try: duplicate, hard hat, test)" aria-label="Search the report">
+  <span class="small" id="rcount"></span>
+  <button class="rbtn" id="rToggle">Close all sections</button>
+  <a class="rbtn" href="/report/quick.pdf" download>Quick sheet (PDF, 1 page)</a><a class="rbtn ghost" href="/report.pdf" download>Detailed report (PDF)</a>
+</div>
+<div class="guide"><span>Start here:</span><button id="gS">30 seconds: quick sheet</button><button id="gW">2 minutes: how it was built</button><button id="gD">10 minutes: detailed report</button></div>
+<div class="rlayout"><div id="toc" class="card" role="navigation" aria-label="Report contents"></div><div id="reportBody">Loading the report...</div></div>
+</main>
+<div id="tip"></div>
 <script>
 const $ = s => document.querySelector(s);
 const COLOURS = {'person': '#ff4d6d', 'hard hat': '#ffc61a', 'safety vest': '#1fd1a5'};
 const view = $('#view'), ctx = view.getContext('2d');
 const hidden = new Set();
-let source = null, blob = null, result = null, stream = null, busy = false, accurate = true;
-$('#confV').textContent = (+$('#conf').value).toFixed(2);
+let source = null, blob = null, result = null, stream = null, busy = false, accurate = false, latest = 0;
+const SHIFT = {person: -0.05, hat: 0.05, vest: 0.05};
+function showStrict() {
+  const v = +$('#conf').value; $('#confV').textContent = Math.round(v * 100) + '%';
+  const pc = x => Math.round((v + x) * 100) + '%';
+  $('#confHelp').textContent = 'A box shows only if the model is at least ' + pc(SHIFT.person) + ' sure for people and ' + pc(SHIFT.hat) + ' for hats and vests. Higher means fewer boxes, and more of them right.';
+}
+showStrict();
+
+let selected = 0;
+const keyOf = box => box.join(',');
+function related(d, person) {
+  if (d.label === 'person') return keyOf(d.box) === keyOf(person.box);
+  const cx = (d.box[0] + d.box[2]) / 2, cy = (d.box[1] + d.box[3]) / 2;
+  return cx >= person.box[0] && cx <= person.box[2] && cy >= person.box[1] && cy <= person.box[3];
+}
 
 function draw() {
   if (!source) return;
@@ -84,38 +293,83 @@ function draw() {
   if (view.width !== width) view.width = width;
   if (view.height !== height) view.height = height;
   $('#empty').style.display = 'none';
+  ctx.globalAlpha = 1;
   ctx.drawImage(source, 0, 0, width, height);
   if (!result) return;
-  const line = Math.max(2, width / 350);
-  ctx.lineWidth = line;
-  ctx.font = 'bold ' + Math.max(13, width / 55) + 'px Segoe UI';
-  result.detections.filter(d => !hidden.has(d.label)).forEach(d => {
-    const [a, b, c, e] = d.box, text = d.label + ' ' + Math.round(d.score * 100) + '%';
+  const people = result.report, sel = selected ? people.find(p => p.person === selected) : null;
+  const number = new Map(people.map(p => [keyOf(p.box), p.person]));
+  const line = Math.max(2, width / 400), size = Math.max(12, width / 60);
+  const detections = result.detections.filter(d => !hidden.has(d.label));
+  const rank = {'person': 0, 'safety vest': 1, 'hard hat': 2};
+  ctx.font = '600 ' + size + 'px Segoe UI';
+  [...detections].sort((a, b) => rank[a.label] - rank[b.label]).forEach(d => {
+    const orphan = d.label !== 'person' && !people.some(p => related(d, p));
+    ctx.globalAlpha = !sel || related(d, sel) ? 1 : 0.2;
+    ctx.setLineDash(orphan ? [line * 3, line * 2] : []);
+    ctx.lineWidth = d.label === 'person' ? line : line * 1.5;
     ctx.strokeStyle = COLOURS[d.label];
-    ctx.strokeRect(a, b, c - a, e - b);
-    const h = Math.max(17, width / 42), y = Math.max(0, b - h);
-    ctx.fillStyle = COLOURS[d.label];
-    ctx.fillRect(a, y, ctx.measureText(text).width + 10, h);
-    ctx.fillStyle = '#15202b';
-    ctx.fillText(text, a + 5, y + h * 0.76);
+    ctx.strokeRect(d.box[0], d.box[1], d.box[2] - d.box[0], d.box[3] - d.box[1]);
   });
-  ctx.fillStyle = '#fff';
-  result.report.forEach(p => ctx.fillText('P' + p.person, p.box[0] + 6, p.box[3] - 8));
+  ctx.setLineDash([]); ctx.globalAlpha = 1;
+  const placed = [];
+  [...detections].sort((a, b) => b.score - a.score).forEach(d => {
+    if (sel && !related(d, sel)) return;
+    const percent = Math.round(d.score * 100) + '%';
+    const n = number.get(keyOf(d.box));
+    const text = d.label === 'person' ? (n ? 'P' + n : 'person') + ' ' + percent : (d.label === 'hard hat' ? 'hat ' : 'vest ') + percent;
+    const w = ctx.measureText(text).width + 10, h = size + 6;
+    const x = d.box[0], y = d.box[1] - h >= 0 ? d.box[1] - h : d.box[1];
+    if (!sel && placed.some(q => x < q.x + q.w && q.x < x + w && y < q.y + q.h && q.y < y + h)) return;
+    placed.push({x, y, w, h});
+    ctx.fillStyle = COLOURS[d.label]; ctx.fillRect(x, y, w, h);
+    ctx.fillStyle = '#15202b'; ctx.fillText(text, x + 5, y + h * 0.74);
+  });
 }
 
 function summarise() {
+  const count = name => result.detections.filter(d => d.label === name).length;
   document.querySelectorAll('[data-c]').forEach(b => {
-    b.querySelector('.num').textContent = result.detections.filter(d => d.label === b.dataset.c).length;
+    const n = count(b.dataset.c);
+    b.querySelector('.num').textContent = n;
+    b.querySelector('.lbl').textContent = n === 1 ? b.dataset.one : b.dataset.many;
   });
-  const tag = (name, v) => '<span class="tag ' + (v === 'detected' ? 'yes' : v === 'not detected' ? 'no' : 'na') +
-    '">' + name + ': ' + (v === 'detected' ? 'yes' : v === 'not detected' ? 'not seen' : 'too small') + '</span>';
-  $('#report').innerHTML = result.report.length
-    ? result.report.map(p => '<div class="person"><b>P' + p.person + '</b>' + tag('Hat', p.hat) + tag('Vest', p.vest) + '</div>').join('')
-    : 'No person detected.';
+  const people = result.report, judged = people.filter(p => p.hat !== 'too small to judge'), tiny = people.filter(p => p.hat === 'too small to judge');
+  const seen = key => judged.filter(p => p[key] === 'detected').length;
+  $('#headline').textContent = people.length ? people.length + (people.length === 1 ? ' worker found' : ' workers found') : 'No worker found';
+  $('#verdict').textContent = people.length
+    ? (judged.length ? 'Hard hat seen on ' + seen('hat') + ' of ' + judged.length + ', vest seen on ' + seen('vest') + ' of ' + judged.length + '.' : 'Every worker is too small in the photo to check.') +
+      (judged.length && tiny.length ? ' ' + tiny.length + ' too small to check.' : '') + ' "Not seen" can also mean the model missed it.'
+    : 'Try a clearer photo, or lower "How sure it must be" in Settings.';
+  const label = (name, v) => v === 'detected' ? '✓ ' + name + ' seen' : v === 'not detected' ? '? ' + name + ' not seen' : '– too small';
+  const tag = (name, v) => '<span class="tag ' + (v === 'detected' ? 'yes' : v === 'not detected' ? 'no' : 'na') + '">' + label(name, v) + '</span>';
+  const row = p => '<div class="person' + (p.person === selected ? ' sel' : '') + '" data-p="' + p.person + '" tabindex="0" role="button" aria-label="Worker ' + p.person + ', show only their boxes"><b>P' + p.person + '</b>' +
+    tag('Hat', p.hat) + tag('Vest', p.vest) + '</div>';
+  const orphans = result.detections.filter(d => d.label !== 'person' && !people.some(p => related(d, p))).length;
+  const orphanText = orphans ? orphans + ' hat or vest box' + (orphans > 1 ? 'es are' : ' is') + ' not on any person found (dashed lines).' : '';
+  $('#report').innerHTML = people.length
+    ? judged.map(row).join('') +
+      (tiny.length ? '<details class="smalls"' + (tiny.some(p => p.person === selected) ? ' open' : '') + '><summary>' + tiny.length + (tiny.length === 1 ? ' worker is' : ' workers are') + ' too small to check</summary>' + tiny.map(row).join('') + '</details>' : '') +
+      (orphanText ? '<p class="note">' + orphanText + '</p>' : '')
+    : '<p class="note">No person found.' + (orphanText ? ' ' + orphanText : '') + '</p>';
+  document.querySelectorAll('.person[data-p]').forEach(r => {
+    const pick = () => { const n = +r.dataset.p; selected = selected === n ? 0 : n; draw(); summarise(); };
+    r.onclick = pick;
+    r.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } };
+  });
 }
 
-async function analyse(image, tta) {
-  const response = await fetch('/detect?threshold=' + $('#conf').value + '&tta=' + (tta ? 1 : 0), {method: 'POST', body: image});
+view.onclick = e => {
+  if (!result || stream) return;
+  const rect = view.getBoundingClientRect(), k = Math.min(rect.width / view.width, rect.height / view.height);
+  const x = (e.clientX - rect.left - (rect.width - view.width * k) / 2) / k, y = (e.clientY - rect.top - (rect.height - view.height * k) / 2) / k;
+  const hit = result.report.filter(p => x >= p.box[0] && x <= p.box[2] && y >= p.box[1] && y <= p.box[3])
+    .sort((a, b) => (a.box[2] - a.box[0]) * (a.box[3] - a.box[1]) - (b.box[2] - b.box[0]) * (b.box[3] - b.box[1]))[0];
+  selected = hit && hit.person !== selected ? hit.person : 0;
+  draw(); summarise();
+};
+
+async function analyse(image, tta, size) {
+  const response = await fetch('/detect?threshold=' + $('#conf').value + '&tta=' + (tta ? 1 : 0) + '&size=' + (size || 512), {method: 'POST', body: image});
   const data = await response.json();
   if (!response.ok) throw new Error(data.error);
   return data;
@@ -123,34 +377,58 @@ async function analyse(image, tta) {
 
 async function showPhoto(image) {
   stopCamera();
-  $('#status').textContent = 'Checking...';
+  const mine = ++latest;
+  $('#busy').hidden = false;
+  $('#status').textContent = accurate ? 'Checking carefully, this takes a few seconds...' : 'Checking...';
   try {
     const bitmap = await createImageBitmap(image);
     const data = await analyse(image, accurate);
-    source = bitmap; blob = image; result = data;
+    if (mine !== latest) return;
+    selected = 0; source = bitmap; blob = image; result = data;
     draw(); summarise(); $('#save').disabled = false;
-    $('#status').textContent = data.detections.length + ' objects found in ' + (data.ms / 1000).toFixed(1) + ' s.';
+    $('#status').textContent = 'Found ' + data.detections.length + (data.detections.length === 1 ? ' item' : ' items') + ' in ' + (data.ms / 1000).toFixed(1) + ' s.';
   } catch (error) {
-    $('#status').textContent = error.message || 'Could not read that image.';
+    if (mine === latest) $('#status').textContent = error.message || 'That file could not be read. Use a JPEG or PNG photo.';
+  } finally {
+    if (mine === latest) $('#busy').hidden = true;
   }
 }
 
-async function cameraLoop(video, frame) {
+async function cameraLoop(video) {
+  // Grab and encode the next frame while the current one is being checked.
+  // Show a 640 px frame but send a 384 px copy: the model only looks at 384 px.
+  const grab = () => {
+    const canvas = document.createElement('canvas'), small = document.createElement('canvas');
+    const scale = Math.min(1, 640 / video.videoWidth), k = Math.min(1, 384 / (video.videoWidth * scale));
+    canvas.width = video.videoWidth * scale; canvas.height = video.videoHeight * scale;
+    canvas.getContext('2d').drawImage(video, 0, 0, canvas.width, canvas.height);
+    small.width = Math.round(canvas.width * k); small.height = Math.round(canvas.height * k);
+    small.getContext('2d').drawImage(canvas, 0, 0, small.width, small.height);
+    return new Promise(r => small.toBlob(blob => r({blob, canvas, k}), 'image/jpeg', 0.8));
+  };
+  const enlarge = (data, k) => {
+    const up = b => b.map(v => v / k);
+    data.detections.forEach(d => { d.box = up(d.box); });
+    data.report.forEach(p => { p.box = up(p.box); });
+    return data;
+  };
+  const finished = [];
+  let next = grab();
   while (stream) {
-    const scale = Math.min(1, 640 / video.videoWidth);
-    frame.width = video.videoWidth * scale; frame.height = video.videoHeight * scale;
-    frame.getContext('2d').drawImage(video, 0, 0, frame.width, frame.height);
-    const shot = await new Promise(r => frame.toBlob(r, 'image/jpeg', 0.8));
+    const {blob, canvas, k} = await next;
+    const pending = analyse(blob, false, 384);
+    next = grab();
     try {
-      const started = performance.now(), data = await analyse(shot, false);
+      const data = enlarge(await pending, k);
       if (!stream) break;
-      source = frame; result = data; draw(); summarise();
-      $('#status').textContent = 'Live: ' + (1000 / (performance.now() - started)).toFixed(1) + ' frames per second.';
+      selected = 0; source = canvas; result = data; draw(); summarise();
+      const now = performance.now();
+      finished.push(now); if (finished.length > 10) finished.shift();
+      if (finished.length > 1) $('#status').textContent = 'Live camera: ' + ((finished.length - 1) * 1000 / (now - finished[0])).toFixed(1) + ' checks per second.';
     } catch (error) {
-      $('#status').textContent = 'Lost contact with the demo server.';
+      $('#status').textContent = 'The app stopped answering. Check that it is still running, then start the camera again.';
       stopCamera();
     }
-    await new Promise(r => setTimeout(r, 30));
   }
 }
 
@@ -158,7 +436,7 @@ function stopCamera() {
   if (!stream) return;
   stream.getTracks().forEach(t => t.stop());
   stream = null;
-  $('#camera').textContent = 'Start camera';
+  $('#camera').textContent = 'Use camera';
 }
 
 $('#camera').onclick = async () => {
@@ -172,10 +450,10 @@ $('#camera').onclick = async () => {
     await video.play();
     $('#camera').textContent = 'Stop camera';
     $('#save').disabled = false; blob = null;
-    cameraLoop(video, document.createElement('canvas'));
+    cameraLoop(video);
   } catch (error) {
     stopCamera();
-    $('#status').textContent = 'The camera is not available. Allow camera access, or upload a photo.';
+    $('#status').textContent = 'The camera is not available. Allow camera access in your browser, or upload a photo.';
   }
   busy = false;
 };
@@ -186,12 +464,12 @@ stage.ondragover = e => { e.preventDefault(); stage.classList.add('drag'); };
 stage.ondragleave = () => stage.classList.remove('drag');
 stage.ondrop = e => { e.preventDefault(); stage.classList.remove('drag'); if (e.dataTransfer.files[0]) showPhoto(e.dataTransfer.files[0]); };
 addEventListener('paste', e => { const f = [...e.clipboardData.files][0]; if (f) showPhoto(f); });
-$('#conf').oninput = () => $('#confV').textContent = (+$('#conf').value).toFixed(2);
+$('#conf').oninput = showStrict;
 $('#conf').onchange = () => { if (blob && !stream) showPhoto(blob); };
 $('#mode').onclick = () => {
   accurate = !accurate;
   $('#mode').classList.toggle('on', accurate);
-  $('#mode').textContent = 'Accurate mode: ' + (accurate ? 'on' : 'off');
+  $('#mode').textContent = 'Careful check: ' + (accurate ? 'on' : 'off');
   if (blob && !stream) showPhoto(blob);
 };
 document.querySelectorAll('[data-c]').forEach(b => b.onclick = () => {
@@ -200,19 +478,348 @@ document.querySelectorAll('[data-c]').forEach(b => b.onclick = () => {
   b.classList.toggle('off', hidden.has(name));
   draw();
 });
+function wrapText(g, text, x, y, maxWidth, lineHeight) {
+  let line = '';
+  text.split(' ').forEach(word => {
+    const test = line ? line + ' ' + word : word;
+    if (g.measureText(test).width > maxWidth && line) { g.fillText(line, x, y); y += lineHeight; line = word; } else line = test;
+  });
+  if (line) { g.fillText(line, x, y); y += lineHeight; }
+  return y;
+}
+function roundRect(g, x, y, w, h, r) { g.beginPath(); g.roundRect ? g.roundRect(x, y, w, h, r) : g.rect(x, y, w, h); g.closePath(); }
 $('#save').onclick = () => {
-  const link = document.createElement('a');
-  link.download = 'safety_check.png';
-  link.href = view.toDataURL('image/png');
-  link.click();
+  if (!source || !result) return;
+  const keep = selected; selected = 0; draw();
+  const people = result.report, shown = people.slice(0, 12);
+  const W = 1500, pad = 40, photoW = 900, k = photoW / view.width, photoH = Math.round(view.height * k);
+  const colX = pad * 2 + photoW, colW = W - colX - pad;
+  const H = Math.max(130 + photoH + 130, 130 + 250 + shown.length * 50 + 170);
+  const c = document.createElement('canvas'); c.width = W; c.height = H;
+  const g = c.getContext('2d'), ink = '#14212b', sans = 'Segoe UI, system-ui, sans-serif', head = 'Bahnschrift, Segoe UI, sans-serif';
+  g.fillStyle = '#fff'; g.fillRect(0, 0, W, H);
+  g.fillStyle = ink; g.fillRect(0, 0, W, 76); g.fillStyle = '#ffd21f'; g.fillRect(0, 76, W, 7);
+  g.fillStyle = '#fff'; g.font = '700 34px ' + head; g.textAlign = 'left'; g.fillText('Site safety check', pad, 52);
+  g.font = '18px ' + sans; g.fillStyle = '#c3cdd6'; g.textAlign = 'right'; g.fillText(new Date().toLocaleString(), W - pad, 50); g.textAlign = 'left';
+  g.drawImage(view, pad, 112, photoW, photoH);
+  g.strokeStyle = ink; g.lineWidth = 2; g.strokeRect(pad, 112, photoW, photoH);
+  const n = people.length, count = name => result.detections.filter(d => d.label === name).length;
+  const judged = people.filter(p => p.hat !== 'too small to judge'), seen = key => judged.filter(p => p[key] === 'detected').length;
+  let y = 150;
+  g.fillStyle = ink; g.font = '700 34px ' + head; g.fillText(n ? n + (n === 1 ? ' worker found' : ' workers found') : 'No worker found', colX, y); y += 38;
+  g.font = '19px ' + sans; g.fillStyle = '#33414d';
+  y = wrapText(g, n ? (judged.length ? 'Hard hat seen on ' + seen('hat') + ' of ' + judged.length + ', vest seen on ' + seen('vest') + ' of ' + judged.length + '.' : 'Every worker is too small in the photo to check.') : 'Try a clearer photo.', colX, y, colW, 26);
+  g.fillStyle = '#5b6875'; g.font = '16px ' + sans;
+  const plural = (v, one, many) => v + ' ' + (v === 1 ? one : many);
+  y = wrapText(g, plural(count('person'), 'person', 'people') + ', ' + plural(count('hard hat'), 'hard hat', 'hard hats') + ', ' + plural(count('safety vest'), 'vest', 'vests') + ' drawn', colX, y + 2, colW, 22) + 10;
+  const chip = (x, yy, w, text, kind) => {
+    g.fillStyle = kind === 'yes' ? '#dff3ea' : kind === 'no' ? '#fff0d0' : '#eceff3'; roundRect(g, x, yy, w, 36, 4); g.fill();
+    g.fillStyle = kind === 'yes' ? '#0d6246' : kind === 'no' ? '#8a4b00' : '#4a5866'; g.font = '600 17px ' + sans; g.fillText(text, x + 12, yy + 24);
+  };
+  const kind = v => v === 'detected' ? 'yes' : v === 'not detected' ? 'no' : 'na';
+  const label = (name, v) => v === 'detected' ? '✓ ' + name + ' seen' : v === 'not detected' ? '? ' + name + ' not seen' : '– too small';
+  shown.forEach(p => {
+    g.fillStyle = ink; g.font = '700 22px ' + head; g.fillText('P' + p.person, colX, y + 26);
+    chip(colX + 62, y, (colW - 62) / 2 - 6, label('Hat', p.hat), kind(p.hat));
+    chip(colX + 62 + (colW - 62) / 2 + 2, y, (colW - 62) / 2 - 6, label('Vest', p.vest), kind(p.vest));
+    y += 50;
+  });
+  if (people.length > shown.length) { g.fillStyle = '#5b6875'; g.font = '16px ' + sans; g.fillText('+ ' + (people.length - shown.length) + ' more workers', colX, y + 20); }
+  g.fillStyle = '#46535f'; g.font = '16px ' + sans;
+  let fy = H - 96;
+  fy = wrapText(g, 'Boxes: pink = person, yellow = hat, green = vest. Dashed = not on any person found.', pad, fy, W - pad * 2, 22);
+  wrapText(g, 'Checked automatically by a small model trained from scratch. "Not seen" can also mean the model missed it. Its score on hard photos is about 0.43 out of 1.', pad, fy + 2, W - pad * 2, 22);
+  c.toBlob(blob => {
+    const link = document.createElement('a'); link.download = 'safety_check_sheet.png'; link.href = URL.createObjectURL(blob); link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 2000);
+  });
+  selected = keep; draw();
 };
-fetch('/samples').then(r => r.json()).then(names => names.forEach(name => {
-  const button = document.createElement('button');
-  button.setAttribute('aria-label', 'Sample photo ' + name);
-  button.innerHTML = '<img alt="" src="/sample/' + encodeURIComponent(name) + '">';
-  button.onclick = async () => showPhoto(await (await fetch('/sample/' + encodeURIComponent(name))).blob());
-  $('#samples').appendChild(button);
-}));
+fetch('/samples').then(r => r.json()).then(names => {
+  names.forEach((name, i) => {
+    const button = document.createElement('button');
+    button.setAttribute('aria-label', 'Sample photo ' + (i + 1));
+    button.innerHTML = '<img alt="" src="/sample/' + encodeURIComponent(name) + '">';
+    button.onclick = async () => {
+      document.querySelectorAll('#samples button').forEach(x => x.classList.toggle('on', x === button));
+      showPhoto(await (await fetch('/sample/' + encodeURIComponent(name))).blob());
+    };
+    $('#samples').appendChild(button);
+  });
+  $('#sampleHint').textContent = '(' + names.length + ' photos, scroll sideways for more)';
+  if (names.length && !source) $('#samples button').click();
+});
+
+document.querySelectorAll('.tab').forEach(b => b.onclick = () => {
+  document.querySelectorAll('.tab').forEach(x => x.classList.toggle('on', x === b));
+  document.querySelectorAll('main').forEach(m => m.hidden = m.id !== b.dataset.t);
+  if (b.dataset.t !== 'live') stopCamera();
+  if (b.dataset.t === 'results') loadResults();
+  if (b.dataset.t === 'report') loadReport();
+});
+
+function addMessage(cls, text) {
+  const div = document.createElement('div');
+  div.className = 'msg ' + cls; div.textContent = text;
+  $('#log').appendChild(div); div.scrollIntoView({block: 'nearest'});
+  return div;
+}
+async function askQuestion(question) {
+  question = question.trim();
+  if (!question) return;
+  addMessage('me', question);
+  const reply = addMessage('bot', 'Working on it...');
+  $('#question').disabled = true;
+  let seconds = 0; const timer = setInterval(() => { seconds++; reply.textContent = 'Working on it... ' + seconds + ' s' + (seconds > 8 ? '. The first question can take about 2 minutes while the helper loads.' : ''); }, 1000);
+  try {
+    const response = await fetch('/ask', {method: 'POST', headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({question})});
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.error);
+    reply.textContent = data.answer.replace(/\*\*/g, '');
+    data.tools.forEach(t => {
+      const pre = document.createElement('div');
+      pre.className = 'tool';
+      const result = JSON.stringify(t.result);
+      pre.textContent = 'How this was worked out - ' + t.tool + '(' + JSON.stringify(t.arguments) + ')\n' +
+        (result.length > 500 ? result.slice(0, 500) + ' ...' : result);
+      reply.appendChild(pre);
+    });
+  } catch (error) {
+    reply.textContent = error.message || 'The server did not answer.';
+  }
+  clearInterval(timer); $('#question').disabled = false; $('#question').focus();
+}
+$('#askForm').onsubmit = e => { e.preventDefault(); const q = $('#question').value; $('#question').value = ''; askQuestion(q); };
+document.querySelectorAll('.chips button').forEach(b => b.onclick = () => askQuestion(b.textContent));
+
+let loaded = false;
+const NICE = {atharion_test_human: '169 outside photos (labelled by people)', our31_hand_corrected: 'My 31 photos, hand-checked labels', our31_automatic: 'My 31 photos, automatic labels'};
+const NICEM = m => m.replace('(with duplicate removal)', '(duplicate boxes removed)').replace('+ Atharion training data', '+ outside training photos (Atharion)').replace('+ copy-paste (final)', '+ pasted workers (final)');
+const HL = ['atharion_test_human', 'our31_hand_corrected'];
+async function loadResults() {
+  if (loaded) return;
+  const data = await (await fetch('/stats')).json();
+  loaded = true;
+  const sets = data.scores.sets || {}, keys = Object.keys(sets);
+  $('#scoreTable').innerHTML = '<table><tr><th>Model</th>' + keys.map(k => '<th>' + (NICE[k] || sets[k]) + '</th>').join('') + '</tr>' +
+    data.scores.progress.map((r, i, all) => '<tr' + (i === all.length - 1 ? ' class="best"' : '') + '><td>' + NICEM(r.model) + '</td>' +
+      keys.map(k => '<td class="n' + (i === all.length - 1 && HL.includes(k) ? ' hl' : '') + '">' + (r[k] === undefined ? '' : r[k].toFixed(3)) + '</td>').join('') + '</tr>').join('') + '</table>';
+  const colour = {'person': 'var(--person)', 'hard hat': 'var(--helmet)', 'safety vest': 'var(--vest)'};
+  const bars = (rows, max) => rows.map(([name, value, c, text]) => '<div><span>' + name + '</span><span><i style="width:' +
+    (100 * value / max) + '%;background:' + c + '"></i></span><span>' + text + '</span></div>').join('');
+  let html = '';
+  keys.forEach(k => {
+    const f = data.scores.final[k];
+    html += '<p><b>' + (NICE[k] || sets[k]) + '</b></p>' + bars(Object.entries(f.per_class).map(([n, v]) => [n, v, colour[n], v.toFixed(2)]), 1);
+  });
+  $('#classBars').innerHTML = html;
+  const c = data.classes.classes;
+  const most = Math.max(...Object.values(c).map(v => v.instances));
+  $('#dataset').innerHTML = '<p>' + data.classes.total_images + ' photos, labelled by the helper models</p>' +
+    bars(Object.entries(c).map(([n, v]) => [n, v.instances, colour[n], v.instances]), most) +
+    '<p>The most common item appears ' + data.classes.imbalance_ratio_max_over_min + ' times as often as the rarest.</p>';
+  const pts = data.curve, W = 440, H = 200, lo = 0, hi = 1;
+  const x = e => 40 + (e - pts[0][0]) / Math.max(1, pts[pts.length - 1][0] - pts[0][0]) * (W - 50);
+  const y = v => H - 25 - (v - lo) / (hi - lo) * (H - 40);
+  let svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" role="img" aria-label="Validation mAP by epoch">';
+  [lo, (lo + hi) / 2, hi].forEach(v => svg += '<line x1="40" x2="' + (W - 10) + '" y1="' + y(v) + '" y2="' + y(v) +
+    '" stroke="#d3dae2"/><text x="34" y="' + (y(v) + 4) + '" text-anchor="end">' + v.toFixed(2) + '</text>');
+  svg += '<polyline fill="none" stroke="#15202b" stroke-width="2" points="' + pts.map(p => x(p[0]) + ',' + y(p[1])).join(' ') + '"/>';
+  svg += '<text x="' + (W / 2) + '" y="' + (H - 4) + '" text-anchor="middle">round 1 to ' + pts[pts.length - 1][0] + '</text></svg>';
+  $('#curve').innerHTML = svg + '<p class="small">Scored on 170 outside photos that are used to pick the best round. The axis starts at 0, so small gains look small.</p>';
+}
+
+// ---------------------------------------------------------------- project report
+let reportLoaded = false, RD = null;
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const tip = $('#tip');
+function showTip(e, text) {
+  tip.textContent = text; tip.style.display = 'block';
+  tip.style.left = Math.min(innerWidth - 290, e.clientX + 12) + 'px'; tip.style.top = (e.clientY + 14) + 'px';
+}
+function go(id) {
+  if (window.setReportMode && $('#reportBody').classList.contains('m-sheet') && id !== 'qsheet') window.setReportMode('short');
+  const el = document.getElementById(id); if (!el) return;
+  if (el.tagName === 'DETAILS') el.open = true;
+  el.classList.remove('hide');
+  el.scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block: 'start'});
+  el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash');
+}
+
+async function loadReport() {
+  if (reportLoaded) return;
+  try {
+    const [html, data] = await Promise.all([fetch('/report/body').then(r => r.ok ? r.text() : Promise.reject(new Error('Report not built. Run: python report/build_report.py'))),
+      fetch('/report/data').then(r => r.json())]);
+    RD = data;
+    $('#reportBody').innerHTML = html;
+    reportLoaded = true;
+    initReport();
+  } catch (error) { $('#reportBody').textContent = error.message; }
+}
+
+function initReport() {
+  const body = $('#reportBody'), toc = $('#toc');
+  // table of contents + phase chips
+  let t = '<h4>Steps</h4><div class="pchips">' + RD.phases.map(p => '<button data-ph="' + p.code + '" style="border-color:' + p.color + '">' + p.code + ' ' + p.name + '</button>').join('') + '</div>' +
+    '<h4>Start</h4><a href="#qsheet">Quick sheet</a><a href="#star">STAR summary</a><a href="#skills">What it shows</a><a href="#words">Words used</a><a href="#master">How it fits together</a><h4>Sections</h4>';
+  t += RD.sections.map(s => '<a href="#' + s.id + '" data-id="' + s.id + '">' + s.n + '. ' + s.short + '</a>').join('') + '<h4>End</h4><a href="#cheat">Quick reference</a>';
+  toc.innerHTML = t;
+  toc.querySelectorAll('a').forEach(a => a.onclick = e => { e.preventDefault(); go(a.getAttribute('href').slice(1)); });
+  let phase = null;
+  toc.querySelectorAll('[data-ph]').forEach(b => b.onclick = () => {
+    phase = phase === b.dataset.ph ? null : b.dataset.ph;
+    toc.querySelectorAll('[data-ph]').forEach(x => { x.classList.toggle('on', x.dataset.ph === phase); x.style.background = x.dataset.ph === phase ? x.style.borderColor : ''; });
+    body.querySelectorAll('.sec,.phase').forEach(el => el.classList.toggle('dim', !!phase && el.dataset.phase !== phase));
+  });
+  // scrollspy
+  const links = new Map([...toc.querySelectorAll('a[data-id]')].map(a => [a.dataset.id, a]));
+  const spy = new IntersectionObserver(entries => entries.forEach(en => {
+    if (en.isIntersecting) { links.forEach(a => a.classList.remove('on')); const a = links.get(en.target.id); if (a) a.classList.add('on'); }
+  }), {rootMargin: '-15% 0px -75% 0px'});
+  body.querySelectorAll('.sec').forEach(el => spy.observe(el));
+  // clickable workflow nodes
+  body.querySelectorAll('.flowm button[data-sec], .mlane button[data-sec]').forEach(n => n.onclick = () => go(n.dataset.sec));
+  body.querySelectorAll('.node[data-sec]').forEach(n => {
+    const info = RD.sections.find(s => s.id === n.dataset.sec);
+    n.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(n.dataset.sec); } };
+    n.onclick = () => go(n.dataset.sec);
+    n.onmousemove = e => showTip(e, 'Section ' + info.n + ': ' + info.key);
+    n.onmouseleave = () => tip.style.display = 'none';
+  });
+  // chart tooltips
+  body.addEventListener('mousemove', e => { const el = e.target.closest('[data-tip]'); el ? showTip(e, el.dataset.tip) : tip.style.display = 'none'; });
+  body.addEventListener('mouseleave', () => tip.style.display = 'none');
+  // legend toggles for the score chart
+  body.querySelectorAll('.legend[data-series]').forEach(l => l.onclick = () => {
+    const off = l.classList.toggle('off'); l.style.opacity = off ? .4 : 1;
+    l.closest('svg').querySelectorAll('.bar[data-series="' + l.dataset.series + '"]').forEach(b => b.style.display = off ? 'none' : '');
+  });
+  // count-up tiles
+  const ups = new IntersectionObserver(entries => entries.forEach(en => {
+    if (!en.isIntersecting) return; ups.unobserve(en.target);
+    const b = en.target, text = b.dataset.count, m = text.match(/^([0-9][0-9,]*\.?[0-9]*)([^0-9]*)$/);
+    if (!m || reduce) return;
+    const end = parseFloat(m[1].replace(/,/g, '')), dec = (m[1].split('.')[1] || '').length, start = performance.now();
+    const step = now => { const k = Math.min(1, (now - start) / 900), v = end * (1 - Math.pow(1 - k, 3));
+      b.textContent = (dec ? v.toFixed(dec) : Math.round(v).toLocaleString('en-US')) + m[2]; if (k < 1) requestAnimationFrame(step); else b.textContent = text; };
+    requestAnimationFrame(step);
+  }), {threshold: .6});
+  body.querySelectorAll('.tile b[data-count]').forEach(b => ups.observe(b));
+  initTimeline(body); initCutoff(body); initLimits(body);
+  // modes, expand, search
+  const MODES = {mSheet: 'sheet', mQuick: 'short', mDetail: 'full'};
+  const setReportMode = m => {
+    body.classList.toggle('m-sheet', m === 'sheet'); body.classList.toggle('quick', m === 'short');
+    Object.keys(MODES).forEach(id => $('#' + id).classList.toggle('on', MODES[id] === m));
+    $('#rToggle').style.display = m === 'sheet' ? 'none' : '';
+  };
+  const setMode = quick => setReportMode(quick ? 'short' : 'full');
+  window.setReportMode = setReportMode;
+  Object.keys(MODES).forEach(id => $('#' + id).onclick = () => setReportMode(MODES[id]));
+  $('#rToggle').onclick = () => {
+    const sections = [...body.querySelectorAll('details.sec')], anyOpen = sections.some(d => d.open);
+    sections.forEach(d => d.open = !anyOpen); $('#rToggle').textContent = anyOpen ? 'Open all sections' : 'Close all sections';
+  };
+  let timer = null;
+  $('#rsearch').oninput = () => { clearTimeout(timer); timer = setTimeout(() => search($('#rsearch').value.trim(), body, setMode), 160); };
+  setReportMode('sheet');
+  $('#gS').onclick = () => { setReportMode('sheet'); go('qsheet'); };
+  $('#gW').onclick = () => { setReportMode('short'); go('master'); };
+  $('#gD').onclick = () => { setReportMode('full'); go('s1'); };
+  if (location.hash.length > 1) go(location.hash.slice(1));
+}
+
+function clearMarks(root) {
+  root.querySelectorAll('mark').forEach(m => m.replaceWith(document.createTextNode(m.textContent)));
+  root.normalize();
+}
+function search(q, body, setMode) {
+  clearMarks(body);
+  const sections = [...body.querySelectorAll('details.sec')], phases = [...body.querySelectorAll('.phase')];
+  sections.forEach(d => { d.classList.remove('hide', 'match'); });
+  phases.forEach(p => p.classList.remove('hide'));
+  if (q.length < 2) { $('#rcount').textContent = ''; return; }
+  setMode(false);
+  const needle = q.toLowerCase(); let hits = 0;
+  sections.forEach(d => {
+    if (d.textContent.toLowerCase().includes(needle)) {
+      d.classList.add('match'); d.open = true; hits++;
+      const walker = document.createTreeWalker(d, NodeFilter.SHOW_TEXT, {acceptNode: n =>
+        n.parentElement.closest('svg,script,style') ? NodeFilter.FILTER_REJECT : n.nodeValue.toLowerCase().includes(needle) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT});
+      const nodes = []; while (walker.nextNode()) nodes.push(walker.currentNode);
+      nodes.forEach(n => {
+        const text = n.nodeValue, lower = text.toLowerCase(), frag = document.createDocumentFragment(); let at = 0, i;
+        while ((i = lower.indexOf(needle, at)) >= 0) {
+          frag.append(text.slice(at, i)); const m = document.createElement('mark'); m.textContent = text.slice(i, i + needle.length); frag.append(m); at = i + needle.length;
+        }
+        frag.append(text.slice(at)); n.replaceWith(frag);
+      });
+    } else d.classList.add('hide');
+  });
+  phases.forEach(p => { const own = sections.filter(d => d.dataset.phase === p.dataset.phase && !d.classList.contains('hide')); if (!own.length) p.classList.add('hide'); });
+  $('#rcount').textContent = hits ? hits + ' section' + (hits > 1 ? 's' : '') + ' match' : 'No match';
+  const first = body.querySelector('details.sec.match'); if (first) first.scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block: 'start'});
+}
+
+function initTimeline(body) {
+  const card = $('#expCard'); if (!card) return;
+  let cur = -1;
+  const show = i => {
+    cur = (i + RD.experiments.length) % RD.experiments.length;
+    const e = RD.experiments[cur];
+    card.className = 'expcard';
+    card.innerHTML = '<h5>' + e.name + '</h5><dl>' + [['Problem', e.problem], ['Observation', e.observation], ['Decision', e.decision], ['Implementation', e.implementation],
+      ['Result', e.result], ['Learning', e.learning], ['Comparable?', e.comparable]].map(r => '<dt>' + r[0] + '</dt><dd>' + r[1] + '</dd>').join('') +
+      '</dl><div class="expnav"><button id="ePrev">Previous</button><button id="eNext">Next</button></div>';
+    $('#ePrev').onclick = () => show(cur - 1); $('#eNext').onclick = () => show(cur + 1);
+    body.querySelectorAll('.mile, .tlm button').forEach(m => m.classList.toggle('on', +m.dataset.exp === cur));
+    body.querySelectorAll('table.exp tr[data-exp]').forEach(r => r.classList.toggle('hl', +r.dataset.exp === cur));
+  };
+  // milestones 1..9 map to experiment rows E1..E9 in order
+  body.querySelectorAll('.tlm button[data-exp]').forEach(b => b.onclick = () => { show(+b.dataset.exp); card.scrollIntoView({block: 'nearest', behavior: reduce ? 'auto' : 'smooth'}); });
+  body.querySelectorAll('.mile').forEach(m => {
+    m.onclick = () => show(+m.dataset.exp);
+    m.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); show(+m.dataset.exp); } };
+  });
+  card.textContent = 'Pick a step on the timeline to see the problem, what I saw, what I decided, what I built, the result and what I learned.';
+  card.className = 'expcard small';
+}
+
+function initCutoff(body) {
+  const lab = $('#cutoffLab'); if (!lab) return;
+  const sets = [['own31_hand', 'Own 31, hand-checked'], ['atharion_valid', 'Atharion valid'], ['atharion_test', 'Atharion test']];
+  const grid = [0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55, 0.6, 0.7], names = ['person', 'hard hat', 'safety vest'];
+  const col = {'person': 'var(--person)', 'hard hat': 'var(--helmet)', 'safety vest': 'var(--vest)'};
+  let set = 'own31_hand', idx = 4;
+  lab.className = 'lab';
+  lab.innerHTML = '<b>Cut-off explorer</b> <span class="small">Move the cut-off: stricter means fewer boxes and more of them right (precision), but fewer real objects found (recall). These are measured numbers.</span>' +
+    '<div class="chips2" id="labSets"></div><div><input type="range" id="labCut" min="0" max="' + (grid.length - 1) + '" value="' + idx + '"> <b id="labV"></b></div><div id="labBars"></div>';
+  const paint = () => {
+    $('#labV').textContent = 'cut-off ' + grid[idx].toFixed(2) + ' (' + Math.round(grid[idx] * 100) + '% sure)';
+    $('#labSets').innerHTML = sets.map(s => '<button data-s="' + s[0] + '" class="' + (s[0] === set ? 'on' : '') + '">' + s[1] + '</button>').join('');
+    $('#labSets').querySelectorAll('button').forEach(b => b.onclick = () => { set = b.dataset.s; paint(); });
+    $('#labBars').innerHTML = names.map(n => {
+      const r = RD.cutoff[set][n + '@' + grid[idx]], def = RD.defaults[n] === grid[idx] ? ' (app default)' : '';
+      return '<div class="labrow"><b>' + n + '</b><span><i style="width:' + (100 * r[0]) + '%;background:' + col[n] + '"></i><i style="width:' + (100 * r[1]) + '%;background:' + col[n] + ';opacity:.45;margin-top:3px"></i></span><span>' +
+        'right ' + Math.round(r[0] * 100) + '%<br>found ' + Math.round(r[1] * 100) + '%' + '</span></div><div class="small" style="margin:-2px 0 4px 98px">' + r[3] + ' boxes drawn' + def + '</div>';
+    }).join('') + '<p class="small">Solid bar = how many drawn boxes are right. Light bar = how many real objects were found. At the app default (person 0.30, hat 0.40, vest 0.40) the balance was near its best on all three sets.</p>';
+  };
+  $('#labCut').oninput = e => { idx = +e.target.value; paint(); };
+  paint();
+}
+
+function initLimits(body) {
+  const box = $('#limFilter'); if (!box) return;
+  box.className = 'chips2';
+  box.innerHTML = ['All', 'Proposed', 'Partly done'].map((n, i) => '<button data-f="' + n + '" class="' + (i ? '' : 'on') + '">' + n + '</button>').join('');
+  box.querySelectorAll('button').forEach(b => b.onclick = () => {
+    box.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+    body.querySelectorAll('table.lim tbody tr').forEach(r => r.style.display = b.dataset.f === 'All' || r.dataset.status === b.dataset.f ? '' : 'none');
+  });
+}
+
 </script>
 </body>
 </html>

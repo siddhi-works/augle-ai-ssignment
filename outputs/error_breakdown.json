@@ -1,0 +1,252 @@
+{
+ "own31_hand": {
+  "images": 31,
+  "mAP@0.5": 0.429,
+  "per item @0.5": {
+   "person": 0.408,
+   "hard hat": 0.343,
+   "safety vest": 0.537
+  },
+  "mAP@0.3": 0.577,
+  "per item @0.3": {
+   "person": 0.539,
+   "hard hat": 0.49,
+   "safety vest": 0.7
+  },
+  "95% interval for mAP@0.5": [
+   0.344,
+   0.52
+  ],
+  "recall ceiling": {
+   "hard hat": {
+    "true boxes": 102,
+    "found@0.5": 0.569,
+    "found@0.3": 0.765
+   },
+   "hard hat | large (>48 px)": {
+    "true boxes": 23,
+    "found@0.5": 0.696,
+    "found@0.3": 0.826
+   },
+   "hard hat | medium (16-48 px)": {
+    "true boxes": 48,
+    "found@0.5": 0.562,
+    "found@0.3": 0.833
+   },
+   "hard hat | small (<16 px)": {
+    "true boxes": 31,
+    "found@0.5": 0.484,
+    "found@0.3": 0.613
+   },
+   "person": {
+    "true boxes": 178,
+    "found@0.5": 0.624,
+    "found@0.3": 0.843
+   },
+   "person | large (>48 px)": {
+    "true boxes": 107,
+    "found@0.5": 0.72,
+    "found@0.3": 0.944
+   },
+   "person | medium (16-48 px)": {
+    "true boxes": 46,
+    "found@0.5": 0.522,
+    "found@0.3": 0.783
+   },
+   "person | small (<16 px)": {
+    "true boxes": 25,
+    "found@0.5": 0.4,
+    "found@0.3": 0.52
+   },
+   "safety vest": {
+    "true boxes": 75,
+    "found@0.5": 0.667,
+    "found@0.3": 0.88
+   },
+   "safety vest | large (>48 px)": {
+    "true boxes": 30,
+    "found@0.5": 0.9,
+    "found@0.3": 0.933
+   },
+   "safety vest | medium (16-48 px)": {
+    "true boxes": 29,
+    "found@0.5": 0.621,
+    "found@0.3": 0.931
+   },
+   "safety vest | small (<16 px)": {
+    "true boxes": 16,
+    "found@0.5": 0.312,
+    "found@0.3": 0.688
+   }
+  },
+  "false boxes at app cut-offs": {
+   "person": {
+    "boxes drawn": 125,
+    "background": 29,
+    "duplicate": 3,
+    "misplaced (IoU 0.1-0.5)": 22
+   },
+   "hard hat": {
+    "boxes drawn": 72,
+    "background": 23,
+    "misplaced (IoU 0.1-0.5)": 11
+   },
+   "safety vest": {
+    "boxes drawn": 46,
+    "background": 3,
+    "misplaced (IoU 0.1-0.5)": 4,
+    "wrong item": 2
+   }
+  }
+ },
+ "atharion_test": {
+  "images": 169,
+  "mAP@0.5": 0.71,
+  "per item @0.5": {
+   "person": 0.555,
+   "hard hat": 0.772,
+   "safety vest": 0.804
+  },
+  "mAP@0.3": 0.795,
+  "per item @0.3": {
+   "person": 0.675,
+   "hard hat": 0.839,
+   "safety vest": 0.871
+  },
+  "95% interval for mAP@0.5": [
+   0.649,
+   0.775
+  ],
+  "recall ceiling": {
+   "hard hat": {
+    "true boxes": 309,
+    "found@0.5": 0.835,
+    "found@0.3": 0.903
+   },
+   "hard hat | large (>48 px)": {
+    "true boxes": 176,
+    "found@0.5": 0.881,
+    "found@0.3": 0.915
+   },
+   "hard hat | medium (16-48 px)": {
+    "true boxes": 127,
+    "found@0.5": 0.78,
+    "found@0.3": 0.89
+   },
+   "hard hat | small (<16 px)": {
+    "true boxes": 6,
+    "found@0.5": 0.667,
+    "found@0.3": 0.833
+   },
+   "person": {
+    "true boxes": 356,
+    "found@0.5": 0.781,
+    "found@0.3": 0.882
+   },
+   "person | large (>48 px)": {
+    "true boxes": 329,
+    "found@0.5": 0.83,
+    "found@0.3": 0.927
+   },
+   "person | medium (16-48 px)": {
+    "true boxes": 14,
+    "found@0.5": 0.214,
+    "found@0.3": 0.286
+   },
+   "person | small (<16 px)": {
+    "true boxes": 13,
+    "found@0.5": 0.154,
+    "found@0.3": 0.385
+   },
+   "safety vest": {
+    "true boxes": 220,
+    "found@0.5": 0.873,
+    "found@0.3": 0.959
+   },
+   "safety vest | large (>48 px)": {
+    "true boxes": 198,
+    "found@0.5": 0.874,
+    "found@0.3": 0.965
+   },
+   "safety vest | medium (16-48 px)": {
+    "true boxes": 22,
+    "found@0.5": 0.864,
+    "found@0.3": 0.909
+   }
+  },
+  "false boxes at app cut-offs": {
+   "person": {
+    "boxes drawn": 284,
+    "background": 24,
+    "duplicate": 9,
+    "misplaced (IoU 0.1-0.5)": 70
+   },
+   "hard hat": {
+    "boxes drawn": 241,
+    "background": 9,
+    "duplicate": 1,
+    "misplaced (IoU 0.1-0.5)": 11
+   },
+   "safety vest": {
+    "boxes drawn": 192,
+    "background": 11,
+    "duplicate": 1,
+    "misplaced (IoU 0.1-0.5)": 13,
+    "wrong item": 2
+   }
+  }
+ },
+ "automatic labels vs hand-checked (31 photos)": {
+  "person": {
+   "hand boxes": 178,
+   "auto boxes": 154,
+   "auto right": 0.981,
+   "hand boxes the auto labels found": 0.848,
+   "missed by size (original pixels)": {
+    "large (>96 px)": "23 of 117",
+    "medium (32-96 px)": "4 of 41",
+    "small (<32 px)": "0 of 20"
+   }
+  },
+  "hard hat": {
+   "hand boxes": 102,
+   "auto boxes": 83,
+   "auto right": 0.723,
+   "hand boxes the auto labels found": 0.588,
+   "missed by size (original pixels)": {
+    "large (>96 px)": "7 of 30",
+    "medium (32-96 px)": "30 of 48",
+    "small (<32 px)": "5 of 24"
+   }
+  },
+  "safety vest": {
+   "hand boxes": 75,
+   "auto boxes": 58,
+   "auto right": 0.741,
+   "hand boxes the auto labels found": 0.573,
+   "missed by size (original pixels)": {
+    "large (>96 px)": "13 of 38",
+    "medium (32-96 px)": "18 of 29",
+    "small (<32 px)": "1 of 8"
+   }
+  }
+ },
+ "training schedule (final run)": {
+  "epochs": 50,
+  "best epoch": 50,
+  "best val mAP": 0.7212,
+  "last 10 epochs": [
+   0.6875,
+   0.6951,
+   0.704,
+   0.7063,
+   0.7075,
+   0.7076,
+   0.7095,
+   0.7139,
+   0.7175,
+   0.7212
+  ],
+  "rise over last 10": 0.0337
+ }
+}

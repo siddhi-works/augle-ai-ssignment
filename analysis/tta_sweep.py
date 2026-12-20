@@ -8,7 +8,6 @@ import json
 import sys
 from pathlib import Path
 
-import numpy as np
 import torch
 from torchvision.ops import batched_nms, box_iou
 

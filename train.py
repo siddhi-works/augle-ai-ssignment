@@ -21,7 +21,6 @@ from pycocotools.coco import COCO
 from pycocotools.cocoeval import COCOeval
 from torch import nn
 from torch.nn import functional as F
-from torch.utils.tensorboard import SummaryWriter
 from torchvision.ops import batched_nms
 
 from collect_and_annotate import validate
@@ -123,9 +122,15 @@ def encode_targets(targets, num_classes, grid, device):
     size = torch.zeros(batch, 2, grid, grid)
     offset = torch.zeros_like(size)
     mask = torch.zeros(batch, 1, grid, grid)
+    ignore = torch.zeros(batch, num_classes, grid, grid)
     ys = torch.arange(grid).view(-1, 1)
     xs = torch.arange(grid).view(1, -1)
     for b, target in enumerate(targets):
+        # "don't know" areas: no background penalty there for that class
+        for box, c in zip(target.get("ignore_boxes", torch.zeros(0, 4)).tolist(),
+                          target.get("ignore_labels", torch.zeros(0, dtype=torch.long)).tolist()):
+            x1, y1, x2, y2 = (v / STRIDE for v in box)
+            ignore[b, c, max(0, int(y1)):min(grid, math.ceil(y2)), max(0, int(x1)):min(grid, math.ceil(x2))] = 1
         boxes = target["boxes"] / STRIDE
         areas = (boxes[:, 2] - boxes[:, 0]) * (boxes[:, 3] - boxes[:, 1])
         # Largest first, so the smaller object wins a shared centre cell.
@@ -149,11 +154,21 @@ def encode_targets(targets, num_classes, grid, device):
         "size": size.to(device),
         "offset": offset.to(device),
         "mask": mask.repeat(1, 2, 1, 1).to(device),
+        "ignore": ignore.to(device),
     }
 
 
-def detection_loss(outputs, encoded, size_weight=0.1):
-    """Penalty-reduced focal loss (heatmap) + masked L1 (size, offset)."""
+def detection_loss(outputs, encoded, size_weight=None, size_loss="l1"):
+    """Penalty-reduced focal loss (heatmap) + masked L1 (size, offset).
+
+    size_loss="l1": error in grid cells (weight 0.1), so big objects dominate.
+    size_loss="relative": error divided by the true size (weight 2.7, which
+    matched the l1 term's size on the final model), so a 20% error counts the
+    same for a hat and for a person. Diagnosis: matched person boxes were
+    off by about 28% in size (log spread), with no overall bias.
+    """
+    if size_weight is None:
+        size_weight = 2.7 if size_loss == "relative" else 0.1
     logits, truth = outputs["heatmap"], encoded["heatmap"]
     # logsigmoid keeps the logarithms finite for large logits.
     log_p = F.logsigmoid(logits)
@@ -162,13 +177,19 @@ def detection_loss(outputs, encoded, size_weight=0.1):
     positive = truth.eq(1).float()
     positive_loss = -((1 - p) ** 2) * log_p * positive
     negative_loss = -((1 - truth) ** 4) * (p ** 2) * log_not_p * (1 - positive)
+    if "ignore" in encoded:  # unlabelled class or unsure area: no background penalty
+        negative_loss = negative_loss * (1 - encoded["ignore"])
     count = positive.sum().clamp(min=1)
     heat = (positive_loss.sum() + negative_loss.sum()) / count
 
     mask = encoded["mask"]
     objects = (mask.sum() / 2).clamp(min=1)
-    size = F.l1_loss(outputs["size"] * mask, encoded["size"],
-                     reduction="sum") / objects
+    if size_loss == "relative":
+        size = (torch.abs(outputs["size"] - encoded["size"])
+                / encoded["size"].clamp(min=1.0) * mask).sum() / objects
+    else:
+        size = F.l1_loss(outputs["size"] * mask, encoded["size"],
+                         reduction="sum") / objects
     offset = F.l1_loss(outputs["offset"] * mask, encoded["offset"],
                        reduction="sum") / objects
     total = heat + size_weight * size + offset
@@ -252,7 +273,7 @@ def map_at_50(ground_truth, detections, class_names):
 
 
 @torch.no_grad()
-def evaluate(model, loader, class_names, device):
+def evaluate(model, loader, class_names, device, size_loss="l1"):
     model.eval()
     total, count, truths, detections = 0.0, 0, [], []
     for images, targets in loader:
@@ -260,7 +281,7 @@ def evaluate(model, loader, class_names, device):
         outputs = {k: v.float() for k, v in outputs.items()}
         grid = images.shape[-1] // STRIDE
         encoded = encode_targets(targets, len(class_names), grid, device)
-        loss, _ = detection_loss(outputs, encoded)
+        loss, _ = detection_loss(outputs, encoded, size_loss=size_loss)
         total += loss.item() * len(images)
         count += len(images)
         truths += targets
@@ -270,7 +291,7 @@ def evaluate(model, loader, class_names, device):
 
 
 def train_one_epoch(model, loader, optimizer, scheduler, scaler, ema,
-                    num_classes, device):
+                    num_classes, device, size_loss="l1"):
     """One pass: forward, loss, backward, clip, step, scheduler, EMA."""
     model.train()
     total, count = 0.0, 0
@@ -283,7 +304,7 @@ def train_one_epoch(model, loader, optimizer, scheduler, scaler, ema,
             outputs = model(images)
         # The loss is computed in float32 for numerical safety.
         outputs = {k: v.float() for k, v in outputs.items()}
-        loss, _ = detection_loss(outputs, encoded)
+        loss, _ = detection_loss(outputs, encoded, size_loss=size_loss)
         if not torch.isfinite(loss):
             raise RuntimeError("loss is not finite; lower the learning rate")
         scaler.scale(loss).backward()
@@ -448,6 +469,8 @@ def train(args):
 
     log_path = out / "metrics.jsonl"
     log_path.write_text("", encoding="utf-8")
+    # Imported here: TensorBoard pulls in TensorFlow (about 35 s), which the app never needs.
+    from torch.utils.tensorboard import SummaryWriter
     writer = SummaryWriter(str(out / "tb"))
     parameters = sum(p.numel() for p in model.parameters())
     print(f"device={device} train={len(train_set)} val={len(val_set)} "
@@ -460,17 +483,17 @@ def train(args):
             train_set.copy_paste = 0.0
         train_loss = train_one_epoch(
             model, train_loader, optimizer, scheduler, scaler, ema,
-            len(names), device)
+            len(names), device, args.size_loss)
         scored = model if ema is None else ema.model
         val_loss, val_map, per_class = evaluate(
-            scored, val_loader, names, device)
+            scored, val_loader, names, device, args.size_loss)
         improved = stopper.step(val_map)
 
         record = {"epoch": epoch, "train_loss": round(train_loss, 4),
                   "val_loss": round(val_loss, 4),
                   "val_map50": round(val_map, 4), "lr": lr,
                   "ap50_per_class": per_class,
-                  "train_images": len(train_set),
+                  "train_images": len(train_set), "size_loss": args.size_loss,
                   "val_images": len(val_set)}
         with log_path.open("a", encoding="utf-8") as handle:
             handle.write(json.dumps(record) + "\n")
@@ -512,6 +535,8 @@ def main():
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--mosaic", type=float, default=0.5)
     parser.add_argument("--copy-paste", type=float, default=0.0)
+    parser.add_argument("--size-loss", choices=("l1", "relative"), default="l1",
+                        help="relative: size error divided by the true size")
     parser.add_argument("--workers", type=int, default=2)
     parser.add_argument("--overfit", type=int, default=0)
     parser.add_argument("--init", help="checkpoint to fine-tune from")

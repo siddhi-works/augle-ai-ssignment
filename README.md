@@ -20,17 +20,49 @@ python train.py --init runs/best.pt --epochs 30 --lr 5e-4   # after adding photo
 python prepare_atharion.py <folder>                         # add the Atharion set
 python train.py --annotations data_ext/annotations.json --init runs/best.pt --epochs 50 --lr 3e-4 --copy-paste 0.5
 python evaluate.py runs/best.pt
+python analysis/error_breakdown.py               # where the score is lost
+python analysis/compare_models.py A.pt B.pt      # paired comparison with a 95% range
 python llm_auditor.py --demo
-python demo.py                                              # upload a photo
+python demo.py      # app at http://localhost:8770: live camera, ask the data, results
+python supervise.py # same app, restarted automatically if it stops
+python export_onnx.py  # optional: ONNX files, about 20-25% faster on CPU; the app uses them if they match the weights
 python -m pytest tests
 ```
 
+## Live demo
+
+* **Streamlit app** (`app/streamlit_app.py`): photo check from samples, upload
+  or a camera snapshot, a Gemini chat about the data, and the results.
+  Deployed on Streamlit Community Cloud: *link to be added*.
+* **Full local app** (`python demo.py`, http://localhost:8770): adds live
+  camera video.
+* **Planned host:** live video needs a long-running server with more memory, so
+  the full app is meant for a Hugging Face Docker Space
+  (`deploy/huggingface/`). Streamlit is used for now because of time.
+
+## Running it
+
+* `GET /healthz` shows whether the model and the AI helper are loaded, the model version
+  (file hash and epoch), uptime, request and error counts.
+* Every request is logged with its time in `logs/app.log`; crashes also go to `logs/crash.log`,
+  and `supervise.py` records each stop and its exit code in `logs/supervisor.log`.
+* Each `/detect` answer carries the model version. Question text is never logged.
+
+## Project report
+
+The app has a **Project report** tab with three views: a one-page **quick sheet** (numbers, steps, score bars,
+lessons, limits), a short version, and the **detailed** report (a flowchart and table per stage, experiment
+timeline and graphs, limitations with solutions). Each has a PDF download. The Live check page can also save a
+result sheet (photo and worker checklist) as an image. `python report/build_report.py` rebuilds the tab and
+`report/Project_Report.pdf` from `report/content.py` and `outputs/`.
+
 ## Tests
 
-46 offline tests (no downloads, GPU or API key) cover scraping filters, COCO
+77 offline tests (no downloads, GPU or API key) cover scraping filters, COCO
 validation, image and mask geometry, data loading, targets, loss, a training
 step, mAP, test-time augmentation, label correction, the safety check and the
-auditor's tools and call limit.
+auditor's tools and call limit, the per-class cut-offs, the structure of the project report, and the server's
+health check, logging, error handling and auto-restart.
 
 ## Architecture
 

@@ -1,0 +1,13 @@
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.11.0+cpu
+torchvision==0.26.0+cpu
+numpy==2.2.6
+opencv-python-headless==5.0.0.93
+pycocotools==2.0.11
+jsonschema==4.24.0
+tensorboard==2.20.0
+pandas==2.3.0
+streamlit==1.53.1
+google-genai==1.70.0
+chromadb==1.5.5
+sentence-transformers==5.3.0

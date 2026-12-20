@@ -44,7 +44,7 @@ A plain record of what I did, why, and what I found. Only finished work.
 | 10 Dec | Chat page, results page, Streamlit app |
 
 * About **13 to 14 hours** of work over 5 days. About **5 hours** of that on free GPUs (Colab, then Kaggle).
-* Cost in money: zero. About 3,300 lines of Python, 48 tests, 26 commits.
+* Cost in money: zero. About 3,300 lines of Python, 48 tests, 26 commits (tests now 77).
 
 ---
 
@@ -174,7 +174,7 @@ mAP, same 31 own photos unless stated.
 * Live app: upload, camera, hat/vest check per person, chat with the auditor, results page.
 * It says **"not seen"**, not "missing", because the model misses things. One sample labelled part of a machine as a person.
 * Hosting: Vercel (too small for PyTorch), Render free (about 512 MB, as I understand it, too little). Plan: Hugging Face Space for live video. Now: Streamlit (photos only). **Neither is confirmed deployed.**
-* 48 automatic tests guard the geometry, data, server and tools. They do not test model quality.
+* 77 automatic tests guard the geometry, data, server and tools. They do not test model quality.
 
 ---
 

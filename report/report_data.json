@@ -1,0 +1,1085 @@
+{
+ "sections": [
+  {
+   "id": "s1",
+   "n": 1,
+   "title": "What the project is for",
+   "phase": "P1",
+   "short": "Purpose",
+   "key": "It finds three things in construction photos: people, hard hats and safety vests.",
+   "files": "README.md, decisions.md D1"
+  },
+  {
+   "id": "s2",
+   "n": 2,
+   "title": "How the whole project fits together",
+   "phase": "P1",
+   "short": "Big picture",
+   "key": "Each step writes files that the next step reads: the label file, the list of test photos, the trained model and the training log.",
+   "files": "README.md; every *.py"
+  },
+  {
+   "id": "s3",
+   "n": 3,
+   "title": "Collecting photos",
+   "phase": "P1",
+   "short": "Collect",
+   "key": "Photos come only from Wikimedia Commons pages that the site's rules allow.",
+   "files": "collect_and_annotate.py (scrape, dhash); data/manifest.csv"
+  },
+  {
+   "id": "s4",
+   "n": 4,
+   "title": "Labelling photos automatically",
+   "phase": "P1",
+   "short": "Auto-labels",
+   "key": "One prompt, \"person. hard hat. safety vest.\", finds all three at once (26 s instead of 64 s per photo on a CPU).",
+   "files": "collect_and_annotate.py: annotate, mask_to_annotation"
+  },
+  {
+   "id": "s5",
+   "n": 5,
+   "title": "Checking the label file",
+   "phase": "P1",
+   "short": "Label check",
+   "key": "The label file follows the standard COCO format: images, labels and categories. A box is [x, y, width, height] in pixels.",
+   "files": "collect_and_annotate.py: validate; tests/test_pipeline.py"
+  },
+  {
+   "id": "s6",
+   "n": 6,
+   "title": "Hand-checked labels, extra data and the test split",
+   "phase": "P1",
+   "short": "Test split",
+   "key": "Photos are split by photographer: all photos of one person go to training or to testing, never both.",
+   "files": "dataset.py, train.py, label_tool.py, prepare_atharion.py, evaluate.py"
+  },
+  {
+   "id": "s7",
+   "n": 7,
+   "title": "Changing photos for training (augmentation)",
+   "phase": "P2",
+   "short": "Photo changes",
+   "key": "One matrix moves a photo and its outlines together, so labels never drift.",
+   "files": "dataset.py; tests/test_pipeline.py"
+  },
+  {
+   "id": "s8",
+   "n": 8,
+   "title": "Feeding photos to the model",
+   "phase": "P2",
+   "short": "Feeding",
+   "key": "My own code reads the label file directly and returns one photo plus its labels.",
+   "files": "dataset.py"
+  },
+  {
+   "id": "s9",
+   "n": 9,
+   "title": "The model's layers",
+   "phase": "P3",
+   "short": "Model",
+   "key": "Plain 3x3 filters, group normalisation, a smooth activation (SiLU) and skip links. Nothing is pretrained.",
+   "files": "train.py: CenterDetector, ResidualBlock, conv_norm"
+  },
+  {
+   "id": "s10",
+   "n": 10,
+   "title": "What the model predicts",
+   "phase": "P3",
+   "short": "Outputs",
+   "key": "Heatmap: where the centre of an object is, for each of the three items.",
+   "files": "train.py: CenterDetector"
+  },
+  {
+   "id": "s11",
+   "n": 11,
+   "title": "Training targets and the loss",
+   "phase": "P3",
+   "short": "Loss",
+   "key": "Each object becomes a soft blob at its centre in the target map.",
+   "files": "train.py: encode_targets, detection_loss"
+  },
+  {
+   "id": "s12",
+   "n": 12,
+   "title": "How training works",
+   "phase": "P3",
+   "short": "Training",
+   "key": "One loop written by hand: predict, measure the error, learn from it, repeat.",
+   "files": "train.py: train, train_one_epoch, warmup_cosine, ModelEMA"
+  },
+  {
+   "id": "s13",
+   "n": 13,
+   "title": "Tracking training and keeping the best model",
+   "phase": "P3",
+   "short": "Best model",
+   "key": "After every round (epoch) the model is scored. The best round is kept by score, not by loss.",
+   "files": "train.py: evaluate, EarlyStopping, train; outputs/*.jsonl"
+  },
+  {
+   "id": "s14",
+   "n": 14,
+   "title": "How scores are calculated",
+   "phase": "P4",
+   "short": "Scores",
+   "key": "IoU = how much a predicted box overlaps the true box (overlap divided by combined area).",
+   "files": "train.py: map_at_50; evaluate.py; analysis/cutoff_study.py"
+  },
+  {
+   "id": "s15",
+   "n": 15,
+   "title": "Turning predictions into boxes",
+   "phase": "P4",
+   "short": "Boxes",
+   "key": "Predictions become boxes in three steps: keep local peaks, build a box from centre + offset + size, then remove duplicates (NMS).",
+   "files": "train.py: decode; eval_tta.py: fuse; demo.py: detect"
+  },
+  {
+   "id": "s16",
+   "n": 16,
+   "title": "Checking hat and vest for each worker",
+   "phase": "P4",
+   "short": "Hat/vest check",
+   "key": "For each person: is a hard hat on the head area and a vest on the body?",
+   "files": "demo.py: drop_duplicate_people, safety_check; tests/test_demo.py"
+  },
+  {
+   "id": "s17",
+   "n": 17,
+   "title": "The data helper (an AI that searches and uses tools)",
+   "phase": "P5",
+   "short": "Data helper",
+   "key": "Facts about the data are stored as short sentences and searched by meaning.",
+   "files": "llm_auditor.py; demo.py: Auditor; outputs/auditor_demo.md"
+  },
+  {
+   "id": "s18",
+   "n": 18,
+   "title": "Experiments, mistakes and final numbers",
+   "phase": "P6",
+   "short": "Experiments",
+   "key": "Only the hand-checked labels (E4) and the duplicate-box fix (E7) are clean comparisons: same model, one change.",
+   "files": "experiments.md; outputs/*.jsonl; outputs/final_scores.json"
+  },
+  {
+   "id": "s19",
+   "n": 19,
+   "title": "Tests, safety and where it runs",
+   "phase": "P6",
+   "short": "Tests, hosting",
+   "key": "77 tests run without internet, a GPU or a key: geometry, labels, scoring, the hat/vest rule, the helper's tools and the server.",
+   "files": "tests/; demo.py; app/; deploy/huggingface/"
+  },
+  {
+   "id": "s20",
+   "n": 20,
+   "title": "Limits, fixes and what comes next",
+   "phase": "P6",
+   "short": "Limits, next",
+   "key": "Everything after \"Today\" is a proposal, not built.",
+   "files": "experiments.md section 8; decisions.md last section"
+  }
+ ],
+ "phases": [
+  {
+   "code": "P1",
+   "name": "Data",
+   "kind": "data",
+   "color": "#0e7490"
+  },
+  {
+   "code": "P2",
+   "name": "Preparing photos",
+   "kind": "prep",
+   "color": "#1f63bd"
+  },
+  {
+   "code": "P3",
+   "name": "Model and training",
+   "kind": "model",
+   "color": "#6d4bc3"
+  },
+  {
+   "code": "P4",
+   "name": "Measuring and predicting",
+   "kind": "eval",
+   "color": "#8a4b1d"
+  },
+  {
+   "code": "P5",
+   "name": "Data helper",
+   "kind": "llm",
+   "color": "#a1488e"
+  },
+  {
+   "code": "P6",
+   "name": "Experiments and delivery",
+   "kind": "ship",
+   "color": "#4a5866"
+  }
+ ],
+ "glossary": [
+  [
+   "Label / annotation",
+   "A box (and outline) around an object with its name, for example \"hard hat\"."
+  ],
+  [
+   "Automatic labels",
+   "Labels drawn by ready-made models instead of by a person. Fast, but with mistakes."
+  ],
+  [
+   "COCO",
+   "A standard file format for photo labels."
+  ],
+  [
+   "Augmentation",
+   "Changing training photos (flip, zoom, colour, mixing) so the model sees more variety."
+  ],
+  [
+   "Loss",
+   "A number for how wrong the model is. Training tries to make it smaller."
+  ],
+  [
+   "Epoch",
+   "One full pass over all training photos."
+  ],
+  [
+   "EMA",
+   "A running average of the model's numbers over time. Steadier than the latest version."
+  ],
+  [
+   "IoU",
+   "How much two boxes overlap, from 0 (none) to 1 (identical)."
+  ],
+  [
+   "Precision and recall",
+   "Precision: of the boxes drawn, how many are right. Recall: of the real objects, how many got a box."
+  ],
+  [
+   "mAP",
+   "One score from 0 to 1 for how well objects are found (higher is better). It is not \"percent correct\"."
+  ],
+  [
+   "NMS",
+   "Removing duplicate boxes drawn for the same object."
+  ],
+  [
+   "TTA",
+   "A careful check: look at several versions of one photo and merge the answers. Slower."
+  ],
+  [
+   "Pretrained",
+   "A model somebody already trained on other photos. This project does not use one."
+  ],
+  [
+   "Ablation",
+   "An experiment that changes or removes one thing to see what it was worth. Not done here."
+  ],
+  [
+   "Domain gap",
+   "A model works worse on photos that look different from its training photos, for example other cameras."
+  ],
+  [
+   "LLM, tool calling",
+   "An AI that writes answers. Tool calling lets it ask a small program to count, instead of guessing."
+  ],
+  [
+   "RAG",
+   "The AI first looks up stored facts, then answers using them."
+  ]
+ ],
+ "timeline": [
+  {
+   "n": "1",
+   "name": "Initial prototype",
+   "sub": "10 photos, 2-photo test",
+   "metric": "0.055"
+  },
+  {
+   "n": "2",
+   "name": "Dataset expansion",
+   "sub": "155 / 239 / 500 photos",
+   "metric": "0.198 / 0.316 / 0.391"
+  },
+  {
+   "n": "3",
+   "name": "Auto labels doubted",
+   "sub": "precision 39% at 0.3",
+   "metric": "no good cut-off"
+  },
+  {
+   "n": "4",
+   "name": "Hand-checked labels",
+   "sub": "295 to 355 boxes",
+   "metric": "0.316 to 0.287"
+  },
+  {
+   "n": "5",
+   "name": "Atharion added",
+   "sub": "791 human-labelled train images",
+   "metric": "Atharion test 0.306 to 0.699"
+  },
+  {
+   "n": "6",
+   "name": "Duplicates found",
+   "sub": "429 of 736 person boxes",
+   "metric": "person AP 0.30"
+  },
+  {
+   "n": "7",
+   "name": "NMS added",
+   "sub": "IoU 0.5 per class",
+   "metric": "0.597 to 0.699"
+  },
+  {
+   "n": "8",
+   "name": "Copy-paste",
+   "sub": "people with hat and vest",
+   "metric": "+0.01 (unproven)"
+  },
+  {
+   "n": "9",
+   "name": "Final",
+   "sub": "1,253 train images",
+   "metric": "0.710 / 0.428 / 0.468"
+  }
+ ],
+ "experiments": [
+  {
+   "name": "E1 Initial prototype",
+   "problem": "Needed an end-to-end pipeline fast.",
+   "observation": "10 photos, 2-photo test: mAP 0.055. Memorising 8 photos gave mAP 1.0 (overfit.log).",
+   "decision": "Treat it as a plumbing check only.",
+   "implementation": "Scraper, DINO+SAM, COCO validator, CNN, auditor, tests.",
+   "result": "0.055 (not comparable).",
+   "learning": "The code can learn; the number means nothing.",
+   "comparable": "No: 2 test photos"
+  },
+  {
+   "name": "E2 Dataset expansion",
+   "problem": "Small data: test loss rose; first score low.",
+   "observation": "155 photos: 0.198 (loss lowest at epoch 51, mAP rose to 139).",
+   "decision": "Add photos, use mAP for the best epoch, add mosaic.",
+   "implementation": "239 photos + mosaic: 0.316. 261 spare photos labelled (about 5 min on a GPU), 30 more epochs: 500 photos 0.370 (0.391 with NMS).",
+   "result": "0.198 to 0.316 to 0.391 (own 31, auto labels).",
+   "learning": "More data was the biggest lever, but run 1 changed 7+ things and run 2 changed data + mosaic: not attributable.",
+   "comparable": "Partly: same 31 photos; first two rows lack NMS"
+  },
+  {
+   "name": "E3 Problems with auto labels",
+   "problem": "Both training and test labels come from a model.",
+   "observation": "At cut-off 0.2 / 0.3 / 0.5: precision 23 / 39 / 58%, found 49 / 36 / 15% (239 model). Misses big objects too (person AP 12 / 21 / 30% small / medium / big).",
+   "decision": "Doubt the labels, not only the model.",
+   "implementation": "Threshold table and size analysis (analysis/).",
+   "result": "No good cut-off.",
+   "learning": "Where to set the alarm is a business choice.",
+   "comparable": "Same model, same photos"
+  },
+  {
+   "name": "E4 Manual label correction",
+   "problem": "Score only measured agreement with the auto labeller.",
+   "observation": "Hand-fixing the 31 test photos: 295 to 355 boxes.",
+   "decision": "Report hand-checked and automatic scores side by side.",
+   "implementation": "label_tool.py, data/val_gold.json.",
+   "result": "239 model: 0.316 to 0.287; hard hat 0.32 to 0.20; vest 0.36 to 0.42.",
+   "learning": "Auto labels flatter the model. Check a small set by hand.",
+   "comparable": "Yes: same model, only labels changed"
+  },
+  {
+   "name": "E5 Atharion integration",
+   "problem": "Noisy labels, little data, no trusted test.",
+   "observation": "Public human-labelled set, same 3 classes.",
+   "decision": "Add it for training; keep its test and my 31 photos out.",
+   "implementation": "prepare_atharion.py; 12 then 50 epochs on 791 images.",
+   "result": "Atharion test 0.306 to 0.558 (12 ep) to 0.597 (62 ep, before NMS); own sets rose too.",
+   "learning": "Gain is real on all three sets, but more data and more epochs changed together.",
+   "comparable": "Test sets comparable; cause not separable"
+  },
+  {
+   "name": "E6 Duplicate predictions",
+   "problem": "Person AP 0.30 while hat and vest > 0.73.",
+   "observation": "Counted: 736 person boxes drawn for 356 people; 429 duplicates.",
+   "decision": "Look at errors, not at hyperparameters.",
+   "implementation": "Counting script (analysis/person_duplicates.py).",
+   "result": "Cause found: big people give several peaks.",
+   "learning": "Count instead of guess.",
+   "comparable": "Same model"
+  },
+  {
+   "name": "E7 NMS",
+   "problem": "Duplicates hurt precision.",
+   "observation": "3x3 peak rule only removes direct neighbours.",
+   "decision": "Per-class NMS in decode.",
+   "implementation": "batched_nms in train.decode, IoU 0.5.",
+   "result": "Atharion test 0.597 to 0.699; person 0.30 to 0.53; IoU 0.4-0.6 gave 0.696-0.700.",
+   "learning": "NMS measured +0.014 earlier on the 239 model and was left out: an avoidable miss.",
+   "comparable": "Yes: same weights, one change"
+  },
+  {
+   "name": "E8 Copy-paste",
+   "problem": "Person still weakest.",
+   "observation": "Pasting a person without hat/vest would teach 'hats are background'.",
+   "decision": "Paste people with their hat and vest using real outlines.",
+   "implementation": "dataset._paste_people, p 0.5, off last 15%.",
+   "result": "About +0.01 on every set (0.699 to 0.710, 0.418 to 0.428, 0.452 to 0.468).",
+   "learning": "Unproven: 50 more epochs were added at the same time.",
+   "comparable": "No: confounded"
+  },
+  {
+   "name": "E9 Final results",
+   "problem": "Report honestly.",
+   "observation": "Three test sets, per-class AP.",
+   "decision": "Quote 0.71 together with 0.43.",
+   "implementation": "evaluate.py, outputs/final_scores.json.",
+   "result": "0.710 / 0.428 / 0.468.",
+   "learning": "0.71 is partly in-domain; 0.43 is the harder check.",
+   "comparable": "Final model"
+  }
+ ],
+ "cutoff": {
+  "atharion_valid": {
+   "person@0.2": [
+    0.505,
+    0.726,
+    0.596,
+    509
+   ],
+   "person@0.25": [
+    0.623,
+    0.653,
+    0.637,
+    371
+   ],
+   "person@0.3": [
+    0.73,
+    0.573,
+    0.642,
+    278
+   ],
+   "person@0.35": [
+    0.783,
+    0.5,
+    0.61,
+    226
+   ],
+   "person@0.4": [
+    0.83,
+    0.427,
+    0.563,
+    182
+   ],
+   "person@0.45": [
+    0.887,
+    0.353,
+    0.505,
+    141
+   ],
+   "person@0.5": [
+    0.925,
+    0.314,
+    0.468,
+    120
+   ],
+   "person@0.55": [
+    0.94,
+    0.266,
+    0.414,
+    100
+   ],
+   "person@0.6": [
+    0.974,
+    0.209,
+    0.344,
+    76
+   ],
+   "person@0.7": [
+    1.0,
+    0.099,
+    0.18,
+    35
+   ],
+   "hard hat@0.2": [
+    0.658,
+    0.813,
+    0.728,
+    430
+   ],
+   "hard hat@0.25": [
+    0.76,
+    0.799,
+    0.779,
+    366
+   ],
+   "hard hat@0.3": [
+    0.808,
+    0.773,
+    0.79,
+    333
+   ],
+   "hard hat@0.35": [
+    0.851,
+    0.753,
+    0.799,
+    308
+   ],
+   "hard hat@0.4": [
+    0.882,
+    0.73,
+    0.799,
+    288
+   ],
+   "hard hat@0.45": [
+    0.897,
+    0.704,
+    0.789,
+    273
+   ],
+   "hard hat@0.5": [
+    0.908,
+    0.652,
+    0.759,
+    250
+   ],
+   "hard hat@0.55": [
+    0.915,
+    0.615,
+    0.735,
+    234
+   ],
+   "hard hat@0.6": [
+    0.93,
+    0.572,
+    0.708,
+    214
+   ],
+   "hard hat@0.7": [
+    0.954,
+    0.414,
+    0.577,
+    151
+   ],
+   "safety vest@0.2": [
+    0.648,
+    0.736,
+    0.689,
+    332
+   ],
+   "safety vest@0.25": [
+    0.706,
+    0.699,
+    0.702,
+    289
+   ],
+   "safety vest@0.3": [
+    0.794,
+    0.661,
+    0.721,
+    243
+   ],
+   "safety vest@0.35": [
+    0.839,
+    0.627,
+    0.718,
+    218
+   ],
+   "safety vest@0.4": [
+    0.886,
+    0.586,
+    0.705,
+    193
+   ],
+   "safety vest@0.45": [
+    0.899,
+    0.548,
+    0.681,
+    178
+   ],
+   "safety vest@0.5": [
+    0.916,
+    0.524,
+    0.667,
+    167
+   ],
+   "safety vest@0.55": [
+    0.933,
+    0.479,
+    0.633,
+    150
+   ],
+   "safety vest@0.6": [
+    0.948,
+    0.438,
+    0.6,
+    135
+   ],
+   "safety vest@0.7": [
+    0.963,
+    0.353,
+    0.516,
+    107
+   ]
+  },
+  "atharion_test": {
+   "person@0.2": [
+    0.447,
+    0.621,
+    0.52,
+    494
+   ],
+   "person@0.25": [
+    0.574,
+    0.565,
+    0.569,
+    350
+   ],
+   "person@0.3": [
+    0.637,
+    0.508,
+    0.566,
+    284
+   ],
+   "person@0.35": [
+    0.715,
+    0.458,
+    0.558,
+    228
+   ],
+   "person@0.4": [
+    0.758,
+    0.388,
+    0.513,
+    182
+   ],
+   "person@0.45": [
+    0.803,
+    0.354,
+    0.491,
+    157
+   ],
+   "person@0.5": [
+    0.831,
+    0.303,
+    0.444,
+    130
+   ],
+   "person@0.55": [
+    0.88,
+    0.247,
+    0.386,
+    100
+   ],
+   "person@0.6": [
+    0.972,
+    0.197,
+    0.327,
+    72
+   ],
+   "person@0.7": [
+    1.0,
+    0.07,
+    0.131,
+    25
+   ],
+   "hard hat@0.2": [
+    0.585,
+    0.777,
+    0.668,
+    410
+   ],
+   "hard hat@0.25": [
+    0.697,
+    0.767,
+    0.73,
+    340
+   ],
+   "hard hat@0.3": [
+    0.791,
+    0.757,
+    0.774,
+    296
+   ],
+   "hard hat@0.35": [
+    0.859,
+    0.731,
+    0.79,
+    263
+   ],
+   "hard hat@0.4": [
+    0.913,
+    0.712,
+    0.8,
+    241
+   ],
+   "hard hat@0.45": [
+    0.938,
+    0.689,
+    0.795,
+    227
+   ],
+   "hard hat@0.5": [
+    0.953,
+    0.657,
+    0.778,
+    213
+   ],
+   "hard hat@0.55": [
+    0.949,
+    0.602,
+    0.737,
+    196
+   ],
+   "hard hat@0.6": [
+    0.964,
+    0.528,
+    0.682,
+    169
+   ],
+   "hard hat@0.7": [
+    0.983,
+    0.375,
+    0.543,
+    118
+   ],
+   "safety vest@0.2": [
+    0.668,
+    0.823,
+    0.737,
+    271
+   ],
+   "safety vest@0.25": [
+    0.77,
+    0.805,
+    0.787,
+    230
+   ],
+   "safety vest@0.3": [
+    0.805,
+    0.786,
+    0.795,
+    215
+   ],
+   "safety vest@0.35": [
+    0.842,
+    0.773,
+    0.806,
+    202
+   ],
+   "safety vest@0.4": [
+    0.859,
+    0.75,
+    0.801,
+    192
+   ],
+   "safety vest@0.45": [
+    0.885,
+    0.7,
+    0.782,
+    174
+   ],
+   "safety vest@0.5": [
+    0.901,
+    0.664,
+    0.764,
+    162
+   ],
+   "safety vest@0.55": [
+    0.921,
+    0.636,
+    0.753,
+    152
+   ],
+   "safety vest@0.6": [
+    0.947,
+    0.568,
+    0.71,
+    132
+   ],
+   "safety vest@0.7": [
+    0.972,
+    0.482,
+    0.644,
+    109
+   ]
+  },
+  "own31_hand": {
+   "person@0.2": [
+    0.375,
+    0.506,
+    0.431,
+    240
+   ],
+   "person@0.25": [
+    0.458,
+    0.433,
+    0.445,
+    168
+   ],
+   "person@0.3": [
+    0.568,
+    0.399,
+    0.469,
+    125
+   ],
+   "person@0.35": [
+    0.659,
+    0.337,
+    0.446,
+    91
+   ],
+   "person@0.4": [
+    0.684,
+    0.292,
+    0.409,
+    76
+   ],
+   "person@0.45": [
+    0.764,
+    0.236,
+    0.361,
+    55
+   ],
+   "person@0.5": [
+    0.829,
+    0.191,
+    0.311,
+    41
+   ],
+   "person@0.55": [
+    0.903,
+    0.157,
+    0.268,
+    31
+   ],
+   "person@0.6": [
+    1.0,
+    0.146,
+    0.255,
+    26
+   ],
+   "person@0.7": [
+    1.0,
+    0.056,
+    0.106,
+    10
+   ],
+   "hard hat@0.2": [
+    0.313,
+    0.5,
+    0.385,
+    163
+   ],
+   "hard hat@0.25": [
+    0.383,
+    0.451,
+    0.414,
+    120
+   ],
+   "hard hat@0.3": [
+    0.444,
+    0.431,
+    0.438,
+    99
+   ],
+   "hard hat@0.35": [
+    0.512,
+    0.412,
+    0.457,
+    82
+   ],
+   "hard hat@0.4": [
+    0.528,
+    0.373,
+    0.437,
+    72
+   ],
+   "hard hat@0.45": [
+    0.59,
+    0.353,
+    0.442,
+    61
+   ],
+   "hard hat@0.5": [
+    0.607,
+    0.333,
+    0.43,
+    56
+   ],
+   "hard hat@0.55": [
+    0.673,
+    0.324,
+    0.437,
+    49
+   ],
+   "hard hat@0.6": [
+    0.65,
+    0.255,
+    0.366,
+    40
+   ],
+   "hard hat@0.7": [
+    0.727,
+    0.157,
+    0.258,
+    22
+   ],
+   "safety vest@0.2": [
+    0.411,
+    0.587,
+    0.484,
+    107
+   ],
+   "safety vest@0.25": [
+    0.551,
+    0.573,
+    0.562,
+    78
+   ],
+   "safety vest@0.3": [
+    0.606,
+    0.533,
+    0.567,
+    66
+   ],
+   "safety vest@0.35": [
+    0.776,
+    0.507,
+    0.613,
+    49
+   ],
+   "safety vest@0.4": [
+    0.804,
+    0.493,
+    0.612,
+    46
+   ],
+   "safety vest@0.45": [
+    0.886,
+    0.413,
+    0.564,
+    35
+   ],
+   "safety vest@0.5": [
+    0.867,
+    0.347,
+    0.495,
+    30
+   ],
+   "safety vest@0.55": [
+    0.864,
+    0.253,
+    0.392,
+    22
+   ],
+   "safety vest@0.6": [
+    0.85,
+    0.227,
+    0.358,
+    20
+   ],
+   "safety vest@0.7": [
+    0.909,
+    0.133,
+    0.233,
+    11
+   ]
+  }
+ },
+ "defaults": {
+  "person": 0.3,
+  "hard hat": 0.4,
+  "safety vest": 0.4
+ },
+ "limits": [
+  {
+   "limit": "Training labels are automatic and noisy",
+   "evidence": "Hand check: 295 to 355 boxes; hat AP 0.32 to 0.20",
+   "solution": "Tune DINO thresholds on the gold set; tiled labelling; hand-review a random sample; active learning",
+   "status": "Proposed"
+  },
+  {
+   "limit": "Only 31 own test photos, one annotator",
+   "evidence": "One object moves the score by points; 5 duplicate truth boxes",
+   "solution": "Grow the gold set to a few hundred; second annotator; bootstrap confidence intervals",
+   "status": "Proposed"
+  },
+  {
+   "limit": "No ablations, single seeds",
+   "evidence": "Run 1 changed 7+ things; copy-paste +0.01 confounded",
+   "solution": "One-change-at-a-time runs with 3 seeds",
+   "status": "Proposed"
+  },
+  {
+   "limit": "0.71 is partly in-domain",
+   "evidence": "1,026 of 1,130 Atharion images are Construction-PPE",
+   "solution": "Test set from the target camera; report 0.43 beside it (done)",
+   "status": "Partly done"
+  },
+  {
+   "limit": "Person is the weakest class",
+   "evidence": "AP 0.40 own, 0.55 Atharion",
+   "solution": "More varied person data, wider model, pretrained reference, better copy-paste",
+   "status": "Proposed"
+  },
+  {
+   "limit": "Tiny hats",
+   "evidence": "82.7% of own hat boxes under 0.5% of the photo; bigger input alone hurt",
+   "solution": "Train at higher resolution or on tiles, then re-test",
+   "status": "Proposed"
+  },
+  {
+   "limit": "Low precision at usable cut-offs",
+   "evidence": "Own photos: hat 53% right at 0.4, found 37%",
+   "solution": "Per-class cut-offs (done); pick cut-off by cost of false alarms vs misses; human review step",
+   "status": "Partly done"
+  },
+  {
+   "limit": "Association rule unmeasured",
+   "evidence": "Only unit tests",
+   "solution": "Label per-worker compliance; score the report; try pose keypoints",
+   "status": "Proposed"
+  },
+  {
+   "limit": "Auditor does not verify its numbers",
+   "evidence": "No post-check",
+   "solution": "Compare numbers in the answer with tool JSON",
+   "status": "Proposed"
+  },
+  {
+   "limit": "Auditor index is old",
+   "evidence": "Covers 500 own photos and an older log",
+   "solution": "Rebuild chunks from final data and metrics",
+   "status": "Proposed"
+  },
+  {
+   "limit": "Hosting unconfirmed",
+   "evidence": "Docker untested; Streamlit not confirmed deployed",
+   "solution": "Build the image; deploy the Space; smoke test",
+   "status": "Proposed"
+  },
+  {
+   "limit": "requirements.txt untested",
+   "evidence": "Notebooks used newer versions",
+   "solution": "Clean virtualenv in CI",
+   "status": "Proposed"
+  },
+  {
+   "limit": "Licence risk",
+   "evidence": "AGPL-3.0 part of the training data",
+   "solution": "Legal review or replace the data",
+   "status": "Proposed"
+  },
+  {
+   "limit": "Speed unmeasured on target hardware",
+   "evidence": "Laptop CPU only",
+   "solution": "Benchmark; export to ONNX; quantise",
+   "status": "Proposed"
+  },
+  {
+   "limit": "Final recipe not reproduced as one run",
+   "evidence": "Staged training from checkpoints",
+   "solution": "Single-script retrain from zero",
+   "status": "Proposed"
+  }
+ ]
+}

@@ -196,8 +196,24 @@ class CocoDetectionDataset(Dataset):
         self.images = [by_id[i] for i in ids]
         self.annotations = {i: [] for i in ids}
         for ann in coco["annotations"]:
-            if ann["image_id"] in self.annotations and not ann["iscrowd"]:
+            if (ann["image_id"] in self.annotations and not ann["iscrowd"]
+                    and ann["category_id"] in self.label_map):
+                if ann.get("ignore"):  # "don't know" area for this class
+                    ann = {**ann, "category_id": -ann["category_id"]}
                 self.annotations[ann["image_id"]].append(ann)
+        # A class the source dataset never labels (e.g. vests in a hat-only
+        # set) must not be learnt as background: cover the whole photo with an
+        # ignore box for it. It follows the photo through every augmentation.
+        by_name = {c["name"]: c["id"] for c in coco["categories"]}
+        for info in self.images:
+            if "labeled" not in info:
+                continue
+            w, h = info["width"], info["height"]
+            for name, cid in by_name.items():
+                if name not in info["labeled"]:
+                    self.annotations[info["id"]].append({
+                        "category_id": -cid, "bbox": [0, 0, w, h], "area": w * h,
+                        "segmentation": [[0, 0, w, 0, w, h, 0, h]], "iscrowd": 0})
         # Copy-paste donors: people with a real outline (more than a box).
         self.person_id = next(
             (c["id"] for c in coco["categories"] if c["name"] == "person"),
@@ -227,7 +243,8 @@ class CocoDetectionDataset(Dataset):
             x, y, w, h = person["bbox"]
             chosen.append(person)
             chosen += [
-                a for a in anns if a["category_id"] != self.person_id
+                a for a in anns if a["category_id"] > 0  # never paste ignore areas
+                and a["category_id"] != self.person_id
                 and x <= a["bbox"][0] + a["bbox"][2] / 2 <= x + w
                 and y <= a["bbox"][1] + a["bbox"][3] / 2 <= y + h
                 and a not in chosen]
@@ -319,13 +336,18 @@ class CocoDetectionDataset(Dataset):
             warped = color_jitter(warped, rng)
         else:
             warped, boxes, labels, masks = self._render(index, self.size, {})
+        real = [k for k, c in enumerate(labels) if c > 0]
+        ignored = [k for k, c in enumerate(labels) if c < 0]
         empty = np.zeros((0, self.size, self.size), dtype=np.uint8)
         target = {
             "image_id": info["id"],
-            "boxes": torch.tensor(boxes, dtype=torch.float32).reshape(-1, 4),
+            "boxes": torch.tensor([boxes[k] for k in real], dtype=torch.float32).reshape(-1, 4),
             "labels": torch.tensor(
-                [self.label_map[c] for c in labels], dtype=torch.long),
-            "masks": torch.from_numpy(np.stack(masks) if masks else empty),
+                [self.label_map[labels[k]] for k in real], dtype=torch.long),
+            "masks": torch.from_numpy(np.stack([masks[k] for k in real]) if real else empty),
+            "ignore_boxes": torch.tensor([boxes[k] for k in ignored], dtype=torch.float32).reshape(-1, 4),
+            "ignore_labels": torch.tensor(
+                [self.label_map[-labels[k]] for k in ignored], dtype=torch.long),
         }
         return normalize(warped), target
 

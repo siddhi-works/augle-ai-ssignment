@@ -301,3 +301,24 @@ def test_copy_paste_brings_equipment_and_keeps_boxes_on_masks(
     for box, mask in zip(boxes, masks):
         ys, xs = np.nonzero(mask)
         assert box == [xs.min(), ys.min(), xs.max() + 1, ys.max() + 1]
+
+
+def test_relative_size_loss_weighs_small_and_big_objects_alike():
+    import torch
+    from train import detection_loss
+
+    def case(true_size, guess):
+        heat = torch.full((1, 3, 8, 8), -10.0)
+        enc = {"heatmap": torch.zeros(1, 3, 8, 8), "size": torch.zeros(1, 2, 8, 8),
+               "offset": torch.zeros(1, 2, 8, 8), "mask": torch.zeros(1, 2, 8, 8)}
+        enc["size"][0, :, 4, 4] = true_size
+        enc["mask"][0, :, 4, 4] = 1
+        size = torch.zeros(1, 2, 8, 8)
+        size[0, :, 4, 4] = guess
+        out = {"heatmap": heat, "size": size, "offset": torch.zeros(1, 2, 8, 8)}
+        return {k: detection_loss(out, enc, size_loss=k)[1]["size"] for k in ("l1", "relative")}
+
+    small, big = case(2.0, 2.4), case(40.0, 48.0)  # both 20% too big
+    assert abs(small["relative"] - big["relative"]) < 1e-6
+    assert big["l1"] > 10 * small["l1"]  # the old loss: the big object dominates
+    assert case(10.0, 10.0)["relative"] == 0.0
