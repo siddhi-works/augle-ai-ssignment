@@ -7,11 +7,19 @@ public training photos of data_mix. Photos are stored, not compressed again.
 Run build_mix.py first.
 --update writes everything except the photos and runs/best.pt (a few MB): code
 and all label files, to copy over an already uploaded package after a change.
+--update --models FOLDER adds what round 2's second session needs on top: runs/best.pt
+and the first session's models from FOLDER/runs_A, runs_C and runs_D.
+Every package holds PACKAGE.json, the fingerprint of each file except the photos.
 """
 import argparse
 import json
+import sys
 import zipfile
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from qualify import sha  # noqa: E402
+from round2 import FIXED  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 CODE = ["*.py", "analysis/*.py", "experiments/*.py", "requirements.txt", "helmet_review.json"]
@@ -26,6 +34,7 @@ def main():
     parser.add_argument("public", nargs="?", default="D:/Downloads new/ppe_datasets")
     parser.add_argument("--out", default="D:/Downloads new/kaggle_round2.zip")
     parser.add_argument("--update", action="store_true")
+    parser.add_argument("--models", help="folder with runs_A, runs_C and runs_D of the first session")
     args = parser.parse_args()
     code = sorted({p for pattern in CODE for p in ROOT.glob(pattern) if p.is_file()})
     labels, sources = LABELS, {}
@@ -39,11 +48,16 @@ def main():
         missing = [str(p) for p in sources.values() if not p.exists()]
         if missing:
             raise SystemExit(f"{len(missing)} photos missing, e.g. {missing[:3]}")
+    files = {path.relative_to(ROOT).as_posix(): path for path in code} | {name: ROOT / name for name in labels}
+    if args.models:
+        files.update({name: ROOT / name if name == "runs/best.pt" else Path(args.models) / name for name in FIXED})
+        for name, known in FIXED.items():
+            if sha(files[name]) != known:
+                raise SystemExit(f"{files[name]} is not the model of the first session")
     with zipfile.ZipFile(args.out, "w", zipfile.ZIP_DEFLATED) as z:
-        for path in code:
-            z.write(path, "project/" + path.relative_to(ROOT).as_posix())
-        for name in labels:
-            z.write(ROOT / name, "project/" + name)
+        for name, path in files.items():
+            z.write(path, "project/" + name)
+        z.writestr("project/PACKAGE.json", json.dumps({name: sha(path) for name, path in files.items()}, indent=1))
         for name, path in sorted(sources.items()):
             z.write(path, "project/data/images/" + name, compress_type=zipfile.ZIP_STORED)
     print(f"wrote {args.out}: {len(code)} code files, {len(sources)} photos, {Path(args.out).stat().st_size / 1e6:.1f} MB")

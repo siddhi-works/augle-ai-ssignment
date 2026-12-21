@@ -94,18 +94,28 @@ def right_or_wrong(true_boxes, found, iou=0.5):
 CONFIRM = {1: 0.3, 2: 0.5, 3: 0.3}
 
 
+def judged(truth, detections, class_id):
+    """(score, is right) of every detection of one class that people's labels can judge,
+    highest score first. Confirmed boxes are matched first; what is left over on a
+    "don't know" area is neither right nor wrong and is dropped."""
+    hits = []
+    for image in truth["images"]:
+        labels = [a for a in truth["annotations"] if a["image_id"] == image["id"] and a["category_id"] == class_id]
+        unsure = [a["bbox"] for a in labels if a.get("ignore")]
+        found = nms([d for d in detections if d["image_id"] == image["id"] and d["category_id"] == class_id])
+        verdicts = right_or_wrong([a["bbox"] for a in labels if not a.get("ignore")], found)
+        on_unsure = iou_matrix([d["bbox"] for d in found], unsure)
+        hits += [(d["score"], right) for k, (d, right) in enumerate(zip(found, verdicts))
+                 if right or not unsure or on_unsure[k].max() < 0.5]
+    return sorted(hits, key=lambda h: -h[0])
+
+
 def cutoffs(truth, detections, precision=0.9, floor=0.3, support=30):
     """Per class: the lowest teacher score at which all boxes from there up reach
     `precision`, judged on at least `support` boxes. None: no such score, add nothing."""
     result = {}
     for class_id in NAMES:
-        hits = []
-        for image in truth["images"]:
-            true_boxes = [a["bbox"] for a in truth["annotations"]
-                          if a["image_id"] == image["id"] and a["category_id"] == class_id]
-            found = nms([d for d in detections if d["image_id"] == image["id"] and d["category_id"] == class_id])
-            hits += list(zip((d["score"] for d in found), right_or_wrong(true_boxes, found)))
-        hits.sort(key=lambda h: -h[0])
+        hits = judged(truth, detections, class_id)
         # walk down from the surest box; remember the lowest score that is still precise enough
         right_so_far, best = 0, None
         for count, (score, right) in enumerate(hits, start=1):
@@ -169,6 +179,11 @@ def relabel(dino, teacher, cut):
     return out, counts
 
 
+def from_source(labels, source):
+    """Only the boxes with this source ("both", "teacher" or "dino")."""
+    return {**labels, "annotations": [a for a in labels["annotations"] if a["source"] == source]}
+
+
 def agreement(labels, gold):
     """Label precision and recall per class against hand-checked boxes (ignore areas left out)."""
     result = {}
@@ -182,12 +197,19 @@ def agreement(labels, gold):
             right += len(pair(gold_boxes, our_boxes))
             found += len(our_boxes)
             total += len(gold_boxes)
-        result[name] = {"label precision": round(right / max(found, 1), 3),
+        result[name] = {"labels": found, "right": right, "label precision": round(right / max(found, 1), 3),
                         "label recall": round(right / max(total, 1), 3)}
     return result
 
 
 # ------------------------------------------------------------------------- run
+def reviewed_validation():
+    """The Atharion validation photos, judged by the same meaning of "hard hat" as the training data."""
+    round1 = load(ROOT / "data_ext/annotations.json")
+    val_names = set(load(ROOT / "data_ext/val_files.json"))
+    return apply_helmet_review(subset(round1, [i["id"] for i in round1["images"] if i["file_name"] in val_names]))[0]
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--dino", default=ROOT / "data/annotations.json")
@@ -201,11 +223,7 @@ def main():
     teacher = Path(args.teacher)
 
     # 1. Cut-offs from people's labels: the Atharion validation photos
-    round1 = load(ROOT / "data_ext/annotations.json")
-    val_names = set(load(ROOT / "data_ext/val_files.json"))
-    validation = subset(round1, [i["id"] for i in round1["images"] if i["file_name"] in val_names])
-    validation, _ = apply_helmet_review(validation)  # judged by the same meaning of "hard hat" as the training data
-    cut_offs = cutoffs(validation, load(teacher / "teacher_atharion_valid.json"), args.precision)
+    cut_offs = cutoffs(reviewed_validation(), load(teacher / "teacher_atharion_valid.json"), args.precision)
 
     # 2. New labels for all own photos
     dino = load(args.dino)
@@ -220,10 +238,13 @@ def main():
               {NAMES[c]: v or "no supported score: nothing added" for c, v in cut_offs.items()},
               "what happened to the boxes (all 500 photos)": counts,
               "31 hand-checked photos, DINO alone": agreement(dino, gold),
-              "31 hand-checked photos, DINO + teacher": agreement(new, gold)}
+              "31 hand-checked photos, DINO + teacher": agreement(new, gold),
+              # the two ways to become a label, judged apart: a box both found, and one only the teacher found
+              "31 hand-checked photos, confirmed only": agreement(from_source(new, "both"), gold),
+              "31 hand-checked photos, teacher added only": agreement(from_source(new, "teacher"), gold)}
     # 4. Save only the photos round 1 trains on. The 31 test photos (and their
     # photographers' other photos) were relabelled above only to be measured.
-    train_names = {i["file_name"] for i in round1["images"]}
+    train_names = {i["file_name"] for i in load(ROOT / "data_ext/annotations.json")["images"]}
     new = subset(new, [i["id"] for i in new["images"] if i["file_name"] in train_names])
     report["photos saved (training photos only)"] = len(new["images"])
     out = Path(args.out)

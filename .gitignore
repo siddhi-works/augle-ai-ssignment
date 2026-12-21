@@ -14,6 +14,11 @@ data_pub/
 data_mix/
 data_mix_relabel/
 data_relabel/
+data_mix_relabel2/
+data_relabel2/
+data_mix_qualified2/
+runs_*/
+outputs/teacher*/
 data_tests/
 quick/
 outputs/class_check/

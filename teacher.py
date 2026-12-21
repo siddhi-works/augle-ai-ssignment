@@ -108,6 +108,23 @@ def full_precision(value):
     return value
 
 
+def normal_queries_only(args, meta):
+    """The loss arguments with the denoising queries cut from the last layer's
+    scores (0) and boxes (3). Training adds these queries next to the true boxes,
+    prediction does not have them. transformers 5.5.0 cuts them from the other
+    layers only, so here they took the matches and the normal queries learned to
+    be background. From 5.18.0 the library does this itself (PR 48528): remove
+    this function when upgrading."""
+    if meta is None:  # no denoising queries in this batch
+        return args
+    args, sizes, wanted = list(args), meta["dn_num_split"], args[4].num_queries
+    for index in (0, 3):
+        if args[index].shape[1] != sum(sizes) or sizes[1] != wanted:
+            raise ValueError(f"teacher loss got {args[index].shape[1]} queries, expected {sizes} with {wanted} normal ones")
+        args[index] = args[index].split(sizes, dim=1)[1]
+    return args
+
+
 def loss_in_full_precision(model, device_type):
     """The network may run in half precision on a GPU, its loss may not: RT-DETR's
     matching computes log(1 - p + 1e-8), and in half precision that is log(0) as
@@ -116,6 +133,7 @@ def loss_in_full_precision(model, device_type):
     original = model.loss_function
 
     def loss(*args, **kwargs):
+        args = normal_queries_only(args, kwargs.get("denoising_meta_values"))
         with torch.autocast(device_type, enabled=False):
             return original(*full_precision(args), **full_precision(kwargs))
     model.loss_function = loss
@@ -160,6 +178,32 @@ def map50(coco, results):
              if 1 <= a["category_id"] <= 3 and not a.get("ignore")]
     evaluator = coco_eval({"images": coco["images"], "categories": coco["categories"], "annotations": known}, results)
     return max(float(evaluator.stats[1]), 0.0)
+
+
+def class_state(coco, results):
+    """Per class: AP@0.5, the highest score, and how many boxes score 0.3 or more."""
+    state = {}
+    for class_id, name in enumerate(NAMES, start=1):
+        scores = [r["score"] for r in results if r["category_id"] == class_id]
+        one = {**coco, "categories": [c for c in coco["categories"] if c["id"] == class_id],
+               "annotations": [a for a in coco["annotations"] if a["category_id"] == class_id]}
+        state[name] = {"ap50": round(map50(one, [r for r in results if r["category_id"] == class_id]), 4),
+                       "highest score": round(max(scores, default=0.0), 4), "boxes >= 0.3": sum(s >= 0.3 for s in scores)}
+    return state
+
+
+CHECK_EPOCH = 3  # by now a working teacher is sure of some hats and vests
+
+
+def defect(epoch, state, steps, skipped):
+    """Why this training is broken, or None. A low score alone is no reason to stop; no hat
+    and no vest at 0.3 or more is: then relabel.py could never confirm one. (Round 2's
+    broken teacher had 0.17 and 0.17 as its highest scores on these photos.)"""
+    if skipped > steps / 2:
+        return f"{skipped} of {steps} optimiser steps were skipped"
+    if epoch >= CHECK_EPOCH and not state["hard hat"]["boxes >= 0.3"] and not state["safety vest"]["boxes >= 0.3"]:
+        return "no hard hat and no safety vest scores 0.3 or more on the validation photos"
+    return None
 
 
 def subset(coco, ids):
@@ -222,7 +266,7 @@ def train(args):
     best = -1.0
     for epoch in range(1, args.epochs + 1):
         model.train()
-        total, start = 0.0, time.time()
+        total, start, skipped = 0.0, time.time(), 0
         for pixels, labels in loader:
             labels = [{k: v.to(device) for k, v in t.items()} for t in labels]
             with torch.autocast(device.type, enabled=device.type == "cuda"):
@@ -232,14 +276,18 @@ def train(args):
             scaler.unscale_(optimizer)
             torch.nn.utils.clip_grad_norm_(model.parameters(), 0.1)
             scaler.step(optimizer)
+            scale = scaler.get_scale()
             scaler.update()
+            skipped += scaler.get_scale() < scale  # the scaler skips a step with infinite gradients
             scheduler.step()
             if not torch.isfinite(loss):
                 raise SystemExit(f"teacher loss is {loss.item()} in epoch {epoch}")
             total += loss.item()
-        score = map50(validation_set, predict(model, processor, validation_set, args.val_images or args.images, device))
+        found = predict(model, processor, validation_set, args.val_images or args.images, device)
+        score, state = map50(validation_set, found), class_state(validation_set, found)
         record = {"epoch": epoch, "train_loss": round(total / max(1, len(loader)), 4),
-                  "val_map50": round(score, 4), "minutes": round((time.time() - start) / 60, 1)}
+                  "val_map50": round(score, 4), "minutes": round((time.time() - start) / 60, 1),
+                  "steps": len(loader), "skipped_steps": skipped, "per_class": state}
         print(json.dumps(record), flush=True)
         with open(out / "metrics.jsonl", "a", encoding="utf-8") as f:
             f.write(json.dumps(record) + "\n")
@@ -247,6 +295,8 @@ def train(args):
             best = score
             model.save_pretrained(out / "best")
             processor.save_pretrained(out / "best")
+        if problem := defect(epoch, state, len(loader), skipped):
+            raise SystemExit(f"error: teacher stopped in epoch {epoch}: {problem}")
     print(f"best val mAP@0.5 {best:.4f}; weights in {out / 'best'}")
 
 
