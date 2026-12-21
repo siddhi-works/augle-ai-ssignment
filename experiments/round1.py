@@ -18,6 +18,7 @@ Results: round1_results.zip (two best.pt files, logs, comparison).
 """
 import subprocess
 import sys
+import threading
 import time
 import zipfile
 from pathlib import Path
@@ -28,17 +29,27 @@ RECIPE = ["--annotations", "data_ext/annotations.json", "--init", "runs/best.pt"
 RUNS = {"A": ["--size-loss", "l1", "--out", "runs_A"], "B": ["--size-loss", "relative", "--out", "runs_B"]}
 
 
-def run(cmd, log):
-    print(">>", " ".join(cmd), flush=True)
+def run(cmd, log, env=None, tag="", stop_at=None):
+    """Run a command, keep its whole output in `log`, show the useful lines (after `tag`).
+    At the clock time `stop_at` it is stopped, so that there is time left to save results."""
+    print(f"{tag}>>", " ".join(cmd), flush=True)
     start = time.time()
     with open(log, "w", encoding="utf-8") as out:
-        process = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+        process = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, env=env)
+        timer = threading.Timer(max(0, stop_at - start), process.kill) if stop_at else None
+        if timer:
+            timer.daemon = True
+            timer.start()
         for line in process.stdout:
             out.write(line)
             if '"epoch"' in line or "error" in line.lower() or "VALID" in line or "device=" in line:
-                print(line.rstrip()[:160], flush=True)
+                print(tag + line.rstrip()[:160], flush=True)
         code = process.wait()
-    print(f"<< exit {code} after {(time.time() - start) / 60:.0f} min", flush=True)
+        if timer:
+            timer.cancel()
+    print(f"{tag}<< exit {code} after {(time.time() - start) / 60:.0f} min", flush=True)
+    if code and stop_at and time.time() >= stop_at:
+        raise SystemExit("stopped at the time limit; its best checkpoint so far is kept")
     if code:
         raise SystemExit(f"failed, see {log}")
 

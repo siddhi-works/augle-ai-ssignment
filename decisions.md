@@ -26,7 +26,7 @@ mAP = score from 0 to 1 for finding objects. NMS = removing overlapping duplicat
 9. Extra data and staged training (D51 to D55)
 10. Auditor (D56 to D62)
 11. Demo and hosting (D63 to D70)
-12. Engineering habits (D71 to D79)
+12. Engineering habits (D71 to D85)
 
 ---
 
@@ -713,6 +713,43 @@ mAP = score from 0 to 1 for finding objects. NMS = removing overlapping duplicat
 * **Evidence:** none yet; this is the plan. Each step has a check that needs no manual labels (next_steps.md, section B).
 * **Risk:** my CNN is still built and trained from scratch, but part of its labels now come from a pretrained model. This must be said plainly. Public sets differ in class meaning and licence.
 * **Later:** to be measured against round 1 A.
+
+### D80. Public data is mixed by dataset shares, and a class a source does not label is never trained
+* **Decision:** `build_mix.py` joins own + Atharion (unchanged from round 1) with CHV, SH17 and the vests of HF PPE_Detection. `train.py --mix` draws each epoch by dataset shares (own 20%, Atharion 37%, public 43%, of which SH17 22%), with as many photos per epoch as round 1 A. Mosaic partner tiles follow the same shares. A box of a class missing from its photo's `labeled` list is dropped; the class becomes "don't know" there.
+* **Why:** SH17 alone is 6,479 photos, five times our data: a plain shuffle would make it the main task. With the old epoch size, steps and schedule match A, so only the data changes.
+* **Not chosen:** a plain shuffle (one dataset dominates); epochs over all photos (seven times the steps: two changes at once).
+* **Evidence:** a test shows a 10-photo dataset still gets its share; mosaic tiles follow the weights (test). A 1-epoch run worked end to end.
+* **Risk:** the shares are a guess, not tuned.
+* **Later:** round 2, runs C and D against A.
+
+### D81. Test sets of places never trained on
+* **Decision:** two more test sets: 300 SFCHD frames spread over its 40 plant cameras (people only), 300 SH17 validation photos. All SFCHD and the SH17 validation split are kept out of training. Public training photos that are near-copies of any test or validation photo are dropped: 120 (110 HF, 7 SH17, 3 CHV). Five Atharion training photos also copy test photos: the teacher skips them, my CNN keeps them so that run A stays comparable with the final model.
+* **Why:** my 31 photos and the Atharion test come from the same sources as the training data. The question that matters is whether the model works at a new site.
+* **Not chosen:** SFCHD as training data for people (12,372 near-identical CCTV frames add little and would leave no unseen-camera test).
+* **Risk:** SFCHD scores people only; SH17 validation has 19 hats and 9 vests, too few to judge those classes.
+
+### D82. Teacher trains only on photos labelled by people for all three classes
+* **Decision:** `teacher.py` fine-tunes RT-DETR-R18 (COCO + Objects365) on Atharion train, CHV and SH17. It skips my auto-labelled photos, the vest-only HF set, photos with "don't know" boxes and the five copies of test photos. An epoch is 4,000 photos drawn by shares (Atharion 35%, CHV 30%, SH17 35%). It is scored with the same paired comparison as my CNN, from a detections file.
+* **Why:** a DETR treats every unmatched prediction as background, so a partly labelled photo teaches it that unlabelled hats are background. Training it on DINO's labels would copy DINO's misses into the teacher.
+* **Evidence:** code check with random weights on the laptop: training, prediction and scoring run; `runs/best.pt` scores the same as before through the new path.
+* **Risk:** 8,339 training photos, of which 6,359 are SH17 with few hats and vests; the shares above reduce this. Pretrained weights are first loaded on Kaggle, so `round2.py --quick` runs before the long run. The loss runs in full precision: in half precision RT-DETR's matching crashes once a score passes 0.9998 (reproduced in a test).
+
+### D83. Relabelling rule for my own photos
+* **Decision:** `relabel.py`: teacher (score 0.3 or more, 0.5 for a hard hat) and DINO agree (IoU at least 0.5) -> box with DINO's SAM outline; teacher only, above a per-class cut-off -> box; everything else either saw (teacher from 0.2) -> "don't know". The cut-off is the lowest score that keeps 90% precision on the Atharion validation photos, judged on at least 30 boxes; without one, nothing is added. The scores 0.2, 0.3 and 0.5 are judgement, not tuned.
+* **Why:** DINO alone found 59% of hats and 57% of vests on my 31 hand-checked photos; a "don't know" area costs nothing, a wrong box teaches a wrong lesson.
+* **Not chosen:** tuning the cut-off on my 31 photos (they are only measured); keeping DINO-only boxes as real.
+* **Evidence:** unit tests of the rule, including near-copies: the teacher has no duplicate removal of its own, so its boxes are cleaned (NMS) first. Label precision and recall against the 31 photos come with round 2.
+
+### D84. "Hard hat" means a construction hard hat only
+* **Decision:** caps, sun hats, turbans and cycle, motorcycle, sports or firefighter helmets are not hard hats. Every SH17 and Atharion helmet big enough to judge was looked at once; 59 wrong boxes were removed (so the photo teaches "not a hard hat") and 30 unclear ones became "don't know" (`helmet_review.json`). SH17's share was raised for its many caps and hats. False hard hats are now counted next to mAP (`analysis/false_hats.py`).
+* **Why:** the final model calls a non-hard-hat a hard hat in 43 of 300 SH17 test photos (score 0.5 or more; 128 at 0.3). mAP never showed it. Looked at one by one, 45 of the 49 boxes at 0.5 are wrong: caps and sun hats, but also bare heads, hair, flowers and lamps; 3 are real hard hats SH17 did not label. Atharion, its main training set, labels cyclists, rafters, baseball players and a cap as helmets.
+* **Not chosen:** a separate "other headgear" class (it would need new labels); cleaning the Atharion test set (old scores would no longer compare).
+* **Risk:** looked at only once; helmets under 18 px were not judged. The models start from weights that already learned the wrong habit.
+
+### D85. Checks before the round 2 run
+* **Decision:** fixed before the run: relabelled people keep their outline's area (with the box area they vanished when about 45% was still visible, not 25%); weak teacher boxes become "don't know" instead of background; a hard hat needs a teacher score of 0.5 to be confirmed, and a rejected one cannot return as "teacher only"; a cut-off needs at least 30 boxes; people with unclear equipment are not pasted elsewhere; a step never builds on a failed one; a training past the time limit is stopped and its best checkpoint kept.
+* **Left for the scoring afterwards** (needs only the saved models): leave out test photos that copy training photos, one-to-one matching for false alarms, ranges resampled by camera, "don't know" areas in mAP, box accuracy at higher IoU.
+* **Not changed:** weights, model, loss, resolution, epochs and dataset shares, so the runs differ in data only.
 
 ---
 

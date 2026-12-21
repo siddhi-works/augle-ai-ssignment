@@ -197,6 +197,75 @@
    ]
   }
  },
+ "hfppe_test": {
+  "images": 528,
+  "safety vest": {
+   "boxes": 472,
+   "per image": 0.89,
+   "size (share of photo side), median": 0.288,
+   "height / width, median": 1.47,
+   "height / width, middle half": [
+    1.11,
+    2.14
+   ]
+  },
+  "hard hat": {
+   "boxes": 596,
+   "per image": 1.13,
+   "size (share of photo side), median": 0.093,
+   "height / width, median": 1.57,
+   "height / width, middle half": [
+    0.77,
+    1.85
+   ]
+  }
+ },
+ "hfppe_train": {
+  "images": 2559,
+  "safety vest": {
+   "boxes": 3104,
+   "per image": 1.21,
+   "size (share of photo side), median": 0.294,
+   "height / width, median": 1.56,
+   "height / width, middle half": [
+    1.18,
+    2.19
+   ]
+  },
+  "hard hat": {
+   "boxes": 1896,
+   "per image": 0.74,
+   "size (share of photo side), median": 0.105,
+   "height / width, median": 1.6,
+   "height / width, middle half": [
+    0.99,
+    1.86
+   ]
+  }
+ },
+ "hfppe_valid": {
+  "images": 650,
+  "safety vest": {
+   "boxes": 842,
+   "per image": 1.3,
+   "size (share of photo side), median": 0.304,
+   "height / width, median": 1.62,
+   "height / width, middle half": [
+    1.21,
+    2.22
+   ]
+  },
+  "hard hat": {
+   "boxes": 210,
+   "per image": 0.32,
+   "size (share of photo side), median": 0.076,
+   "height / width, median": 0.64,
+   "height / width, middle half": [
+    0.56,
+    0.75
+   ]
+  }
+ },
  "hh_test": {
   "images": 2001,
   "hard hat": {
@@ -302,9 +371,75 @@
    ]
   }
  },
+ "sh17_train": {
+  "images": 6479,
+  "person": {
+   "boxes": 11066,
+   "per image": 1.71,
+   "size (share of photo side), median": 0.441,
+   "height / width, median": 1.52,
+   "height / width, middle half": [
+    1.16,
+    2.1
+   ]
+  },
+  "hard hat": {
+   "boxes": 773,
+   "per image": 0.12,
+   "size (share of photo side), median": 0.048,
+   "height / width, median": 0.84,
+   "height / width, middle half": [
+    0.71,
+    1.03
+   ]
+  },
+  "safety vest": {
+   "boxes": 433,
+   "per image": 0.07,
+   "size (share of photo side), median": 0.066,
+   "height / width, median": 1.35,
+   "height / width, middle half": [
+    1.1,
+    1.53
+   ]
+  }
+ },
+ "sh17_val": {
+  "images": 1620,
+  "person": {
+   "boxes": 2734,
+   "per image": 1.69,
+   "size (share of photo side), median": 0.445,
+   "height / width, median": 1.55,
+   "height / width, middle half": [
+    1.18,
+    2.13
+   ]
+  },
+  "safety vest": {
+   "boxes": 97,
+   "per image": 0.06,
+   "size (share of photo side), median": 0.094,
+   "height / width, median": 1.3,
+   "height / width, middle half": [
+    1.15,
+    1.45
+   ]
+  },
+  "hard hat": {
+   "boxes": 154,
+   "per image": 0.1,
+   "size (share of photo side), median": 0.068,
+   "height / width, median": 0.77,
+   "height / width, middle half": [
+    0.69,
+    0.98
+   ]
+  }
+ },
  "near-duplicate pairs": {
-  "images hashed": 34908,
-  "pairs": 493817,
+  "images hashed": 46744,
+  "pairs": 512677,
   "by sets": {
    "sfchd_train": 227528,
    "sfchd_train & sfchd_val": 116508,
@@ -312,31 +447,65 @@
    "hh_train & hh_valid": 30033,
    "sfchd_val": 15030,
    "hh_test & hh_train": 14361,
+   "hfppe_train & hh_train": 7116,
    "hh_valid": 2821,
    "hh_test & hh_valid": 2739,
+   "hfppe_valid & hh_train": 2725,
+   "hfppe_train": 1984,
+   "hfppe_train & hfppe_valid": 1337,
    "atharion & hh_train": 1333,
+   "hfppe_test & hh_train": 1183,
+   "hfppe_train & hh_valid": 1110,
    "chv_train & hh_train": 888,
    "hh_test": 639,
+   "hfppe_test & hfppe_train": 623,
+   "hfppe_train & hh_test": 595,
+   "atharion & hfppe_train": 443,
+   "hfppe_valid & hh_valid": 428,
    "atharion": 342,
+   "hfppe_valid": 233,
+   "hfppe_test & hfppe_valid": 230,
+   "hfppe_valid & hh_test": 225,
    "atharion & hh_valid": 216,
+   "hfppe_test & hh_valid": 185,
    "chv_train & hh_valid": 168,
+   "atharion & hfppe_valid": 167,
    "chv_valid & hh_train": 137,
    "atharion & hh_test": 107,
    "chv_test & hh_train": 103,
+   "hfppe_test & hh_test": 99,
    "chv_train & hh_test": 80,
+   "atharion & hfppe_test": 70,
+   "hfppe_test": 42,
    "chv_valid & hh_valid": 28,
    "chv_test & hh_valid": 27,
+   "chv_train & hfppe_train": 21,
    "chv_train": 20,
    "chv_train & chv_valid": 19,
    "chv_valid & hh_test": 9,
    "chv_test & hh_test": 9,
+   "sh17_train & sh17_val": 7,
    "chv_valid": 6,
+   "hh_train & sh17_train": 6,
+   "chv_train & hfppe_test": 6,
+   "chv_train & sh17_train": 5,
+   "sh17_train": 4,
    "atharion & chv_train": 4,
+   "chv_train & hfppe_valid": 3,
+   "chv_test & hfppe_train": 3,
    "chv_test & chv_train": 2,
+   "atharion & sh17_train": 2,
    "atharion & chv_valid": 2,
+   "hh_test & sh17_train": 2,
+   "hh_train & own_auto": 1,
    "own_auto": 1,
+   "hfppe_valid & sh17_train": 1,
+   "atharion & sh17_val": 1,
    "atharion & chv_test": 1,
-   "hh_train & own_auto": 1
+   "hh_valid & sh17_train": 1,
+   "chv_valid & sh17_train": 1,
+   "chv_valid & hfppe_test": 1,
+   "chv_valid & hfppe_train": 1
   }
  }
 }

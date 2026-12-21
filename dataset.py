@@ -107,10 +107,13 @@ def transform_annotations(annotations, matrix, src_size, out_size,
         polygons = transform_polygons(ann["segmentation"], matrix)
         mask = rasterize(polygons, out_size, out_size)
         visible = mask.sum()
-        if visible == 0 or visible < min_visible * full_area * area_scale:
+        # a "don't know" area (negative id) counts as long as any of it is visible
+        if visible == 0 or (ann["category_id"] > 0
+                            and visible < min_visible * full_area * area_scale):
             continue
         box = mask_to_box(mask)
-        if box[2] - box[0] < min_side or box[3] - box[1] < min_side:
+        if ann["category_id"] > 0 and (box[2] - box[0] < min_side
+                                       or box[3] - box[1] < min_side):
             continue
         boxes.append(box)
         labels.append(ann["category_id"])
@@ -182,6 +185,9 @@ class CocoDetectionDataset(Dataset):
         self.augment = augment
         self.mosaic = mosaic  # probability of a 4-image mosaic
         self.copy_paste = copy_paste  # probability of pasting extra people
+        # Chance of each photo filling a mosaic tile (None: all equal). Set with
+        # dataset shares, so the other 3 tiles follow the same mix as the sampler.
+        self.pick_weights = None
         self.class_names = [
             c["name"]
             for c in sorted(coco["categories"], key=lambda c: c["id"])
@@ -195,9 +201,13 @@ class CocoDetectionDataset(Dataset):
         ids = sorted(by_id) if image_ids is None else list(image_ids)
         self.images = [by_id[i] for i in ids]
         self.annotations = {i: [] for i in ids}
+        id_to_name = {c["id"]: c["name"] for c in coco["categories"]}
         for ann in coco["annotations"]:
             if (ann["image_id"] in self.annotations and not ann["iscrowd"]
                     and ann["category_id"] in self.label_map):
+                labeled = by_id[ann["image_id"]].get("labeled")
+                if labeled is not None and id_to_name[ann["category_id"]] not in labeled:
+                    continue  # a class the source does not label for us: its boxes mean something else
                 if ann.get("ignore"):  # "don't know" area for this class
                     ann = {**ann, "category_id": -ann["category_id"]}
                 self.annotations[ann["image_id"]].append(ann)
@@ -220,12 +230,26 @@ class CocoDetectionDataset(Dataset):
             None)
         self.donors = [
             index for index, info in enumerate(self.images)
-            if any(self._has_outline(a) for a in self.annotations[info["id"]])
+            if self._people_to_paste(self.annotations[info["id"]])
         ]
 
     def _has_outline(self, ann):
         return (ann["category_id"] == self.person_id
                 and max(len(p) for p in ann["segmentation"]) > 8)
+
+    def _people_to_paste(self, anns):
+        """People with an outline and no "don't know" equipment on them: pasted,
+        their unclear hat or vest would be taught as background."""
+        unclear = [a["bbox"] for a in anns if a["category_id"] < 0]
+        people = []
+        for person in anns:
+            if not self._has_outline(person):
+                continue
+            x, y, w, h = person["bbox"]
+            if not any(bx < x + w and bx + bw > x and by < y + h and by + bh > y
+                       for bx, by, bw, bh in unclear):
+                people.append(person)
+        return people
 
     def _paste_people(self, canvas, boxes, labels, masks, rng):
         """Copy up to two people, with their hat and vest, onto the canvas.
@@ -236,7 +260,7 @@ class CocoDetectionDataset(Dataset):
         """
         source = self.donors[int(rng.integers(len(self.donors)))]
         anns = self.annotations[self.images[source]["id"]]
-        people = [a for a in anns if self._has_outline(a)]
+        people = self._people_to_paste(anns)
         order = rng.permutation(len(people))[:2]
         chosen = []
         for person in (people[i] for i in order):
@@ -262,10 +286,10 @@ class CocoDetectionDataset(Dataset):
         kept = ([], [], [])
         for label, mask in zip(labels, masks):
             visible = mask * ~pasted
-            if visible.sum() < max(4, 0.25 * mask.sum()):
+            if visible.sum() < (1 if label < 0 else max(4, 0.25 * mask.sum())):
                 continue
             box = mask_to_box(visible)
-            if box[2] - box[0] < 2 or box[3] - box[1] < 2:
+            if label > 0 and (box[2] - box[0] < 2 or box[3] - box[1] < 2):
                 continue
             kept[0].append(box)
             kept[1].append(label)
@@ -303,7 +327,11 @@ class CocoDetectionDataset(Dataset):
         size, half = self.size, self.size // 2
         canvas = np.zeros((size, size, 3), np.uint8)
         boxes, labels, masks = [], [], []
-        indices = [index, *rng.integers(0, len(self), 3).tolist()]
+        if self.pick_weights is None:
+            others = rng.integers(0, len(self), 3)
+        else:
+            others = rng.choice(len(self), 3, p=self.pick_weights)
+        indices = [index, *others.tolist()]
         for tile, source in enumerate(indices):
             oy, ox = (half * v for v in divmod(tile, 2))
             params = random_params(rng, half)
@@ -359,9 +387,10 @@ def collate(batch):
 
 
 def build_loader(dataset, batch_size=8, shuffle=False, seed=42,
-                 num_workers=0):
+                 num_workers=0, sampler=None):
     generator = torch.Generator().manual_seed(seed)
-    return DataLoader(dataset, batch_size=batch_size, shuffle=shuffle,
+    return DataLoader(dataset, batch_size=batch_size,
+                      shuffle=shuffle and sampler is None, sampler=sampler,
                       collate_fn=collate, generator=generator,
                       num_workers=num_workers,
                       pin_memory=torch.cuda.is_available())

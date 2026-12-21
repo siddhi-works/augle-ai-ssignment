@@ -1,0 +1,28 @@
+{
+ "runs/best.pt": {
+  "hard hat, score >= 0.3": {
+   "photos": 300,
+   "photos with a false alarm": 128,
+   "false boxes": 193,
+   "labelled boxes found": "11 of 20"
+  },
+  "hard hat, score >= 0.5": {
+   "photos": 300,
+   "photos with a false alarm": 43,
+   "false boxes": 49,
+   "labelled boxes found": "8 of 20"
+  },
+  "safety vest, score >= 0.3": {
+   "photos": 300,
+   "photos with a false alarm": 70,
+   "false boxes": 92,
+   "labelled boxes found": "5 of 9"
+  },
+  "safety vest, score >= 0.5": {
+   "photos": 300,
+   "photos with a false alarm": 19,
+   "false boxes": 24,
+   "labelled boxes found": "5 of 9"
+  }
+ }
+}

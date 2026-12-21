@@ -11,4 +11,9 @@ data_ext/
 logs/
 ext_src/
 data_pub/
+data_mix/
+data_mix_relabel/
+data_relabel/
+data_tests/
+quick/
 outputs/class_check/

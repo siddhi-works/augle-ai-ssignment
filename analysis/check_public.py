@@ -30,7 +30,9 @@ def sources():
            ("own_hand31", json.loads((ROOT / "data/val_gold.json").read_text(encoding="utf-8")), ROOT / "data/images"),
            ("atharion", ath, ROOT / "data/images")]
     for path in sorted((ROOT / "data_pub").glob("*.json")):
-        out.append((path.stem, json.loads(path.read_text(encoding="utf-8")), PUBLIC))
+        coco = json.loads(path.read_text(encoding="utf-8"))
+        if isinstance(coco, dict) and "images" in coco:  # skip duplicates.json and other notes
+            out.append((path.stem, coco, PUBLIC))
     return out
 
 

@@ -228,6 +228,19 @@ def decode(outputs, top_k=100, threshold=0.01, nms_iou=0.5):
 
 
 # ------------------------------------------------------------------ evaluation
+def coco_eval(dataset, results):
+    """Run pycocotools quietly on a COCO dict and a list of detections."""
+    with contextlib.redirect_stdout(io.StringIO()):
+        truth = COCO()
+        truth.dataset = dataset
+        truth.createIndex()
+        evaluator = COCOeval(truth, truth.loadRes(results), "bbox")
+        evaluator.evaluate()
+        evaluator.accumulate()
+        evaluator.summarize()
+    return evaluator
+
+
 def map_at_50(ground_truth, detections, class_names):
     """mAP@0.5 and per-class AP@0.5. Boxes are [x1, y1, x2, y2]."""
     gt_anns, det_anns = [], []
@@ -249,19 +262,12 @@ def map_at_50(ground_truth, detections, class_names):
                 "bbox": [x1, y1, x2 - x1, y2 - y1], "score": score})
     if not det_anns or not gt_anns:
         return 0.0, {name: 0.0 for name in class_names}
-    with contextlib.redirect_stdout(io.StringIO()):
-        truth = COCO()
-        truth.dataset = {
-            "images": [{"id": i} for i in range(1, len(ground_truth) + 1)],
-            "annotations": gt_anns,
-            "categories": [{"id": i + 1, "name": n}
-                           for i, n in enumerate(class_names)],
-        }
-        truth.createIndex()
-        evaluator = COCOeval(truth, truth.loadRes(det_anns), "bbox")
-        evaluator.evaluate()
-        evaluator.accumulate()
-        evaluator.summarize()
+    evaluator = coco_eval({
+        "images": [{"id": i} for i in range(1, len(ground_truth) + 1)],
+        "annotations": gt_anns,
+        "categories": [{"id": i + 1, "name": n}
+                       for i, n in enumerate(class_names)],
+    }, det_anns)
     # precision: [iou, recall, class, area, max detections]
     precision = evaluator.eval["precision"][0, :, :, 0, -1]
     per_class = {}
@@ -419,6 +425,38 @@ def draw_boxes(images, targets, limit=4):
     return np.stack(canvases)
 
 
+def parse_mix(text):
+    """"own=0.2,atharion=0.4,sh17=0.4" -> {"own": 0.2, ...}, shares summing to 1."""
+    shares = {}
+    for part in text.split(","):
+        name, _, value = part.partition("=")
+        shares[name.strip()] = float(value)
+    total = sum(shares.values())
+    if total <= 0 or any(v < 0 for v in shares.values()):
+        raise ValueError(f"bad --mix {text!r}")
+    return {k: v / total for k, v in shares.items()}
+
+
+def mix_weights(images, shares):
+    """Chance of each photo, so that dataset d gets about shares[d] of all draws,
+    spread evenly over its own photos. Sums to 1."""
+    names = [image.get("dataset") for image in images]
+    counts = {n: names.count(n) for n in set(names)}
+    if missing := set(counts) - set(shares):
+        raise ValueError(f"--mix gives no share for {sorted(missing, key=str)}; give 0 to leave a dataset out")
+    if empty := [n for n, v in shares.items() if v > 0 and n not in counts]:
+        raise ValueError(f"--mix names {empty}, which have no training photos")
+    used = sum(v for n, v in shares.items() if n in counts)
+    return np.array([shares[n] / counts[n] / used for n in names])
+
+
+def mix_sampler(weights, count, seed):
+    """Draws `count` photos per epoch by these chances, with repeats."""
+    return torch.utils.data.WeightedRandomSampler(
+        weights.tolist(), count, replacement=True,
+        generator=torch.Generator().manual_seed(seed))
+
+
 def seed_everything(seed):
     random.seed(seed)
     np.random.seed(seed)
@@ -435,6 +473,9 @@ def train(args):
     split_file = (out / "val_files.json" if args.overfit
                   else Path(args.annotations).with_name("val_files.json"))
     train_ids, val_ids = frozen_split(coco["images"], split_file, args.seed)
+    if args.limit:  # code check: a random sample, so every dataset of a mix is in it
+        train_ids = random.Random(args.seed).sample(train_ids, min(args.limit, len(train_ids)))
+        val_ids = val_ids[:8]
     augment = True
     if args.overfit:
         train_ids = val_ids = train_ids[:args.overfit]
@@ -446,9 +487,14 @@ def train(args):
         mosaic=args.mosaic if augment else 0.0,
         copy_paste=args.copy_paste if augment else 0.0, **common)
     val_set = CocoDetectionDataset(image_ids=val_ids, **common)
+    sampler = None
+    if args.mix:  # dataset shares per epoch (and per mosaic tile) instead of a plain shuffle
+        weights = mix_weights(train_set.images, parse_mix(args.mix))
+        train_set.pick_weights = weights
+        sampler = mix_sampler(weights, args.epoch_size or len(train_set), args.seed)
     train_loader = build_loader(
         train_set, args.batch_size, shuffle=True, seed=args.seed,
-        num_workers=args.workers)
+        num_workers=args.workers, sampler=sampler)
     val_loader = build_loader(val_set, args.batch_size)
     names = train_set.class_names
 
@@ -494,6 +540,7 @@ def train(args):
                   "val_map50": round(val_map, 4), "lr": lr,
                   "ap50_per_class": per_class,
                   "train_images": len(train_set), "size_loss": args.size_loss,
+                  "mix": args.mix, "epoch_samples": len(train_loader.sampler),
                   "val_images": len(val_set)}
         with log_path.open("a", encoding="utf-8") as handle:
             handle.write(json.dumps(record) + "\n")
@@ -514,7 +561,8 @@ def train(args):
                  "size": args.size, "epoch": epoch}
         torch.save(state, out / "last.pt")
         if improved:
-            torch.save(state, out / "best.pt")
+            torch.save(state, out / "best.tmp")  # being stopped while writing keeps the previous one
+            (out / "best.tmp").replace(out / "best.pt")
         print(json.dumps(record), flush=True)
         if stopper.should_stop:
             print(f"early stopping at epoch {epoch}")
@@ -537,8 +585,14 @@ def main():
     parser.add_argument("--copy-paste", type=float, default=0.0)
     parser.add_argument("--size-loss", choices=("l1", "relative"), default="l1",
                         help="relative: size error divided by the true size")
+    parser.add_argument("--mix", default="",
+                        help='share of each epoch per dataset, e.g. "own=0.2,atharion=0.4,chv=0.1,sh17=0.3"')
+    parser.add_argument("--epoch-size", type=int, default=0,
+                        help="photos per epoch with --mix (default: all training photos)")
     parser.add_argument("--workers", type=int, default=2)
     parser.add_argument("--overfit", type=int, default=0)
+    parser.add_argument("--limit", type=int, default=0,
+                        help="use only this many training photos and 8 validation photos (code check)")
     parser.add_argument("--init", help="checkpoint to fine-tune from")
     train(parser.parse_args())
 

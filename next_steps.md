@@ -41,7 +41,7 @@ What this means:
 
 | Step | What | Why | How we know it worked (no manual labels) |
 |---|---|---|---|
-| 0 | Round 1 A and B on Kaggle (ready) | A is the control for everything below; B tests the size loss | Paired comparison (`compare_models.py`) |
+| 0 | Control run A (now inside round 2; the size-loss run B was dropped to save GPU time) | A is the control for everything below | Paired comparison (`compare_models.py`) |
 | 1 | **Collect public PPE datasets** (list below), each in its own folder, short file names, licence recorded in `data_sources.md`. Run the dHash duplicate check across all sets | More kinds of sites, cameras and people; the same image often appears in several sets | No duplicates across splits |
 | 2 | **Check that class names mean the same thing.** For each dataset and class, compare box size and shape statistics with ours and save a sheet of samples. Map, drop or ignore any class that differs (for example, SHWD's "person" is a head) | Wrong mapping silently teaches wrong labels | Statistics close to ours |
 | 3 (**done**) | **Per-image class mask in the loss.** Unlabelled classes become whole-photo ignore areas that follow every augmentation; no background penalty there (`tests/test_mixing.py`). A dataset without vests must not teach "vest = background". The same mechanism makes "ignore" areas | The bug diagnosed in section A, created again by mixing sets | Unit tests |
@@ -52,13 +52,12 @@ What this means:
 | 8 | **Train the student** on balanced data (a sampler weighted by dataset), one change against round 1 A | Diverse, cleaner data for my own CNN | Paired comparison against round 1 A, plus the held-out set |
 | 9 | `compare_models.py` also reads a COCO detections file, so it can score the teacher | Fair, paired comparison of teacher and student | Same 95% ranges for both |
 
-**Step 1 and 2 results (done):**
-* Downloaded CHV, SFCHD and Roboflow Hard Hats (2.5 GB, in `D:\Downloads new\ppe_datasets`), converted with `prepare_public.py`, checked with `analysis/check_public.py`.
-* **Usable now:** CHV for all three classes (1,330 photos); SFCHD for person only (12,372 CCTV frames, about 40 cameras).
-* **Not used:** Hard Hats (boxes cover the whole head). SFCHD helmets and "safety clothes" (different meaning).
-* One CHV photo is a copy of an Atharion test photo; it is dropped.
-* **SH17** (8,099 photos, all three classes) still needs a Kaggle login: download it in the browser, or attach it in the Kaggle notebook.
-* Honest result: the new data that fits all three classes is small (CHV). SH17 matters most for diversity.
+**Status (21 Dec):**
+* **Steps 1 to 4 done.** Data: CHV (all three classes), SH17 (all three; 6,479 train photos), HF PPE_Detection (vests only, 2,492 photos). Not used: Roboflow Hard Hats and HF helmets (whole-head boxes), SFCHD helmets and clothes. Details and box statistics in `data_sources.md`.
+* **Held-out tests (step 4):** 300 SFCHD frames from 40 plant cameras (people only) and 300 SH17 validation photos, never trained on (`experiments/make_tests.py`). Near-copies of test or validation photos are dropped from training.
+* **Code ready, first GPU run in progress (21 Dec):** mixing by dataset shares (`build_mix.py`, `train.py --mix`), the teacher (`teacher.py`, step 5), relabelling (`relabel.py`, step 6), scoring the teacher from a detections file (step 9).
+* **Round 2 replaces round 1** (one Kaggle session, `experiments/round2.py`, package from `experiments/pack_kaggle.py`). Order, most valuable first: T teacher -> R relabel -> D my CNN on mixed + relabelled data -> A control (old data) -> C mixed data with old labels -> paired comparisons on four test sets. Results are zipped after every step, and a failed step does not stop the others. Run `round2.py --quick` first: a few minutes, every step on a handful of photos.
+* **Not done:** step 7 (Cleanlab); class masks for a DETR (so the teacher could also learn from partly labelled sets).
 
 **Compute:** about 36,000 public images is about 30 times the last run. Sample each set down so one run fits a Kaggle T4 session, and use copies already on Kaggle where they exist instead of downloading through this laptop.
 
