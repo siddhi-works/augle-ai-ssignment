@@ -257,3 +257,101 @@ def test_public_converter_maps_classes_and_marks_ignore():
     boxes = pp.yolo_boxes("0 0.5 0.5 0.2 0.4\n1 0.5 0.5 0.1 0.1\n5 0.1 0.1 0.1 0.1\n9 0.5 0.5 0.1 0.1\nbad line", 200, 100, mapping)
     assert [b[0] for b in boxes] == ["person", "safety vest", pp.IGNORE]  # unknown class 9 and the bad line are skipped
     assert boxes[0][1] == [80.0, 30.0, 40.0, 40.0]  # centre format -> x, y, width, height in pixels
+
+
+class CountingHelper:
+    parts = None
+
+    def __init__(self):
+        self.asked = []
+
+    def ask(self, question):
+        self.asked.append(question)
+        return {"answer": "ok", "tools": []}
+
+
+def test_other_websites_cannot_use_the_app_through_a_visitor():
+    helper, body = CountingHelper(), json.dumps({"question": "hi"}).encode()
+    with server(None, helper, {"local": True}) as base:
+        host = base.split("//")[1]
+        assert call(base + "/ask", body, {"Origin": "https://evil.example"})[0] == 403
+        # a foreign name pointed at this computer: Host and Origin agree, but it is not a local name
+        assert call(base + "/ask", body, {"Host": "evil.example", "Origin": "http://evil.example"})[0] == 403
+        assert helper.asked == []
+        assert call(base + "/ask", body, {"Origin": f"http://{host}"})[0] == 200  # the app's own page
+        assert call(base + "/ask", body)[0] == 200                               # a script, no browser
+    with server(None, helper) as base:  # hosted: any public name, as long as the page is its own
+        assert call(base + "/ask", body, {"Host": "me.hf.space", "Origin": "https://me.hf.space"})[0] == 200
+
+
+def test_huge_photos_are_refused_before_they_are_unpacked(monkeypatch):
+    big = cv2.imencode(".png", np.zeros((9000, 9000, 3), np.uint8))[1].tobytes()  # 81 megapixels
+    assert len(big) < 1_000_000
+    monkeypatch.setattr(demo.cv2, "imdecode", lambda *_: (_ for _ in ()).throw(AssertionError("unpacked")))
+    with server(object()) as base:
+        code, body = call(base + "/detect", big)
+        assert code == 400 and "too large" in body["error"]
+        code, body = call(base + "/detect", b"not a photo")
+        assert code == 400 and "not a JPEG or PNG" in body["error"]
+
+
+def test_photo_is_read_the_same_way_as_before():
+    data = cv2.imencode(".jpg", np.random.default_rng(0).integers(0, 255, (40, 60, 3), np.uint8))[1].tobytes()
+    expected = cv2.cvtColor(cv2.imdecode(np.frombuffer(data, np.uint8), cv2.IMREAD_COLOR), cv2.COLOR_BGR2RGB)
+    assert np.array_equal(demo.read_photo(data), expected)
+
+
+def test_a_stalled_upload_is_ended():
+    import socket
+    handler = demo.make_handler(object())
+    assert handler.timeout == 30
+    handler.timeout = 1
+    httpd = ThreadingHTTPServer(("127.0.0.1", 0), handler)
+    threading.Thread(target=httpd.serve_forever, daemon=True).start()
+    try:
+        with socket.create_connection(httpd.server_address, timeout=10) as client:
+            client.sendall(b"POST /detect HTTP/1.1\r\nHost: localhost\r\nContent-Length: 1000\r\n\r\nabc")
+            assert b"408" in client.recv(100)
+    finally:
+        httpd.shutdown()
+
+
+def test_unknown_pages_are_404_and_the_app_page_still_opens():
+    with server() as base:
+        assert call(base + "/nope")[0] == 404
+        with urllib.request.urlopen(base + "/?tab=1", timeout=20) as response:
+            assert response.status == 200 and b"<html" in response.read().lower()
+
+
+def test_the_app_starts_where_log_files_cannot_be_written(tmp_path):
+    import subprocess
+    (tmp_path / "file").write_text("x")  # a folder cannot be made below a file
+    code = ("import sys; sys.path.insert(0, sys.argv[1]); import demo; from pathlib import Path; "
+            "demo.setup_logging(Path(sys.argv[2])); demo.log.info('still logging')")
+    done = subprocess.run([sys.executable, "-c", code, str(Path(demo.__file__).parent), str(tmp_path / "file" / "logs")],
+                          capture_output=True, text=True, timeout=900)
+    assert done.returncode == 0 and "still logging" in done.stderr
+
+
+def test_helper_reads_the_final_model(monkeypatch):
+    import types
+    import llm_auditor
+    seen = {}
+    monkeypatch.setattr(llm_auditor, "Retriever", lambda documents: seen.update(documents))
+    monkeypatch.setenv("GEMINI_API_KEY", "test")
+    fake = types.ModuleType("google.genai")
+    fake.Client = lambda **_: None
+    fake.types = types.SimpleNamespace(HttpOptions=lambda **_: None, HttpRetryOptions=lambda **_: None)
+    google = types.ModuleType("google")
+    google.genai = fake
+    for name, module in (("google", google), ("google.genai", fake), ("google.genai.types", fake.types)):
+        monkeypatch.setitem(sys.modules, name, module)
+    demo.Auditor()._load()
+    text = seen["training-summary"]
+    assert "0.7212" in text and "1253 images" in text and "0.7103" in text  # final log and final test score
+    assert "only the 500 own photos" in text and "462 of the 500 own photos" in text
+
+
+def test_secrets_stay_out_of_the_container():
+    ignored = (Path(demo.__file__).parent / ".dockerignore").read_text(encoding="utf-8").split("\n")
+    assert ".env" in ignored and "data/images" in ignored and ".git" in ignored

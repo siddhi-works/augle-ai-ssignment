@@ -7,6 +7,7 @@ Needs runs/best.pt. Listens on this computer only; nothing is stored.
 import argparse
 import faulthandler
 import hashlib
+import io
 import json
 import logging
 import math
@@ -22,6 +23,7 @@ from urllib.parse import parse_qs, urlsplit
 import cv2
 import numpy as np
 import torch
+from PIL import Image
 
 from dataset import build_matrix, normalize, warp_image
 from eval_tta import BASE, SIZES, fuse
@@ -29,6 +31,8 @@ from train import CenterDetector, decode
 
 NAMES = ["person", "hard hat", "safety vest"]
 MAX_BYTES = 15 * 1024 * 1024
+MAX_PIXELS = 64_000_000  # a small file can unpack to gigabytes; phone photos are 12 to 50 million
+LOCAL_NAMES = {"localhost", "127.0.0.1", "[::1]"}
 IMAGES = Path("data/images")
 VAL_LIST = Path("data/val_files.json")
 PAGE_FILE = Path(__file__).with_name("demo.html")
@@ -45,6 +49,24 @@ _crash_log = None  # stays open for faulthandler while the app runs
 # the best precision/recall balance sat near 0.3 for person and 0.4 for hat and
 # vest on all three test sets, so at the default 0.35 these give 0.30 / 0.40 / 0.40.
 CLASS_SHIFT = {"person": -0.05, "hard hat": 0.05, "safety vest": 0.05}
+
+
+def read_photo(data):
+    """Bytes of an uploaded photo -> RGB image. ValueError says what is wrong.
+    The size is read from the file header, before anything is unpacked."""
+    try:
+        with Image.open(io.BytesIO(data)) as header:
+            width, height = header.size
+    except Exception:  # damaged files fail in many ways
+        raise ValueError("That file is not a JPEG or PNG image.") from None
+    if width * height > MAX_PIXELS:
+        raise ValueError(f"That photo is too large ({width} x {height}). The limit is "
+                         f"{MAX_PIXELS // 1_000_000} million pixels.")
+    # OpenCV and the browser both apply EXIF rotation
+    image = cv2.imdecode(np.frombuffer(data, np.uint8), cv2.IMREAD_COLOR)
+    if image is None:
+        raise ValueError("That file is not a JPEG or PNG image.")
+    return cv2.cvtColor(image, cv2.COLOR_BGR2RGB)
 
 
 @torch.no_grad()
@@ -165,6 +187,20 @@ def stats():
             "classes": DatasetTools(coco).class_distribution()}
 
 
+def final_model_note():
+    """What the helper must know about the final model: its label tools cover only
+    the 500 own photos, but the model also learned from other photos."""
+    if not SCORES.exists():
+        return ""
+    scores = json.loads(SCORES.read_text(encoding="utf-8"))
+    tests = "; ".join(f"{scores['sets'][name]}: mAP@0.5 {score['map50']}"
+                      for name, score in scores["final"].items() if "map50" in score)
+    return (f" This is the log of the final model. It was trained on {scores.get('trained_on', 'own and other photos')}; "
+            "the validation photos of this log are Atharion photos. The dataset "
+            "overview, the class and image chunks and all tools cover only the 500 own photos."
+            + (f" Final test scores: {tests}." if tests else ""))
+
+
 class Auditor:
     """The Phase 3 agent, loaded on the first question (it is slow to load)."""
 
@@ -186,13 +222,15 @@ class Auditor:
             raise RuntimeError("Set GEMINI_API_KEY (in .env or as a hosting "
                                "secret) to ask questions.")
         coco = json.loads(ANNOTATIONS.read_text(encoding="utf-8"))
-        metrics = [json.loads(x) for x in Path("outputs/metrics.jsonl")
+        metrics = [json.loads(x) for x in METRICS
                    .read_text(encoding="utf-8").splitlines() if x]
+        documents = build_documents(coco, metrics)
+        documents["training-summary"] += final_model_note()  # sent with every question
         client = genai.Client(http_options=types.HttpOptions(
             retry_options=types.HttpRetryOptions(
                 attempts=4, initial_delay=2, max_delay=20,
                 http_status_codes=[429, 500, 502, 503, 504])))
-        return client, Retriever(build_documents(coco, metrics)),             DatasetTools(coco)
+        return client, Retriever(documents), DatasetTools(coco)
 
     def ask(self, question):
         from llm_auditor import ask
@@ -230,15 +268,20 @@ class Auditor:
 
 def setup_logging(folder=LOG_DIR):
     """Request log in logs/app.log, Python crashes there too, native crashes
-    (the kind that end with an odd exit code and no traceback) in crash.log."""
-    folder.mkdir(exist_ok=True)
-    handler = RotatingFileHandler(folder / "app.log", maxBytes=2_000_000,
-                                  backupCount=3, encoding="utf-8")
+    (the kind that end with an odd exit code and no traceback) in crash.log.
+    Where the folder cannot be written (some hosts), everything goes to the screen."""
+    global _crash_log
+    try:
+        folder.mkdir(exist_ok=True)
+        handler = RotatingFileHandler(folder / "app.log", maxBytes=2_000_000,
+                                      backupCount=3, encoding="utf-8")
+        _crash_log = open(folder / "crash.log", "a", encoding="utf-8")
+    except OSError as problem:
+        print(f"No log files ({problem}); logging to the screen.", file=sys.stderr)
+        handler, _crash_log = logging.StreamHandler(), sys.__stderr__
     handler.setFormatter(logging.Formatter("%(asctime)s %(levelname)s %(message)s"))
     log.addHandler(handler)
     log.setLevel(logging.INFO)
-    global _crash_log
-    _crash_log = open(folder / "crash.log", "a", encoding="utf-8")
     faulthandler.enable(_crash_log)
 
     def on_crash(kind, value, trace):
@@ -349,6 +392,8 @@ def make_handler(model, auditor=None, info=None):
     counter_lock = threading.Lock()
 
     class Handler(BaseHTTPRequestHandler):
+        timeout = 30  # seconds without any data: a stalled upload must not hold a thread
+
         def log_message(self, *_):
             pass  # every request is logged once, with its timing, in serve()
 
@@ -374,6 +419,9 @@ def make_handler(model, auditor=None, info=None):
             path = urlsplit(self.path).path
             try:
                 work()
+            except TimeoutError:
+                self.close_connection = True
+                self.error("The upload stopped before it was complete.", 408)
             except Exception:
                 log.exception("error while serving %s %s", self.command, path)
                 with counter_lock:
@@ -433,12 +481,26 @@ def make_handler(model, auditor=None, info=None):
                     self.error("Unknown sample.", 404)
                     return
                 self.reply(200, (IMAGES / name).read_bytes(), "image/jpeg")
-            else:
+            elif path in ("/", "/index.html"):
                 self.reply(200, PAGE_FILE.read_bytes(),
                            "text/html; charset=utf-8")
+            else:
+                self.error("Page not found.", 404)
+
+        def from_this_app(self):
+            """Browsers name the page a POST comes from. Another website must not be
+            able to use this app, or the Gemini key behind it, through a visitor."""
+            host = self.headers.get("Host", "")
+            if info.get("local") and host.rsplit(":", 1)[0] not in LOCAL_NAMES:
+                return False  # a foreign name that was pointed at this computer
+            origin = self.headers.get("Origin")
+            return origin is None or urlsplit(origin).netloc == host
 
         def post(self):
             url = urlsplit(self.path)
+            if not self.from_this_app():
+                self.error("Requests from other websites are not allowed.", 403)
+                return
             try:
                 length = int(self.headers.get("Content-Length", 0))
             except ValueError:
@@ -450,17 +512,16 @@ def make_handler(model, auditor=None, info=None):
             if url.path != "/detect" or not 0 < length <= MAX_BYTES:
                 self.error("Send one image up to 15 MB.")
                 return
-            raw = np.frombuffer(self.rfile.read(length), np.uint8)
-            # OpenCV and the browser both apply EXIF rotation
-            image = cv2.imdecode(raw, cv2.IMREAD_COLOR)
-            if image is None:
-                self.error("That file is not a JPEG or PNG image.")
+            try:
+                image = read_photo(self.rfile.read(length))
+            except ValueError as problem:
+                self.error(str(problem))
                 return
             query = parse_qs(url.query)
             threshold, tta, size = read_threshold(query.get("threshold")), read_tta(query), read_size(query)
             start = time.perf_counter()
             with detector_lock:
-                found = detect(model, cv2.cvtColor(image, cv2.COLOR_BGR2RGB), threshold, tta, size)
+                found = detect(model, image, threshold, tta, size)
             found = drop_duplicate_people(found)
             with counter_lock:
                 counters["last_detect"] = time.time()
@@ -523,7 +584,8 @@ def main():
     print(f"Open http://localhost:{args.port}  (logs in {LOG_DIR / 'app.log'})", flush=True)
     ThreadingHTTPServer((args.host, args.port), make_handler(
         engine or model, Auditor(args.ask_limit),
-        {"model_version": version, "input_size": BASE, "engine": "onnx" if engine else "pytorch"})).serve_forever()
+        {"model_version": version, "input_size": BASE, "engine": "onnx" if engine else "pytorch",
+         "local": args.host in ("127.0.0.1", "localhost", "::1")})).serve_forever()
 
 
 if __name__ == "__main__":

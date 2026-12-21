@@ -1,0 +1,18 @@
+# never inside an image: keys, private data, large local files
+.env
+.env.*
+.git
+logs
+runs
+data/images
+data_ext
+data_pub
+data_mix
+data_mix_relabel
+data_relabel
+data_tests
+ext_src
+quick
+**/__pycache__
+**/*.pyc
+.pytest_cache

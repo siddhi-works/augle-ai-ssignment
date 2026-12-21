@@ -1,4 +1,5 @@
 {
+ "trained_on": "462 of the 500 own photos (the other 38 are kept for testing or share a photographer with a test photo) and 791 Atharion photos",
  "sets": {
   "atharion_test_human": "Atharion test, 169 human-labelled images",
   "our31_hand_corrected": "Own 31 photos, hand-corrected labels",

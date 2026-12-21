@@ -3,7 +3,6 @@
 Run locally:  streamlit run app/streamlit_app.py
 On Streamlit Community Cloud, set GEMINI_API_KEY in the app's secrets.
 """
-import json
 import os
 import sys
 from pathlib import Path
@@ -13,7 +12,6 @@ os.chdir(ROOT)  # the project code uses paths relative to the repository
 sys.path.insert(0, str(ROOT))
 
 import cv2  # noqa: E402
-import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 import streamlit as st  # noqa: E402
 import torch  # noqa: E402
@@ -23,6 +21,7 @@ from demo import (  # noqa: E402
     Auditor,
     detect,
     drop_duplicate_people,
+    read_photo,
     safety_check,
     stats,
 )
@@ -62,11 +61,12 @@ def load_stats():
 
 @st.cache_data(max_entries=32)
 def check(data, confidence, accurate):
-    """Detections and per-person report; cached so reruns are instant."""
-    image = cv2.imdecode(np.frombuffer(data, np.uint8), cv2.IMREAD_COLOR)
-    if image is None:
-        return None
-    image = cv2.cvtColor(image, cv2.COLOR_BGR2RGB)
+    """Detections and per-person report, or the reason the photo cannot be
+    used; cached so reruns are instant."""
+    try:
+        image = read_photo(data)
+    except ValueError as problem:
+        return str(problem)
     found = drop_duplicate_people(
         detect(load_model(), image, confidence, accurate))
     return image, found, safety_check(found)
@@ -128,8 +128,8 @@ def photo_tab():
         return
     with st.spinner("Checking..."):
         checked = check(data, confidence, accurate)
-    if checked is None:
-        left.error("That file is not a readable image.")
+    if isinstance(checked, str):
+        left.error(checked)
         return
     image, found, report = checked
     left.image(draw(image, found, report), use_container_width=True)
@@ -152,7 +152,7 @@ def photo_tab():
 
 def ask_tab():
     st.write("A Gemini agent answers questions about the 500 own photos and "
-             "their training log. It looks up facts in a vector store and "
+             "the final training log. It looks up facts in a vector store and "
              "calls Python tools for every count.")
     history = st.session_state.setdefault("chat", [])
     examples = ["Which class has the most tiny boxes?",
