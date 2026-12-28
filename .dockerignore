@@ -4,6 +4,7 @@
 .git
 logs
 runs
+models
 data/images
 data_ext
 data_pub
@@ -11,6 +12,11 @@ data_mix
 data_mix_relabel
 data_relabel
 data_tests
+data_eval_v1
+data_label_check
+data_ppe_check
+data_scene
+data_expansion
 ext_src
 quick
 **/__pycache__

@@ -2,7 +2,8 @@
 and the results.
 
 Usage: python demo.py            then open http://localhost:8770
-Needs runs/best.pt. Listens on this computer only; nothing is stored.
+Needs models/ppe_cnn_round2_D.pt (model D, hash-checked); --weights runs/best.pt runs the
+round-1 model instead. Listens on this computer only; nothing is stored.
 """
 import argparse
 import faulthandler
@@ -30,6 +31,8 @@ from eval_tta import BASE, SIZES, fuse
 from train import CenterDetector, decode
 
 NAMES = ["person", "hard hat", "safety vest"]
+TOO_SMALL = "too small to judge"
+JACKET = "hi-vis jacket"  # only the photo detector knows it; a kind of hi-vis clothing of its own, never a vest
 MAX_BYTES = 15 * 1024 * 1024
 MAX_PIXELS = 64_000_000  # a small file can unpack to gigabytes; phone photos are 12 to 50 million
 LOCAL_NAMES = {"localhost", "127.0.0.1", "[::1]"}
@@ -45,10 +48,17 @@ LOG_DIR = Path("logs")
 log = logging.getLogger("safety_app")
 _crash_log = None  # stays open for faulthandler while the app runs
 # The slider sets one base cut-off; each class moves a little from it. Measured
-# on the final model (analysis/cutoff_study.py, outputs/final_cutoff_study.json):
+# on the round-1 model (analysis/cutoff_study.py, outputs/final_cutoff_study.json):
 # the best precision/recall balance sat near 0.3 for person and 0.4 for hat and
 # vest on all three test sets, so at the default 0.35 these give 0.30 / 0.40 / 0.40.
+# Weights listed in CUTOFFS bring their own cut-offs, one set per input size.
 CLASS_SHIFT = {"person": -0.05, "hard hat": 0.05, "safety vest": 0.05}
+SLIDER_DEFAULT = 0.35
+# The app's model: round 2, model D. Never runs/best.pt, which later training starts from.
+DEFAULT_WEIGHTS = Path("models/ppe_cnn_round2_D.pt")
+DEFAULT_SHA256 = "413c53fdbf3ae40497c8fe5495a6a1443bb43348c41f2b534d7e4d0b48c630f3"
+# The active cut-offs per weights (full sha256), and why. Edited by hand only: no study writes here.
+CUTOFFS = Path(__file__).with_name("config") / "app_cutoffs.json"
 
 
 def read_photo(data):
@@ -70,15 +80,17 @@ def read_photo(data):
 
 
 @torch.no_grad()
-def detect(model, image, threshold=0.3, tta=True, size=BASE):
+def detect(model, image, threshold=0.3, tta=True, size=BASE, shift=None):
     """RGB image -> [{label, score, box}] in original pixels.
 
     tta=True merges mirrored and rescaled views (more accurate, about six
     times slower). tta=False is a single pass at `size`: the live camera uses
     384 (about 1.6 times faster than 512, same score on the 31 hand-checked
     photos). Boxes are first mapped to BASE coordinates, so the inverse
-    BASE matrix below is right for every size.
+    BASE matrix below is right for every size. A box is kept when its score
+    reaches threshold + shift[its class] (default shift: CLASS_SHIFT).
     """
+    shift = CLASS_SHIFT if shift is None else shift
     height, width = image.shape[:2]
     parts = []
     for size in (SIZES if tta else (size,)):
@@ -96,7 +108,7 @@ def detect(model, image, threshold=0.3, tta=True, size=BASE):
     found = []
     for box, score, label in zip(boxes.tolist(), scores.tolist(),
                                  labels.tolist()):
-        if score < threshold + CLASS_SHIFT[NAMES[label]]:
+        if score < threshold + shift[NAMES[label]]:
             continue
         x1, y1 = (back @ [box[0], box[1], 1])[:2]
         x2, y2 = (back @ [box[2], box[3], 1])[:2]
@@ -138,6 +150,8 @@ def safety_check(detections, min_height=80):
     A hat counts if its centre is in the top 35% of the person box; a vest if
     its centre is inside the box. Each hat or vest is used only once.
     "not detected" does not prove the item is missing.
+    Without a vest, a hi-vis jacket on the person gives vest = "hi-vis jacket": some sites
+    accept it and others do not, so a person has to decide.
     """
     people = [d for d in detections if d["label"] == "person"]
     used, report = set(), []
@@ -145,11 +159,13 @@ def safety_check(detections, min_height=80):
         x1, y1, x2, y2 = person["box"]
         entry = {"person": number, "box": person["box"]}
         if y2 - y1 < min_height:
-            entry.update(hat="too small to judge", vest="too small to judge")
+            entry.update(hat=TOO_SMALL, vest=TOO_SMALL)
             report.append(entry)
             continue
         for key, label, bottom in (("hat", "hard hat", y1 + 0.35 * (y2 - y1)),
-                                   ("vest", "safety vest", y2)):
+                                   ("vest", "safety vest", y2), ("vest", JACKET, y2)):
+            if entry.get(key) == "detected":
+                continue
             entry[key] = "not detected"
             for index, item in enumerate(detections):
                 if item["label"] != label or index in used:
@@ -157,7 +173,7 @@ def safety_check(detections, min_height=80):
                 cx = (item["box"][0] + item["box"][2]) / 2
                 cy = (item["box"][1] + item["box"][3]) / 2
                 if x1 <= cx <= x2 and y1 - 0.05 * (y2 - y1) <= cy <= bottom:
-                    entry[key] = "detected"
+                    entry[key] = JACKET if label == JACKET else "detected"
                     used.add(index)
                     break
         report.append(entry)
@@ -298,6 +314,37 @@ def model_version(path, state):
     return f"{digest}" + (f"-epoch{epoch}" if epoch else "")
 
 
+def load_cnn(weights):
+    """(model, version) of the first own CNN."""
+    state = torch.load(weights, map_location="cpu")
+    model = CenterDetector(len(NAMES))
+    model.load_state_dict(state["model"])
+    return model.eval(), model_version(weights, state)
+
+
+def check_weights(path, expected=None):
+    """Full sha256 of the weights. A missing file or a different hash stops the app:
+    it never falls back to other weights on its own."""
+    path = Path(path)
+    if not path.is_file():
+        raise SystemExit(f"{path} not found. Put the weights there, or name others with --weights (for example runs/best.pt)")
+    digest = hashlib.sha256(path.read_bytes()).hexdigest()
+    if expected and digest != expected.lower():
+        raise SystemExit(f"{path} has sha256 {digest[:12]}..., expected {expected[:12]}...: not the app's model")
+    return digest
+
+
+def class_shifts(digest, table=CUTOFFS):
+    """Per input size, how far each class's cut-off sits from the slider, and where
+    the cut-offs come from. Weights without an entry keep CLASS_SHIFT (source None)."""
+    entry = json.loads(Path(table).read_text(encoding="utf-8")).get(digest) if Path(table).exists() else None
+    if entry is None:
+        return {size: dict(CLASS_SHIFT) for size in SINGLE_SIZES}, None
+    slider = entry["slider"]
+    return ({int(size): {name: round(cut - slider, 4) for name, cut in cuts.items()}
+             for size, cuts in entry["cutoffs"].items()}, entry["source"])
+
+
 def read_threshold(values, default=0.3):
     """Cut-off from the query string; anything odd (text, nan, inf) gives the default."""
     try:
@@ -386,7 +433,8 @@ def cached_stats():
 
 def make_handler(model, auditor=None, info=None):
     detector_lock = threading.Lock()
-    info = {"model_version": "unknown", "input_size": BASE, "engine": "pytorch", **(info or {})}
+    info = {"model_version": "unknown", "engine": "pytorch",
+            "shifts": {size: dict(CLASS_SHIFT) for size in SINGLE_SIZES}, "cutoff_source": None, **(info or {})}
     started = time.time()
     counters = {"requests": 0, "errors": 0, "last_detect": None}
     counter_lock = threading.Lock()
@@ -447,7 +495,10 @@ def make_handler(model, auditor=None, info=None):
                     "status": "ok" if model is not None else "no model loaded",
                     "model": {"loaded": model is not None, "version": info["model_version"],
                               "sizes": {"photos": BASE, "camera": 384, "allowed": list(SINGLE_SIZES)},
-                              "engine": info["engine"]},
+                              "engine": info["engine"], "photos_by": info["photo"].name if info.get("photo") else info["model_version"],
+                              "cut_offs": {str(size): {name: round(SLIDER_DEFAULT + s, 3) for name, s in shift.items()}
+                                           for size, shift in info["shifts"].items()},
+                              "cut_off_source": info["cutoff_source"] or "round-1 defaults: no entry for these weights"},
                     "helper": {"loaded": bool(auditor is not None and getattr(auditor, "parts", None) is not None)},
                     "uptime_s": round(time.time() - started),
                     "requests": counters["requests"], "errors": counters["errors"],
@@ -499,6 +550,9 @@ def make_handler(model, auditor=None, info=None):
         def post(self):
             url = urlsplit(self.path)
             if not self.from_this_app():
+                # Closing with unread data makes Windows drop the connection before the answer arrives
+                sent = self.headers.get("Content-Length", "")
+                self.rfile.read(min(int(sent), 65536) if sent.isdigit() else 0)
                 self.error("Requests from other websites are not allowed.", 403)
                 return
             try:
@@ -520,8 +574,12 @@ def make_handler(model, auditor=None, info=None):
             query = parse_qs(url.query)
             threshold, tta, size = read_threshold(query.get("threshold")), read_tta(query), read_size(query)
             start = time.perf_counter()
+            careful = info.get("photo") if tta else None  # the larger detector is only for photos, never for the camera
             with detector_lock:
-                found = detect(model, image, threshold, tta, size)
+                if careful:
+                    found = careful(image, threshold - SLIDER_DEFAULT)
+                else:
+                    found = detect(model, image, threshold, tta, size, shift=info["shifts"][BASE if tta else size])
             found = drop_duplicate_people(found)
             with counter_lock:
                 counters["last_detect"] = time.time()
@@ -530,7 +588,7 @@ def make_handler(model, auditor=None, info=None):
             self.reply(200, json.dumps({
                 "detections": found, "report": safety_check(found),
                 "ms": round(1000 * (time.perf_counter() - start)),
-                "model": info["model_version"], "size": "tta" if tta else size,
+                "model": careful.name if careful else info["model_version"], "size": "tta" if tta else size,
             }).encode())
 
         def answer(self, length):
@@ -559,7 +617,9 @@ def make_handler(model, auditor=None, info=None):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--weights", default="runs/best.pt")
+    parser.add_argument("--weights", default=str(DEFAULT_WEIGHTS),
+                        help="default: model D; its hash is checked before it is used")
+    parser.add_argument("--sha256", help="stop unless --weights has exactly this hash")
     parser.add_argument("--port", type=int,
                         default=int(os.environ.get("PORT", 8770)))
     parser.add_argument("--host", default="127.0.0.1",
@@ -569,22 +629,30 @@ def main():
                         help="questions per hour, 0 for no limit")
     parser.add_argument("--engine", choices=("auto", "onnx", "pytorch"), default="auto",
                         help="auto: ONNX files if they match the weights, else PyTorch")
+    parser.add_argument("--photo-model", nargs="+", metavar="FOLDER",
+                        help="pretrained detector(s) for uploaded photos; the camera keeps --weights")
     args = parser.parse_args()
     setup_logging()
-    model = CenterDetector(len(NAMES))
-    state = torch.load(args.weights, map_location="cpu")
-    model.load_state_dict(state["model"])
-    model.eval()
-    version = model_version(args.weights, state)
+    expected = args.sha256 or (DEFAULT_SHA256 if Path(args.weights) == DEFAULT_WEIGHTS else None)
+    digest = check_weights(args.weights, expected)
+    shifts, cutoff_source = class_shifts(digest)
+    if cutoff_source is None:
+        log.warning("no cut-offs for %s in %s; using the round-1 class shifts", digest[:12], CUTOFFS)
+    model, version = load_cnn(args.weights)
     engine = None if args.engine == "pytorch" else load_onnx(args.weights, version, model)
     if args.engine == "onnx" and engine is None:
-        raise SystemExit("--engine onnx: no matching ONNX files. Run: python export_onnx.py")
-    log.info("app started: weights=%s version=%s engine=%s port=%s", args.weights, version,
-             "onnx" if engine else "pytorch", args.port)
+        raise SystemExit(f"--engine onnx: no matching ONNX files. Run: python export_onnx.py {args.weights}")
+    photo = None
+    if args.photo_model:
+        from photo_detector import PhotoDetector
+        photo = PhotoDetector(args.photo_model)
+    log.info("app started: weights=%s version=%s engine=%s port=%s photos=%s", args.weights, version,
+             "onnx" if engine else "pytorch", args.port, photo.name if photo else version)
     print(f"Open http://localhost:{args.port}  (logs in {LOG_DIR / 'app.log'})", flush=True)
     ThreadingHTTPServer((args.host, args.port), make_handler(
         engine or model, Auditor(args.ask_limit),
-        {"model_version": version, "input_size": BASE, "engine": "onnx" if engine else "pytorch",
+        {"model_version": version, "engine": "onnx" if engine else "pytorch",
+         "shifts": shifts, "cutoff_source": cutoff_source, "photo": photo,
          "local": args.host in ("127.0.0.1", "localhost", "::1")})).serve_forever()
 
 

@@ -22,6 +22,13 @@ def test_hat_must_be_on_the_head_and_is_used_once():
     assert [r["vest"] for r in report] == ["not detected", "detected"]
 
 
+def test_a_hi_vis_jacket_is_its_own_answer_and_a_vest_comes_first():
+    person, jacket, vest = item("person", [0, 0, 100, 300]), item("hi-vis jacket", [10, 60, 90, 180]), item("safety vest", [20, 70, 80, 170])
+    assert safety_check([person, jacket])[0]["vest"] == "hi-vis jacket"
+    assert safety_check([person, jacket, vest])[0]["vest"] == "detected"
+    assert safety_check([person])[0]["vest"] == "not detected"
+
+
 def test_tiny_people_are_not_judged():
     report = safety_check([item("person", [0, 0, 20, 50])])
     assert report[0]["hat"] == "too small to judge"

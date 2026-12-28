@@ -213,18 +213,19 @@ a.rbtn.ghost{background:#fff;border-color:var(--ink)}
       <button data-c="safety vest" data-one="vest" data-many="vests" style="border-bottom-color:var(--vest)"><span class="num">0</span><span class="lbl">vests</span></button>
     </div>
     <div class="legend"><span><i style="border-color:var(--person)"></i>person</span><span><i style="border-color:var(--helmet)"></i>hat</span>
-      <span><i style="border-color:var(--vest)"></i>vest</span><span><i class="dash" style="border-color:#5b6875"></i>not on any person found</span></div>
+      <span><i style="border-color:var(--vest)"></i>vest</span><span><i style="border-color:#4aa8ff"></i>hi-vis jacket (accurate check only)</span><span><i class="dash" style="border-color:#5b6875"></i>not on any person found</span></div>
     <div id="report" class="small"><ol class="steps"><li>Pick a sample or add your own photo.</li>
       <li>Read each worker's row: hat and vest seen, not seen, or too small.</li>
       <li>Click a worker, here or on the photo, to see only their boxes.</li></ol></div>
   </div>
   <details class="card reliab"><summary>How reliable are these boxes?</summary>
-    <p class="small">Measured on the final model with the default setting. "Right" = how many of the drawn boxes are correct. "Found" = how many of the real objects got a box.</p>
-    <table><tr><th></th><th>My 31 hard photos</th><th>169 outside photos</th></tr>
-    <tr><td>Person</td><td>57% right, 40% found</td><td>64% right, 51% found</td></tr>
-    <tr><td>Hard hat</td><td>53% right, 37% found</td><td>91% right, 71% found</td></tr>
-    <tr><td>Vest</td><td>80% right, 49% found</td><td>86% right, 75% found</td></tr></table>
-    <p class="small">So on hard photos many boxes are wrong and many objects are missed. "Not seen" can mean the item is missing, or that the model missed it. The model is small and trained from scratch; its score on the hard photos is about 0.43 out of 1. Nothing you show it is saved.</p>
+    <p class="small">Measured on the model this app runs (round 2, model D), for uploaded photos with the default setting. "Right" = how many of the drawn boxes are correct. "Found" = how many of the real objects got a box.</p>
+    <table><tr><th></th><th>My 31 hard photos</th><th>43 outside photos*</th></tr>
+    <tr><td>Person</td><td>85% right, 35% found</td><td>55% right, 25% found</td></tr>
+    <tr><td>Hard hat</td><td>74% right, 39% found</td><td>85% right, 54% found</td></tr>
+    <tr><td>Vest</td><td>88% right, 40% found</td><td>91% right, 48% found</td></tr></table>
+    <p class="small">*Of 169 outside test photos, 114 show a person or place that is also in this model's training photos (some are the same photo) and 10 are unclear, so they are left out here. No overlap was found for these 45, but they were picked after testing, so they are a hint about new sites, not proof.</p>
+    <p class="small">So most people are missed: about two in three on my hard photos and three in four on the outside ones. Results on photos like these also helped choose the default setting, so expect a little worse on new sites. "Not seen" can mean the item is missing, or that the model missed it. The model is small and trained from scratch; its score on the hard photos is about 0.51 out of 1. Nothing you show it is saved.</p>
   </details>
 </aside>
 </main>
@@ -244,10 +245,10 @@ a.rbtn.ghost{background:#fff;border-color:var(--ink)}
 </section>
 </main>
 <main id="results" class="single" hidden>
-<p class="lead"><b>Two scores matter.</b> 0.71 on 169 photos from outside my own set, labelled by people. 0.43 on my own 31 hard photos, labelled and checked by hand. Scores run from 0 to 1 (higher is better). A score is not the same as "percent correct".</p>
+<p class="lead"><b>Two scores matter.</b> 0.71 on 169 photos from outside my own set, labelled by people. 0.43 on my own 31 hard photos, labelled and checked by hand. The 0.71 is partly on familiar scenes: 0.92 on the 91 photos that show a person or place from the training photos, 0.56 on the 71 where no overlap was found (7 are unclear). These are the scores of the round 1 model. Scores run from 0 to 1 (higher is better). A score is not the same as "percent correct".</p>
 <div class="grid2">
   <section class="card wide"><h2>Scores (out of 1)</h2><div id="scoreTable" class="small">Loading...</div>
-  <p class="small">The first two rows were scored before duplicate boxes were removed. The 169 outside photos were never used for training, but they come from the same sources as the extra training photos. My own photos are the harder test. Highlighted cells are the two scores that matter.</p></section>
+  <p class="small">The first two rows were scored before duplicate boxes were removed. The 169 outside photos were never used for training, but more than half of them show a person or place that is also in the extra training photos. My own photos are the harder test. Highlighted cells are the two scores that matter.</p></section>
   <section class="card"><h2>Final score for each item</h2><div id="classBars" class="bars small"></div></section>
   <section class="card"><h2>Score while training (final run)</h2><div id="curve"></div></section>
   <section class="card"><h2>My photos</h2><div id="dataset" class="bars small"></div></section>
@@ -267,7 +268,8 @@ a.rbtn.ghost{background:#fff;border-color:var(--ink)}
 <div id="tip"></div>
 <script>
 const $ = s => document.querySelector(s);
-const COLOURS = {'person': '#ff4d6d', 'hard hat': '#ffc61a', 'safety vest': '#1fd1a5'};
+const COLOURS = {'person': '#ff4d6d', 'hard hat': '#ffc61a', 'safety vest': '#1fd1a5', 'hi-vis jacket': '#4aa8ff'};
+const SHORT = {'hard hat': 'hat', 'safety vest': 'vest', 'hi-vis jacket': 'hi-vis jacket'}, JACKET = 'hi-vis jacket';
 const view = $('#view'), ctx = view.getContext('2d');
 const hidden = new Set();
 let source = null, blob = null, result = null, stream = null, busy = false, accurate = false, latest = 0;
@@ -300,7 +302,7 @@ function draw() {
   const number = new Map(people.map(p => [keyOf(p.box), p.person]));
   const line = Math.max(2, width / 400), size = Math.max(12, width / 60);
   const detections = result.detections.filter(d => !hidden.has(d.label));
-  const rank = {'person': 0, 'safety vest': 1, 'hard hat': 2};
+  const rank = {'person': 0, 'hi-vis jacket': 1, 'safety vest': 1, 'hard hat': 2};
   ctx.font = '600 ' + size + 'px Segoe UI';
   [...detections].sort((a, b) => rank[a.label] - rank[b.label]).forEach(d => {
     const orphan = d.label !== 'person' && !people.some(p => related(d, p));
@@ -316,7 +318,7 @@ function draw() {
     if (sel && !related(d, sel)) return;
     const percent = Math.round(d.score * 100) + '%';
     const n = number.get(keyOf(d.box));
-    const text = d.label === 'person' ? (n ? 'P' + n : 'person') + ' ' + percent : (d.label === 'hard hat' ? 'hat ' : 'vest ') + percent;
+    const text = d.label === 'person' ? (n ? 'P' + n : 'person') + ' ' + percent : SHORT[d.label] + ' ' + percent;
     const w = ctx.measureText(text).width + 10, h = size + 6;
     const x = d.box[0], y = d.box[1] - h >= 0 ? d.box[1] - h : d.box[1];
     if (!sel && placed.some(q => x < q.x + q.w && q.x < x + w && y < q.y + q.h && q.y < y + h)) return;
@@ -326,6 +328,16 @@ function draw() {
   });
 }
 
+// The wording and colour of an answer: the same on the page and on the saved sheet
+const tooSmall = p => p.hat === 'too small to judge';
+const kind = v => v === 'detected' ? 'yes' : v === 'not detected' || v === JACKET ? 'no' : 'na';
+const label = (name, v) => v === JACKET ? '! Hi-vis jacket, please check' : v === 'detected' ? '✓ ' + name + ' seen' : v === 'not detected' ? '? ' + name + ' not seen' : '– too small';
+const jackets = people => { const n = people.filter(p => p.vest === JACKET).length; return n ? ' ' + n + (n === 1 ? ' wears' : ' wear') + ' a hi-vis jacket instead: check if your site accepts it.' : ''; };
+const seenText = judged => {
+  const seen = key => judged.filter(p => p[key] === 'detected').length;
+  return judged.length ? 'Hard hat seen on ' + seen('hat') + ' of ' + judged.length + ', vest seen on ' + seen('vest') + ' of ' + judged.length + '.' + jackets(judged) : 'Every worker is too small in the photo to check.';
+};
+
 function summarise() {
   const count = name => result.detections.filter(d => d.label === name).length;
   document.querySelectorAll('[data-c]').forEach(b => {
@@ -333,19 +345,17 @@ function summarise() {
     b.querySelector('.num').textContent = n;
     b.querySelector('.lbl').textContent = n === 1 ? b.dataset.one : b.dataset.many;
   });
-  const people = result.report, judged = people.filter(p => p.hat !== 'too small to judge'), tiny = people.filter(p => p.hat === 'too small to judge');
-  const seen = key => judged.filter(p => p[key] === 'detected').length;
+  const people = result.report, judged = people.filter(p => !tooSmall(p)), tiny = people.filter(tooSmall);
   $('#headline').textContent = people.length ? people.length + (people.length === 1 ? ' worker found' : ' workers found') : 'No worker found';
   $('#verdict').textContent = people.length
-    ? (judged.length ? 'Hard hat seen on ' + seen('hat') + ' of ' + judged.length + ', vest seen on ' + seen('vest') + ' of ' + judged.length + '.' : 'Every worker is too small in the photo to check.') +
+    ? seenText(judged) +
       (judged.length && tiny.length ? ' ' + tiny.length + ' too small to check.' : '') + ' "Not seen" can also mean the model missed it.'
     : 'Try a clearer photo, or lower "How sure it must be" in Settings.';
-  const label = (name, v) => v === 'detected' ? '✓ ' + name + ' seen' : v === 'not detected' ? '? ' + name + ' not seen' : '– too small';
-  const tag = (name, v) => '<span class="tag ' + (v === 'detected' ? 'yes' : v === 'not detected' ? 'no' : 'na') + '">' + label(name, v) + '</span>';
+  const tag = (name, v) => '<span class="tag ' + kind(v) + '">' + label(name, v) + '</span>';
   const row = p => '<div class="person' + (p.person === selected ? ' sel' : '') + '" data-p="' + p.person + '" tabindex="0" role="button" aria-label="Worker ' + p.person + ', show only their boxes"><b>P' + p.person + '</b>' +
     tag('Hat', p.hat) + tag('Vest', p.vest) + '</div>';
   const orphans = result.detections.filter(d => d.label !== 'person' && !people.some(p => related(d, p))).length;
-  const orphanText = orphans ? orphans + ' hat or vest box' + (orphans > 1 ? 'es are' : ' is') + ' not on any person found (dashed lines).' : '';
+  const orphanText = orphans ? orphans + ' hat, vest or jacket box' + (orphans > 1 ? 'es are' : ' is') + ' not on any person found (dashed lines).' : '';
   $('#report').innerHTML = people.length
     ? judged.map(row).join('') +
       (tiny.length ? '<details class="smalls"' + (tiny.some(p => p.person === selected) ? ' open' : '') + '><summary>' + tiny.length + (tiny.length === 1 ? ' worker is' : ' workers are') + ' too small to check</summary>' + tiny.map(row).join('') + '</details>' : '') +
@@ -504,11 +514,11 @@ $('#save').onclick = () => {
   g.drawImage(view, pad, 112, photoW, photoH);
   g.strokeStyle = ink; g.lineWidth = 2; g.strokeRect(pad, 112, photoW, photoH);
   const n = people.length, count = name => result.detections.filter(d => d.label === name).length;
-  const judged = people.filter(p => p.hat !== 'too small to judge'), seen = key => judged.filter(p => p[key] === 'detected').length;
+  const judged = people.filter(p => !tooSmall(p));
   let y = 150;
   g.fillStyle = ink; g.font = '700 34px ' + head; g.fillText(n ? n + (n === 1 ? ' worker found' : ' workers found') : 'No worker found', colX, y); y += 38;
   g.font = '19px ' + sans; g.fillStyle = '#33414d';
-  y = wrapText(g, n ? (judged.length ? 'Hard hat seen on ' + seen('hat') + ' of ' + judged.length + ', vest seen on ' + seen('vest') + ' of ' + judged.length + '.' : 'Every worker is too small in the photo to check.') : 'Try a clearer photo.', colX, y, colW, 26);
+  y = wrapText(g, n ? seenText(judged) : 'Try a clearer photo.', colX, y, colW, 26);
   g.fillStyle = '#5b6875'; g.font = '16px ' + sans;
   const plural = (v, one, many) => v + ' ' + (v === 1 ? one : many);
   y = wrapText(g, plural(count('person'), 'person', 'people') + ', ' + plural(count('hard hat'), 'hard hat', 'hard hats') + ', ' + plural(count('safety vest'), 'vest', 'vests') + ' drawn', colX, y + 2, colW, 22) + 10;
@@ -516,8 +526,6 @@ $('#save').onclick = () => {
     g.fillStyle = kind === 'yes' ? '#dff3ea' : kind === 'no' ? '#fff0d0' : '#eceff3'; roundRect(g, x, yy, w, 36, 4); g.fill();
     g.fillStyle = kind === 'yes' ? '#0d6246' : kind === 'no' ? '#8a4b00' : '#4a5866'; g.font = '600 17px ' + sans; g.fillText(text, x + 12, yy + 24);
   };
-  const kind = v => v === 'detected' ? 'yes' : v === 'not detected' ? 'no' : 'na';
-  const label = (name, v) => v === 'detected' ? '✓ ' + name + ' seen' : v === 'not detected' ? '? ' + name + ' not seen' : '– too small';
   shown.forEach(p => {
     g.fillStyle = ink; g.font = '700 22px ' + head; g.fillText('P' + p.person, colX, y + 26);
     chip(colX + 62, y, (colW - 62) / 2 - 6, label('Hat', p.hat), kind(p.hat));
@@ -527,7 +535,7 @@ $('#save').onclick = () => {
   if (people.length > shown.length) { g.fillStyle = '#5b6875'; g.font = '16px ' + sans; g.fillText('+ ' + (people.length - shown.length) + ' more workers', colX, y + 20); }
   g.fillStyle = '#46535f'; g.font = '16px ' + sans;
   let fy = H - 96;
-  fy = wrapText(g, 'Boxes: pink = person, yellow = hat, green = vest. Dashed = not on any person found.', pad, fy, W - pad * 2, 22);
+  fy = wrapText(g, 'Boxes: pink = person, yellow = hat, green = vest, blue = hi-vis jacket. Dashed = not on any person found.', pad, fy, W - pad * 2, 22);
   wrapText(g, 'Checked automatically by a small model trained from scratch. "Not seen" can also mean the model missed it. Its score on hard photos is about 0.43 out of 1.', pad, fy + 2, W - pad * 2, 22);
   c.toBlob(blob => {
     const link = document.createElement('a'); link.download = 'safety_check_sheet.png'; link.href = URL.createObjectURL(blob); link.click();

@@ -355,3 +355,22 @@ def test_helper_reads_the_final_model(monkeypatch):
 def test_secrets_stay_out_of_the_container():
     ignored = (Path(demo.__file__).parent / ".dockerignore").read_text(encoding="utf-8").split("\n")
     assert ".env" in ignored and "data/images" in ignored and ".git" in ignored
+
+
+def test_the_photo_detector_answers_careful_checks_only(monkeypatch):
+    class Photo:
+        name = "abc123"
+        shifts = []
+
+        def __call__(self, image, shift):
+            self.shifts.append(round(shift, 3))
+            return [{"label": "person", "score": 0.9, "box": [0, 0, 10, 20]}, {"label": "hi-vis jacket", "score": 0.8, "box": [0, 5, 10, 15]}]
+    monkeypatch.setattr(demo, "detect", lambda *a, **k: [{"label": "hard hat", "score": 0.5, "box": [0, 0, 5, 5]}])
+    photo = Photo()
+    with server(object(), info={"model_version": "own", "photo": photo}) as url:
+        for query, model, labels in (("tta=1&threshold=0.45", "abc123", ["person", "hi-vis jacket"]), ("tta=0&size=384", "own", ["hard hat"])):
+            status, body = call(url + "/detect?" + query, jpeg())
+            answer = body
+            assert (status, answer["model"], [d["label"] for d in answer["detections"]]) == (200, model, labels)
+        assert call(url + "/healthz")[1]["model"]["photos_by"] == "abc123"
+    assert photo.shifts == [0.1]

@@ -1,7 +1,7 @@
 """Export the detector to ONNX for faster CPU inference in the app.
 
-Usage: python export_onnx.py [runs/best.pt]
-Writes runs/best_384.onnx and runs/best_512.onnx. Each file records the
+Usage: python export_onnx.py [weights]   (default: the app's model, models/ppe_cnn_round2_D.pt)
+Writes <weights>_384.onnx and <weights>_512.onnx next to the weights. Each file records the
 version of the weights it came from; the app refuses a file from other weights.
 Needs the onnx package (only for exporting; the app needs only onnxruntime).
 """
@@ -12,8 +12,7 @@ import onnx
 import onnxruntime as ort
 import torch
 
-from demo import NAMES, SINGLE_SIZES, model_version, onnx_path
-from train import CenterDetector
+from demo import DEFAULT_WEIGHTS, SINGLE_SIZES, load_cnn, onnx_path
 
 
 class Outputs(torch.nn.Module):
@@ -29,11 +28,7 @@ class Outputs(torch.nn.Module):
 
 
 def export(weights, sizes=SINGLE_SIZES, tolerance=1e-2):
-    state = torch.load(weights, map_location="cpu")
-    model = CenterDetector(len(NAMES))
-    model.load_state_dict(state["model"])
-    model.eval()
-    version = model_version(weights, state)
+    model, version = load_cnn(weights)
     paths = []
     for size in sizes:
         path = onnx_path(weights, size)
@@ -57,4 +52,4 @@ def export(weights, sizes=SINGLE_SIZES, tolerance=1e-2):
 
 
 if __name__ == "__main__":
-    export(sys.argv[1] if len(sys.argv) > 1 else "runs/best.pt")
+    export(sys.argv[1] if len(sys.argv) > 1 else DEFAULT_WEIGHTS)

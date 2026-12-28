@@ -1,0 +1,17 @@
+[theme]
+base = "light"
+primaryColor = "#14212b"
+backgroundColor = "#e8ecef"
+secondaryBackgroundColor = "#ffffff"
+textColor = "#14212b"
+borderColor = "#b9c3cc"
+baseRadius = "4px"
+showWidgetBorder = true
+
+[browser]
+gatherUsageStats = false
+
+[server]
+maxUploadSize = 15
+# The watcher opens every module of the text-search library, which takes minutes. Restart the app after a code change.
+fileWatcherType = "none"
