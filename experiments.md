@@ -5,6 +5,7 @@ A plain record of what I did, why, and what I found. Only finished work.
 * **mAP** = a score from 0 to 1 for finding objects. Higher is better. It is not accuracy.
 * Tags: **[log]** saved in the repo, **[run]** printed while working, **[est]** my estimate.
 * Original submission = first push (4 Dec). Everything after = later work.
+* This log ends on 10 December and describes the first version of the model. Later experiments are in `decisions.md`, D79 to D119.
 
 ---
 
@@ -13,7 +14,7 @@ A plain record of what I did, why, and what I found. Only finished work.
 * Task: find **person, hard hat, safety vest** in construction photos.
 * Model: my own small CNN (2.55M parameters). No pretrained model.
 * Data: 500 scraped photos with automatic labels, later plus a public human-labelled set (Atharion).
-* **Final: 0.71 mAP on 169 human-labelled test images. 0.43 on my own 31 hard photos.**
+* **Final: 0.71 mAP on 169 human-labelled test images (0.56 on the 71 with no scene overlap found). 0.43 on my own 31 hard photos.**
 * Three big lessons:
   1. Check labels by hand. My score dropped when I did.
   2. Look at the errors, not only the score. That found a one-line fix worth +0.10.
@@ -196,7 +197,7 @@ mAP, same 31 own photos unless stated.
 * **31 test photos** is small. One object moves a score by points.
 * **No pretrained baseline.** I can't say how far a pretrained model would go.
 * **No tests on factory or camera images.** The domain gap is reasoning, not measurement.
-* **0.71 is partly in-domain.** Most Atharion images come from the same source as its training images. My own photos (0.43) are the harder check.
+* **0.71 includes scenes from training.** Found later by eye: 91 of the 169 test photos show a person or place that is also in the training photos. The final model scores 0.92 on them and 0.56 on the 71 with no overlap found; 7 are unclear. My own photos (0.43) are the harder check.
 * **Training labels are still noisy.** I never cleaned them.
 * **No speed test on target hardware.**
 

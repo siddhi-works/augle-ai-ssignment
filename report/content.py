@@ -36,13 +36,13 @@ STAR = {
     "R": ("Result",
           "Scores out of 1: 0.710 on 169 outside photos and 0.428 on my own 31 hard photos with hand-checked labels (0.468 with automatic labels). "
           "Duplicate removal alone raised the outside score from 0.597 to 0.699. "
-          "Honest limits: noisy training labels, only 31 test photos, no one-change-at-a-time experiments, 0.71 is partly on familiar photos, hosting not confirmed."),
+          "Honest limits: noisy training labels, only 31 test photos, no one-change-at-a-time experiments, 0.71 is partly on familiar scenes (0.92 on 91 photos that share a person or place with training, 0.56 on 71 where no overlap was found), hosting not confirmed."),
 }
 
 PITCH = ("I built a detector for people, hard hats and vests from scratch. The photos are collected legally and labelled by ready-made models; "
          "the network, the loss and the training are my own. Two things taught me most: checking 31 labels by hand dropped my hard-hat score from 0.32 to 0.20, "
          "and counting errors showed that 429 of 736 person boxes were duplicates, which one fix removed (+0.10). "
-         "Final: 0.71 on outside photos, 0.43 on my own hard photos. Still unproven: one-change-at-a-time tests, other camera types, and licences.")
+         "Final: 0.71 on outside photos (0.56 on those with no scene overlap found), 0.43 on my own hard photos. Still unproven: one-change-at-a-time tests, other camera types, and licences.")
 
 SECTIONS = [
 # ------------------------------------------------------------------ 1
@@ -474,7 +474,7 @@ EXPERIMENTS = [
     ("E6 Duplicate predictions", "Person AP 0.30 while hat and vest > 0.73.", "Counted: 736 person boxes drawn for 356 people; 429 duplicates.", "Look at errors, not at hyperparameters.", "Counting script (analysis/person_duplicates.py).", "Cause found: big people give several peaks.", "Count instead of guess.", "Same model"),
     ("E7 NMS", "Duplicates hurt precision.", "3x3 peak rule only removes direct neighbours.", "Per-class NMS in decode.", "batched_nms in train.decode, IoU 0.5.", "Atharion test 0.597 to 0.699; person 0.30 to 0.53; IoU 0.4-0.6 gave 0.696-0.700.", "NMS measured +0.014 earlier on the 239 model and was left out: an avoidable miss.", "Yes: same weights, one change"),
     ("E8 Copy-paste", "Person still weakest.", "Pasting a person without hat/vest would teach 'hats are background'.", "Paste people with their hat and vest using real outlines.", "dataset._paste_people, p 0.5, off last 15%.", "About +0.01 on every set (0.699 to 0.710, 0.418 to 0.428, 0.452 to 0.468).", "Unproven: 50 more epochs were added at the same time.", "No: confounded"),
-    ("E9 Final results", "Report honestly.", "Three test sets, per-class AP.", "Quote 0.71 together with 0.43.", "evaluate.py, outputs/final_scores.json.", "0.710 / 0.428 / 0.468.", "0.71 is partly in-domain; 0.43 is the harder check.", "Final model"),
+    ("E9 Final results", "Report honestly.", "Three test sets, per-class AP.", "Quote 0.71 together with 0.43.", "evaluate.py, outputs/final_scores.json.", "0.710 / 0.428 / 0.468.", "0.71 includes scenes from training (0.56 without them); 0.43 is the harder check.", "Final model"),
 ]
 
 # mAP@0.5 : label, own31 auto, own31 hand, atharion test (outputs/final_scores.json, experiments.md)
@@ -490,7 +490,7 @@ CLASS_AP = {  # final model
     "Atharion test": (0.555, 0.772, 0.804),
 }
 DATASET = [("person", 2780), ("hard hat", 1453), ("safety vest", 845)]
-TILES = [("0.710", "score on 169 outside photos"), ("0.428", "score on my 31 hard photos (hand-checked labels)"),
+TILES = [("0.710 / 0.56", "score on 169 outside photos / on the 71 with no scene overlap found"), ("0.428", "score on my 31 hard photos (hand-checked labels)"),
          ("0.468", "score on my 31 photos (automatic labels)"), ("2.55M", "numbers the model learns (nothing pretrained)"),
          ("500 + 1,130", "my photos + outside photos"), ("5,078", "automatic labels on my photos"),
          ("77", "automatic tests"), ("0.3 s / 1.3 s", "per photo on a laptop: fast check / careful check")]
@@ -500,7 +500,7 @@ LIMITS_MASTER = [
     ("Training labels are automatic and noisy", "Hand check: 295 to 355 boxes; hat AP 0.32 to 0.20", "Tune DINO thresholds on the gold set; tiled labelling; hand-review a random sample; active learning", "Proposed"),
     ("Only 31 own test photos, one annotator", "One object moves the score by points; 5 duplicate truth boxes", "Grow the gold set to a few hundred; second annotator; bootstrap confidence intervals", "Proposed"),
     ("No ablations, single seeds", "Run 1 changed 7+ things; copy-paste +0.01 confounded", "One-change-at-a-time runs with 3 seeds", "Proposed"),
-    ("0.71 is partly in-domain", "1,026 of 1,130 Atharion images are Construction-PPE", "Test set from the target camera; report 0.43 beside it (done)", "Partly done"),
+    ("0.71 includes scenes from training", "91 of 169 test photos show a person or place from training: 0.92 there, 0.56 on the 71 with no overlap found", "Split by scene; a test set from new sites", "Measured; clean split made, no new training yet"),
     ("Person is the weakest class", "AP 0.40 own, 0.55 Atharion", "More varied person data, wider model, pretrained reference, better copy-paste", "Proposed"),
     ("Tiny hats", "82.7% of own hat boxes under 0.5% of the photo; bigger input alone hurt", "Train at higher resolution or on tiles, then re-test", "Proposed"),
     ("Low precision at usable cut-offs", "Own photos: hat 53% right at 0.4, found 37%", "Per-class cut-offs (done); pick cut-off by cost of false alarms vs misses; human review step", "Partly done"),
@@ -542,7 +542,7 @@ CHEAT = {
     "Decode": ["peaks 3x3, top 100, > 0.01", "NMS per class IoU 0.5", "TTA: 384/512/640 x mirror, WBF IoU 0.55", "app cut-offs at 0.35: person 0.30, hat 0.40, vest 0.40", "hat in top 35% of person; vest centre inside; < 80 px skipped"],
     "Results": ["Atharion test 0.710 | own hand 0.428 | own auto 0.468", "final AP hand: person 0.404, hat 0.343, vest 0.536", "final AP Atharion: 0.555, 0.772, 0.804", "NMS: 0.597 to 0.699 (only clean comparison)", "copy-paste +0.01 unproven; 429 / 736 duplicates"],
     "Auditor": ["MiniLM-L6-v2, Chroma k=6 + 2 pinned", "tools: find_small_boxes, class_distribution, get_image_annotations", "temperature 0, max 5 rounds, allow-listed tools", "gemini-flash-lite-latest, key in .env"],
-    "Known limits": ["No ablations, single seeds, 31 own photos", "0.71 partly in-domain; 0.43 is the hard check", "labels noisy; licences (AGPL); hosting unconfirmed", "no pretrained baseline, no target-hardware timing"],
+    "Known limits": ["No ablations, single seeds, 31 own photos", "0.71 includes training scenes (0.56 without); 0.43 is the hard check", "labels noisy; licences (AGPL); hosting unconfirmed", "no pretrained baseline, no target-hardware timing"],
 }
 
 

@@ -751,6 +751,272 @@ mAP = score from 0 to 1 for finding objects. NMS = removing overlapping duplicat
 * **Left for the scoring afterwards** (needs only the saved models): leave out test photos that copy training photos, one-to-one matching for false alarms, ranges resampled by camera, "don't know" areas in mAP, box accuracy at higher IoU.
 * **Not changed:** weights, model, loss, resolution, epochs and dataset shares, so the runs differ in data only.
 
+### D86. Model D in the desktop app, with the original cut-offs
+* **Decision:** the desktop app runs model D (`models/ppe_cnn_round2_D.pt`, hash-checked, ONNX with PyTorch as fallback) with the original cut-offs: person 0.30, hard hat 0.40, vest 0.40. Camera 384 px, uploaded photos 512 px, "Careful check" stays optional.
+* **Options:** the cut-offs with the best F1 on the 170 validation photos (384 px: 0.20 / 0.35 / 0.20; 512 px: 0.20 / 0.30 / 0.25).
+* **Why:** on validation those gain 0.01 to 0.04 F1, but on SH17 they give 1.3 to 6 times as many unmatched boxes.
+* **Informed by external evaluation:** I saw SH17 validation, the Atharion test photos and the 31 hand-checked photos before deciding. Results on these sets at these cut-offs are not an independent test of the choice.
+* **Safeguard:** the app reads only `config/app_cutoffs.json`, which is edited by hand. `analysis/app_cutoffs.py` writes a study and cannot change it.
+* **Photo size, still open** (`analysis/worker_check.py`): at 384 px the app finds more workers on Atharion validation (68% against 57%), but not on the 31 hand-checked photos (31% against 35%, difference not shown). 384 px helps with large people and seems to lose small ones, so photos stay at 512 px for now.
+
+### D87. A second, corrected evaluation, and a check of the training labels before any new training
+* **Decision:** 59 clearly wrong evaluation labels (38 doubled boxes and one box on nothing; on the 31 hand-checked photos also 18 army helmets, a cap and a scarf marked as hard hats) are left out in version 1 of a corrected evaluation (`data/eval_corrections_v1.json`, `analysis/corrected_eval.py`). The original files and scores stay as they are; the two versions are never compared with each other.
+* **Why:** the 31 photos broke my own hard hat rule (D84). Without those labels model D finds 48% of their hard hats instead of 39%; its mean AP50 moves by only 0.01 to 0.015 on each of the three sets scored.
+* **Limits:** only removals, judged by eye once. Unlabelled people and equipment were not added, and the Atharion sets were not checked for other helmets.
+* **Next:** a random sample of the training labels, judged by eye with `review_tool.py --training` under `labelling_rules.md`, before deciding whether to clean labels or change the model.
+
+### D88. Only a real vest is a vest, and what D uses to see people
+* **Decision:** a hi-vis jacket, shirt or overall is not a safety vest, even with reflective strips (`labelling_rules.md`). Decided before any answer of the label check was saved.
+* **Measured** (`analysis/ppe_reliance.py`): on plant cameras D finds bare-headed people more often than helmeted ones in the same photos (74% against 46%), so it does not need a helmet. But when the hi-vis colour of a vest is taken away, its score for that worker falls from 0.55 to 0.31; the teacher's stays at 0.80.
+* **Corrected:** the earlier "11 of 49 people without equipment found" mixed in soldiers and black-and-white photos. Of the 11 in ordinary colour photos, 5 are found.
+* **Limits:** simple recolouring, mostly Atharion validation photos, one model. Why D learned this is a guess: 70% of the people in Atharion wear a vest.
+* **No training change yet.**
+
+### D89. The Atharion test score includes scenes from training
+* **Measured** (`analysis/scene_overlap.py`, `data/atharion_test_scenes.json`): 90 of the 169 Atharion test photos show a person or place that is also in training, 69 do not, 10 are unsure. Judged by eye. Model D scores mean AP50 0.957 on the 90 and 0.601 on the 69 (people: 0.370). The 69 are also harder photos.
+* **Cause:** at least 255 of the 791 Atharion training photos show one man on one roof. The near-copy check before round 2 compared pixels and found only 5 copies.
+* **Decision:** quote the 69 new-scene photos separately from now on; the app's page already does. Older Atharion scores stay in the record, but they are not a test on new places. Atharion validation has the same problem, and it picked the epochs and was used for the cut-offs.
+* **Corrected** (D88): most of the vest-colour effect came from two scenes that are also in training. On the other 27 scenes the score falls by 0.12, not 0.25. Bare heads and helmets are found about equally often at the same camera and height.
+* **Next, not decided:** split by scene and cap repeated scenes before any new training.
+
+### D90. The clean test photos are fewer than D89 said, and a clean split
+* **Corrected** (D89): the 69 photos were compared with Atharion and CHV only. Compared with every training source, 24 of the 169 test photos match data that only model D was trained on (18 are the same photo in SH17), and 2 more match Atharion. So 69 photos are new to the round 1 model, and 45 are new to D (`data/atharion_test_scenes.json`, `outputs/atharion_test_groups.json`).
+* **Scores on photos new to the model:** round 1: 0.555 on its 69, not 0.549. Model D: 0.511 on its 45 (43 of 169 people found), not 0.601. On those same 45 the round 1 model scores 0.471.
+* **How much is overlap, how much is easier photos:** the start model, trained on my photos only, scores 0.34 on the 90 photos with overlap and 0.24 on the 45. After training on Atharion the same two groups score 0.92 and 0.47. Most of the gap comes from the overlap.
+* **Corrected** (helmets on bare heads): most wrong "hat seen" answers are a false hat box on the worker's own head (7 of 8 at 512 px, all 10 at 384 px), not a neighbour's hat. The problem is the detector, not the matching.
+* **Measured by eye** (`outputs/held_hats_and_jackets.json`): D found 0 of 41 hats held in a hand. It drew a vest on 5 of 32 hi-vis jackets, shirts or overalls, and found 28 of 71 real vests. Small samples, one judge.
+* **"27 other scenes" in D89** are groups by file name, not separate sites.
+* **Clean split** (`analysis/scene_manifest.py`, `data/scene_split_v1.json`): copies removed (1,692) and 5 copies of test photos left out; 45 of 170 validation photos and 122 of 133 CHV test photos have no match in training. Judged by eye; every group of more than 10 photos too.
+
+### D91. Test whether repeated scenes hurt (prepared, not run)
+* **Finding:** after removing copies, one man on one roof still takes 13.7% of all training draws. With a cap of 10 photos per scene it takes 1.0%.
+* **Test** (`experiments/scenes.py`): equal sampling against capped sampling, two seeds, same start (`runs/best_500own.pt`), last epoch compared. The rule for success is written in the script before the run.
+* **Limits:** the 45 validation photos alone give a range of about 7 points either side, so both clean sets are used together (about 4, estimated) and the CHV set is used up. Too few photos to prove that precision stays the same. The cap also raises people, hats and vests per draw by 7 to 9%, so a gain would belong to the sampling as a whole.
+* **Waits for:** a decision to use the GPU.
+
+### D92. New data, prepared but not downloaded
+* **Where D misses people** (`outputs/missed_people_clean_photos.json`): photos with 5 or more people hold 59% of the people and 68% of the misses (49 of 190 found). Large people, 60% of the photo height or more, are missed about as often (22 of 83 found). People without a labelled hat or vest are found less often (12 of 69) than people with one (102 of 251). The groups overlap, so this does not show a cause.
+* **Decision:** new sources stay apart (`prepare_expansion.py`), and a photo is used only after it is accepted by eye. Dresden (CC BY-SA) teaches people only; its hats and vests are "don't know". Simuletic (synthetic, CC BY-NC) may teach hard hats, also carried ones; its vests are "don't know", because a jacket with strips may be labelled as one. Open Images is only a check for false hats and vests.
+* **Why not more:** 97% of the Dresden photos show 1 or 2 people, so it cannot fix crowds. It can help with large people and with people without equipment. The training data already has 721 photos with 5 or more people, but only about 14% of the draws use them; drawing them more often is cheaper to test first. The training data already has about 5,700 SH17 photos of people without a hard hat, so more photos without hats must first show a mistake that these do not cover. Real carried hats are rare: about a dozen in training.
+* **Same places:** a new training photo that looks like a test photo stops the build until somebody has looked at both. The level (0.5) catches all 114 test photos known to share a scene; 0.6 would miss 8.
+* **Not decided:** the download, and any training.
+
+### D93. D cannot see large workers whole; the scene test is not run
+* **Corrected** (D90, D91): the clean split still held copies. The copy test needed two signals at once, and black bars hid one of them. A keypoint check (`cv2` SIFT, closest 12 training photos of each test photo) found 2 validation photos, 2 of the "no overlap" test photos, 3 unsure ones and 1 CHV shoot. Split version 2 leaves the training side out (`data/scene_split_v2.json`). No overlap is now 43 test photos: D scores 0.510 there, round 1 0.471.
+* **Finding** (`outputs/limits_of_d.json`): one output of D sees 215 px of a 512 px photo, so a large worker never fits. D finds 7 of 37 large people at 512 px, 23 at 256 px and 26 at 192 px, with the same weights. It misses 24 of 44 large people even on photos it was trained on.
+* **Compared with a pretrained detector:** RT-DETR-R18, trained on the same public data, scores 0.783 on the 43 photos (126 of 167 people found, D 42) and 0.889 against 0.492 on 40 plant cameras neither model was trained on. The narrow view explains the large people, about a third of the difference (29 of 85 more people found on 45 photos). The rest comes from pretraining on COCO and Objects365, more weights or a larger input; these were not tested apart.
+* **Decision:** D91 is not run. It would tune the sampling of a model that misses half of the large people it was trained on, on too few photos, and use up the last unopened set. D stays as the from-scratch baseline.
+* **Withdrawn** (D92): drawing crowded photos more often first. D does not fit the photos it already has. Whether more crowds would help a pretrained model is not known.
+* **Not solved by pretraining:** hats held in a hand (2 of 41 at 0.50) and jackets taken for vests (5 of 32). These need labels.
+* **Open:** SH17 is CC BY-NC-SA and Atharion holds AGPL data, so weights trained on them are not free for commercial use.
+
+### D94. Two small pretrained detectors, with the pass marks fixed first
+* **Decision:** fine-tune D-FINE-N (3.7M weights) and D-FINE-S (10.2M), both Apache 2.0, with the recipe of the RT-DETR model: 20 epochs of 4,000 photos, 640 px, seed 42, last epoch (`experiments/small_pretrained.py`). Training list: split version 2, only photos with all three items labelled by people.
+* **Speed, measured before training** (ONNX, 4 threads, median of 15, run in turns with D at 512 px): N 0.53 times D, S 1.45, RT-DETR 2.63.
+* **Pass marks:** mAP50 at least 0.75 on the 43 photos with no overlap found, person AP50 at least 0.85 on the plant cameras, and at most as many unmatched hats on the SH17 photos as RT-DETR at the same hat recall.
+* **Use:** N may replace D and RT-DETR everywhere if it passes. S is over the limit of 1.3 times D that was set for one model for everything, so it can only take uploaded photos, where RT-DETR is slower still.
+* **If both fail:** RT-DETR for uploaded photos and D for live video. It would show that this recipe failed, not that small models cannot work.
+* **Not a proof for new sites:** these photos have guided earlier choices. The 122-photo holdout stays closed until one model is chosen; none of its photos was in the training files of D or RT-DETR.
+
+### D95. The training labels are repaired, and tested against the old ones
+* **Result of D94** (`outputs/pass_marks_dfine.json`): D-FINE-S passes all three marks: 0.766 on the 43 photos, person 0.851 on the plant cameras, 9 unmatched hats where RT-DETR has 17. D-FINE-N fails all three (0.730, 0.785, 21). RT-DETR has 0.786 and 0.889. On so few photos 0.766 against 0.786 is not a ranking.
+* **Finding:** many hi-vis jackets are labelled "safety vest" in the training data, and many real vests, hats and people have no label. This is a direct reason for two of the mistakes. Test sets may have the same faults; their labels stay as they are.
+* **How the labels were repaired** (`prepare_labels_v3.py`, `config/label_repairs_v3.json`): a detector and an image-text model chose 1,718 crops; every crop was then looked at once. The text score alone was not good enough: among the 456 labels it called "jacket" most surely, many were real vests.
+  A second blind look at 60 of the changed labels agreed on 56, with no disagreement between vest and jacket. Of 168 unchanged vest labels 2 are jackets and 4 are no hi-vis garment. Both looks were made by image models, not by a person.
+  257 vest labels became "hi-vis jacket", a class of its own; 72 were on something else and are removed; 136 are in doubt. New labels: 136 vests, 59 jackets, 68 hats, 106 people. Where the eye could not tell, the photo does not teach that class.
+* **No class for caps:** a cap without a label already teaches "not a hard hat".
+* **Test** (`experiments/label_repair.py`): D-FINE-S twice, the same recipe, the old labels against the new ones. The recipe also changes against D94 (partly labelled photos, camera-like changes, averaged weights), so D94's model is a third point, not the control.
+* **Rule, fixed before the run:** the new labels are better if, at 50 and at 57 of the 71 real vests, fewer of the 32 jackets pass as vests in both cases, and mAP50 on the 43 photos falls by no more than 0.02. D-FINE-S of D94 lets 3 and 7 jackets pass.
+* **Added before any result was seen:** one jacket can decide this. If the counts are equal, or one is better and the other worse, and the mAP50 condition holds, the new labels are used, because they follow the definition of a vest that the project wants. That would be a choice, not a measured gain, and is reported as such. With 32 jackets a paired exact test needs 6 that change to the right side and none to the wrong one (p = 0.03).
+* **Two gaps closed, also before any result was seen:** (1) only the new labels have a class for jackets, and a vest box under a surer jacket box is not shown. A real vest lost in this way did not lower mAP50. Every score is now taken after that rule, as the app shows the boxes; mAP50 before it is only reported. (2) If the new model cannot reach 50 or 57 of the 71 vests at all, that count is lost.
+* **The 43 photos are now a development set:** their mistakes were looked at while these repairs were planned. Only the closed 122-photo holdout can support a final claim, once, for one model.
+
+* **Result: the new labels win by the rule** (`outputs/look_alikes_labels.json`, `outputs/pass_marks_labels.json`, `outputs/paired_labels.json`):
+
+  | D-FINE-S, same recipe | Old labels | New labels |
+  |---|---|---|
+  | Jackets that pass as vests, at 50 of 71 vests | 7 of 32 | 4 of 32 |
+  | The same at 57 of 71 vests | 8 of 32 | 4 of 32 |
+  | A real vest scores higher than a jacket | 0.819 | 0.897 |
+  | mAP50 on the 43 photos | 0.802 | 0.794 (-0.008, 95% interval -0.045 to 0.020) |
+  | People AP50 on the plant cameras | 0.872 | 0.878 (+0.006, -0.004 to 0.019) |
+  | mAP50 on SH17 | 0.735 | 0.707 (-0.027, -0.115 to 0.035) |
+
+* **How sure:** the jacket counts alone are too small to prove it (paired exact test p = 0.25 and 0.125). The ranking of all 71 vests against all 32 jackets is better by 0.078 (0.022 to 0.143). One run per side, so chance between runs is not in these intervals. mAP50 does not improve anywhere.
+* **What it costs:** before the jacket rule the new labels have 0.812 on the 43 photos, after it 0.794. The jacket boxes hide six boxes that the test counts as vests. Looked at one by one: five are orange overalls or jackets with sleeves (two with a life vest on top), so by the rule of this project the model is right and the label is not; one is a real vest that is lost. The labels of the test stay as they are.
+* **Decision:** the new labels are used for all further training.
+
+### D96. Carried hats are missed because the models never saw them
+* **Measured:** the pretrained detectors find 4 (D-FINE-S), 3 (D-FINE-N) and 7 (RT-DETR) of 41 carried hats at a score of 0.30. The hats are small (half of them under 34 px), but size is not the reason: cut out and enlarged, D-FINE-S finds only 6. In training nearly every labelled hat is on a head: of 120 random ones 3 are held or resting (2.5%, 95% interval 0.9 to 7.1%). Many carried hats show their inside.
+* **Decision:** make the missing examples from real photos (`carried_hats.py`). 151 real hats were cut out of training photos and put to labelled hands of 1,000 SH17 training photos, turned to any angle and sized by the head of the same person. Copy-paste training is known to work for detectors (arXiv 2012.07177); whether it works for this gap is what the test shows.
+* **Corrected three times before the run.** (1) Size: at the 640 px of the network a real carried hat is 20 px wide (median), a pasted one was 65 px. The photos are now put side by side on squares of 1, 4 or 9. (2) A blind look at 80 pasted hats found that 46% had a drawn inside with a straight cross, and 16% of the others were poor: white on white, torn, too small to see. A second look at the next version still found 21% that nobody would call a hat, more than the 10% allowed: mostly drawn insides that read as buckets, and hats under 16 px. Final version, frozen before the run: no drawn insides, a quarter of the hats seen from below (6 real ones), the long side at least 16 px of 640, no hats that do not stand out. A third look at 80 of them: 9 (11%) are no clear hats, mostly plain white shapes, and 16 are in doubt. That is just over the 10% that was allowed; it is accepted without more tuning, because the maker must not be fitted to one judge, and it is named as a limit.
+* **Test** (`experiments/carried_hats.py`): the better run of D95 plus these photos, everything else equal.
+* **Rule, fixed before the run:** it works if at least 12 of the 41 carried hats are found at a cut-off that gives no more unmatched hats on the SH17 photos than RT-DETR at its 12 of 19 hats (17), and mAP50 on the 43 photos falls by no more than 0.02. The 41 hats belong to about 7 people at one plant: a success is a direction, not a rate. `analysis/look_alikes.py --boxes` computes both numbers.
+* **The 41 hats are a development set:** the pasted hats were compared with them while the maker was built. The independent check is 14 real carried helmets in 8 Dresden recordings, never looked at for this. Fixed before the run: a gain needs at least 4 more of the 14 than D-FINE-S of D94, at the same cut-off rule.
+  Made exact before any new model was trained: whole photo against whole photo, each model at its own lowest cut-off with at most 17 unmatched hats on SH17. For D-FINE-S that is 0.471, where it finds 1 of the 14, so the new model needs 5. Results with halves are reported beside it and decide nothing.
+* **Also trained:** D-FINE-M on the same data, because accuracy now comes before speed.
+
+* **Result for D-FINE-S: carried hats are learned, but the rule is not met, by 0.002** (`outputs/look_alikes_carried.json`, `outputs/pass_marks_carried.json`, `outputs/paired_carried.json`):
+
+  | Whole photos | D95, new labels | With carried hats (S) | D-FINE-M, with carried hats |
+  |---|---|---|---|
+  | Carried hats at its own cut-off, development set | 1 of 41 | 26 of 41 | 31 of 41 |
+  | The 14 independent ones, whole photo (needed: 5) | not run | 7 of 14 | 8 of 14 |
+  | mAP50 on the 43 photos | 0.794 | 0.772 (-0.022, 95% interval -0.049 to -0.001) | 0.758 |
+  | People AP50 on the plant cameras | 0.878 | 0.867 (-0.011, -0.023 to 0.001) | 0.925 |
+  | mAP50 on SH17 | 0.707 | 0.706 | 0.688 |
+  | Unmatched hats when 12 of 19 are found | 8 | 5 | 7 |
+  | Jackets that pass at 50 of 71 vests | 4 of 32 | 2 of 32 | 4 of 32 |
+
+  A fall of 0.022 is more than the 0.02 that was allowed, so by the rule it does not work as a plain replacement. The limit is not moved. The independent check is passed: 7 of 14 (D-FINE-M: 8), where D-FINE-S of D94 finds 1.
+* **Meaning:** pasting real hats to hands teaches what the photos lacked, and most likely costs a little elsewhere: a tenth of all training photos are now squares with small, pasted things. One run each, so part of the 0.022 can be chance.
+* **D-FINE-M** had 14 of 26 planned epochs in the time. It is far better for people on plant cameras (+0.047, 0.028 to 0.068, against S with the new labels) and lower on the 43 photos.
+* **Which model is used** is decided by D97 alone, where both are candidates.
+
+### D97. How the final models are chosen, fixed before the results of D95 and D96
+* **Two detectors together** (`analysis/together.py`, weighted boxes fusion, arXiv 1910.13302, one setting, not tuned): RT-DETR and D-FINE-S joined score 0.810 on the 43 photos against 0.786 for RT-DETR alone (+0.024, 95% interval 0.009 to 0.043). On the plant cameras +0.010 is not shown: frames of one camera are alike and the interval is too narrow. D-FINE-S alone misses more people there than RT-DETR (-0.038, -0.059 to -0.019), so it does not replace it.
+* **Candidates for the app:** RT-DETR, the D-FINE models of D95 and D96, and RT-DETR joined with one of them.
+* **Rule:** the highest mean of three numbers: mAP50 on the 43 photos, people AP50 on the plant cameras, mAP50 on the 300 SH17 photos. A candidate is out if it has more than 17 unmatched hats at 12 of 19 hats, or lets more than 4 of the 32 jackets pass at 50 of 71 vests (RT-DETR's numbers). Within 0.01 the simpler one wins: a single model before a joined pair.
+* **Made exact before the models of D96 were scored with halves:**
+  * Candidates are RT-DETR, D-FINE-S with the new labels (D95), D-FINE-S and D-FINE-M with carried hats (D96), and RT-DETR joined with one of these three. The pair with the older D-FINE-S of D94 has the highest mean so far, but it was never on the list: it stays a reference.
+  * Every number is taken with halves (D98) and after the jacket rule, as the app shows the boxes.
+  * Ties: of all candidates that pass both limits and lie within 0.01 of the highest mean, a single model comes before a pair, then the one with fewer weights.
+  * On the holdout a comparison counts only if its 95% interval leaves out 0. Otherwise it is "not shown".
+  * Carried hats do not decide the choice. What the chosen detector finds of them is reported as its own number.
+* **The own CNN** is judged apart: version 2 against model D.
+* **The holdout is opened once** (`analysis/final_holdout.py`, it refuses a second run) for four models: RT-DETR, the chosen one, D and version 2. Two comparisons count: chosen against RT-DETR, version 2 against D.
+* **Dresden photos:** 228 photos of 4 places, people only, are used for version 2 alone. This replaces the earlier reservation of whole backgrounds: the test is now 251 photos of 4 places that are not in training. None of the 59 reserved recordings is in training.
+
+* **Measured with the models of D94** (`outputs/pass_marks_halves.json`, `outputs/paired_halves.json`, `outputs/workers_found.json`; development sets; the halves are those of D98):
+
+  | Detector | 43 photos, mAP50 | Plant cameras, people AP50 | SH17, mAP50 | Unmatched hats at 12 of 19 | Workers missed of 398, at 50 false boxes |
+  |---|---|---|---|---|---|
+  | RT-DETR, whole photo | 0.786 | 0.889 | 0.668 | 17 | 65 |
+  | RT-DETR, halves | 0.803 | 0.924 | 0.654 | 18 | 48 |
+  | D-FINE-S, halves | 0.807 | 0.910 | 0.719 | 10 | 53 |
+  | Both joined, halves | 0.825 | 0.936 | 0.739 | 11 | 37 |
+  | D-FINE-S with the new labels (D95), halves | 0.808 | 0.931 | 0.713 | 8 | 49 |
+  | RT-DETR joined with it, halves | 0.830 | 0.947 | 0.700 | 14 | 33 |
+
+  The first joined pair against RT-DETR on whole photos: +0.036 (95% interval 0.016 to 0.059) on the 43 photos, +0.048 (0.031 to 0.069) on the plant cameras, +0.071 (0.000 to 0.138) on SH17, the last one at the edge.
+
+* **Jackets that pass at 50 of 71 vests, with halves** (`outputs/look_alikes_halves.json`; the limit is 4 of 32): RT-DETR 3, D-FINE-S with the new labels 5, joined with RT-DETR 1; the older pair 3. So D-FINE-S with the new labels is out as a single model, by one jacket, and stays a candidate as part of a pair. The limit is not moved.
+
+* **Choice, written before the holdout is opened: RT-DETR joined with D-FINE-S trained on the new labels, both with halves.**
+
+  | Candidate, with halves | 43 photos | Plant cameras | SH17 | Mean | Unmatched hats (limit 17) | Jackets (limit 4 of 32) | Carried hats of 41 |
+  |---|---|---|---|---|---|---|---|
+  | RT-DETR | 0.803 | 0.924 | 0.654 | 0.794 | 18, out | 3 | 2 |
+  | D-FINE-S, new labels | 0.808 | 0.931 | 0.713 | 0.817 | 8 | 5, out | 1 |
+  | D-FINE-S, carried hats | 0.789 | 0.923 | 0.703 | 0.805 | 7 | 3 | 32 |
+  | D-FINE-M, carried hats | 0.776 | 0.951 | 0.691 | 0.806 | 8 | 4 | 36 |
+  | **RT-DETR + D-FINE-S, new labels** | 0.830 | 0.947 | 0.700 | **0.826** | 14 | 1 | 1 |
+  | RT-DETR + D-FINE-S, carried hats | 0.824 | 0.942 | 0.691 | 0.819 | 16 | 1 | 12 |
+  | RT-DETR + D-FINE-M, carried hats | 0.814 | 0.957 | 0.722 | 0.831 | 13 | 2 | 12 |
+
+  The pair with D-FINE-M has the highest mean, but by only 0.005. Within 0.01 the pair with fewer weights is taken (30M against 39M). Whatever the jacket count of the other candidates is, the result of the rule stays the same.
+* **Added before the holdout is opened:** the pair also gets rid of double boxes, RT-DETR on whole photos does not. CHV photos are close-ups, where this alone gave +0.010 of +0.014 (D98). So RT-DETR with one box per object is reported beside the two comparisons. It decides nothing. Also known before: the holdout has no class for jackets, so every jacket that is labelled as a vest there costs the chosen pair and version 2, but not RT-DETR and model D. The number after the jacket rule stays the one that counts.
+* **What this choice does not have:** it finds 1 of the 41 carried hats at its cut-off of D96 and none of the 14 independent ones at the cut-off of the app, where the models trained with carried hats find 26 and 31, and 7 and 8 (whole photos, own cut-offs). For the check of a worker this changes little, because a carried helmet never counts as worn. It is an open wish, not a solved failure of the app.
+
+### D98. A photo is looked at whole and in two enlarged halves
+* **Why:** on plant cameras most missed workers are small: 149 of the 398 workers are under 15% of the photo's height, and the network sees every photo at 640 px.
+* **How** (`analysis/halves.py`): the detector runs on the whole photo and on two halves that overlap by a fifth. Boxes that the cut goes through are dropped, and of two boxes on one object the surer one stays. One setting, tried once. No training. It takes three passes instead of one.
+* **Result for RT-DETR:** people AP50 on the plant cameras 0.924 instead of 0.889 (+0.035, 95% interval 0.022 to 0.051); mAP50 on the 43 photos 0.803 instead of 0.789 (+0.014, 0.005 to 0.025). At 100 false boxes on the 300 plant photos 365 of 398 workers are found instead of 343: 33 missed instead of 55 (`outputs/workers_found.json`).
+* **Decision:** every candidate of D97 is scored this way. The app uses it for uploaded photos, where accuracy comes before speed. On the holdout RT-DETR on whole photos stays the reference.
+* **What part of it is the halves?** Removing double boxes alone, without the halves, gives +0.005 on the plant cameras and finds no more workers (343). So there the gain comes from the halves. On the 43 photos it gives +0.010 of the +0.014: there the halves add almost nothing (`outputs/halves_rtdetr.json`).
+* **Where it does not help:** on the 300 SH17 photos, mostly people close to the camera, 0.654 against 0.668 (-0.014, -0.045 to 0.008), and 18 unmatched hats instead of 17 at 12 of 19 hats. By the rule of D97 RT-DETR with halves is therefore out as a single model, by one hat. The limit is not moved.
+* **Checked on places that were not used for this choice** (251 Dresden photos, 4 places, RT-DETR, people AP50): 0.938 with halves, 0.919 whole, 0.924 whole with one box per object. Halves minus whole: 0.000 to +0.036 for all people, -0.018 to +0.186 for people under 15% of the photo's height. The same direction as on the plant cameras, but not shown there: only 66 small people in 12 recordings. At a score of 0.5 recall rises from 0.851 to 0.905 and precision falls from 0.932 to 0.910, so the cut-offs must be chosen on the joined boxes.
+* **Limit:** the plant photos come from few cameras, so the interval is too narrow. Both sets are development sets.
+
+### D99. The cut-offs of the photo detector follow the cost of a mistake
+* **Why:** a missed violation is worse than a false alert. A person who is not found hides a violation, and so does a hat or vest that is not there. A hat that is not found gives a false alert.
+* **Rule** (`analysis/photo_cutoffs.py`), before the model is chosen: the 43 photos, the plant cameras (people only) and the SH17 photos are counted together. For people the cut-off with the highest F2 (finding counts twice as much), for hats and vests the highest F1. Near ties (0.005) go to the side that hides fewer violations.
+* **Changed once, after a look at RT-DETR's boxes:** the first rule took F0.5 for hats and vests, as the mean over the sets. It gave 0.80 for vests, where 55% of the real vests are lost: an app that warns about every second worker with a vest is switched off. Nine vests of SH17 also counted as much as 60 of the 43 photos.
+* **Values for the chosen pair** (`outputs/photo_cutoffs_study.json`): person 0.45 (recall 0.905, precision 0.825), hard hat 0.60 (0.676, 0.883), vest 0.65 (0.710, 0.831). About one hat in three is not found on these photos, so false alerts stay common.
+* **In the app:** `demo.py --photo-model <RT-DETR folder> <D-FINE-S folder>` uses the pair for the careful check of an uploaded photo, about 5 s on this laptop against 0.4 s for the fast check. The camera and the fast check stay with model D.
+* **Limit:** all three sets are development sets, with 145 hats and 69 vests. The study writes no configuration; `config/photo_cutoffs.json` is edited by hand.
+* **Open:** a third answer, "please check", for hats and vests with a middle score.
+
+### D100. Version 2 of the own CNN: pretrained on COCO by this project
+* **What:** `detector_v2.py`, 12.5M weights (model D has 2.6M), trained from random weights on the 118,000 photos of COCO (`pretrain_v2.py`), then on the PPE photos (`finetune_v2.py`). It starts from no weights of others. Pretrained models did help with its training labels: they chose the crops of D95 and checked the boxes of the Dresden photos.
+* **COCO validation, 80 classes:**
+
+  | | GPU time (2 x T4) | AP | People AP50 |
+  |---|---|---|---|
+  | First part | 1.4 h | 0.109 | 0.543 |
+  | Second part, from the weights of the first | 2.3 h | 0.209 | 0.638 |
+
+* **What went wrong:** the first part should have lasted 3.5 h. The length was planned from the speed of the first steps, when the photos still came from the slow input drive. The schedule now follows the clock.
+* **Mark set before the second part ended:** under 0.60 for people it is only an experiment. It passes with 0.638. For comparison: YOLOX-S (9.0M weights, 640 px, also from random weights; arXiv 2107.08430 and its model list) reports an AP of 0.405. Version 2 saw COCO about 16 times (4.8 and 11.3 epochs) at 384 px and is about half as good: a short pretraining, not a finished one.
+* **Fine-tune:** the photos of D96 and 228 Dresden photos, 0.88 h on two GPUs (26.6 epochs) at 640 px, the size it is used at. Model D uses 512 px. Fixed before: it counts as better only if it beats model D on the 43 photos and on the plant cameras.
+* **Result: better on every set** (`outputs/pass_marks_v2.json`, `outputs/paired_v2.json`, `outputs/workers_found_v2.json`, `outputs/look_alikes_v2.json`):
+
+  | Development sets | Model D | Version 2 | Difference, 95% interval |
+  |---|---|---|---|
+  | 43 photos, mAP50 | 0.514 | 0.708 | +0.194 (0.120 to 0.258) |
+  | Plant cameras, people AP50 | 0.491 | 0.808 | +0.317 (0.264 to 0.363) |
+  | SH17, mAP50 | 0.402 | 0.614 | +0.212 (0.081 to 0.321) |
+  | Workers missed of 398, at 100 false boxes | 219 | 93 | |
+  | Unmatched hats when 12 of 19 are found | 116 | 15 | |
+
+  On 251 Dresden photos of 4 places that are in no training set: people AP50 0.848 against 0.659. Version 2 was trained with 228 photos of other places of the same city, model D was not.
+* **What made the difference is not known:** size, COCO pretraining, corrected labels, more photos and partly labelled photos all changed at once.
+* **Still weaker than the pretrained detectors:** RT-DETR has 0.786, 0.889 and 0.668 on the first three rows.
+* **Carried hats:** 6 of the 41 at its cut-off of D96 (0.447), and 4 of the 14 independent ones. The older D-FINE-S finds 0 and 1.
+* **Confirmed on the holdout:** 0.853 against 0.705 (D101).
+* **File:** `models/ppe_cnn_v2.pt` (sha256 starts with 90bc6f850c80), not in the repository. The app still runs model D for the camera: version 2 has no cut-offs, no ONNX file and no speed test yet.
+
+### D101. The final test, run once on 2026-12-24
+* **What:** the 122 closed CHV photos (95 scenes, 1,016 labelled objects), opened once with `analysis/final_holdout.py`, after the choice of D97 was written down. The result stands as it is (`outputs/final_holdout.json`). None of the 122 is in any training list, old or new.
+
+  | mAP50 | All | Person | Hard hat | Vest |
+  |---|---|---|---|---|
+  | Model D (own CNN, version 1) | 0.705 | 0.631 | 0.768 | 0.717 |
+  | **Own CNN, version 2** | **0.853** | 0.879 | 0.886 | 0.794 |
+  | RT-DETR, whole photo (reference) | 0.896 | 0.908 | 0.939 | 0.841 |
+  | **Chosen pair with halves** | **0.913** | 0.940 | 0.946 | 0.852 |
+  | *Reported only:* RT-DETR, one box per object | 0.899 | 0.914 | 0.938 | 0.845 |
+  | *Reported only:* RT-DETR with halves | 0.892 | 0.903 | 0.936 | 0.838 |
+  | *Reported only:* D-FINE-S, new labels, with halves | 0.901 | 0.934 | 0.945 | 0.824 |
+
+* **The two comparisons that count, both confirmed:**
+  * Version 2 against model D: +0.148 (95% interval 0.099 to 0.201).
+  * Chosen pair against RT-DETR: +0.017 (0.002 to 0.031). The gain is small and the interval almost touches 0.
+* **What is not shown:** that the second detector is the reason. Against RT-DETR with double boxes removed the pair gains +0.014 (-0.002 to 0.028; computed afterwards from the saved boxes, `outputs/final_holdout_control.json`). On the development sets the pair was much better on plant cameras, a kind of photo this test does not have.
+* **Halves do not help here:** RT-DETR 0.892 with halves, 0.896 without. The same as on SH17: they help with small, distant workers, not with close-ups.
+* **Limit:** CHV is also a training source. The photos have no scene in common with the training photos as far as found, but they are the same kind of photos. This is not a test of a new site, and one photo shoot (`chv_test_00042`) was in the training of RT-DETR and model D.
+* **The holdout is used up.** Any later model needs new closed photos for a final claim.
+
+### D102. A hi-vis jacket is its own answer in the app
+* **Why:** in cold countries many workers wear a hi-vis jacket with sleeves instead of a vest. It is safety clothing, so "vest not seen" would be a false alert. A jacket is still not a vest.
+* **What:** hi-vis clothing now has two kinds, vest and hi-vis jacket. A worker with a jacket and no vest gets "Hi-vis jacket, please check". Some sites accept it and others do not.
+* **Only for the careful photo check:** the camera's model does not know jackets.
+* **How well it works** (chosen pair with halves, 32 hi-vis jackets, 71 vests and 13 other garments of SH17 validation, sorted by image models; cut-off 0.40 chosen on them): 12 of 32 jackets are named jacket, 19 get no name and 1 is called a vest. 6 of 71 real vests are called a jacket. None of the 13 other garments is. So most jackets still end in "vest not seen".
+* **Labels checked by a person:** see D103. In the first two rounds of questions one button covered hi-vis and normal jackets; those 39 answers were asked again.
+
+### D103. Hi-vis clothing and uniforms: one strict rule, checked by a person
+* **Rule:** a hi-vis jacket (also a shirt, overall or bodysuit with sleeves) needs neon cloth **and** reflective strips. A plain red or orange uniform is not hi-vis, and neither is a dark or blue one with strips. The numbers of D102 were made with the older, looser rule (strips or neon).
+* **Labels:** a person answered 655 questions about training photos and 62 about test photos. An answer replaces every earlier verdict (`data/label_answers.json`, `analysis/apply_answers.py`). The new labels (`data_v6`): 327 jackets instead of 285, 4,796 vests instead of 4,622, 247 changed photos; validation photos stay as they are. No answer contradicts a label that is taught; 65 of the 470 answers about clothes lie in photos where something else is still in doubt, so they do not teach.
+* **Found on the way:** of 65 boxes without a label that the detector called a jacket, 34 were a real vest or jacket. Training had taught that they are nothing.
+* **One change against an answer:** of 15 unlabelled hats answered "worn", 7 are motorcycle, police or firefighter helmets. By the written rule (D84) they are no hard hats. 3 more cannot be told.
+* **Weak point of the test:** its 32 jackets and 71 vests were sorted by image models, it has few uniforms, and 13 of the 32 jackets and 40 of the 71 vests come from the same photo series as training photos (photo numbers within 60). Jackets and other clothes of the test are now judged by a person, and 17 clothes from separate series are added, chosen by SH17's own labels and by colour, not by a detector.
+* **The test as judged by a person** (`data/test_clothes.json`): of the 32 old "jackets" 17 are hi-vis, 12 are uniforms, 2 vests and 1 normal; 3 more jackets were found. So it has 20 hi-vis jackets and 37 uniforms or other clothes. With 20 jackets only a large gain can be seen.
+* **Plain uniforms:** the 300 plant photos (never trained on) show workers in plain uniforms. Every jacket box there counts as false for every model, without a look at it, so that no model is judged more kindly.
+* **Next training, decided before it runs** (D-FINE-S, recipe of D95; the control is the model with the new labels of D95):
+  * A: the corrected labels, nothing else changed. B: the same, and the 287 photos with jackets or judged uniforms are drawn more often: 15% of all draws instead of 6% (`experiments/clothes.py`).
+  * Each model uses its lowest jacket cut-off that gives no more false jackets (test clothes and plant photos together) than the control at 0.40.
+  * It is better if it names at least 6 more test jackets (gained minus lost), lets no more jackets pass as vests where both find 48 of the 71 vests, and mAP50 on the 43 photos falls by no more than 0.02.
+  * **The control, measured before the training** (`outputs/clothes_test.json`): at 0.40 it names 4 of the 20 jackets, and calls 5 of the 37 other clothes a jacket. On the 300 plant photos it draws no jacket. Where it finds 48 of 71 vests, 3 of the 20 jackets and 5 of the 37 other clothes pass as vests. So a new model must name at least 10 of the 20, with at most 5 false jackets.
+  * If both pass, A is taken, unless B names at least 3 more of the 20 jackets than A. If one passes, that one. Two models are two chances to pass, so a pass by B alone is reported as the weaker finding.
+  * Fewer than 6 is "not shown". The final test of D101 is used up, so a success is a development result.
+* **Result: not shown** (`outputs/clothes_test.json`, `outputs/paired_clothes.json`):
+  * **A** names 7 of the 20 jackets instead of 4 (3 gained, 0 lost, p = 0.25); 10 were needed. Its cut-off is 0.316, with 4 of 37 other clothes and 1 plant box wrong. At 48 of 71 vests 1 jacket passes as a vest instead of 3. mAP50 on the 43 photos: 0.777 against 0.794 (-0.017, 95% interval -0.043 to 0.003), within the limit after the jacket rule; before that rule it is -0.020.
+  * **B** loses 0.025 on the 43 photos (0.770, -0.055 to 0.001), more than the 0.02 allowed. So it is out. It names 5 of 20 jackets (3 gained, 2 lost), with 5 of 37 other clothes and 0 plant boxes wrong.
+  * **How noisy the test is:** the model with pasted hats (D96), a change that has nothing to do with jackets, names 2 of 20 instead of 4.
+  * 8 of the 20 jackets have no jacket score above 0.05 in either model, so other cut-offs do not find them.
+  * **Seen afterwards, not a result:** at 48 and 50 vests found, 2 instead of 8 of the 57 wrong garments pass as vests (p = 0.03), at 53 and 57 vests 5 instead of 8, so for A it depends on the setting. For B it is 0 of 57 at every setting from 43 to 57 vests. A hint for a new test with new photos, no reason to change the rule.
+  * **Decision:** the app keeps its models. No more trainings are judged on these 20 jackets, which come from only 13 photos.
+
 ---
 
 ## What this record does not cover
@@ -758,3 +1024,261 @@ mAP = score from 0 to 1 for finding objects. NMS = removing overlapping duplicat
 * **Why numbers like 0.7, 0.4, 0.25, 0.35, 5 bits, 12 per photographer** were chosen: they were starting values, not tuned (D6, D11, D17, D40).
 * **No ablations** (D30, D38, D39, D42). I know why I chose these, not what each one is worth.
 * **Single runs.** Differences near 0.01 are noise.
+
+### D104. The public demo uses version 2 of my own CNN
+* **Before:** the Streamlit app used the model of round 1. Now it uses version 2 (`app/ppe_cnn_v2.pt`, 25 MB): 0.853 on the final test against 0.705 for model D. The two pretrained models score higher (0.913) but stay in the local app: the demo shows the model I built, and a small free server has little memory.
+* **One pass at 640 px** (`own_detector.py`), the same boxes as the evaluated path (`tests/test_own_detector.py`). 0.6 to 0.9 seconds per sample photo on a laptop. Not measured on the server.
+* **Cut-offs:** person 0.25, hard hat 0.35, vest 0.25, by the rule of D99 on the same three development sets (`outputs/v2_cutoffs_study.json`). There it finds 79% of the people, 74% of the hats and 65% of the vests; 65%, 74% and 62% of its boxes are right.
+* **No hi-vis jackets in the demo:** from a cut-off of 0.40 up it names 0 of the 20 test jackets and calls 8 of the 37 other clothes a jacket. At every lower cut-off it is also wrong more often than right.
+* **A known mistake stays visible:** on one sample it takes red braces for a vest (0.34). The cut-offs were not changed for a sample photo. The page says it, and "Only when sure" removes it.
+* **Licence:** the weights are for non-commercial use, because of the training data (`app/CREDITS.md`).
+* **Slow first answer of the data helper:** more than 4 minutes on a busy laptop. Streamlit's file watcher opened every module of the text-search library; it is off now (`.streamlit/config.toml`). The largest upload is 15 MB instead of 200 MB.
+
+### D105. Why version 2 is stuck: it does not carry over to new photos (CPU only, 2026-12-25)
+* **Question:** an outside review named box positions, labels and repeated scenes as the causes. All its counts were computed again from the saved boxes and the raw outputs of the network, and they are right.
+* **Main finding** (`outputs/decode_options.json`, `outputs/where_lost.json`): on photos it was trained on, version 2 scores 96.8 (CHV) and 94.6 (Atharion). On new ones it scores 85.3 and 70.8. Boxes get looser as well (middle IoU 0.85 against 0.78, 0.83 against 0.72). No systematic shift, and every checked label fits its photo (not checked: 228 Dresden photos and the collages), so no geometry bug was found.
+* **45 more photos** that were never scored before (`outputs/unused_photos.json`): 72.7 (95% interval 65 to 81). Correction (D106): two of them are copies of one of the 43, three more are altered.
+* **People in SH17 show no gap** (86.8 trained, 88.9 new). SH17 has 4,445 scenes and 12 views per photo; Atharion 200 scenes and 87 views. A hint that variety matters, no proof.
+* **The 43 photos hold altered pictures** (`outputs/altered_photos.json`): one collage and five mirrored at the edges. Two of them hold 37 of 73 lost objects. Without the six: version 2 77.5, RT-DETR 84.9, the pair 88.0. Chosen after the scores were known, so 70.8, 78.9 and 83.0 stay the numbers on record. The order of the models does not change.
+* **Two habits for vests** (`outputs/double_labels.json`): on 86 photos labelled by two teams they agree on 73% of the vests at IoU 0.5. HF-PPE boxes the cloth, Atharion the upper body with arms.
+* **Weight of the collages:** the "carried" pictures are 10% of the draws, but 37% of the people boxes and 39% of the hat boxes.
+* **Perfect boxes** (`outputs/better_boxes.json`) would give 77.9 on the 43 photos and 91.8 on the final test.
+* **Free changes** (other limits for double boxes, averaged boxes) give nothing that holds on all sets.
+* **Fault in the scorer:** boxes on the 15 "don't know" garments of SH17 count as false alarms. Without that, vests there are 48.2 instead of 41.6. Old numbers stay, all models were scored the same way.
+* **Goal of 90 on new sites:** no model of this project shows it. The pair has 88.0 (83 to 93) on the 37 photos that were not altered.
+* **Next, without a GPU:** one development set from the 43 and 45 photos, one rule for vests, source scenes for the collages, a new closed test. Then, one change at a time and only after a yes: a second seed, stronger picture changes, longer COCO pretraining.
+
+### D106. One development set with judged vests, and what holds version 2 back (CPU only, 2026-12-25)
+* **Decision:** the 43 and the 45 clean Atharion photos become one development set (`analysis/check_set.py`, `data/check_set_answers.json`): 86 photos, 81 scenes. Two copies are out, 9 altered pictures are marked. A person judged all 155 labelled vests and 30 more people by the written rule, without seeing a model's box. Unclear places count neither for nor against a model.
+* **Result:** 119 of the 155 vest labels are right. Version 2 on the 77 photos that are not altered: people 75.6, hats 82.7, vests 78.1, mean 78.8 (all 86: 75.4). Vests were 65.5 on the 86 with the old labels: 12 points were faults of the test. 78.8 is the new baseline and is not compared with 70.8.
+* **Tests that change one thing** (`outputs/why_weak.json`; predictions were written before the runs):
+  * Missed people shown at their usual size pass in 20%, in a mirror image 9%. Below the 15 points fixed before, so size is not shown to be the cause.
+  * With grey surroundings 43% of the missed people pass, but also 47% of the false boxes. No use.
+  * Trained photos keep 93 to 95 (of 97, CHV) when blurred or with other contrast. So stronger changes of that kind are no first choice.
+  * People pasted into another photo are still found, known ones (96%) and new ones (93%). It does not depend on their scene.
+* **RT-DETR on the same photos:** equal on trained ones (96.3 and 93.6 against 96.6 and 94.5), better on new ones. Version 2 drops by 11 to 13 points, RT-DETR by 7 to 8. This points to pretraining and variety, it is no proof (the designs differ too). Correction (2026-12-28, one scoring for all, 36 unaltered Atharion photos with judged labels): the extra drop of version 2 is 4.5 points on CHV (95% interval -0.9 to 10.0) and 5.3 on Atharion (-0.5 to 11.8). Neither excludes chance, so pretraining is only a hypothesis. Its own drop of 10 to 12 points stays.
+* **People covered by others** (`outputs/covered_people.json`, `outputs/covered_compare.json`): half covered ones are missed even on trained photos (61% found, free ones 96%). On new photos 48%. RT-DETR finds 51%, version 2 42%, at equal false boxes on three sets. A real limit, but 13% of the misses.
+* **Order of the next training runs, each only after a yes:** a second seed of the same recipe, the same recipe with new varied photos (D107), longer COCO pretraining. A run counts when it gains 3 points on the 77 photos and loses no more than 1 on any other set.
+
+* **New mark, fixed before any run (2026-12-28; replaces "3 points on the 77 and no more than 1 lost on any other set"):**
+  * Why: on SH17 the mean over three kinds stands on 19 hats and 9 vests. It falls by more than 1 point in 21 to 34% of the cases by the choice of photos alone. Measured with saved boxes of retrained D-FINE-S pairs, whole scenes resampled.
+  * Photo luck on the 77 is small for two similar models (standard deviation 0.8 to 1.0), so +3 is more than that. Luck between two trainings of the same recipe has never been measured. If it is 2 points, a run without any real gain would reach +3 in about 16% of the cases.
+  * First the second seed of the old recipe and one run with the new photos, same number of updates. Below +1 the idea stops there.
+  * Else a second run with the new photos. It counts when the mean of the two new runs is at least 3 points above the mean of the two old ones on the 77, and both new runs beat both old ones. The 95% interval of that mean difference (whole scenes resampled, the same ones for all runs) must also lie above 0.
+  * Why the interval too: 0.8 to 1.0 was measured on D-FINE-S pairs, not on this model. Between RT-DETR and version 2, two quite different designs, it is 2.6 on the 77. Two runs of version 2 probably lie between. At 1.0 the interval changes nothing, at 2.6 it asks for a gain of about 5.
+  * Guards: people on SH17 and people on the plant cameras lose no more than 1 point (plant: unless the 95% interval of the difference reaches 0). Hats and vests on SH17 are reported and decide nothing.
+  * Price: a real gain of exactly 3 points passes only about half the time.
+  * Before the first run: `finetune_v2.py` always uses seed 42 and stops by the clock. It needs a seed option and a fixed number of steps. The old run made 8,360 steps (its log), so all others get 8,360 too. The old one stays usable as the first of the two old runs; its learning rate followed the clock, which is a small difference and is stated with the result.
+
+### D107. New varied photos from a collection we own (rule fixed before any answer, 2026-12-25)
+* **Found:** Roboflow "Hard Hats" (CC BY 4.0) holds 14,231 different photos with 1 to 12 helmets. It was set aside because its helmet boxes hold the whole head. Its photos show what training lacks: tunnels, power lines, steelworks, rescue teams, night.
+* **Decision:** use the photos, not the boxes. The photo pair (RT-DETR and D-FINE) draws boxes for people, hats, vests and hi-vis jackets; the old labels only check that the same helmets were found (`analysis/new_sites.py`).
+* **Left out:** pictures mirrored by their makers, photos like any test photo (similarity 0.5 or more), like a training photo or like each other (0.6). Of 700 drawn ones 303 are left.
+* **Check:** a person judges a random 150, also those that the rule does not trust.
+* **Rule per kind:** no doubtful box of that kind (score between 0.2 and the cut-off of the app); hats: the same number and places as in the collection; people: one on every labelled helmet.
+* **Use without a look at each photo** only for a kind with at least 95% right photos among the trusted ones and a lower 95% limit of at least 90%. Otherwise that kind is "not labelled" in the photo.
+* **No training yet.** A new run needs a yes.
+* **Change before any answer (2026-12-28):** the rule per photo rejected a photo for one doubtful garment. Of the first 150 photos 28 show a sure vest and 16 a sure jacket, only 8 passed, 57 of the 65 passed ones show no garment at all. Now a doubtful place becomes a "don't know" area of that kind and the photo stays.
+* **Second check for garments:** 120 single ones from all 303 photos, at most one per group and photo (53 sure vests, 32 sure jackets, 35 doubtful), judged without seeing the models' opinion and never mixed with the random 150. Missing garments are counted on the random 150. A kind of box is used when the lower 95% limit of right ones is at least 90% (vests: 52 of 53). Jackets cannot reach that with 32, so they stay "don't know" in this round.
+* **Cost:** about 1.7 seconds per photo on the laptop, so the rest needs no upload.
+* **Result (2026-12-28, `outputs/new_sites.json`):** the review ended after 67 of the 150 random photos; the 120 single garments were not judged. 41 photos are right in everything. Where the rule trusts a kind: people 33 of 36, hats 33 of 34, no garment missed 26 of 30. Lower 95% limits 78, 85 and 70: **no kind passes the mark of 90.**
+* **Reading, not a measurement:** "several kinds wrong" was counted against every kind. Seen again by eye, only one of the 8 photos that failed has a fault in a trusted kind: one man with two boxes. Counted like that it is 35 of 36, 34 of 34 and 30 of 30, with lower limits 85.8, 89.8 and 88.6. Also under 90, because the sample is small. The mark stays.
+* **Consequence:** these labels are not accepted as checked labels. They may only be used in a marked pilot run, judged on the hand-checked development set. In it people and hats count where the rule trusts them, every possible vest or jacket is a "don't know" area, and a person box that shares its only hat with another person box is "don't know" too.
+
+### D108. Checking the automatic labels without a reviewer, and labelling on a GPU (2026-12-28)
+* **Why:** both detectors of the pair learned from the same photos, so they can share a mistake. Their agreement is no independent proof.
+* **Control test:** the same steps on photos that people labelled and nothing was trained on: 77 of the development set and the used-up CHV test (`analysis/label_control.py`, `outputs/label_control.json`). It counts right boxes, and labelled objects without a box and without a "don't know" area. Nothing is tuned on it.
+* **Result, raw** (share of right boxes / labelled objects missed): development set people 81% / 9%, hats 96% / 10%, vests 85% / 11%; CHV people 88% / 5%, hats 96% / 4%, vests 90% / 7%. The hats hold on both sets.
+* **Person boxes without a human label:** 32 of them were drawn at random and looked at. About 3 are bad (a wheel, one box around two people, one much too wide), the others show real people that the labels miss. So the raw share of right person boxes is too low. The look was not blind.
+* **This also touches the scores of all models:** a found person without a label counts as a false box. The person score on the development set is therefore too low for every model.
+* **GPU:** the photos that are not mirrored go to one private Kaggle dataset (source CC BY 4.0). One private run draws the boxes and makes the features for the look-alike search. No training. The boxes of the 303 photos that the laptop already did are compared before the rest is used.
+* **Copies of test photos (measured with a second, different method):** a picture fingerprint (dHash, 10 of 64 bits) finds 448 pairs between the 9,465 photos and all test sets, many of them true copies, mostly of CHV. Of the first 700 photos 20 are in that list. The look-alike filter had removed all 20. **Gate:** no photo of the full set is used unless the filter, checked against the whole list, leaves none of the confirmed copies.
+* **Copies, final list:** 255 pairs, 251 new photos, 118 test photos (136 pairs with the CHV test, 115 with the Atharion test, 4 with the validation photos). `analysis/new_sites.py compare_all` stops if one of the 251 is left. The list is a lower bound: a fingerprint cannot find crops or other pictures of the same scene.
+* **Blind second look at the person boxes** (an image model, not a person, so only a hint; it knew the "3 of 32" above): of 60 boxes with a human label it called 59 good and 1 unclear. Of 96 without a label 81 are good, 9 wrong, 3 loose, 3 unclear. So most of these "false" boxes are real people without a label.
+* **The same look at the 83 random photos that no person answered** (right photos where the rule trusts the kind): people 39 of 44, hats 44 of 47, vests and jackets 35 of 35, but 29 of these 35 photos show no garment and only 6 have a vest box. So it says that few garments are missed there; whether a trusted garment box is right is still not measured (6 of 6). Where it does not trust them: 13 of 39, 11 of 36, 29 of 48. For people and hats the rule separates good from bad labels, but this look does not replace the check by a person and changes no mark.
+* **Hi-vis jacket boxes are mostly wrong on these photos:** in the 83 photos 9 of 10 are wrong. All 45 of the 303 photos, looked at once by eye with the strict rule and not blind: 9 right, 27 wrong, 9 unclear. Many wrong ones are not even neon: blue, purple, green, white or camouflage clothes. The earlier test (5 of 37 other clothes, no box on 300 plant photos) did not show this, because its photos are less varied.
+* **Consequences:** jackets stay "don't know" in the pilot run. The careful photo check of the app has the same models and cut-off, so it can say "Hi-vis jacket, please check" for a worker in a blue shirt, where "vest not seen" would be right. Open: a fix for the app.
+
+### D109. The app: no "hi-vis jacket" on clothes that are not neon (2026-12-28)
+* **Why:** D108 found that most jacket boxes on varied photos are wrong, many on blue, purple, green or camouflage clothes. The app then says "Hi-vis jacket, please check" where "vest not seen" is right. By the rule of D103 a hi-vis jacket needs neon cloth, and that can be checked in the pixels.
+* **Rule:** a jacket box counts only if at least 10% of its middle part is orange, red, yellow or lime (OpenCV hue up to 55 or from 170, saturation and brightness at least 90 of 255). Otherwise it is dropped before it can hide a vest box. Red stays allowed, because fluorescent red exists.
+* **Chosen on** 138 jackets and 162 other clothes of training photos that a person judged. No test photo was read.
+* **Pass mark, fixed before the test:** of the 20 test jackets at least 19 pass the colour rule and none that the app names today is lost; of the 45 new boxes none of the 9 right ones is dropped and at least 15 of the 27 wrong ones are. The second part is weak evidence: these boxes led to the idea.
+* **What it cannot do:** plain orange or red uniforms without strips are still called a jacket. The strips are not checked.
+* **First version: failed.** It kept 17 of the 20 test jackets and dropped 1 of the 9 right new boxes and 12 of the 27 wrong ones. Two lost jackets are in a black-and-white photo, one is a dark blue uniform with strips (not hi-vis by the rule of D103), and the new one is a very pale yellow.
+* **Second version, changed after seeing that:** yellow and lime count from saturation 50, and a photo without colours is not judged. On the training clothes it is as good as the first (130 of 138 jackets kept, 39 of 162 other clothes dropped). The test clothes and the 45 boxes are used up for this rule.
+* **Its test:** the 63 sure jacket boxes on the 199 control photos of D108, judged by eye before the rule ran (31 right). It goes into the app only if none of the 31 is dropped and no test jacket that the app names today is lost.
+* **Result: passed.** None of the 31 right boxes is dropped, and the app still names the same 4 of the 20 test jackets. Of the 32 other fresh boxes only 1 goes (a black jacket); most of the others are real orange or yellow vests and uniforms. On the 45 varied boxes 12 of the 27 wrong ones go and no right one.
+* **So it is a small, safe gain, not a full fix.** It works only for clothes that are clearly not neon. The mark of 15 wrong ones is still not reached. On the clothes test nothing changes: 5 of 37 other clothes are still called a jacket. Plain orange and red uniforms need better labels and training.
+* **In the app:** `neon()` in `photo_detector.py`, tests in `tests/test_photo_detector.py`. The person in the purple shirt no longer gets a jacket box in the running app.
+
+### D110. The full set of new photos and the pilot list (2026-12-28, no training yet)
+* **GPU labelling:** all 9,465 photos in 16 minutes. For the 303 photos that the laptop did before, all 1,561 boxes and all features are the same.
+* **Copies:** 3,945 photos are out because they look like a test photo, 755 like a training photo, 1,058 like another new one. **3,707 are left.** None of the 251 known copies is among them. 54 weaker fingerprint pairs of 41 kept photos, and the 10 kept photos closest to one Atharion photo series, were looked at by eye: no copy and no shared scene.
+* **List (`prepare_pilot.py`, `data_v7`):** the list of version 2 (`data_v5`, 10,873 photos) and 2,574 new photos: 1,981 teach people (3,781 boxes), 2,089 teach hats (3,720 boxes). None teaches vests or jackets. 24 random ones looked at: one doubtful person box, the rest fine.
+* **Change to D107:** the training of version 2 has no "don't know" places inside a photo; it leaves out every photo that has one. So a doubtful kind is "not labelled" for the whole photo, also when two people share their only hat.
+* **Share of the draws, fixed before any run:** 20% for the new photos, about their share of the list. The other shares shrink evenly, vests are therefore drawn less often.
+* **Fair comparison:** `finetune_v2.py` has `--seed` and `--steps`; the learning rate follows the steps, and a run that does not reach them stops with an error. Tried with 3 steps on the laptop: the same seed gives the same weights, another seed gives others.
+* **Known limits:** the rule prefers easy photos, without covered or tiny people. The labels come from the two pretrained detectors. The new photos teach no vests, so a gain of 3 points in the mean needs about 4.5 on people and hats.
+* **Next, only after a yes:** two runs of 8,360 steps, about 1 GPU hour each: the old list with seed 43 and the new list with seed 43. Below +1 between them the idea stops (D106).
+
+### D111. Two runs over night (rules fixed before any result, 2026-12-28)
+* **Trial:** the old list and the new list of D110, both with seed 43 and 8,360 steps. If the new one gains at least 1 point on the 77 photos, a second run with the new photos follows by itself (seed 44). The final rule is the one of D106.
+* **Longer COCO pretraining:** 8 more hours from the weights of version 2 (before 3.7 h, COCO AP 0.209), then the same two trainings with seed 43. It tests the open guess of D106 that a short pretraining holds version 2 back.
+  * The pretraining counts as worth going on with if the old list gains at least 1 point over the old list of the trial, and as shown only by the rule of D106 with a second seed.
+  * If the COCO AP does not rise clearly, nothing can be said about the guess.
+* **Three comparisons on the same 77 photos:** new photos, longer pretraining, both together. So one of them can win by luck more easily. A winner needs its second seed, and the guards of D106 hold for all.
+* **Scoring:** the script of the runs gives version 2 79.1 on the laptop, not 78.8 (small differences in how boxes are made). All runs are compared with this one script only.
+* **Cost:** at most 5 and 11.5 GPU hours of the 30 of this week.
+
+### D112. Results of the night runs: small gains, no mark reached (2026-12-28)
+* **Scores on the 77 photos** (`analysis/pilot_compare.py`, `outputs/pilot_compare.json`; people / hats / vests / mean):
+
+  | Run | People | Hats | Vests | Mean |
+  |---|---|---|---|---|
+  | Version 2 of 24 December, old list | 75.1 | 83.2 | 79.7 | 79.3 |
+  | Old list, seed 43 | 76.0 | 82.1 | 79.5 | 79.2 |
+  | New photos, seed 43 | 78.3 | 82.0 | 81.9 | 80.7 |
+  | New photos, seed 44 | 77.5 | 85.3 | 79.8 | 80.9 |
+  | Longer pretraining, old list, seed 43 | 76.1 | 82.1 | 82.1 | 80.1 |
+  | Longer pretraining, new photos, seed 43 | 78.2 | 82.5 | 77.2 | 79.3 |
+
+* **New photos: not passed.** +1.5 in the mean (95% interval -0.7 to 4.8); 3.0 and an interval above 0 were needed. Both new runs beat both old ones, and no guard is broken (people on SH17 -0.6, on plant photos +0.7). People gain 2.3 (-0.7 to 6.0).
+* **Longer pretraining: stops by its rule.** +0.9, at least 1 was needed. The COCO AP did rise clearly, from 0.209 to 0.295 (people AP50 0.638 to 0.695). So a much better start hardly helps on the 77 photos: the short pretraining is not their main limit.
+* **Seen on the side, not planned as a mark:** the longer pretraining helps people elsewhere: SH17 +3.0 (0.5 to 5.4), plant photos +2.1 (0.0 to 4.7, whole cameras drawn, so not clear of chance). The SH17 mean rises by 8.5, but that stands on 9 vests and 19 hats and proves nothing.
+* **The two together do not add up** (+0.1). With the longer pretraining the new photos cost 4.9 points on vests. They teach no vests and take 20% of the draws, but without the longer pretraining no loss is seen, so the reason is open.
+* **How the 77 photos are missed** (cut-off 0.3): of 251 people the new runs find 176 to 180. Of the others about half are seen in the right place but with a low score, a quarter at a poor place, a quarter not at all. So low certainty on new scenes is the largest part.
+* **From a literature search (sources opened by the search, not all read again here):** 90 on new sites is unlikely soon; mixing photos while training (mixup, mosaic) and learning from the photo pair have measured gains on shifted photos. Its advice to train boxes from many cells does not apply: version 2 does that already.
+* **Decision:** version 2 stays in the demo. The new photos stay the best list so far and the two runs with them are the control for the next single change.
+
+### D113. Scores per worker, and what the 77 photos can still measure (2026-12-28)
+* **Why:** the app answers "does this worker wear a hat and a vest?". mAP50 scores boxes, not answers.
+* **New:** `worker_eval.py` (only numpy, `tests/test_worker_eval.py`), `data/worker_answers.json` (hat and vest of all 251 people, judged once on crops without a model's answer, not yet confirmed by a second person), `analysis/worker_scores.py` -> `outputs/worker_scores.json`.
+* **Measured** (200 people judged on both items; a missed worker counts as wrong):
+
+  | Model | mAP50 | People found | Both answers right |
+  |---|---|---|---|
+  | Version 2 of 24 December | 79.3 | 70.1% | 64.0% |
+  | Old list, seed 43 | 79.2 | 70.1% | 66.0% |
+  | New photos, seed 43 | 80.7 | 72.5% | 65.0% |
+  | New photos, seed 44 | 80.9 | 71.3% | 62.5% |
+  | Longer pretraining, old list | 80.1 | 71.3% | 67.5% |
+  | Longer pretraining, new photos | 79.3 | 75.7% | 69.5% |
+  | Photo pair, whole photos | 87.1 | 78.1% | 68.5% |
+
+* **No winner:** the best own run gains 3.5 points in "both right" over the old list with the same seed (95% interval -2.4 to 8.8), and it was picked after a look at six runs. Two runs with the same recipe differ by 2.0 to 2.5 points.
+* **At a similar number of false people the photo pair is ahead:** with its cut-offs 0.1 lower it has 55 false people instead of 36, finds 82.1% and gets 74.5% right. The own runs have 49 to 62 false people.
+* **Where answers go wrong:** mostly the worker is not found. A worn item given to a neighbour is rare (at most 1 case per run and item). With perfect boxes the rules of the app reach 80%, one-to-one matching 83.5%, and 85% if a covered person with an own hat is kept. The app is not changed: with the boxes of today that gives 0.5 to 1.5 points and 1 to 4 more false people.
+* **Part of the gap is the labels** (`data/check_set_doubts.json`): of the 54 boxes of the photo pair that count as false at the cut-offs of the app, 41 show a real object whose label is missing or loose (looked at once, with the box visible, so a blind check is needed). Without these faults the pair scores 90.7 instead of 87.1, the two runs with new photos 83.5 and 84.1 instead of 80.7 and 80.9. This favours the pair, because the look started from its boxes. 95 is not reached either way.
+* **Labels against our own rule:** four firefighter helmets and one straw hat are labelled as hard hats on the 77 photos.
+* **Hypothesis:** people without a hard hat are found less often than people with one, by every model (version 2: 63% against 78%). Only 48 such people, 12 of them in one street photo, and all intervals include 0.
+* **Six own runs joined:** mAP50 83.3, 3.4 more than their average (2.3 to 4.6). Too slow for the app. It could teach one network.
+* **Proposed, not started:** repaired labels as a new version, a closed test from new places, then one larger pretrained detector and one own network taught by the six runs. Everything above is exploratory, on photos used for many choices.
+
+### D114. What the lower cut-offs of the photo pair change (2026-12-28)
+* **Why:** D113 gives 68.5% at the cut-offs of the app and 74.5% with all of them 0.1 lower. Same models, same boxes, 200 workers judged on both items.
+* **Counted** (`analysis/worker_scores.py` rules; false "worn" = a person without the item is said to wear it; 48 people without a hat, 104 without a vest, 108 without at least one):
+
+  | Cut-offs | Both right | False "worn": hat | Vest | People with a false "worn" | Real hats / vests called missing | False people |
+  |---|---|---|---|---|---|---|
+  | App | 137 | 1 | 6 | 7 | 20 / 14 | 36 |
+  | All 0.1 lower | 149 | 3 | 10 | 12 | 7 / 6 | 55 |
+  | Only the hat 0.1 lower | 145 | 3 | 6 | 8 | 7 / 14 | 36 |
+  | Only the vest 0.1 lower | 138 | 1 | 10 | 11 | 20 / 6 | 36 |
+  | Only the person 0.1 lower | 138 | 1 | 6 | 7 | 20 / 14 | 55 |
+
+* **Net 12:** 17 workers become right, 5 become wrong. 16 of the 17 were already found, only their hat or vest was under the cut-off. +6.0 points (95% interval 1.2 to 11.0). No tested set of cut-offs gives more than 149. With cut-offs chosen without the scored photo (by right answers minus false "worn") it is 141 with 15 false "worn". So 149 is the best case.
+* **All 5 that become wrong are the dangerous kind:** before, the missing item was noticed; now the person is said to wear it.
+* **The false vests:** 3 hi-vis jackets and 3 people with neither at the cut-offs of the app, 4 and 6 at the lower ones. Of all 13 false "worn" answers one comes from a neighbour's item, the others from clothes or headgear that look like it.
+* **Not adopted.** A hidden violation is worse than a false alert. Two candidates, both picked on these photos and so in need of new ones: only the hat at 0.5 (145 right, 8 people with a false "worn"), and the hat at 0.5 with the vest at 0.7 (145 right, 5 people, but 17 instead of 14 real vests called missing). In D99 the hat at 0.5 and 0.6 were nearly equal (F1 0.769 and 0.766).
+* **Model, cut-offs or labels?** The gain itself is only cut-offs: same models, same boxes.
+  * Perfect boxes put in for one kind at a time, at the lower cut-offs (149): people 154, hats 148, vests 151, all three 160. At the cut-offs of the app (137): 140, 145, 143, all three 160. So even a perfect detector gains at most 11 workers over the lower cut-offs. The other 40 are lost to the rules of the app, workers under 80 px, covered people and the labels.
+  * This does not show that a larger detector is needed. It has to be compared at the same number of false "worn" and false people, never only at fixed cut-offs.
+  * The 137 and 149 use the hat and vest answers of D113, not the hat and vest boxes, so faults in those boxes do not explain the gain. The answers are one look by one reviewer. "False people 36 to 55" does depend on the labels.
+
+### D115. Blind check of the doubtful boxes, and the corrected score again (2026-12-28)
+* **How:** 108 boxes, 54 that count as false for the photo pair and 54 that match a label, mixed. A second reviewer judged them without the key. That reviewer had read my totals per class before, so the check is not fully blind.
+* **Is the object there?** Of my 41 "real object" verdicts 37 are confirmed and 4 are "unclear". Of my 13 "wrong" ones 5 are confirmed, all vests; 6 people are seen as present, one person and one vest as unclear.
+* **On the whole photos, by me:** 3 of those 6 are real workers without a label (my mistake), the other 3 boxes cover half a person or two people. 3 of the 4 unclear ones are hard hats with a much larger label, one green cloth stays unclear.
+* **Does the box fit?** The second reviewer accepts only 8 of the 20 boxes of unlabelled people, but also only 20 of 36 people boxes that match a label. So the boxes of the photo pair must not be copied as new labels.
+* **Scores with the doubtful places not counted, same rule for every model** (mAP50):
+
+  | Which verdicts | Version 2 | New photos, seeds 43 / 44 | Six runs joined | Photo pair |
+  |---|---|---|---|---|
+  | Labels as they are | 79.3 | 80.7 / 80.9 | 83.3 | 87.1 |
+  | Both reviewers, box fits (19) | 80.7 | 82.2 / 82.5 | 84.9 | 89.0 |
+  | Both reviewers, object there (37) | 81.4 | 83.0 / 83.3 | 85.7 | 90.1 |
+  | After the whole photos (43) | 82.0 | 83.5 / 84.1 | 86.2 | 90.8 |
+
+* **Meaning:** the label faults are real and cost the photo pair about 2 to 4 points. The order of the models does not change. All doubtful places come from boxes of the photo pair, so this still favours it. A list of faults made without any model is needed before the labels are repaired.
+
+### D116. A second blind look at who wears what (2026-12-28)
+* **How:** all 251 people judged again on the same crops, without the first answers (`data/worker_answers_second_look.csv`, ids of `data_check/annotations.json`). Not a check by an independent person: both looks may share mistakes.
+* **Agreement:** hats 240 of 251, vests 219 of 251. Only 4 clear clashes between worn and not worn: two life vests over orange overalls, two firefighters with helmets shaped like hard hats. The other differences are one look saying "cannot tell", mostly for vests (30).
+* **Both answers right:**
+
+  | Answers used | People | App cut-offs | All 0.1 lower | Only hat 0.1 lower | Own runs |
+  |---|---|---|---|---|---|
+  | First look | 200 | 68.5% | 74.5% | 72.5% | 62.5 to 69.5% |
+  | Second look | 225 | 60.9% | 67.1% | 64.4% | 55.1 to 64.0% |
+  | Only where both agree | 193 | 68.9% | 74.6% | 72.5% | 62.7 to 69.9% |
+
+* **People with a false "worn", app and lower cut-offs:** 7 and 12 (first look), 11 and 17 (second), 7 and 12 (both agree).
+* **Meaning:** the comparison of cut-offs holds with either look. The level does not: it moves by 7 to 8 points with who counts as "cannot tell". So one percentage is only worth something together with that rule. From now on only the people with two equal answers count, and the number left out is given.
+
+### D117. A list of label faults made without any model: the 90 of D113 and D115 was too kind (2026-12-28)
+* **How:** all 77 photos looked at whole, with the present labels and no model box (`data/check_set_missing_labels.csv`, 59 rows on 22 photos, boxes read by eye and therefore rough). 4 of the 14 "wrong hat" rows are not used: two helmets in the hand, one clear hard hat, one too small to judge. The other 10 are rescue helmets, which our rule does not count as hard hats.
+* **People without a label:** 29. The list of D115 had 23, 16 are in both. 13 were missed by D115, because it started from boxes of the photo pair.
+* **The models miss many of these people as well:** at the cut-offs of the apps the photo pair finds 14 of 29 (19 with an overlap of 0.4), the own runs 10 to 13.
+* **mAP50 with this list:**
+
+  | How the faults are treated | Version 2 | New photos, seeds 43 / 44 | Six runs joined | Photo pair |
+  |---|---|---|---|---|
+  | Labels as they are | 79.3 | 80.7 / 80.9 | 83.3 | 87.1 |
+  | Faulty places not counted | 80.7 | 82.2 / 82.2 | 84.9 | 89.2 |
+  | Certain missing objects added as real labels | 79.1 | 80.3 / 80.6 | 83.5 | 87.1 |
+
+* **Correction of D113 and D115:** "not counted" forgives a wrong box but never asks for the people who were missed. With the missing objects as real labels the scores stay where they were. So the label faults do not hide a score near 90. The rough boxes may cost some points here, so the true value for the photo pair is probably between 87 and 89.
+* **Unchanged:** the order of the models and the distance of 6 to 7 points between the photo pair and the best single own runs.
+* **Labels are not repaired yet.** A repair needs exact boxes and goes into a new version; the present labels stay.
+
+### D118. A closed test from new places: rules fixed before a photo is seen (2026-12-28)
+* **Why:** the 77 photos were used for many choices. A claim about new places needs photos that no choice has touched.
+* **Source:** Wikimedia Commons, only `/wiki/Category:` and `/wiki/File:` pages (its robots.txt closes the search and the API). Only CC BY, CC BY-SA, CC0 and public domain. Page, author and licence are kept for every photo. At most 200 photos and 500 MB.
+* **Not from training:** no file of `data/manifest.csv`, no photographer of that list, no category that was used for it. After that a picture comparison with all training and check photos.
+* **Diversity:** at most 2 photos per photographer and per series, at most 8% per country, at least 30 countries. Aims: a quarter not on building sites (rail, road, mine, factory, harbour, power lines), a tenth at night or indoors, a quarter with people without a hard hat or vest, a quarter with 4 or more people, some look-alikes (caps, turbans, straw hats, rescue helmets, plain orange clothes).
+* **Choice by eye** from small previews, drawn at random within a category. Colour photos of people at work. No model sees a photo before the list is frozen, and a hard photo is no reason to leave it out.
+* **Order:** choose, freeze the list with a checksum, label twice without model boxes, then fix the pass rule. Only after that one run per model. Whoever tunes on it ends its use as a closed test.
+
+### D119. A second opinion on D113 to D117, and what it corrects (2026-12-28)
+* **D117, a mistake in my script:** where the missing objects were added as real labels, the crowd areas were not skipped, so people found there counted as false. Right values (mAP50): photo pair **88.2** instead of 87.1, version 2 79.4, new photos 80.7 / 81.2, six runs joined 84.0. With other treatments the pair gets 87.1 to 90.9, but the two highest (89.9 and 90.9) use its own boxes and favour it; without them it is 87.1 to 89.0. Rough boxes cannot settle this: neither "87 to 89" nor "not near 90" is proven, that takes exact boxes, crowds included. The order of the models stays.
+* **D114, "at most 11 workers more":** 160 of 200 is what the present label boxes reach under the present rules, not a limit for every detector. 10 of the 40 others are people removed by the double-person rule, 20 have a worn item that is not credited, 8 a false "worn", 2 are under 80 px.
+* **D113, "the photo pair is ahead":** this depends on how strictly boxes must fit. At a similar number of false people and false "worn" it leads the best own run by 7.0 points at overlap 0.5 (0.6 to 13.7), but only by 2.0 at 0.3 (-4.9 to 8.9). The own runs find many of the same workers with looser boxes. Both numbers are reported from now on.
+* **Held up:** 137 and 149 of 200, 17 gained, 5 lost, +6.0 points, recomputed with other code.
+* **For the closed test (D118):** the settings compared are fixed now: the cut-offs of the app, and hat 0.5 with vest 0.7. The second one fails if it gains no "both right" or has more people with a false "worn".
+* **The list** `data/check_set_missing_labels.csv` now has 60 rows (one person box with two rescuers was added). The scores of D119 use this version, those of D117 the one with 59.
+
+### D120. The closed test: label rules and pass rule, fixed before the first label (2026-12-28)
+* **State:** no photo of the closed test has a label, and no model has seen one. The list of photos was frozen after this (D122).
+* **Sizes** count as if the longer side of a photo were 640 px, because all 77 development photos have that size. The app counts the pixels of the uploaded photo, so on a large photo it also answers for people whom this test does not judge.
+* **"Cannot tell"** has a strict wording now: only when the top of the head, or more than half of the upper body, cannot be seen. In D116 this answer caused 30 of the 32 differences about vests.
+* **Not counted:** people under 40 px, groups, and vests or jackets that nobody wears. Rescue and firefighter helmets stay "not a hard hat" (D84).
+* **Two looks, both made with image models.** Differences that remain are "unsure" and are not counted. This must stand beside every result.
+* **The pass rule of D119 was too soft.** In a simulation on the 77 photos, a setting that is truly no better passed in 33 to 40% of the cases. New rule for other cut-offs: the 95% interval of the gain in "both right" lies above 0, and the upper end of the difference in people with a false "worn" is below 2 points. A useless setting then passes in about 2%.
+* **Exactly:** a found person counts at an overlap of 0.5; the result at 0.3 is shown beside it but does not decide. The interval comes from 2,000 draws of whole photographers (seed 0). "2 points" means 2% of the people without a hat or without a vest.
+* **The price:** with about 150 photos a real gain of the hoped size passes in only 27 to 60% of the cases. If it does not pass, the app keeps its cut-offs, and that is not proof that they are the best.
+
+### D121. Code tidied without changing a result (2026-12-28)
+* **Once instead of twice:** the rule which boxes are shown (`photo_detector.visible`), placing a photo on the square for training and for the apps (`detector_v2.place`), and the wording of the answers on the page and on the saved sheet. The online app no longer loads the training scripts.
+* **Faster:** moving the slider on the same photo does not run the detectors again. Only the boxes and a fingerprint of the last photo stay in memory, not the photo.
+* **Less memory:** the online app keeps 4 unpacked photos instead of up to 32.
+* **Check:** 58 saved answers of all three detectors are the same byte for byte. Old and new code also gave equal boxes, losses, gradients and training photos on random input.
+* **Left alone:** the scripts of finished studies in `analysis/` and `experiments/`, although some repeat each other. They are the code behind the published numbers.
+
+### D122. The photos of the closed test are frozen (2026-12-28)
+* **161 photos** (60 MB) from 141 photographers, at most 2 of each, and 61 countries and regions; the most from one is 5.6% (Ukraine). SHA-256 of the list: `7b9ffa7fabe737d50081f0212ba0d655b32e1a1fd5a83aeb46d51e536bb1f976`, of the label rules: `cd0894f2384490e3b17b824e9213463e985ee9358c9d5ed1fadab59ea5d0187e`. The photos stay outside this repository.
+* **What they show** (by eye, a photo can count more than once): not a building site 42%, night or indoors 14%, someone without a hat or a vest 91%, four or more people 39%, look-alikes 48%.
+* **Copies:** compared with 56,033 photos of all training and check sets. The first check finds every shrunk or mirrored copy in a test, but only 54 of 100 copies with a cut edge. The second one, by details, finds 100 of 100 of those. No copy was found: eight pairs shared a few details, and all eight are different pictures.
+* **Left out, 52 of 213 chosen photos:** 26 by a photographer of my own training photos, 11 third photos of one photographer, 6 with a shorter side under 480 px, 4 from the press office of Moscow (one of its photographers is in the training list), 2 because of the licence, 2 with dolls, 1 with an altered picture. No model was used to choose.
+* **Limits:** open photos are often posed and are not site cameras. A country has about 3 photos, so nothing can be said about single countries. Some look-alikes are not strictly at work.
+* **Next:** two separate looks at all photos. How well such looks place boxes is measured first on development photos, whose boxes are already checked.

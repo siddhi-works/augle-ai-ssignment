@@ -418,7 +418,7 @@ def pair(label_a, a, label_b, b, top=1.0):
 
 
 def quick_sheet_html():
-    tiles = [("0.71", "score on 169 outside photos", 0.710), ("0.43", "score on my 31 hard photos (hand-checked)", 0.428),
+    tiles = [("0.71", "score on 169 outside photos (0.56 on the 71 with no scene overlap found)", 0.710), ("0.43", "score on my 31 hard photos (hand-checked)", 0.428),
              ("500 + 1,130", "photos: mine + outside", None), ("77", "automatic tests, all passing", None)]
     t = "".join(f'<div class="qt"><b>{E(a)}</b><span>{E(b)}</span>' + (f'<i class="bar {"g" if i == 0 else "b"} big"><u style="width:{100 * c:.0f}%"></u></i>' if c else "") + "</div>" for i, (a, b, c) in enumerate(tiles))
     steps = "".join(f'<li style="--c:{col}"><b>{n}</b><div><strong>{E(a)}</strong><span>{E(b)}</span></div></li>' for n, (a, b, col) in enumerate(QS_STEPS, start=1))
@@ -597,11 +597,6 @@ svg.master{max-height:150mm}
 .tiles{grid-template-columns:repeat(4,minmax(0,1fr))}
 .pagebreak{break-after:page}
 """
-
-
-def page_html(body, print_mode):
-    css = CSS + (PRINT_CSS if print_mode else "")
-    return css, body
 
 
 QUICK_PRINT_CSS = """

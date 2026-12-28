@@ -433,7 +433,7 @@
    "decision": "Quote 0.71 together with 0.43.",
    "implementation": "evaluate.py, outputs/final_scores.json.",
    "result": "0.710 / 0.428 / 0.468.",
-   "learning": "0.71 is partly in-domain; 0.43 is the harder check.",
+   "learning": "0.71 includes scenes from training (0.56 without them); 0.43 is the harder check.",
    "comparable": "Final model"
   }
  ],
@@ -1010,10 +1010,10 @@
    "status": "Proposed"
   },
   {
-   "limit": "0.71 is partly in-domain",
-   "evidence": "1,026 of 1,130 Atharion images are Construction-PPE",
-   "solution": "Test set from the target camera; report 0.43 beside it (done)",
-   "status": "Partly done"
+   "limit": "0.71 includes scenes from training",
+   "evidence": "91 of 169 test photos show a person or place from training: 0.92 there, 0.56 on the 71 with no overlap found",
+   "solution": "Split by scene; a test set from new sites",
+   "status": "Measured; clean split made, no new training yet"
   },
   {
    "limit": "Person is the weakest class",

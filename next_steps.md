@@ -1,8 +1,24 @@
 # Next steps
 
-**Priority: make the model itself better first (score, data, processing). Speed, logs and hosting come after.**
+**State of 28 December 2026** (details: `decisions.md`, D94 to D119)
 
-## A. Where the final model loses its score (measured)
+* **Best models:** own CNN version 2 (0.853 on the final test) and the pair RT-DETR + D-FINE-S (0.913). On 77 photos with no training scene found: 79.4 and 88.2.
+* **What limits them:** workers on new scenes are seen with too little certainty, or their box fits badly.
+
+**Next, in this order:**
+1. **Closed test from new places:** openly licensed photos from many countries, labelled twice without a model's boxes. Rules are fixed (D118).
+2. **Exact labels** for the 77 development photos, as a new version.
+3. **One larger pretrained detector** for photos, only after the closed test is frozen, with a pass mark fixed before.
+4. **One own network taught by the six trained ones.** Joined they score 83.3, about 3.4 more than their average, but they are too slow for the app.
+5. **Worker scores as a small tool** (`worker_eval.py`) that others can use.
+
+Sections A and B below are the plan of 21 December and are finished. They stay as a record.
+
+---
+
+## A. Where the round 1 model lost its score (done)
+
+The 169 Atharion photos include 91 that show a person or place from training (score 0.92; 0.56 on the 71 with no overlap found).
 
 From `analysis/error_breakdown.py` (outputs/error_breakdown.json), final model, 512 px, single pass:
 
@@ -35,7 +51,7 @@ What this means:
 3. **On my own photos, about 40% of hats and vests were never labelled,** so training teaches them as background. This probably adds to the weak hard-hat score on my photos (0.34, against 0.77 on Atharion). The other candidate is that my photos simply look different from the Atharion photos. The two causes are not yet separated.
 4. **Small objects** in my photos are often missed.
 
-## B. Plan without manual labelling (industry route)
+## B. Plan without manual labelling (done)
 
 **Idea:** a pretrained detector learns from public datasets that people already labelled. It becomes the **teacher**: it is the side-by-side comparison, and it relabels my 462 photos together with DINO. My own from-scratch CNN (the **student**) then trains on the cleaned, combined data. My current model cannot be the teacher: it found only about 20% of the labels DINO missed.
 
@@ -81,11 +97,6 @@ What this means:
 **Assumption (change it if wrong):** one camera, an ordinary laptop CPU, at least 5 checks per second, and a person reviews every alert.
 
 Each item reads: **today in the code → problem → change → done when** (a number we can measure). Efforts are estimates.
-
-## Step 0: make the work safe (today)
-
-* GitHub still ends at commit `bffb292` ("Add experiments and decisions records"). 16 changed or new files (report, tests, app changes) exist only on this laptop, inside a temporary folder. Push them, or move the project to a normal folder.
-* The Atharion photos are no longer on this computer. Download them again before measuring anything new.
 
 ## How it works today, and where it should go
 

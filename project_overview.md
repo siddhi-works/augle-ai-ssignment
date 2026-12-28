@@ -4,7 +4,9 @@ Plain words. Where this project stands today, how the parts connect, why each pa
 
 ## 1. In one paragraph
 
-The project finds **people, hard hats and safety vests** in construction photos. It collects open-licence photos, labels them with ready-made AI models, trains my own small neural network (2.55M parameters, no pretrained model), measures it honestly, and has an LLM agent that answers questions about the data. A small app lets anyone try it.
+The project finds **people, hard hats and safety vests** in construction photos. The first version collected open-licence photos, labelled them with ready-made AI models and trained my own small neural network. Version 2 of that network (12.5M parameters) learned from random weights, first on COCO, then on public photos labelled by people. Beside it stands a pair of pretrained detectors fine-tuned here. The project also has an LLM agent that answers questions about the data, and an app that lets anyone try it.
+
+Sections 2 to 4 describe the first version. Sections 6 to 8 give the state of 28 December 2026.
 
 ## 2. The flow
 
@@ -101,7 +103,7 @@ Each stage hands the next one a file. If a file is wrong, everything after it is
 * **Hosting:** live video needs a bigger server. Plan: a Hugging Face Space. Now: Streamlit. Neither is confirmed deployed.
 
 ### Stage 11. Tests, docs, safety
-* **Does:** 77 offline tests guard geometry, labels, scoring, tools and the server. The README has setup, design and results. Keys stay in a local file or a hosting secret.
+* **Does:** 274 offline tests guard geometry, labels, scoring, tools and the server. The README has setup, design and results. Keys stay in a local file or a hosting secret.
 * **Why:** a silent mistake in geometry or labels changes every result.
 
 ## 5. How the loops work
@@ -115,37 +117,34 @@ Each stage hands the next one a file. If a file is wrong, everything after it is
 
 | Item | Value |
 |---|---|
-| Own photos | 500, 5,078 automatic labels |
-| Extra data | public Atharion set (human labels), not in the repo |
-| Final score, human-labelled outside test | **0.71** |
-| Final score, my 31 hard photos | **0.43** (hand-checked), 0.47 (automatic) |
-| Weakest class | person on the outside test (0.55); hard hat on my own hand-checked photos (0.34) |
-| Speed on a laptop CPU | about 0.3 s per photo, 1.3 s with the accurate mode |
-| Tests | 48 |
+| Own CNN, version 2 | **0.853** on the final test (122 closed photos, mAP@0.5); version 1 (model D) 0.705 |
+| Pair of pretrained detectors | **0.913** on the same test |
+| On 77 photos with no training scene found | version 2 0.79, pair 0.88 (development scores, used for many choices) |
+| Workers with hat and vest both right, same photos | version 2 64%, pair 68.5% |
+| Cut-offs (person / hat / vest) | version 2 0.25 / 0.35 / 0.25, pair 0.45 / 0.60 / 0.65 |
+| Speed on a laptop CPU | version 2 0.6 to 0.9 s per photo, pair about 5 s |
+| Tests | 274 |
+
+The public demo uses version 2. The local app uses model D for the camera and, if started with it, the pair for photos.
 
 ## 7. Limits
 
 **Data**
-* Training labels are automatic and noisy. I never cleaned them.
-* Photos are staged and well lit. Not factory cameras, so scores would drop in real use.
-* Only 31 own test photos. One object moves a score by points.
+* A new building site is not tested yet. The final test comes from a collection that is also in the training data (other scenes).
+* The labels of the 77 photos have faults: missing people and loose boxes. This moves the score of the pair between 0.87 and 0.89.
+* Some training sources label only some of the classes. Those classes are left out of the training there.
 
 **Model and training**
-* No ablations. I cannot say what EMA, mosaic or shared heads are worth.
-* One run per setting. Differences near 0.01 are noise.
-* No pretrained baseline, so I cannot say how far a pretrained model would go.
-* Training was done in stages from earlier models, not as one clean run.
-
-**Measuring**
-* The outside test set is partly in-domain. I looked at its NMS sweep, so it is no longer fully untouched.
-* Inference tricks (mirror and resize merge) were picked on the same photos I report, so they are optimistic.
+* From version 1 to 2, size, COCO, labels and photos changed together, so the cause of the gain is not known.
+* Two runs of the same recipe differ by up to 2.5 points in workers fully right. Smaller gains cannot be seen.
+* Longer COCO training (+0.9) and more photos (+1.5) did not reach the marks set before.
 
 **Product**
-* For an earlier model, only about 39% of drawn boxes were right at a 0.3 cut-off. I did not re-measure this for the final model, but the hat and vest check will still be wrong often.
-* Hosting is not confirmed. The Docker build was never tested.
+* Most wrong answers are workers who are not found. Helmets carried in the hand are almost never found.
+* A person without a helmet or vest can be called safe. The app says "please check" when it is not sure, and it is not a safety device.
 * `requirements.txt` was never tested in a clean install.
-* Part of the training data is AGPL. It needs a legal check before selling anything.
+* The weights are for non-commercial use only: one training source is CC BY-NC-SA. Another part of the data is AGPL.
 
 ## 8. One-minute version
 
-I built a pipeline: collect photos, label automatically, check and split carefully, augment, train my own small CNN, remove duplicate boxes, and measure on three test sets. The final model scores 0.71 on a human-labelled outside set and 0.43 on my own hard photos. The most useful things were hand-checking the test labels and counting the errors: that found duplicate boxes and a score that was too optimistic. The main weaknesses are noisy labels, few test photos, no ablations and no real-camera data.
+I built a pipeline that collects and labels photos, trains my own CNN and measures it. The first version reached 0.71 on an outside test, but a check showed that many of those photos shared a scene with training: 0.56 was left on the others. So I repaired the labels, split the data by scene and trained a second version from random weights: 0.853 on a closed test, against 0.705 for the older one. A pair of pretrained detectors reaches 0.913. The most useful lesson: a good score for boxes is not a right answer about a worker, so I now also score each worker.
