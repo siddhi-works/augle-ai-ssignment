@@ -1282,3 +1282,59 @@ mAP = score from 0 to 1 for finding objects. NMS = removing overlapping duplicat
 * **Left out, 52 of 213 chosen photos:** 26 by a photographer of my own training photos, 11 third photos of one photographer, 6 with a shorter side under 480 px, 4 from the press office of Moscow (one of its photographers is in the training list), 2 because of the licence, 2 with dolls, 1 with an altered picture. No model was used to choose.
 * **Limits:** open photos are often posed and are not site cameras. A country has about 3 photos, so nothing can be said about single countries. Some look-alikes are not strictly at work.
 * **Next:** two separate looks at all photos. How well such looks place boxes is measured first on development photos, whose boxes are already checked.
+
+### D123. Boxes for the closed test are placed by looking, with a zoomed check of each one (2026-12-28)
+* **Measured** on 12 of the 77 development photos (seed 0), boxes frozen before the old labels were opened. Overlap of 0.5 or more with the old boxes: persons 88% of 32, hats 82% of 33, vests 90% of 21; medians 0.79, 0.63 and 0.75. The limits set before were 95%, 90%, 90% and medians of 0.8, so **the limits were missed**.
+* **Why the way is still used:** the limits compared with old boxes that are often loose. Of the 12 worst cases the old box is clearly loose or misplaced in 9 and the new one wrong in 2, both persons in a crowd; 1 is unclear. The pictures were looked at a second time and agree. This is a judgement after the result, made before any closed photo got a label.
+* **What changes:** every box is checked enlarged, above all where one person hides another. The new limit is the agreement between two separate looks at the closed photos at overlap 0.5: persons 95%, hats and vests 90%. Below that no mAP50 is reported as a result.
+* **Known bias:** the models draw hats larger than these tight boxes (pair 1.10 x 1.07, own run 1.14 x 1.09), which may cost the own CNN a few points of hat AP. A second score with widened boxes is shown beside. "Both right", which decides the pass rule, uses person boxes and answers only.
+* **Limits:** 12 photos, one labeller who had seen them before. Two looks that agree can still share a mistake. The old boxes of the other 65 development photos may be loose as well; not checked.
+
+### D124. How the closed photos get their labels, fixed before the first one (2026-12-28)
+* **All 161 photos get two separate looks**, by two different image models, with the same rules (D122), the same text and the same tool (SHA-256 `84b037adcfa7d8699e98f5763c488434d578f546375830271df17a0c520b615d`). Neither look sees the other, a detector's box or earlier notes about the photos.
+* **Order:** both lists are frozen with a checksum, then compared, then every difference is looked at again at full size (rule 1). No detector runs on these photos before the final labels are frozen.
+* **Limits (D123):** objects found in both looks with an overlap of 0.5 or more, as a share of all objects of the two lists together (matched pairs count once, unsure ones and not-counted areas are left out): persons 95%, hats and vests 90%. Measured before differences are settled. Reported beside: median overlap and the agreement of the hat and vest answers per person.
+* **If a limit is missed**, the numbers are reported and mAP50 of these photos is not used as a result. The limits are not changed.
+
+### D125. The two looks agree on hats and vests, persons just miss the limit (2026-12-28)
+* **Frozen lists** (SHA-256 of the file lists): first look `da23e622482c`, second look `81820e0305ca`. Compared before any difference was settled:
+
+| Kind | In both | Only one | Agreement | Limit | If areas of the other look count as misses | Median overlap |
+|---|---|---|---|---|---|---|
+| Person | 647 | 40 | **94.2%** | 95%, **missed** | 89.1% | 0.95 |
+| Hard hat | 251 | 6 | 97.7% | 90%, met | 89.6% | 0.90 |
+| Safety vest | 115 | 5 | 95.8% | 90%, met | 88.5% | 0.93 |
+| Hi-vis jacket | 59 | 2 | 96.7% | none | 84.3% | 0.90 |
+
+* **Consequence as fixed in D124:** mAP50 of these photos is not used as a result. The pass rule (D120) uses the answers per person: hat the same for 499 of 518 persons, vest for 503 of 518.
+* 240 differences in 56 photos; a few crowds hold most of them.
+* **Gaps in the rules, decided before looking at a difference:** (a) the hat box is shell and brim; lamp, mask and ear muffs count only where they lie on the shell; (b) bright red or orange overalls with strips are hi-vis jackets, as both looks had it; (c) reflective straps with a waist band are harness or sash, so nothing; (d) a neon police equipment vest that may be body armour is "unsure" and "cannot tell"; (e) a plain red sleeveless sports top or pullover is nothing; (f) legs seen again beyond a person in front belong to the box if they are clearly the same person's.
+
+### D126. The labels of the closed test are final (2026-12-28)
+* Every one of the 240 differences was looked at again, enlarged. Clear cases were kept or dropped, crowds that one look had left out became not-counted areas, everything else stays "unsure" and is not counted.
+* **Counted:** 671 persons, 265 hard hats, 116 safety vests, 60 hi-vis jackets. **Unsure, not counted:** 37 persons, 16 hats, 22 vests, 8 jackets. 393 not-counted areas (those of both looks together, so many are double).
+* SHA-256 of the labels: `f6a744bf5a4141a115e08405e26e71af0a10e96454ba5aa3062574077e3c8b28`, of the written decisions: `b1c57ec7e35d160cbb07bef4aeee7421ac0a8c4a5a078e6888a4644ef219ab39`. No detector has seen these photos.
+* **Limits:** both looks and the settling were done with image models, not by people. In a random sample of 24 final boxes all were in place, which is too few to give an error rate. The areas of both looks together are lenient on false finds in crowds, for every system alike.
+
+### D127. What is run on the closed test, fixed before the run (2026-12-28)
+* **Systems, each run once** on the full photo as the app reads it: the photo pair (91bbad639756 + 851d2826343b, enlarged halves) and the own CNN version 2 (90bc6f850c80, 640 px), with the cut-offs of the app.
+* **Two candidates for other cut-offs of the pair**, both named in D114: hat 0.5 (others unchanged), and hat 0.5 with vest 0.7. No other cut-offs are tried on these photos.
+* **Decision by the pass rule of D120**, for each candidate against the app. If both pass, the one with fewer people with a false "worn" is taken. If none passes, the app stays as it is.
+* **Own CNN against the pair** is a description, with its interval, not a decision.
+* mAP50 is saved but not used as a result, because the person limit was missed (D125).
+
+### D128. The closed test: the app keeps its cut-offs, and the photo pair is clearly ahead of the own CNN (2026-12-28)
+* **Run once** as fixed in D127. SHA-256 of the boxes: own CNN `21158fa186a7`, photo pair `46402ee0c82e`. 453 persons are judged on both items; a missed person counts as wrong. 433 persons lack a hat or a vest.
+
+  | Overlap 0.5 | Both right | People with a false "worn" | Worn items seen | Missing items noticed | People found, of 671 | False people |
+  |---|---|---|---|---|---|---|
+  | **Photo pair, cut-offs of the app** | **331, 73.1%** (67.6 to 78.7) | **42, 9.7%** (6.3 to 13.5) | 72.4% | 82.3% | 569 | 25 |
+  | Pair, hat 0.5 | 325, 71.7% | 59, 13.6% | 74.9% | 79.6% | 569 | 25 |
+  | Pair, hat 0.5 and vest 0.7 | 327, 72.2% | 52, 12.0% | 72.8% | 80.8% | 569 | 25 |
+  | Own CNN version 2 | 273, 60.3% (55.2 to 65.9) | 71, 16.4% (11.3 to 22.2) | 67.8% | 68.4% | 493 | 81 |
+
+* **Decision: neither candidate passes, the app stays as it is.** Difference to the app, in points: hat 0.5 "both right" -1.3 (-3.8 to 1.0), people with a false "worn" +3.9 (1.4 to 7.4); hat 0.5 with vest 0.7 -0.9 (-3.6 to 1.8) and +2.3 (-0.5 to 6.1). Both parts of the rule fail for both. The gain of 4 points on the 77 photos (D114) did not repeat. At overlap 0.3 the picture is the same.
+* **Own CNN against the pair, a description:** "both right" -12.8 points (-17.9 to -7.3), people with a false "worn" +6.7 (2.2 to 11.4), 56 more false people. At overlap 0.3 -13.5 (-18.7 to -8.0), so here looser boxes do not explain the distance.
+* **The weak point of the app:** about one in ten people without a hat or a vest is told to wear one (24 hats, 24 vests). These photos were chosen with many look-alikes and bare heads, so the share on a site can differ.
+* **Limits:** labels by image models, open photos and no site cameras, persons just under the agreement limit (D125). mAP50 is saved with the scores but is not a result (D124).
+* **These photos are used up for choosing cut-offs.** Whoever tunes on them ends their use as a closed test.
