@@ -1,0 +1,47 @@
+{
+ "labels": {
+  "atharion": {
+   "person": 1292,
+   "hard hat": 1076,
+   "safety vest": 1065
+  },
+  "chv": {
+   "person": 3426,
+   "hard hat": 3112,
+   "safety vest": 1565
+  },
+  "sh17": {
+   "person": 11057,
+   "hard hat": 738,
+   "safety vest": 433
+  }
+ },
+ "suspicious": {
+  "atharion": {
+   "hard hat on no labelled person": 36,
+   "hard hat over half the person's height": 3,
+   "photo not square: boxes may be shifted": 54,
+   "safety vest on no labelled person": 12,
+   "two boxes, nearly the same place": 68,
+   "under 3 px at the model's size": 2
+  },
+  "chv": {
+   "hard hat on no labelled person": 68,
+   "hard hat over half the person's height": 1,
+   "safety vest on no labelled person": 14,
+   "two boxes, nearly the same place": 6,
+   "under 3 px at the model's size": 11
+  },
+  "sh17": {
+   "hard hat on no labelled person": 57,
+   "safety vest on no labelled person": 44,
+   "two boxes, nearly the same place": 30,
+   "under 3 px at the model's size": 222
+  }
+ },
+ "labels_with_any_hint": {
+  "atharion": 175,
+  "chv": 99,
+  "sh17": 310
+ }
+}

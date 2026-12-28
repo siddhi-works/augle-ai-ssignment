@@ -1,0 +1,40 @@
+{
+ "s95, halves": {
+  "workers": 398,
+  "small workers": 149,
+  "50 false boxes": {
+   "found": 349,
+   "small": 121,
+   "score": 0.667
+  },
+  "100 false boxes": {
+   "found": 359,
+   "small": 126,
+   "score": 0.591
+  },
+  "150 false boxes": {
+   "found": 367,
+   "small": 131,
+   "score": 0.544
+  }
+ },
+ "joined s95, halves": {
+  "workers": 398,
+  "small workers": 149,
+  "50 false boxes": {
+   "found": 365,
+   "small": 131,
+   "score": 0.503
+  },
+  "100 false boxes": {
+   "found": 375,
+   "small": 136,
+   "score": 0.437
+  },
+  "150 false boxes": {
+   "found": 378,
+   "small": 138,
+   "score": 0.398
+  }
+ }
+}

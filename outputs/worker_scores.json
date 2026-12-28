@@ -1,0 +1,961 @@
+{
+ "version 2 of 24 December": {
+  "mAP50": 79.3,
+  "swaps": {
+   "now": {
+    "people found": 70.1,
+    "false people": 51,
+    "all answers right": 64.0,
+    "hat": {
+     "worn, seen": 70.9,
+     "not worn, noticed": 52.1,
+     "not worn, called worn": 10.4,
+     "\"worn\" is right": 96.1,
+     "answered": 74.0
+    },
+    "vest": {
+     "worn, seen": 69.2,
+     "not worn, noticed": 68.3,
+     "not worn, called worn": 6.7,
+     "\"worn\" is right": 91.4,
+     "answered": 77.3
+    }
+   },
+   "no linking or false-item mistake": {
+    "people found": 70.1,
+    "false people": 51,
+    "all answers right": 69.5,
+    "hat": {
+     "worn, seen": 71.4,
+     "not worn, noticed": 62.5,
+     "not worn, called worn": 0.0,
+     "\"worn\" is right": 100.0,
+     "answered": 74.0
+    },
+    "vest": {
+     "worn, seen": 69.2,
+     "not worn, noticed": 75.0,
+     "not worn, called worn": 0.0,
+     "\"worn\" is right": 100.0,
+     "answered": 77.3
+    }
+   },
+   "perfect person boxes": {
+    "people found": 95.6,
+    "false people": 0,
+    "all answers right": 71.5,
+    "hat": {
+     "worn, seen": 86.3,
+     "not worn, noticed": 77.1,
+     "not worn, called worn": 8.3,
+     "\"worn\" is right": 97.4,
+     "answered": 94.2
+    },
+    "vest": {
+     "worn, seen": 75.7,
+     "not worn, noticed": 81.7,
+     "not worn, called worn": 11.5,
+     "\"worn\" is right": 87.1,
+     "answered": 94.3
+    }
+   },
+   "perfect hats": {
+    "people found": 70.1,
+    "false people": 51,
+    "all answers right": 66.0,
+    "hat": {
+     "worn, seen": 73.7,
+     "not worn, noticed": 52.1,
+     "not worn, called worn": 10.4,
+     "\"worn\" is right": 96.3,
+     "answered": 74.0
+    },
+    "vest": {
+     "worn, seen": 69.2,
+     "not worn, noticed": 68.3,
+     "not worn, called worn": 6.7,
+     "\"worn\" is right": 91.4,
+     "answered": 77.3
+    }
+   },
+   "perfect vests": {
+    "people found": 70.1,
+    "false people": 51,
+    "all answers right": 68.5,
+    "hat": {
+     "worn, seen": 70.9,
+     "not worn, noticed": 52.1,
+     "not worn, called worn": 10.4,
+     "\"worn\" is right": 96.1,
+     "answered": 74.0
+    },
+    "vest": {
+     "worn, seen": 74.8,
+     "not worn, noticed": 74.0,
+     "not worn, called worn": 1.0,
+     "\"worn\" is right": 98.8,
+     "answered": 77.3
+    }
+   }
+  }
+ },
+ "old_43": {
+  "mAP50": 79.2,
+  "swaps": {
+   "now": {
+    "people found": 70.1,
+    "false people": 62,
+    "all answers right": 66.0,
+    "hat": {
+     "worn, seen": 70.9,
+     "not worn, noticed": 56.2,
+     "not worn, called worn": 8.3,
+     "\"worn\" is right": 96.9,
+     "answered": 74.0
+    },
+    "vest": {
+     "worn, seen": 71.0,
+     "not worn, noticed": 68.3,
+     "not worn, called worn": 4.8,
+     "\"worn\" is right": 93.8,
+     "answered": 75.8
+    }
+   },
+   "no linking or false-item mistake": {
+    "people found": 70.1,
+    "false people": 62,
+    "all answers right": 70.5,
+    "hat": {
+     "worn, seen": 70.9,
+     "not worn, noticed": 64.6,
+     "not worn, called worn": 0.0,
+     "\"worn\" is right": 100.0,
+     "answered": 74.0
+    },
+    "vest": {
+     "worn, seen": 71.0,
+     "not worn, noticed": 73.1,
+     "not worn, called worn": 0.0,
+     "\"worn\" is right": 100.0,
+     "answered": 75.8
+    }
+   },
+   "perfect person boxes": {
+    "people found": 95.6,
+    "false people": 0,
+    "all answers right": 73.5,
+    "hat": {
+     "worn, seen": 85.7,
+     "not worn, noticed": 77.1,
+     "not worn, called worn": 8.3,
+     "\"worn\" is right": 97.4,
+     "answered": 94.2
+    },
+    "vest": {
+     "worn, seen": 79.4,
+     "not worn, noticed": 85.6,
+     "not worn, called worn": 7.7,
+     "\"worn\" is right": 91.4,
+     "answered": 94.3
+    }
+   },
+   "perfect hats": {
+    "people found": 70.1,
+    "false people": 62,
+    "all answers right": 69.0,
+    "hat": {
+     "worn, seen": 74.9,
+     "not worn, noticed": 56.2,
+     "not worn, called worn": 8.3,
+     "\"worn\" is right": 97.0,
+     "answered": 74.0
+    },
+    "vest": {
+     "worn, seen": 71.0,
+     "not worn, noticed": 68.3,
+     "not worn, called worn": 4.8,
+     "\"worn\" is right": 93.8,
+     "answered": 75.8
+    }
+   },
+   "perfect vests": {
+    "people found": 70.1,
+    "false people": 62,
+    "all answers right": 69.5,
+    "hat": {
+     "worn, seen": 70.9,
+     "not worn, noticed": 56.2,
+     "not worn, called worn": 8.3,
+     "\"worn\" is right": 96.9,
+     "answered": 74.0
+    },
+    "vest": {
+     "worn, seen": 74.8,
+     "not worn, noticed": 72.1,
+     "not worn, called worn": 1.0,
+     "\"worn\" is right": 98.8,
+     "answered": 75.8
+    }
+   }
+  }
+ },
+ "new_43": {
+  "mAP50": 80.7,
+  "swaps": {
+   "now": {
+    "people found": 72.5,
+    "false people": 54,
+    "all answers right": 65.0,
+    "hat": {
+     "worn, seen": 73.7,
+     "not worn, noticed": 56.2,
+     "not worn, called worn": 10.4,
+     "\"worn\" is right": 96.3,
+     "answered": 76.7
+    },
+    "vest": {
+     "worn, seen": 71.0,
+     "not worn, noticed": 64.4,
+     "not worn, called worn": 8.7,
+     "\"worn\" is right": 89.4,
+     "answered": 77.3
+    }
+   },
+   "no linking or false-item mistake": {
+    "people found": 72.5,
+    "false people": 54,
+    "all answers right": 70.5,
+    "hat": {
+     "worn, seen": 73.7,
+     "not worn, noticed": 66.7,
+     "not worn, called worn": 0.0,
+     "\"worn\" is right": 100.0,
+     "answered": 76.7
+    },
+    "vest": {
+     "worn, seen": 72.0,
+     "not worn, noticed": 73.1,
+     "not worn, called worn": 0.0,
+     "\"worn\" is right": 100.0,
+     "answered": 77.3
+    }
+   },
+   "perfect person boxes": {
+    "people found": 95.6,
+    "false people": 0,
+    "all answers right": 72.0,
+    "hat": {
+     "worn, seen": 86.3,
+     "not worn, noticed": 75.0,
+     "not worn, called worn": 10.4,
+     "\"worn\" is right": 96.8,
+     "answered": 94.2
+    },
+    "vest": {
+     "worn, seen": 76.6,
+     "not worn, noticed": 81.7,
+     "not worn, called worn": 11.5,
+     "\"worn\" is right": 87.2,
+     "answered": 94.3
+    }
+   },
+   "perfect hats": {
+    "people found": 72.5,
+    "false people": 54,
+    "all answers right": 67.0,
+    "hat": {
+     "worn, seen": 76.6,
+     "not worn, noticed": 56.2,
+     "not worn, called worn": 10.4,
+     "\"worn\" is right": 96.4,
+     "answered": 76.7
+    },
+    "vest": {
+     "worn, seen": 71.0,
+     "not worn, noticed": 64.4,
+     "not worn, called worn": 8.7,
+     "\"worn\" is right": 89.4,
+     "answered": 77.3
+    }
+   },
+   "perfect vests": {
+    "people found": 72.5,
+    "false people": 54,
+    "all answers right": 68.5,
+    "hat": {
+     "worn, seen": 73.7,
+     "not worn, noticed": 56.2,
+     "not worn, called worn": 10.4,
+     "\"worn\" is right": 96.3,
+     "answered": 76.7
+    },
+    "vest": {
+     "worn, seen": 75.7,
+     "not worn, noticed": 72.1,
+     "not worn, called worn": 1.0,
+     "\"worn\" is right": 98.8,
+     "answered": 77.3
+    }
+   }
+  }
+ },
+ "new_44": {
+  "mAP50": 80.9,
+  "swaps": {
+   "now": {
+    "people found": 71.3,
+    "false people": 49,
+    "all answers right": 62.5,
+    "hat": {
+     "worn, seen": 73.7,
+     "not worn, noticed": 54.2,
+     "not worn, called worn": 8.3,
+     "\"worn\" is right": 97.0,
+     "answered": 75.3
+    },
+    "vest": {
+     "worn, seen": 69.2,
+     "not worn, noticed": 64.4,
+     "not worn, called worn": 8.7,
+     "\"worn\" is right": 89.2,
+     "answered": 76.3
+    }
+   },
+   "no linking or false-item mistake": {
+    "people found": 71.3,
+    "false people": 49,
+    "all answers right": 68.5,
+    "hat": {
+     "worn, seen": 73.7,
+     "not worn, noticed": 62.5,
+     "not worn, called worn": 0.0,
+     "\"worn\" is right": 100.0,
+     "answered": 75.3
+    },
+    "vest": {
+     "worn, seen": 70.1,
+     "not worn, noticed": 73.1,
+     "not worn, called worn": 0.0,
+     "\"worn\" is right": 100.0,
+     "answered": 76.3
+    }
+   },
+   "perfect person boxes": {
+    "people found": 95.6,
+    "false people": 0,
+    "all answers right": 72.0,
+    "hat": {
+     "worn, seen": 86.9,
+     "not worn, noticed": 79.2,
+     "not worn, called worn": 6.2,
+     "\"worn\" is right": 98.1,
+     "answered": 94.2
+    },
+    "vest": {
+     "worn, seen": 76.6,
+     "not worn, noticed": 79.8,
+     "not worn, called worn": 13.5,
+     "\"worn\" is right": 85.4,
+     "answered": 94.3
+    }
+   },
+   "perfect hats": {
+    "people found": 71.3,
+    "false people": 49,
+    "all answers right": 65.0,
+    "hat": {
+     "worn, seen": 76.6,
+     "not worn, noticed": 52.1,
+     "not worn, called worn": 10.4,
+     "\"worn\" is right": 96.4,
+     "answered": 75.3
+    },
+    "vest": {
+     "worn, seen": 69.2,
+     "not worn, noticed": 64.4,
+     "not worn, called worn": 8.7,
+     "\"worn\" is right": 89.2,
+     "answered": 76.3
+    }
+   },
+   "perfect vests": {
+    "people found": 71.3,
+    "false people": 49,
+    "all answers right": 68.0,
+    "hat": {
+     "worn, seen": 73.7,
+     "not worn, noticed": 54.2,
+     "not worn, called worn": 8.3,
+     "\"worn\" is right": 97.0,
+     "answered": 75.3
+    },
+    "vest": {
+     "worn, seen": 73.8,
+     "not worn, noticed": 72.1,
+     "not worn, called worn": 1.0,
+     "\"worn\" is right": 98.8,
+     "answered": 76.3
+    }
+   }
+  }
+ },
+ "longer_old_43": {
+  "mAP50": 80.1,
+  "swaps": {
+   "now": {
+    "people found": 71.3,
+    "false people": 51,
+    "all answers right": 67.5,
+    "hat": {
+     "worn, seen": 75.4,
+     "not worn, noticed": 52.1,
+     "not worn, called worn": 8.3,
+     "\"worn\" is right": 97.1,
+     "answered": 74.9
+    },
+    "vest": {
+     "worn, seen": 72.9,
+     "not worn, noticed": 67.3,
+     "not worn, called worn": 8.7,
+     "\"worn\" is right": 89.7,
+     "answered": 77.7
+    }
+   },
+   "no linking or false-item mistake": {
+    "people found": 71.3,
+    "false people": 51,
+    "all answers right": 73.5,
+    "hat": {
+     "worn, seen": 75.4,
+     "not worn, noticed": 60.4,
+     "not worn, called worn": 0.0,
+     "\"worn\" is right": 100.0,
+     "answered": 74.9
+    },
+    "vest": {
+     "worn, seen": 73.8,
+     "not worn, noticed": 76.0,
+     "not worn, called worn": 0.0,
+     "\"worn\" is right": 100.0,
+     "answered": 77.7
+    }
+   },
+   "perfect person boxes": {
+    "people found": 95.6,
+    "false people": 0,
+    "all answers right": 75.0,
+    "hat": {
+     "worn, seen": 86.9,
+     "not worn, noticed": 77.1,
+     "not worn, called worn": 8.3,
+     "\"worn\" is right": 97.4,
+     "answered": 94.2
+    },
+    "vest": {
+     "worn, seen": 79.4,
+     "not worn, noticed": 83.7,
+     "not worn, called worn": 9.6,
+     "\"worn\" is right": 89.5,
+     "answered": 94.3
+    }
+   },
+   "perfect hats": {
+    "people found": 71.3,
+    "false people": 51,
+    "all answers right": 67.5,
+    "hat": {
+     "worn, seen": 76.0,
+     "not worn, noticed": 50.0,
+     "not worn, called worn": 10.4,
+     "\"worn\" is right": 96.4,
+     "answered": 74.9
+    },
+    "vest": {
+     "worn, seen": 72.9,
+     "not worn, noticed": 67.3,
+     "not worn, called worn": 8.7,
+     "\"worn\" is right": 89.7,
+     "answered": 77.7
+    }
+   },
+   "perfect vests": {
+    "people found": 71.3,
+    "false people": 51,
+    "all answers right": 70.0,
+    "hat": {
+     "worn, seen": 75.4,
+     "not worn, noticed": 52.1,
+     "not worn, called worn": 8.3,
+     "\"worn\" is right": 97.1,
+     "answered": 74.9
+    },
+    "vest": {
+     "worn, seen": 72.9,
+     "not worn, noticed": 74.0,
+     "not worn, called worn": 1.9,
+     "\"worn\" is right": 97.5,
+     "answered": 77.7
+    }
+   }
+  }
+ },
+ "longer_new_43": {
+  "mAP50": 79.3,
+  "swaps": {
+   "now": {
+    "people found": 75.7,
+    "false people": 57,
+    "all answers right": 69.5,
+    "hat": {
+     "worn, seen": 80.0,
+     "not worn, noticed": 56.2,
+     "not worn, called worn": 8.3,
+     "\"worn\" is right": 97.2,
+     "answered": 79.8
+    },
+    "vest": {
+     "worn, seen": 76.6,
+     "not worn, noticed": 68.3,
+     "not worn, called worn": 7.7,
+     "\"worn\" is right": 91.1,
+     "answered": 81.0
+    }
+   },
+   "no linking or false-item mistake": {
+    "people found": 75.7,
+    "false people": 57,
+    "all answers right": 75.0,
+    "hat": {
+     "worn, seen": 80.0,
+     "not worn, noticed": 64.6,
+     "not worn, called worn": 0.0,
+     "\"worn\" is right": 100.0,
+     "answered": 79.8
+    },
+    "vest": {
+     "worn, seen": 77.6,
+     "not worn, noticed": 76.0,
+     "not worn, called worn": 0.0,
+     "\"worn\" is right": 100.0,
+     "answered": 81.0
+    }
+   },
+   "perfect person boxes": {
+    "people found": 95.6,
+    "false people": 0,
+    "all answers right": 76.5,
+    "hat": {
+     "worn, seen": 89.7,
+     "not worn, noticed": 77.1,
+     "not worn, called worn": 8.3,
+     "\"worn\" is right": 97.5,
+     "answered": 94.2
+    },
+    "vest": {
+     "worn, seen": 80.4,
+     "not worn, noticed": 83.7,
+     "not worn, called worn": 9.6,
+     "\"worn\" is right": 89.6,
+     "answered": 94.3
+    }
+   },
+   "perfect hats": {
+    "people found": 75.7,
+    "false people": 57,
+    "all answers right": 69.5,
+    "hat": {
+     "worn, seen": 80.0,
+     "not worn, noticed": 54.2,
+     "not worn, called worn": 10.4,
+     "\"worn\" is right": 96.6,
+     "answered": 79.8
+    },
+    "vest": {
+     "worn, seen": 76.6,
+     "not worn, noticed": 68.3,
+     "not worn, called worn": 7.7,
+     "\"worn\" is right": 91.1,
+     "answered": 81.0
+    }
+   },
+   "perfect vests": {
+    "people found": 75.7,
+    "false people": 57,
+    "all answers right": 71.0,
+    "hat": {
+     "worn, seen": 80.0,
+     "not worn, noticed": 56.2,
+     "not worn, called worn": 8.3,
+     "\"worn\" is right": 97.2,
+     "answered": 79.8
+    },
+    "vest": {
+     "worn, seen": 77.6,
+     "not worn, noticed": 74.0,
+     "not worn, called worn": 1.9,
+     "\"worn\" is right": 97.6,
+     "answered": 81.0
+    }
+   }
+  }
+ },
+ "photo pair": {
+  "mAP50": 87.1,
+  "swaps": {
+   "now": {
+    "people found": 78.1,
+    "false people": 36,
+    "all answers right": 68.5,
+    "hat": {
+     "worn, seen": 73.7,
+     "not worn, noticed": 75.0,
+     "not worn, called worn": 2.1,
+     "\"worn\" is right": 99.2,
+     "answered": 83.4
+    },
+    "vest": {
+     "worn, seen": 72.9,
+     "not worn, noticed": 76.0,
+     "not worn, called worn": 5.8,
+     "\"worn\" is right": 92.9,
+     "answered": 83.9
+    }
+   },
+   "no linking or false-item mistake": {
+    "people found": 78.1,
+    "false people": 36,
+    "all answers right": 72.0,
+    "hat": {
+     "worn, seen": 73.7,
+     "not worn, noticed": 77.1,
+     "not worn, called worn": 0.0,
+     "\"worn\" is right": 100.0,
+     "answered": 83.4
+    },
+    "vest": {
+     "worn, seen": 72.9,
+     "not worn, noticed": 81.7,
+     "not worn, called worn": 0.0,
+     "\"worn\" is right": 100.0,
+     "answered": 83.9
+    }
+   },
+   "perfect person boxes": {
+    "people found": 95.6,
+    "false people": 0,
+    "all answers right": 70.0,
+    "hat": {
+     "worn, seen": 79.4,
+     "not worn, noticed": 83.3,
+     "not worn, called worn": 2.1,
+     "\"worn\" is right": 99.3,
+     "answered": 94.2
+    },
+    "vest": {
+     "worn, seen": 72.9,
+     "not worn, noticed": 86.5,
+     "not worn, called worn": 6.7,
+     "\"worn\" is right": 91.8,
+     "answered": 94.3
+    }
+   },
+   "perfect hats": {
+    "people found": 78.1,
+    "false people": 36,
+    "all answers right": 72.5,
+    "hat": {
+     "worn, seen": 81.7,
+     "not worn, noticed": 66.7,
+     "not worn, called worn": 10.4,
+     "\"worn\" is right": 96.6,
+     "answered": 83.4
+    },
+    "vest": {
+     "worn, seen": 72.9,
+     "not worn, noticed": 76.0,
+     "not worn, called worn": 5.8,
+     "\"worn\" is right": 92.9,
+     "answered": 83.9
+    }
+   },
+   "perfect vests": {
+    "people found": 78.1,
+    "false people": 36,
+    "all answers right": 71.5,
+    "hat": {
+     "worn, seen": 73.7,
+     "not worn, noticed": 75.0,
+     "not worn, called worn": 2.1,
+     "\"worn\" is right": 99.2,
+     "answered": 83.4
+    },
+    "vest": {
+     "worn, seen": 77.6,
+     "not worn, noticed": 79.8,
+     "not worn, called worn": 1.9,
+     "\"worn\" is right": 97.6,
+     "answered": 83.9
+    }
+   }
+  }
+ },
+ "new_43 + new_44": {
+  "mAP50": 81.7,
+  "swaps": {
+   "now": {
+    "people found": 71.3,
+    "false people": 53,
+    "all answers right": 63.5,
+    "hat": {
+     "worn, seen": 73.7,
+     "not worn, noticed": 54.2,
+     "not worn, called worn": 8.3,
+     "\"worn\" is right": 97.0,
+     "answered": 75.3
+    },
+    "vest": {
+     "worn, seen": 70.1,
+     "not worn, noticed": 64.4,
+     "not worn, called worn": 8.7,
+     "\"worn\" is right": 89.3,
+     "answered": 76.8
+    }
+   },
+   "no linking or false-item mistake": {
+    "people found": 71.3,
+    "false people": 53,
+    "all answers right": 69.5,
+    "hat": {
+     "worn, seen": 73.7,
+     "not worn, noticed": 62.5,
+     "not worn, called worn": 0.0,
+     "\"worn\" is right": 100.0,
+     "answered": 75.3
+    },
+    "vest": {
+     "worn, seen": 71.0,
+     "not worn, noticed": 73.1,
+     "not worn, called worn": 0.0,
+     "\"worn\" is right": 100.0,
+     "answered": 76.8
+    }
+   },
+   "perfect person boxes": {
+    "people found": 95.6,
+    "false people": 0,
+    "all answers right": 72.5,
+    "hat": {
+     "worn, seen": 86.9,
+     "not worn, noticed": 79.2,
+     "not worn, called worn": 6.2,
+     "\"worn\" is right": 98.1,
+     "answered": 94.2
+    },
+    "vest": {
+     "worn, seen": 76.6,
+     "not worn, noticed": 81.7,
+     "not worn, called worn": 11.5,
+     "\"worn\" is right": 87.2,
+     "answered": 94.3
+    }
+   },
+   "perfect hats": {
+    "people found": 71.3,
+    "false people": 53,
+    "all answers right": 66.0,
+    "hat": {
+     "worn, seen": 76.6,
+     "not worn, noticed": 52.1,
+     "not worn, called worn": 10.4,
+     "\"worn\" is right": 96.4,
+     "answered": 75.3
+    },
+    "vest": {
+     "worn, seen": 70.1,
+     "not worn, noticed": 64.4,
+     "not worn, called worn": 8.7,
+     "\"worn\" is right": 89.3,
+     "answered": 76.8
+    }
+   },
+   "perfect vests": {
+    "people found": 71.3,
+    "false people": 53,
+    "all answers right": 68.5,
+    "hat": {
+     "worn, seen": 73.7,
+     "not worn, noticed": 54.2,
+     "not worn, called worn": 8.3,
+     "\"worn\" is right": 97.0,
+     "answered": 75.3
+    },
+    "vest": {
+     "worn, seen": 74.8,
+     "not worn, noticed": 72.1,
+     "not worn, called worn": 1.0,
+     "\"worn\" is right": 98.8,
+     "answered": 76.8
+    }
+   }
+  }
+ },
+ "all six own runs": {
+  "mAP50": 83.3,
+  "swaps": {
+   "now": {
+    "people found": 72.1,
+    "false people": 45,
+    "all answers right": 69.0,
+    "hat": {
+     "worn, seen": 75.4,
+     "not worn, noticed": 60.4,
+     "not worn, called worn": 6.2,
+     "\"worn\" is right": 97.8,
+     "answered": 76.7
+    },
+    "vest": {
+     "worn, seen": 73.8,
+     "not worn, noticed": 70.2,
+     "not worn, called worn": 5.8,
+     "\"worn\" is right": 92.9,
+     "answered": 79.1
+    }
+   },
+   "no linking or false-item mistake": {
+    "people found": 72.1,
+    "false people": 45,
+    "all answers right": 73.5,
+    "hat": {
+     "worn, seen": 75.4,
+     "not worn, noticed": 66.7,
+     "not worn, called worn": 0.0,
+     "\"worn\" is right": 100.0,
+     "answered": 76.7
+    },
+    "vest": {
+     "worn, seen": 74.8,
+     "not worn, noticed": 76.0,
+     "not worn, called worn": 0.0,
+     "\"worn\" is right": 100.0,
+     "answered": 79.1
+    }
+   },
+   "perfect person boxes": {
+    "people found": 95.6,
+    "false people": 0,
+    "all answers right": 76.0,
+    "hat": {
+     "worn, seen": 86.9,
+     "not worn, noticed": 81.2,
+     "not worn, called worn": 4.2,
+     "\"worn\" is right": 98.7,
+     "answered": 94.2
+    },
+    "vest": {
+     "worn, seen": 78.5,
+     "not worn, noticed": 85.6,
+     "not worn, called worn": 7.7,
+     "\"worn\" is right": 91.3,
+     "answered": 94.3
+    }
+   },
+   "perfect hats": {
+    "people found": 72.1,
+    "false people": 45,
+    "all answers right": 69.5,
+    "hat": {
+     "worn, seen": 77.1,
+     "not worn, noticed": 56.2,
+     "not worn, called worn": 10.4,
+     "\"worn\" is right": 96.4,
+     "answered": 76.7
+    },
+    "vest": {
+     "worn, seen": 73.8,
+     "not worn, noticed": 70.2,
+     "not worn, called worn": 5.8,
+     "\"worn\" is right": 92.9,
+     "answered": 79.1
+    }
+   },
+   "perfect vests": {
+    "people found": 72.1,
+    "false people": 45,
+    "all answers right": 71.0,
+    "hat": {
+     "worn, seen": 75.4,
+     "not worn, noticed": 60.4,
+     "not worn, called worn": 6.2,
+     "\"worn\" is right": 97.8,
+     "answered": 76.7
+    },
+    "vest": {
+     "worn, seen": 75.7,
+     "not worn, noticed": 74.0,
+     "not worn, called worn": 1.9,
+     "\"worn\" is right": 97.6,
+     "answered": 79.1
+    }
+   }
+  }
+ },
+ "labels through the app's rules": {
+  "swaps": {
+   "now": {
+    "people found": 95.6,
+    "false people": 0,
+    "all answers right": 80.0,
+    "hat": {
+     "worn, seen": 91.4,
+     "not worn, noticed": 75.0,
+     "not worn, called worn": 10.4,
+     "\"worn\" is right": 97.0,
+     "answered": 94.2
+    },
+    "vest": {
+     "worn, seen": 81.3,
+     "not worn, noticed": 90.4,
+     "not worn, called worn": 2.9,
+     "\"worn\" is right": 96.7,
+     "answered": 94.3
+    }
+   }
+  }
+ },
+ "never found, at any score": {
+  "person": {
+   "labelled": 251,
+   "in no run and not in the pair": 4,
+   "not in the pair": 8,
+   "not in new_43": 25,
+   "ids": [
+    117,
+    120,
+    123,
+    124
+   ]
+  },
+  "hard hat": {
+   "labelled": 220,
+   "in no run and not in the pair": 4,
+   "not in the pair": 10,
+   "not in new_43": 25,
+   "ids": [
+    372,
+    535,
+    646,
+    726
+   ]
+  },
+  "safety vest": {
+   "labelled": 113,
+   "in no run and not in the pair": 2,
+   "not in the pair": 3,
+   "not in new_43": 7,
+   "ids": [
+    437,
+    572
+   ]
+  }
+ }
+}

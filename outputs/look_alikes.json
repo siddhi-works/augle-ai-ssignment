@@ -1,0 +1,224 @@
+{
+ "D-FINE-S": {
+  "a real vest scores higher than a jacket": 0.877,
+  "36 of 71 vests": {
+   "cut-off": 0.711,
+   "other clothes": "0 of 13",
+   "hi-vis jacket, shirt or overall": "1 of 32",
+   "life vest": "1 of 8"
+  },
+  "43 of 71 vests": {
+   "cut-off": 0.579,
+   "other clothes": "0 of 13",
+   "hi-vis jacket, shirt or overall": "3 of 32",
+   "life vest": "2 of 8"
+  },
+  "50 of 71 vests": {
+   "cut-off": 0.526,
+   "other clothes": "0 of 13",
+   "hi-vis jacket, shirt or overall": "3 of 32",
+   "life vest": "3 of 8"
+  },
+  "57 of 71 vests": {
+   "cut-off": 0.426,
+   "other clothes": "0 of 13",
+   "hi-vis jacket, shirt or overall": "7 of 32",
+   "life vest": "5 of 8"
+  },
+  "carried hats found": {
+   "0.3": "4 of 41",
+   "0.4": "1 of 41",
+   "0.5": "0 of 41"
+  }
+ },
+ "D-FINE-N": {
+  "a real vest scores higher than a jacket": 0.815,
+  "36 of 71 vests": {
+   "cut-off": 0.687,
+   "other clothes": "0 of 13",
+   "hi-vis jacket, shirt or overall": "3 of 32",
+   "life vest": "1 of 8"
+  },
+  "43 of 71 vests": {
+   "cut-off": 0.577,
+   "other clothes": "0 of 13",
+   "hi-vis jacket, shirt or overall": "4 of 32",
+   "life vest": "2 of 8"
+  },
+  "50 of 71 vests": {
+   "cut-off": 0.452,
+   "other clothes": "0 of 13",
+   "hi-vis jacket, shirt or overall": "8 of 32",
+   "life vest": "3 of 8"
+  },
+  "57 of 71 vests": {
+   "cut-off": 0.298,
+   "other clothes": "0 of 13",
+   "hi-vis jacket, shirt or overall": "12 of 32",
+   "life vest": "4 of 8"
+  },
+  "carried hats found": {
+   "0.3": "3 of 41",
+   "0.4": "1 of 41",
+   "0.5": "1 of 41"
+  }
+ },
+ "RT-DETR": {
+  "a real vest scores higher than a jacket": 0.843,
+  "36 of 71 vests": {
+   "cut-off": 0.746,
+   "other clothes": "0 of 13",
+   "hi-vis jacket, shirt or overall": "2 of 32",
+   "life vest": "1 of 8"
+  },
+  "43 of 71 vests": {
+   "cut-off": 0.67,
+   "other clothes": "0 of 13",
+   "hi-vis jacket, shirt or overall": "4 of 32",
+   "life vest": "2 of 8"
+  },
+  "50 of 71 vests": {
+   "cut-off": 0.633,
+   "other clothes": "0 of 13",
+   "hi-vis jacket, shirt or overall": "4 of 32",
+   "life vest": "2 of 8"
+  },
+  "57 of 71 vests": {
+   "cut-off": 0.496,
+   "other clothes": "0 of 13",
+   "hi-vis jacket, shirt or overall": "5 of 32",
+   "life vest": "3 of 8"
+  },
+  "carried hats found": {
+   "0.3": "7 of 41",
+   "0.4": "2 of 41",
+   "0.5": "2 of 41"
+  },
+  "carried hats at 17 unmatched": {
+   "cut-off": 0.543,
+   "found": 2
+  },
+  "carried hat scores": [
+   0.632,
+   0.241,
+   0.334,
+   0.244,
+   0.033,
+   0.114,
+   0.0,
+   0.104,
+   0.107,
+   0.03,
+   0.288,
+   0.078,
+   0.046,
+   0.602,
+   0.127,
+   0.0,
+   0.189,
+   0.0,
+   0.077,
+   0.157,
+   0.145,
+   0.0,
+   0.315,
+   0.0,
+   0.351,
+   0.0,
+   0.048,
+   0.0,
+   0.0,
+   0.034,
+   0.32,
+   0.0,
+   0.09,
+   0.08,
+   0.354,
+   0.0,
+   0.035,
+   0.06,
+   0.056,
+   0.043,
+   0.036
+  ]
+ },
+ "D-FINE-S (D94)": {
+  "a real vest scores higher than a jacket": 0.877,
+  "36 of 71 vests": {
+   "cut-off": 0.711,
+   "other clothes": "0 of 13",
+   "hi-vis jacket, shirt or overall": "1 of 32",
+   "life vest": "1 of 8"
+  },
+  "43 of 71 vests": {
+   "cut-off": 0.579,
+   "other clothes": "0 of 13",
+   "hi-vis jacket, shirt or overall": "3 of 32",
+   "life vest": "2 of 8"
+  },
+  "50 of 71 vests": {
+   "cut-off": 0.526,
+   "other clothes": "0 of 13",
+   "hi-vis jacket, shirt or overall": "3 of 32",
+   "life vest": "3 of 8"
+  },
+  "57 of 71 vests": {
+   "cut-off": 0.426,
+   "other clothes": "0 of 13",
+   "hi-vis jacket, shirt or overall": "7 of 32",
+   "life vest": "5 of 8"
+  },
+  "carried hats found": {
+   "0.3": "4 of 41",
+   "0.4": "1 of 41",
+   "0.5": "0 of 41"
+  },
+  "carried hats at 17 unmatched": {
+   "cut-off": 0.471,
+   "found": 0
+  },
+  "carried hat scores": [
+   0.433,
+   0.149,
+   0.048,
+   0.199,
+   0.024,
+   0.083,
+   0.042,
+   0.395,
+   0.099,
+   0.0,
+   0.326,
+   0.0,
+   0.049,
+   0.336,
+   0.044,
+   0.0,
+   0.0,
+   0.065,
+   0.0,
+   0.14,
+   0.04,
+   0.0,
+   0.073,
+   0.0,
+   0.033,
+   0.034,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.16,
+   0.0,
+   0.07,
+   0.0,
+   0.233,
+   0.0,
+   0.0,
+   0.067,
+   0.05,
+   0.045,
+   0.0
+  ]
+ }
+}

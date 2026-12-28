@@ -1,0 +1,53 @@
+{
+ "RT-DETR": {
+  "mAP50, no overlap found": 0.786,
+  "the same before the jacket rule": 0.786,
+  "per item": {
+   "person": 0.7144,
+   "hard hat": 0.8392,
+   "safety vest": 0.803
+  },
+  "person AP50, plant cameras": 0.889,
+  "unmatched hats when 12 of 19 are found": 17,
+  "hat score there": 0.543,
+  "passes": {
+   "photos >= 0.75": true,
+   "plants >= 0.85": true,
+   "hats": true
+  }
+ },
+ "s95 halves": {
+  "mAP50, no overlap found": 0.808,
+  "the same before the jacket rule": 0.829,
+  "per item": {
+   "person": 0.7697,
+   "hard hat": 0.8476,
+   "safety vest": 0.8056
+  },
+  "person AP50, plant cameras": 0.9306,
+  "unmatched hats when 12 of 19 are found": 8,
+  "hat score there": 0.623,
+  "passes": {
+   "photos >= 0.75": true,
+   "plants >= 0.85": true,
+   "hats": true
+  }
+ },
+ "joined s95": {
+  "mAP50, no overlap found": 0.83,
+  "the same before the jacket rule": 0.838,
+  "per item": {
+   "person": 0.7663,
+   "hard hat": 0.8744,
+   "safety vest": 0.8486
+  },
+  "person AP50, plant cameras": 0.9471,
+  "unmatched hats when 12 of 19 are found": 14,
+  "hat score there": 0.532,
+  "passes": {
+   "photos >= 0.75": true,
+   "plants >= 0.85": true,
+   "hats": true
+  }
+ }
+}

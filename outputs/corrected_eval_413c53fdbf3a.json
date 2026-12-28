@@ -1,0 +1,265 @@
+{
+ "sha256": "413c53fdbf3ae40497c8fe5495a6a1443bb43348c41f2b534d7e4d0b48c630f3",
+ "size": 512,
+ "path": "app, single pass; AP from score 0.05",
+ "sets": {
+  "own31_hand": {
+   "original": {
+    "labels": {
+     "person": 178,
+     "hard hat": 102,
+     "safety vest": 75
+    },
+    "ap50": {
+     "mean": 0.4934,
+     "person": 0.4341,
+     "hard hat": 0.4518,
+     "safety vest": 0.5942
+    },
+    "at_cut_offs": {
+     "person": {
+      "tp": 62,
+      "fp": 11,
+      "fn": 116,
+      "precision": 0.8493,
+      "recall": 0.3483,
+      "f1": 0.494,
+      "false_per_photo": 0.355
+     },
+     "hard hat": {
+      "tp": 40,
+      "fp": 14,
+      "fn": 62,
+      "precision": 0.7407,
+      "recall": 0.3922,
+      "f1": 0.5128,
+      "false_per_photo": 0.452
+     },
+     "safety vest": {
+      "tp": 30,
+      "fp": 4,
+      "fn": 45,
+      "precision": 0.8824,
+      "recall": 0.4,
+      "f1": 0.5505,
+      "false_per_photo": 0.129
+     }
+    }
+   },
+   "corrected_v1": {
+    "labels": {
+     "person": 175,
+     "hard hat": 81,
+     "safety vest": 74
+    },
+    "ap50": {
+     "mean": 0.5085,
+     "person": 0.442,
+     "hard hat": 0.4862,
+     "safety vest": 0.5972
+    },
+    "at_cut_offs": {
+     "person": {
+      "tp": 62,
+      "fp": 11,
+      "fn": 113,
+      "precision": 0.8493,
+      "recall": 0.3543,
+      "f1": 0.5,
+      "false_per_photo": 0.355
+     },
+     "hard hat": {
+      "tp": 39,
+      "fp": 15,
+      "fn": 42,
+      "precision": 0.7222,
+      "recall": 0.4815,
+      "f1": 0.5778,
+      "false_per_photo": 0.484
+     },
+     "safety vest": {
+      "tp": 30,
+      "fp": 4,
+      "fn": 44,
+      "precision": 0.8824,
+      "recall": 0.4054,
+      "f1": 0.5556,
+      "false_per_photo": 0.129
+     }
+    }
+   }
+  },
+  "atharion_valid": {
+   "original": {
+    "labels": {
+     "person": 354,
+     "hard hat": 348,
+     "safety vest": 292
+    },
+    "ap50": {
+     "mean": 0.7624,
+     "person": 0.7038,
+     "hard hat": 0.8404,
+     "safety vest": 0.7431
+    },
+    "at_cut_offs": {
+     "person": {
+      "tp": 202,
+      "fp": 26,
+      "fn": 152,
+      "precision": 0.886,
+      "recall": 0.5706,
+      "f1": 0.6942,
+      "false_per_photo": 0.153
+     },
+     "hard hat": {
+      "tp": 259,
+      "fp": 29,
+      "fn": 89,
+      "precision": 0.8993,
+      "recall": 0.7443,
+      "f1": 0.8145,
+      "false_per_photo": 0.171
+     },
+     "safety vest": {
+      "tp": 172,
+      "fp": 19,
+      "fn": 120,
+      "precision": 0.9005,
+      "recall": 0.589,
+      "f1": 0.7122,
+      "false_per_photo": 0.112
+     }
+    }
+   },
+   "corrected_v1": {
+    "labels": {
+     "person": 344,
+     "hard hat": 342,
+     "safety vest": 287
+    },
+    "ap50": {
+     "mean": 0.7751,
+     "person": 0.7138,
+     "hard hat": 0.8567,
+     "safety vest": 0.7547
+    },
+    "at_cut_offs": {
+     "person": {
+      "tp": 202,
+      "fp": 26,
+      "fn": 142,
+      "precision": 0.886,
+      "recall": 0.5872,
+      "f1": 0.7063,
+      "false_per_photo": 0.153
+     },
+     "hard hat": {
+      "tp": 259,
+      "fp": 29,
+      "fn": 83,
+      "precision": 0.8993,
+      "recall": 0.7573,
+      "f1": 0.8222,
+      "false_per_photo": 0.171
+     },
+     "safety vest": {
+      "tp": 172,
+      "fp": 19,
+      "fn": 115,
+      "precision": 0.9005,
+      "recall": 0.5993,
+      "f1": 0.7197,
+      "false_per_photo": 0.112
+     }
+    }
+   }
+  },
+  "atharion_test": {
+   "original": {
+    "labels": {
+     "person": 356,
+     "hard hat": 309,
+     "safety vest": 220
+    },
+    "ap50": {
+     "mean": 0.7486,
+     "person": 0.5865,
+     "hard hat": 0.8079,
+     "safety vest": 0.8515
+    },
+    "at_cut_offs": {
+     "person": {
+      "tp": 177,
+      "fp": 41,
+      "fn": 179,
+      "precision": 0.8119,
+      "recall": 0.4972,
+      "f1": 0.6167,
+      "false_per_photo": 0.243
+     },
+     "hard hat": {
+      "tp": 225,
+      "fp": 19,
+      "fn": 84,
+      "precision": 0.9221,
+      "recall": 0.7282,
+      "f1": 0.8137,
+      "false_per_photo": 0.112
+     },
+     "safety vest": {
+      "tp": 163,
+      "fp": 9,
+      "fn": 57,
+      "precision": 0.9477,
+      "recall": 0.7409,
+      "f1": 0.8316,
+      "false_per_photo": 0.053
+     }
+    }
+   },
+   "corrected_v1": {
+    "labels": {
+     "person": 351,
+     "hard hat": 305,
+     "safety vest": 217
+    },
+    "ap50": {
+     "mean": 0.7574,
+     "person": 0.5955,
+     "hard hat": 0.8177,
+     "safety vest": 0.8589
+    },
+    "at_cut_offs": {
+     "person": {
+      "tp": 177,
+      "fp": 41,
+      "fn": 174,
+      "precision": 0.8119,
+      "recall": 0.5043,
+      "f1": 0.6221,
+      "false_per_photo": 0.243
+     },
+     "hard hat": {
+      "tp": 225,
+      "fp": 19,
+      "fn": 80,
+      "precision": 0.9221,
+      "recall": 0.7377,
+      "f1": 0.8197,
+      "false_per_photo": 0.112
+     },
+     "safety vest": {
+      "tp": 163,
+      "fp": 9,
+      "fn": 54,
+      "precision": 0.9477,
+      "recall": 0.7512,
+      "f1": 0.838,
+      "false_per_photo": 0.053
+     }
+    }
+   }
+  }
+ }
+}

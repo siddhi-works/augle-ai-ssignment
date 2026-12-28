@@ -1,0 +1,2766 @@
+{
+"note": "Who wears what on the 77 development photos. First look by one reviewer on crops without any model's answer; not yet confirmed by a second person. null: cannot tell.",
+"people": [
+{
+"photo": "ath_test_a00003.jpg",
+"box": [
+0.0,
+66.7,
+57.0,
+151.5
+],
+"hat": "yes",
+"vest": "no"
+},
+{
+"photo": "ath_test_a00003.jpg",
+"box": [
+93.0,
+113.3,
+41.0,
+132.5
+],
+"hat": "yes",
+"vest": "no"
+},
+{
+"photo": "ath_test_a00003.jpg",
+"box": [
+181.7,
+31.5,
+194.5,
+536.0
+],
+"hat": "yes",
+"vest": "no"
+},
+{
+"photo": "ath_test_a00004.jpg",
+"box": [
+319.0,
+81.2,
+217.0,
+558.5
+],
+"hat": "yes",
+"vest": "no"
+},
+{
+"photo": "ath_test_a00004.jpg",
+"box": [
+188.0,
+130.0,
+137.0,
+510.0
+],
+"hat": "yes",
+"vest": "no"
+},
+{
+"photo": "ath_test_a00004.jpg",
+"box": [
+1.0,
+56.0,
+247.0,
+584.0
+],
+"hat": "yes",
+"vest": "no"
+},
+{
+"photo": "ath_test_a00006.jpg",
+"box": [
+344.0,
+48.2,
+123.0,
+411.5
+],
+"hat": "no",
+"vest": "no"
+},
+{
+"photo": "ath_test_a00006.jpg",
+"box": [
+199.7,
+13.2,
+229.5,
+581.5
+],
+"hat": "no",
+"vest": "no"
+},
+{
+"photo": "ath_test_a00006.jpg",
+"box": [
+105.5,
+14.5,
+182.0,
+487.0
+],
+"hat": "no",
+"vest": "no"
+},
+{
+"photo": "ath_test_a00006.jpg",
+"box": [
+84.2,
+29.0,
+92.5,
+295.0
+],
+"hat": "no",
+"vest": "no"
+},
+{
+"photo": "ath_test_a00006.jpg",
+"box": [
+3.3,
+56.0,
+112.5,
+423.0
+],
+"hat": "no",
+"vest": "no"
+},
+{
+"photo": "ath_test_a00006.jpg",
+"box": [
+0.0,
+69.5,
+47.0,
+510.0
+],
+"hat": "no",
+"vest": "no"
+},
+{
+"photo": "ath_test_a00007.jpg",
+"box": [
+195.2,
+151.5,
+137.5,
+268.0
+],
+"hat": "yes",
+"vest": "yes"
+},
+{
+"photo": "ath_test_a00009.jpg",
+"box": [
+366.3,
+351.2,
+9.5,
+29.5
+],
+"hat": null,
+"vest": null
+},
+{
+"photo": "ath_test_a00009.jpg",
+"box": [
+333.3,
+352.7,
+7.5,
+24.5
+],
+"hat": null,
+"vest": null
+},
+{
+"photo": "ath_test_a00009.jpg",
+"box": [
+268.8,
+361.0,
+4.5,
+17.0
+],
+"hat": null,
+"vest": null
+},
+{
+"photo": "ath_test_a00009.jpg",
+"box": [
+222.0,
+354.2,
+20.0,
+49.5
+],
+"hat": null,
+"vest": null
+},
+{
+"photo": "ath_test_a00012.jpg",
+"box": [
+204.2,
+271.5,
+8.5,
+23.0
+],
+"hat": null,
+"vest": null
+},
+{
+"photo": "ath_test_a00012.jpg",
+"box": [
+219.3,
+265.3,
+4.5,
+11.5
+],
+"hat": null,
+"vest": null
+},
+{
+"photo": "ath_test_a00012.jpg",
+"box": [
+221.2,
+272.7,
+10.5,
+19.5
+],
+"hat": null,
+"vest": null
+},
+{
+"photo": "ath_test_a00012.jpg",
+"box": [
+227.5,
+274.5,
+4.0,
+7.0
+],
+"hat": null,
+"vest": null
+},
+{
+"photo": "ath_test_a00012.jpg",
+"box": [
+230.3,
+277.2,
+5.5,
+10.5
+],
+"hat": null,
+"vest": null
+},
+{
+"photo": "ath_test_a00012.jpg",
+"box": [
+243.7,
+275.7,
+2.5,
+13.5
+],
+"hat": null,
+"vest": null
+},
+{
+"photo": "ath_test_a00012.jpg",
+"box": [
+246.5,
+257.8,
+8.0,
+39.5
+],
+"hat": null,
+"vest": null
+},
+{
+"photo": "ath_test_a00013.jpg",
+"box": [
+565.0,
+33.0,
+75.0,
+397.0
+],
+"hat": "no",
+"vest": null
+},
+{
+"photo": "ath_test_a00013.jpg",
+"box": [
+0.0,
+209.0,
+38.0,
+68.0
+],
+"hat": null,
+"vest": null
+},
+{
+"photo": "ath_test_a00013.jpg",
+"box": [
+112.0,
+122.0,
+54.0,
+85.0
+],
+"hat": "no",
+"vest": null
+},
+{
+"photo": "ath_test_a00013.jpg",
+"box": [
+26.0,
+188.2,
+266.0,
+451.5
+],
+"hat": "no",
+"vest": "no"
+},
+{
+"photo": "ath_test_a00013.jpg",
+"box": [
+226.8,
+0.0,
+340.5,
+640.0
+],
+"hat": "no",
+"vest": "no"
+},
+{
+"photo": "ath_test_a00013.jpg",
+"box": [
+355.5,
+115.7,
+63.0,
+125.5
+],
+"hat": "no",
+"vest": "no"
+},
+{
+"photo": "ath_test_a00016.jpg",
+"box": [
+470.9,
+177.2,
+60.9,
+246.7
+],
+"hat": null,
+"vest": "jacket"
+},
+{
+"photo": "ath_test_a00016.jpg",
+"box": [
+150.9,
+286.8,
+92.9,
+134.2
+],
+"hat": "yes",
+"vest": "jacket"
+},
+{
+"photo": "ath_test_a00016.jpg",
+"box": [
+292.2,
+207.9,
+66.5,
+222.9
+],
+"hat": "yes",
+"vest": "jacket"
+},
+{
+"photo": "ath_test_a00019.jpg",
+"box": [
+307.5,
+156.7,
+187.0,
+413.5
+],
+"hat": "yes",
+"vest": "jacket"
+},
+{
+"photo": "ath_test_a00019.jpg",
+"box": [
+82.3,
+264.7,
+152.8,
+289.7
+],
+"hat": "yes",
+"vest": "yes"
+},
+{
+"photo": "ath_test_a00019.jpg",
+"box": [
+402.3,
+97.5,
+146.2,
+400.3
+],
+"hat": "yes",
+"vest": "jacket"
+},
+{
+"photo": "ath_test_a00019.jpg",
+"box": [
+192.9,
+140.9,
+133.0,
+267.3
+],
+"hat": null,
+"vest": "no"
+},
+{
+"photo": "ath_test_a00022.jpg",
+"box": [
+121.8,
+19.8,
+434.6,
+586.0
+],
+"hat": "yes",
+"vest": "yes"
+},
+{
+"photo": "ath_test_a00023.jpg",
+"box": [
+131.0,
+4.0,
+414.8,
+607.1
+],
+"hat": "yes",
+"vest": "yes"
+},
+{
+"photo": "ath_test_a00087.jpg",
+"box": [
+216.3,
+15.4,
+263.9,
+624.6
+],
+"hat": "yes",
+"vest": "yes"
+},
+{
+"photo": "ath_test_a00088.jpeg",
+"box": [
+208.2,
+145.0,
+210.2,
+428.2
+],
+"hat": "yes",
+"vest": "yes"
+},
+{
+"photo": "ath_test_a00093.jpg",
+"box": [
+159.2,
+10.7,
+181.7,
+458.3
+],
+"hat": "yes",
+"vest": "yes"
+},
+{
+"photo": "ath_test_a00094.jpg",
+"box": [
+290.4,
+2.8,
+273.4,
+512.0
+],
+"hat": "yes",
+"vest": "no"
+},
+{
+"photo": "ath_test_a00096.jpg",
+"box": [
+333.1,
+82.8,
+186.5,
+553.1
+],
+"hat": "yes",
+"vest": "yes"
+},
+{
+"photo": "ath_test_a00097.jpg",
+"box": [
+438.9,
+261.3,
+99.6,
+287.6
+],
+"hat": "yes",
+"vest": "no"
+},
+{
+"photo": "ath_test_a00097.jpg",
+"box": [
+570.1,
+264.5,
+47.4,
+194.4
+],
+"hat": "yes",
+"vest": "no"
+},
+{
+"photo": "ath_test_a00097.jpg",
+"box": [
+36.0,
+277.1,
+110.6,
+295.5
+],
+"hat": "yes",
+"vest": "no"
+},
+{
+"photo": "ath_test_a00097.jpg",
+"box": [
+115.0,
+300.8,
+91.7,
+200.7
+],
+"hat": "yes",
+"vest": "no"
+},
+{
+"photo": "ath_test_a00097.jpg",
+"box": [
+209.8,
+228.1,
+79.0,
+360.3
+],
+"hat": "yes",
+"vest": "no"
+},
+{
+"photo": "ath_test_a00097.jpg",
+"box": [
+323.6,
+213.9,
+104.3,
+368.2
+],
+"hat": "yes",
+"vest": "no"
+},
+{
+"photo": "ath_test_a00099.jpg",
+"box": [
+168.7,
+144.4,
+64.8,
+240.2
+],
+"hat": "yes",
+"vest": "yes"
+},
+{
+"photo": "ath_test_a00099.jpg",
+"box": [
+301.5,
+157.0,
+47.4,
+219.6
+],
+"hat": "no",
+"vest": "no"
+},
+{
+"photo": "ath_test_a00099.jpg",
+"box": [
+364.7,
+313.5,
+128.0,
+262.3
+],
+"hat": "yes",
+"vest": "no"
+},
+{
+"photo": "ath_test_a00099.jpg",
+"box": [
+53.4,
+87.5,
+165.9,
+510.4
+],
+"hat": "no",
+"vest": "no"
+},
+{
+"photo": "ath_test_a00099.jpg",
+"box": [
+352.0,
+168.1,
+53.7,
+213.3
+],
+"hat": "no",
+"vest": "no"
+},
+{
+"photo": "ath_test_a00099.jpg",
+"box": [
+440.5,
+251.8,
+88.5,
+218.1
+],
+"hat": "yes",
+"vest": "no"
+},
+{
+"photo": "ath_test_a00099.jpg",
+"box": [
+134.0,
+164.9,
+41.1,
+154.9
+],
+"hat": "yes",
+"vest": "no"
+},
+{
+"photo": "ath_test_a00100.jpg",
+"box": [
+576.4,
+68.5,
+60.0,
+202.3
+],
+"hat": "yes",
+"vest": null
+},
+{
+"photo": "ath_test_a00100.jpg",
+"box": [
+494.2,
+24.3,
+82.2,
+161.2
+],
+"hat": "yes",
+"vest": "yes"
+},
+{
+"photo": "ath_test_a00100.jpg",
+"box": [
+456.3,
+172.8,
+183.7,
+202.3
+],
+"hat": "yes",
+"vest": "yes"
+},
+{
+"photo": "ath_test_a00100.jpg",
+"box": [
+396.3,
+25.9,
+104.3,
+282.9
+],
+"hat": "yes",
+"vest": null
+},
+{
+"photo": "ath_test_a00100.jpg",
+"box": [
+77.1,
+32.2,
+85.3,
+147.0
+],
+"hat": "yes",
+"vest": null
+},
+{
+"photo": "ath_test_a00100.jpg",
+"box": [
+132.4,
+44.8,
+96.4,
+355.6
+],
+"hat": "yes",
+"vest": "yes"
+},
+{
+"photo": "ath_test_a00100.jpg",
+"box": [
+178.2,
+274.0,
+150.1,
+275.0
+],
+"hat": "yes",
+"vest": "yes"
+},
+{
+"photo": "ath_test_a00100.jpg",
+"box": [
+320.4,
+316.6,
+252.8,
+262.3
+],
+"hat": "yes",
+"vest": "yes"
+},
+{
+"photo": "ath_test_a00101.jpg",
+"box": [
+53.4,
+8.5,
+338.2,
+627.4
+],
+"hat": "yes",
+"vest": "no"
+},
+{
+"photo": "ath_test_a00103.jpg",
+"box": [
+21.8,
+68.5,
+556.2,
+551.5
+],
+"hat": "yes",
+"vest": "yes"
+},
+{
+"photo": "ath_test_a00110.jpg",
+"box": [
+135.5,
+131.7,
+90.1,
+303.4
+],
+"hat": "no",
+"vest": "jacket"
+},
+{
+"photo": "ath_test_a00110.jpg",
+"box": [
+494.2,
+206.0,
+61.6,
+218.1
+],
+"hat": "no",
+"vest": "jacket"
+},
+{
+"photo": "ath_test_a00110.jpg",
+"box": [
+341.0,
+220.2,
+159.6,
+241.8
+],
+"hat": "no",
+"vest": "jacket"
+},
+{
+"photo": "ath_test_a00110.jpg",
+"box": [
+249.3,
+187.0,
+80.6,
+249.7
+],
+"hat": "no",
+"vest": "jacket"
+},
+{
+"photo": "ath_test_a00111.jpg",
+"box": [
+284.1,
+169.7,
+145.4,
+308.1
+],
+"hat": "yes",
+"vest": "yes"
+},
+{
+"photo": "ath_test_a00112.jpeg",
+"box": [
+48.6,
+89.1,
+450.4,
+444.0
+],
+"hat": "yes",
+"vest": "yes"
+},
+{
+"photo": "ath_test_a00114.jpg",
+"box": [
+363.1,
+261.3,
+205.4,
+289.2
+],
+"hat": "no",
+"vest": "no"
+},
+{
+"photo": "ath_test_a00114.jpg",
+"box": [
+62.8,
+324.5,
+256.0,
+249.7
+],
+"hat": null,
+"vest": "yes"
+},
+{
+"photo": "ath_test_a00114.jpg",
+"box": [
+336.2,
+256.6,
+96.4,
+120.1
+],
+"hat": "no",
+"vest": "no"
+},
+{
+"photo": "ath_test_a00114.jpg",
+"box": [
+137.1,
+248.7,
+102.7,
+150.1
+],
+"hat": "yes",
+"vest": "yes"
+},
+{
+"photo": "ath_test_a00117.jpg",
+"box": [
+364.7,
+251.8,
+213.3,
+260.7
+],
+"hat": "yes",
+"vest": "yes"
+},
+{
+"photo": "ath_test_a00119.jpg",
+"box": [
+249.3,
+217.1,
+99.6,
+292.3
+],
+"hat": "yes",
+"vest": "yes"
+},
+{
+"photo": "ath_test_a00119.jpg",
+"box": [
+388.4,
+146.0,
+224.4,
+342.9
+],
+"hat": "yes",
+"vest": "no"
+},
+{
+"photo": "ath_test_a00119.jpg",
+"box": [
+348.9,
+236.0,
+55.3,
+124.8
+],
+"hat": "yes",
+"vest": "yes"
+},
+{
+"photo": "ath_test_a00119.jpg",
+"box": [
+39.1,
+152.3,
+203.9,
+372.9
+],
+"hat": "yes",
+"vest": "yes"
+},
+{
+"photo": "ath_test_a00120.jpg",
+"box": [
+170.3,
+251.8,
+224.4,
+298.7
+],
+"hat": "no",
+"vest": "no"
+},
+{
+"photo": "ath_test_a00120.jpg",
+"box": [
+66.0,
+112.8,
+194.4,
+325.5
+],
+"hat": "yes",
+"vest": "yes"
+},
+{
+"photo": "ath_test_a00120.jpg",
+"box": [
+296.7,
+128.6,
+164.4,
+324.0
+],
+"hat": "yes",
+"vest": "no"
+},
+{
+"photo": "ath_test_a00120.jpg",
+"box": [
+423.1,
+161.8,
+180.1,
+336.6
+],
+"hat": "yes",
+"vest": "no"
+},
+{
+"photo": "ath_test_a00122.jpg",
+"box": [
+129.2,
+0.0,
+391.9,
+523.6
+],
+"hat": "yes",
+"vest": "yes"
+},
+{
+"photo": "ath_test_a00126.jpg",
+"box": [
+388.4,
+21.0,
+216.0,
+612.4
+],
+"hat": "yes",
+"vest": "no"
+},
+{
+"photo": "ath_test_a00127.jpg",
+"box": [
+326.5,
+97.4,
+243.6,
+528.1
+],
+"hat": "yes",
+"vest": "yes"
+},
+{
+"photo": "ath_test_a00134.jpg",
+"box": [
+189.6,
+15.8,
+397.7,
+608.4
+],
+"hat": "yes",
+"vest": "yes"
+},
+{
+"photo": "ath_test_a00143.jpg",
+"box": [
+578.1,
+156.7,
+61.9,
+247.6
+],
+"hat": "yes",
+"vest": "yes"
+},
+{
+"photo": "ath_test_a00143.jpg",
+"box": [
+208.0,
+89.5,
+162.0,
+298.9
+],
+"hat": "yes",
+"vest": "yes"
+},
+{
+"photo": "ath_test_a00143.jpg",
+"box": [
+401.6,
+269.9,
+52.7,
+60.6
+],
+"hat": "yes",
+"vest": "yes"
+},
+{
+"photo": "ath_test_a00143.jpg",
+"box": [
+459.5,
+225.1,
+76.4,
+106.7
+],
+"hat": "yes",
+"vest": "yes"
+},
+{
+"photo": "ath_test_a00145.jpg",
+"box": [
+348.9,
+225.1,
+42.1,
+136.9
+],
+"hat": "yes",
+"vest": null
+},
+{
+"photo": "ath_test_a00145.jpg",
+"box": [
+101.4,
+293.6,
+77.7,
+151.4
+],
+"hat": "yes",
+"vest": "yes"
+},
+{
+"photo": "ath_test_a00145.jpg",
+"box": [
+11.8,
+281.8,
+105.3,
+247.6
+],
+"hat": null,
+"vest": "yes"
+},
+{
+"photo": "ath_test_a00145.jpg",
+"box": [
+269.9,
+223.8,
+75.1,
+335.8
+],
+"hat": "yes",
+"vest": "yes"
+},
+{
+"photo": "ath_test_a00145.jpg",
+"box": [
+391.1,
+244.9,
+135.6,
+293.7
+],
+"hat": "yes",
+"vest": "yes"
+},
+{
+"photo": "ath_test_a00158.jpg",
+"box": [
+399.0,
+172.0,
+160.7,
+409.2
+],
+"hat": "yes",
+"vest": "yes"
+},
+{
+"photo": "ath_test_a00159.jpg",
+"box": [
+385.5,
+310.7,
+59.6,
+145.1
+],
+"hat": "yes",
+"vest": "yes"
+},
+{
+"photo": "ath_test_a00159.jpg",
+"box": [
+440.1,
+300.4,
+59.6,
+145.1
+],
+"hat": "yes",
+"vest": "yes"
+},
+{
+"photo": "ath_test_a00159.jpg",
+"box": [
+507.0,
+333.9,
+59.6,
+145.1
+],
+"hat": "no",
+"vest": "no"
+},
+{
+"photo": "ath_test_a00159.jpg",
+"box": [
+334.6,
+314.0,
+59.6,
+145.1
+],
+"hat": "yes",
+"vest": "yes"
+},
+{
+"photo": "ath_test_a00159.jpg",
+"box": [
+272.8,
+315.1,
+59.6,
+145.1
+],
+"hat": "no",
+"vest": "no"
+},
+{
+"photo": "ath_test_a00159.jpg",
+"box": [
+221.9,
+321.8,
+59.6,
+145.1
+],
+"hat": "yes",
+"vest": "yes"
+},
+{
+"photo": "ath_test_a00159.jpg",
+"box": [
+177.7,
+328.4,
+59.6,
+145.1
+],
+"hat": "yes",
+"vest": "yes"
+},
+{
+"photo": "ath_test_a00159.jpg",
+"box": [
+116.9,
+319.6,
+59.6,
+145.1
+],
+"hat": "yes",
+"vest": "yes"
+},
+{
+"photo": "ath_test_a00159.jpg",
+"box": [
+37.4,
+350.5,
+59.6,
+145.1
+],
+"hat": "no",
+"vest": "no"
+},
+{
+"photo": "ath_test_a00159.jpg",
+"box": [
+0.0,
+351.6,
+51.7,
+145.1
+],
+"hat": "no",
+"vest": "no"
+},
+{
+"photo": "ath_valid_a00000.jpg",
+"box": [
+184.0,
+124.5,
+307.0,
+454.0
+],
+"hat": "yes",
+"vest": "no"
+},
+{
+"photo": "ath_valid_a00002.jpg",
+"box": [
+0.5,
+138.7,
+151.0,
+395.5
+],
+"hat": "yes",
+"vest": "no"
+},
+{
+"photo": "ath_valid_a00002.jpg",
+"box": [
+288.0,
+115.5,
+352.0,
+393.0
+],
+"hat": "yes",
+"vest": "no"
+},
+{
+"photo": "ath_valid_a00003.jpg",
+"box": [
+501.2,
+433.3,
+41.5,
+167.5
+],
+"hat": "no",
+"vest": "no"
+},
+{
+"photo": "ath_valid_a00003.jpg",
+"box": [
+450.5,
+399.8,
+40.0,
+212.5
+],
+"hat": "yes",
+"vest": "yes"
+},
+{
+"photo": "ath_valid_a00003.jpg",
+"box": [
+284.0,
+435.0,
+34.0,
+164.0
+],
+"hat": "yes",
+"vest": "no"
+},
+{
+"photo": "ath_valid_a00003.jpg",
+"box": [
+185.5,
+277.8,
+79.0,
+359.5
+],
+"hat": "yes",
+"vest": "no"
+},
+{
+"photo": "ath_valid_a00003.jpg",
+"box": [
+4.0,
+219.0,
+187.0,
+421.0
+],
+"hat": "yes",
+"vest": "no"
+},
+{
+"photo": "ath_valid_a00003.jpg",
+"box": [
+283.2,
+228.2,
+17.5,
+73.5
+],
+"hat": null,
+"vest": null
+},
+{
+"photo": "ath_valid_a00004.jpg",
+"box": [
+609.2,
+121.2,
+13.5,
+71.5
+],
+"hat": null,
+"vest": null
+},
+{
+"photo": "ath_valid_a00004.jpg",
+"box": [
+586.5,
+128.5,
+15.0,
+67.0
+],
+"hat": null,
+"vest": null
+},
+{
+"photo": "ath_valid_a00004.jpg",
+"box": [
+42.7,
+202.0,
+168.5,
+438.0
+],
+"hat": "no",
+"vest": "no"
+},
+{
+"photo": "ath_valid_a00004.jpg",
+"box": [
+189.5,
+111.0,
+131.0,
+529.0
+],
+"hat": "yes",
+"vest": "no"
+},
+{
+"photo": "ath_valid_a00004.jpg",
+"box": [
+338.0,
+116.0,
+153.0,
+524.0
+],
+"hat": "no",
+"vest": "no"
+},
+{
+"photo": "ath_valid_a00005.jpg",
+"box": [
+361.7,
+239.7,
+22.5,
+101.5
+],
+"hat": null,
+"vest": "no"
+},
+{
+"photo": "ath_valid_a00005.jpg",
+"box": [
+183.0,
+276.0,
+20.0,
+114.0
+],
+"hat": null,
+"vest": null
+},
+{
+"photo": "ath_valid_a00005.jpg",
+"box": [
+120.8,
+357.2,
+17.5,
+109.5
+],
+"hat": "yes",
+"vest": null
+},
+{
+"photo": "ath_valid_a00005.jpg",
+"box": [
+104.5,
+395.5,
+32.0,
+109.0
+],
+"hat": null,
+"vest": null
+},
+{
+"photo": "ath_valid_a00005.jpg",
+"box": [
+90.5,
+364.0,
+23.0,
+117.0
+],
+"hat": null,
+"vest": "yes"
+},
+{
+"photo": "ath_valid_a00006.jpg",
+"box": [
+210.2,
+338.0,
+263.5,
+302.0
+],
+"hat": "no",
+"vest": "no"
+},
+{
+"photo": "ath_valid_a00007.jpg",
+"box": [
+84.8,
+206.7,
+46.5,
+235.5
+],
+"hat": "yes",
+"vest": null
+},
+{
+"photo": "ath_valid_a00007.jpg",
+"box": [
+70.2,
+232.0,
+48.5,
+252.0
+],
+"hat": "yes",
+"vest": "yes"
+},
+{
+"photo": "ath_valid_a00007.jpg",
+"box": [
+117.0,
+239.0,
+44.0,
+210.0
+],
+"hat": "yes",
+"vest": "yes"
+},
+{
+"photo": "ath_valid_a00007.jpg",
+"box": [
+149.5,
+208.8,
+28.0,
+224.5
+],
+"hat": "yes",
+"vest": null
+},
+{
+"photo": "ath_valid_a00007.jpg",
+"box": [
+157.3,
+228.5,
+47.5,
+226.0
+],
+"hat": "yes",
+"vest": "yes"
+},
+{
+"photo": "ath_valid_a00007.jpg",
+"box": [
+194.0,
+209.8,
+42.0,
+222.5
+],
+"hat": "yes",
+"vest": "yes"
+},
+{
+"photo": "ath_valid_a00007.jpg",
+"box": [
+215.3,
+221.5,
+55.5,
+227.0
+],
+"hat": "yes",
+"vest": "yes"
+},
+{
+"photo": "ath_valid_a00007.jpg",
+"box": [
+251.0,
+213.5,
+36.0,
+215.0
+],
+"hat": "yes",
+"vest": "yes"
+},
+{
+"photo": "ath_valid_a00007.jpg",
+"box": [
+273.5,
+204.0,
+22.0,
+56.0
+],
+"hat": "yes",
+"vest": null
+},
+{
+"photo": "ath_valid_a00007.jpg",
+"box": [
+268.5,
+225.8,
+56.0,
+230.5
+],
+"hat": "yes",
+"vest": "yes"
+},
+{
+"photo": "ath_valid_a00007.jpg",
+"box": [
+306.0,
+219.0,
+34.0,
+216.0
+],
+"hat": "yes",
+"vest": "yes"
+},
+{
+"photo": "ath_valid_a00007.jpg",
+"box": [
+328.5,
+199.5,
+35.0,
+67.0
+],
+"hat": "yes",
+"vest": "yes"
+},
+{
+"photo": "ath_valid_a00007.jpg",
+"box": [
+323.8,
+229.2,
+51.5,
+229.5
+],
+"hat": "yes",
+"vest": null
+},
+{
+"photo": "ath_valid_a00007.jpg",
+"box": [
+359.2,
+213.3,
+37.5,
+227.5
+],
+"hat": "yes",
+"vest": "yes"
+},
+{
+"photo": "ath_valid_a00007.jpg",
+"box": [
+382.5,
+208.5,
+30.0,
+219.0
+],
+"hat": "yes",
+"vest": "yes"
+},
+{
+"photo": "ath_valid_a00007.jpg",
+"box": [
+383.0,
+227.2,
+45.0,
+231.5
+],
+"hat": "yes",
+"vest": "yes"
+},
+{
+"photo": "ath_valid_a00007.jpg",
+"box": [
+402.5,
+221.2,
+39.0,
+222.5
+],
+"hat": "yes",
+"vest": "yes"
+},
+{
+"photo": "ath_valid_a00007.jpg",
+"box": [
+427.0,
+213.0,
+48.0,
+250.0
+],
+"hat": "yes",
+"vest": "yes"
+},
+{
+"photo": "ath_valid_a00007.jpg",
+"box": [
+460.5,
+235.0,
+51.0,
+246.0
+],
+"hat": "yes",
+"vest": null
+},
+{
+"photo": "ath_valid_a00007.jpg",
+"box": [
+478.3,
+199.5,
+50.5,
+266.0
+],
+"hat": "yes",
+"vest": null
+},
+{
+"photo": "ath_valid_a00007.jpg",
+"box": [
+512.2,
+218.0,
+55.5,
+278.0
+],
+"hat": "yes",
+"vest": "yes"
+},
+{
+"photo": "ath_valid_a00008.jpg",
+"box": [
+346.8,
+457.8,
+21.5,
+100.5
+],
+"hat": "no",
+"vest": "no"
+},
+{
+"photo": "ath_valid_a00008.jpg",
+"box": [
+349.0,
+468.3,
+27.0,
+93.5
+],
+"hat": "no",
+"vest": "no"
+},
+{
+"photo": "ath_valid_a00008.jpg",
+"box": [
+360.0,
+468.0,
+26.0,
+102.0
+],
+"hat": "no",
+"vest": "no"
+},
+{
+"photo": "ath_valid_a00008.jpg",
+"box": [
+149.5,
+453.3,
+16.0,
+95.5
+],
+"hat": "no",
+"vest": "no"
+},
+{
+"photo": "ath_valid_a00008.jpg",
+"box": [
+148.5,
+454.0,
+29.0,
+103.0
+],
+"hat": "no",
+"vest": "no"
+},
+{
+"photo": "ath_valid_a00008.jpg",
+"box": [
+41.0,
+446.5,
+21.0,
+94.0
+],
+"hat": "no",
+"vest": "no"
+},
+{
+"photo": "ath_valid_a00008.jpg",
+"box": [
+24.5,
+460.8,
+20.0,
+89.5
+],
+"hat": "no",
+"vest": "no"
+},
+{
+"photo": "ath_valid_a00008.jpg",
+"box": [
+16.2,
+443.2,
+20.5,
+89.5
+],
+"hat": "no",
+"vest": "no"
+},
+{
+"photo": "ath_valid_a00008.jpg",
+"box": [
+21.2,
+456.7,
+38.5,
+107.5
+],
+"hat": "no",
+"vest": "no"
+},
+{
+"photo": "ath_valid_a00008.jpg",
+"box": [
+630.3,
+466.0,
+9.5,
+95.0
+],
+"hat": "no",
+"vest": "no"
+},
+{
+"photo": "ath_valid_a00008.jpg",
+"box": [
+497.5,
+452.0,
+16.0,
+102.0
+],
+"hat": "no",
+"vest": "no"
+},
+{
+"photo": "ath_valid_a00008.jpg",
+"box": [
+483.5,
+453.2,
+18.0,
+109.5
+],
+"hat": "no",
+"vest": "no"
+},
+{
+"photo": "ath_valid_a00011.jpg",
+"box": [
+260.2,
+38.0,
+283.5,
+602.0
+],
+"hat": "no",
+"vest": "no"
+},
+{
+"photo": "ath_valid_a00012.jpg",
+"box": [
+285.3,
+388.7,
+108.5,
+175.5
+],
+"hat": "no",
+"vest": "no"
+},
+{
+"photo": "ath_valid_a00012.jpg",
+"box": [
+317.5,
+57.0,
+78.0,
+141.0
+],
+"hat": "no",
+"vest": "no"
+},
+{
+"photo": "ath_valid_a00013.jpg",
+"box": [
+4.8,
+203.0,
+634.5,
+258.0
+],
+"hat": "no",
+"vest": "no"
+},
+{
+"photo": "ath_valid_a00016.jpeg",
+"box": [
+289.5,
+246.6,
+300.8,
+253.4
+],
+"hat": "yes",
+"vest": "jacket"
+},
+{
+"photo": "ath_valid_a00020.jpg",
+"box": [
+228.5,
+176.5,
+218.6,
+325.3
+],
+"hat": "yes",
+"vest": "no"
+},
+{
+"photo": "ath_valid_a00020.jpg",
+"box": [
+49.4,
+229.1,
+118.5,
+168.6
+],
+"hat": "yes",
+"vest": "no"
+},
+{
+"photo": "ath_valid_a00021.jpg",
+"box": [
+336.5,
+175.2,
+179.1,
+438.5
+],
+"hat": "yes",
+"vest": "yes"
+},
+{
+"photo": "ath_valid_a00021.jpg",
+"box": [
+183.7,
+229.1,
+108.0,
+349.0
+],
+"hat": "yes",
+"vest": "no"
+},
+{
+"photo": "ath_valid_a00021.jpg",
+"box": [
+92.9,
+214.7,
+86.9,
+201.5
+],
+"hat": "yes",
+"vest": "no"
+},
+{
+"photo": "ath_valid_a00022.jpg",
+"box": [
+170.5,
+169.9,
+177.8,
+341.1
+],
+"hat": "yes",
+"vest": "yes"
+},
+{
+"photo": "ath_valid_a00022.jpg",
+"box": [
+102.1,
+198.9,
+86.9,
+306.8
+],
+"hat": "yes",
+"vest": "yes"
+},
+{
+"photo": "ath_valid_a00022.jpg",
+"box": [
+353.6,
+239.7,
+51.4,
+111.9
+],
+"hat": "yes",
+"vest": "no"
+},
+{
+"photo": "ath_valid_a00022.jpg",
+"box": [
+458.9,
+238.4,
+47.4,
+119.8
+],
+"hat": "yes",
+"vest": "yes"
+},
+{
+"photo": "ath_valid_a00023.jpg",
+"box": [
+195.6,
+104.0,
+111.9,
+482.0
+],
+"hat": "yes",
+"vest": "yes"
+},
+{
+"photo": "ath_valid_a00023.jpg",
+"box": [
+461.6,
+94.8,
+121.2,
+495.2
+],
+"hat": "yes",
+"vest": "jacket"
+},
+{
+"photo": "ath_valid_a00023.jpg",
+"box": [
+366.8,
+130.4,
+98.8,
+442.5
+],
+"hat": "yes",
+"vest": "jacket"
+},
+{
+"photo": "ath_valid_a00023.jpg",
+"box": [
+285.1,
+68.5,
+92.2,
+510.9
+],
+"hat": "yes",
+"vest": null
+},
+{
+"photo": "ath_valid_a00025.jpg",
+"box": [
+107.1,
+60.6,
+140.5,
+549.1
+],
+"hat": "yes",
+"vest": null
+},
+{
+"photo": "ath_valid_a00025.jpg",
+"box": [
+2.5,
+183.8,
+192.5,
+431.0
+],
+"hat": "yes",
+"vest": null
+},
+{
+"photo": "ath_valid_a00025.jpg",
+"box": [
+295.3,
+123.0,
+174.0,
+512.0
+],
+"hat": "yes",
+"vest": null
+},
+{
+"photo": "ath_valid_a00025.jpg",
+"box": [
+598.9,
+112.3,
+37.0,
+364.2
+],
+"hat": "yes",
+"vest": null
+},
+{
+"photo": "ath_valid_a00025.jpg",
+"box": [
+512.0,
+129.0,
+77.7,
+330.9
+],
+"hat": "yes",
+"vest": null
+},
+{
+"photo": "ath_valid_a00025.jpg",
+"box": [
+456.6,
+129.0,
+88.7,
+465.9
+],
+"hat": "yes",
+"vest": null
+},
+{
+"photo": "ath_valid_a00048.jpg",
+"box": [
+251.2,
+136.8,
+265.2,
+437.6
+],
+"hat": "yes",
+"vest": "yes"
+},
+{
+"photo": "ath_valid_a00048.jpg",
+"box": [
+141.8,
+141.3,
+186.7,
+365.7
+],
+"hat": "yes",
+"vest": "yes"
+},
+{
+"photo": "ath_valid_a00048.jpg",
+"box": [
+523.0,
+300.4,
+117.0,
+339.6
+],
+"hat": "yes",
+"vest": "yes"
+},
+{
+"photo": "ath_valid_a00089.jpg",
+"box": [
+271.4,
+138.7,
+156.4,
+421.9
+],
+"hat": "yes",
+"vest": "yes"
+},
+{
+"photo": "ath_valid_a00089.jpg",
+"box": [
+0.0,
+121.3,
+255.6,
+426.7
+],
+"hat": "yes",
+"vest": "no"
+},
+{
+"photo": "ath_valid_a00089.jpg",
+"box": [
+160.8,
+190.8,
+80.6,
+148.5
+],
+"hat": "yes",
+"vest": "yes"
+},
+{
+"photo": "ath_valid_a00089.jpg",
+"box": [
+213.0,
+179.8,
+75.9,
+342.9
+],
+"hat": "yes",
+"vest": "yes"
+},
+{
+"photo": "ath_valid_a00089.jpg",
+"box": [
+399.4,
+116.6,
+240.6,
+437.7
+],
+"hat": "yes",
+"vest": "yes"
+},
+{
+"photo": "ath_valid_a00092.jpg",
+"box": [
+85.0,
+73.9,
+368.2,
+557.8
+],
+"hat": "yes",
+"vest": "jacket"
+},
+{
+"photo": "ath_valid_a00096.jpg",
+"box": [
+227.2,
+57.5,
+196.0,
+576.8
+],
+"hat": "yes",
+"vest": "yes"
+},
+{
+"photo": "ath_valid_a00098.jpg",
+"box": [
+481.6,
+424.1,
+112.2,
+214.9
+],
+"hat": "yes",
+"vest": "yes"
+},
+{
+"photo": "ath_valid_a00098.jpg",
+"box": [
+548.0,
+351.4,
+92.0,
+284.4
+],
+"hat": "yes",
+"vest": "yes"
+},
+{
+"photo": "ath_valid_a00098.jpg",
+"box": [
+344.1,
+259.7,
+101.1,
+339.8
+],
+"hat": "yes",
+"vest": "yes"
+},
+{
+"photo": "ath_valid_a00098.jpg",
+"box": [
+250.9,
+188.6,
+113.8,
+451.4
+],
+"hat": "yes",
+"vest": "yes"
+},
+{
+"photo": "ath_valid_a00098.jpg",
+"box": [
+47.0,
+21.1,
+208.6,
+611.6
+],
+"hat": "yes",
+"vest": "yes"
+},
+{
+"photo": "ath_valid_a00100.jpg",
+"box": [
+15.4,
+0.6,
+624.6,
+639.4
+],
+"hat": "yes",
+"vest": "yes"
+},
+{
+"photo": "ath_valid_a00101.jpg",
+"box": [
+342.6,
+207.6,
+142.2,
+303.4
+],
+"hat": "yes",
+"vest": "no"
+},
+{
+"photo": "ath_valid_a00101.jpg",
+"box": [
+105.5,
+166.5,
+199.1,
+354.0
+],
+"hat": "yes",
+"vest": "no"
+},
+{
+"photo": "ath_valid_a00101.jpg",
+"box": [
+268.3,
+239.2,
+105.9,
+249.7
+],
+"hat": "yes",
+"vest": "no"
+},
+{
+"photo": "ath_valid_a00103.jpg",
+"box": [
+31.2,
+38.5,
+262.3,
+597.3
+],
+"hat": "yes",
+"vest": "yes"
+},
+{
+"photo": "ath_valid_a00103.jpg",
+"box": [
+344.1,
+38.5,
+256.0,
+597.3
+],
+"hat": "yes",
+"vest": "yes"
+},
+{
+"photo": "ath_valid_a00104.jpg",
+"box": [
+355.2,
+253.4,
+96.4,
+240.2
+],
+"hat": "yes",
+"vest": "no"
+},
+{
+"photo": "ath_valid_a00104.jpg",
+"box": [
+126.0,
+277.1,
+72.7,
+191.2
+],
+"hat": "yes",
+"vest": "no"
+},
+{
+"photo": "ath_valid_a00104.jpg",
+"box": [
+206.7,
+269.2,
+158.0,
+221.2
+],
+"hat": "yes",
+"vest": "no"
+},
+{
+"photo": "ath_valid_a00105.jpg",
+"box": [
+211.4,
+136.5,
+240.2,
+503.5
+],
+"hat": "yes",
+"vest": "yes"
+},
+{
+"photo": "ath_valid_a00105.jpg",
+"box": [
+29.7,
+48.0,
+229.1,
+589.4
+],
+"hat": "yes",
+"vest": "yes"
+},
+{
+"photo": "ath_valid_a00105.jpg",
+"box": [
+467.4,
+13.2,
+172.6,
+626.8
+],
+"hat": "yes",
+"vest": "yes"
+},
+{
+"photo": "ath_valid_a00106.jpg",
+"box": [
+154.5,
+82.8,
+85.3,
+297.0
+],
+"hat": "yes",
+"vest": "yes"
+},
+{
+"photo": "ath_valid_a00106.jpg",
+"box": [
+132.4,
+90.7,
+61.6,
+275.0
+],
+"hat": "yes",
+"vest": null
+},
+{
+"photo": "ath_valid_a00106.jpg",
+"box": [
+249.3,
+97.0,
+105.9,
+244.9
+],
+"hat": "yes",
+"vest": "yes"
+},
+{
+"photo": "ath_valid_a00106.jpg",
+"box": [
+524.3,
+87.5,
+69.5,
+290.8
+],
+"hat": "yes",
+"vest": "yes"
+},
+{
+"photo": "ath_valid_a00106.jpg",
+"box": [
+91.3,
+305.6,
+98.0,
+252.8
+],
+"hat": "yes",
+"vest": null
+},
+{
+"photo": "ath_valid_a00106.jpg",
+"box": [
+277.8,
+294.5,
+99.6,
+207.0
+],
+"hat": "yes",
+"vest": "yes"
+},
+{
+"photo": "ath_valid_a00107.jpg",
+"box": [
+64.4,
+390.9,
+98.0,
+237.0
+],
+"hat": "yes",
+"vest": "yes"
+},
+{
+"photo": "ath_valid_a00107.jpg",
+"box": [
+342.6,
+131.7,
+194.4,
+500.9
+],
+"hat": "yes",
+"vest": "yes"
+},
+{
+"photo": "ath_valid_a00117.jpg",
+"box": [
+192.4,
+402.0,
+137.5,
+113.8
+],
+"hat": null,
+"vest": "jacket"
+},
+{
+"photo": "ath_valid_a00117.jpg",
+"box": [
+312.5,
+346.7,
+94.8,
+164.3
+],
+"hat": null,
+"vest": "jacket"
+},
+{
+"photo": "ath_valid_a00117.jpg",
+"box": [
+391.5,
+300.8,
+86.9,
+148.5
+],
+"hat": null,
+"vest": "jacket"
+},
+{
+"photo": "ath_valid_a00124.jpeg",
+"box": [
+257.2,
+144.4,
+297.1,
+390.3
+],
+"hat": "no",
+"vest": "jacket"
+},
+{
+"photo": "ath_valid_a00125.jpg",
+"box": [
+73.9,
+139.6,
+434.6,
+379.3
+],
+"hat": "yes",
+"vest": "yes"
+},
+{
+"photo": "ath_valid_a00126.jpg",
+"box": [
+160.6,
+13.1,
+296.3,
+620.3
+],
+"hat": "yes",
+"vest": "yes"
+},
+{
+"photo": "ath_valid_a00127.jpg",
+"box": [
+68.4,
+0.0,
+551.8,
+633.4
+],
+"hat": "yes",
+"vest": "yes"
+},
+{
+"photo": "ath_valid_a00128.jpg",
+"box": [
+146.1,
+21.0,
+487.2,
+603.1
+],
+"hat": "yes",
+"vest": "no"
+},
+{
+"photo": "ath_valid_a00132.jpg",
+"box": [
+5.2,
+121.1,
+322.6,
+454.3
+],
+"hat": "yes",
+"vest": "yes"
+},
+{
+"photo": "ath_valid_a00139.jpg",
+"box": [
+65.8,
+150.1,
+131.7,
+399.0
+],
+"hat": "yes",
+"vest": "no"
+},
+{
+"photo": "ath_valid_a00139.jpg",
+"box": [
+213.3,
+181.7,
+109.3,
+430.6
+],
+"hat": "yes",
+"vest": "yes"
+},
+{
+"photo": "ath_valid_a00139.jpg",
+"box": [
+334.4,
+144.8,
+93.5,
+474.1
+],
+"hat": "yes",
+"vest": "yes"
+},
+{
+"photo": "ath_valid_a00139.jpg",
+"box": [
+420.0,
+171.1,
+67.2,
+442.5
+],
+"hat": "yes",
+"vest": "yes"
+},
+{
+"photo": "ath_valid_a00150.jpg",
+"box": [
+251.5,
+172.5,
+42.1,
+158.0
+],
+"hat": null,
+"vest": "yes"
+},
+{
+"photo": "ath_valid_a00150.jpg",
+"box": [
+75.0,
+56.6,
+355.6,
+566.3
+],
+"hat": "yes",
+"vest": "yes"
+},
+{
+"photo": "ath_valid_a00150.jpg",
+"box": [
+208.0,
+160.6,
+43.5,
+135.6
+],
+"hat": "yes",
+"vest": null
+},
+{
+"photo": "ath_valid_a00150.jpg",
+"box": [
+301.5,
+165.9,
+48.7,
+163.3
+],
+"hat": "no",
+"vest": "yes"
+},
+{
+"photo": "ath_valid_a00150.jpg",
+"box": [
+393.7,
+164.6,
+80.3,
+144.9
+],
+"hat": "no",
+"vest": "yes"
+},
+{
+"photo": "ath_valid_a00152.jpeg",
+"box": [
+304.1,
+105.3,
+331.9,
+424.0
+],
+"hat": "yes",
+"vest": "no"
+},
+{
+"photo": "ath_valid_a00152.jpeg",
+"box": [
+17.1,
+100.0,
+297.6,
+431.9
+],
+"hat": "yes",
+"vest": "yes"
+},
+{
+"photo": "ath_valid_a00157.jpg",
+"box": [
+140.1,
+225.1,
+99.5,
+329.6
+],
+"hat": "yes",
+"vest": "yes"
+},
+{
+"photo": "ath_valid_a00157.jpg",
+"box": [
+229.6,
+239.4,
+99.5,
+329.6
+],
+"hat": "yes",
+"vest": "yes"
+},
+{
+"photo": "ath_valid_a00157.jpg",
+"box": [
+410.8,
+236.3,
+126.4,
+325.2
+],
+"hat": "yes",
+"vest": "yes"
+},
+{
+"photo": "ath_valid_a00157.jpg",
+"box": [
+318.0,
+229.7,
+99.5,
+329.6
+],
+"hat": "yes",
+"vest": "yes"
+},
+{
+"photo": "ath_valid_a00165.jpg",
+"box": [
+283.1,
+125.3,
+153.3,
+366.2
+],
+"hat": "yes",
+"vest": "no"
+},
+{
+"photo": "ath_valid_a00165.jpg",
+"box": [
+37.8,
+188.9,
+98.9,
+264.2
+],
+"hat": "yes",
+"vest": "no"
+},
+{
+"photo": "ath_valid_a00165.jpg",
+"box": [
+177.0,
+198.2,
+77.7,
+228.4
+],
+"hat": "yes",
+"vest": "yes"
+},
+{
+"photo": "ath_valid_a00165.jpg",
+"box": [
+259.2,
+203.5,
+72.5,
+136.9
+],
+"hat": "yes",
+"vest": "yes"
+},
+{
+"photo": "ath_valid_a00165.jpg",
+"box": [
+364.0,
+175.7,
+112.2,
+281.4
+],
+"hat": null,
+"vest": "no"
+}
+]
+}

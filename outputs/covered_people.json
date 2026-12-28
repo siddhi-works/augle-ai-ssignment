@@ -1,0 +1,234 @@
+{
+ "new, Atharion": {
+  "alone (under 10%)": {
+   "people": 57,
+   "photos": 32,
+   "found": "88%",
+   "95% interval over photos": [
+    79,
+    95
+   ]
+  },
+  "touching (10 to 50%)": {
+   "people": 44,
+   "photos": 13,
+   "found": "61%",
+   "95% interval over photos": [
+    41,
+    79
+   ]
+  },
+  "covered (50% or more)": {
+   "people": 9,
+   "photos": 6,
+   "found": "33%",
+   "95% interval over photos": [
+    0,
+    78
+   ]
+  }
+ },
+ "new, CHV (used-up final test)": {
+  "alone (under 10%)": {
+   "people": 332,
+   "photos": 118,
+   "found": "88%",
+   "95% interval over photos": [
+    83,
+    92
+   ]
+  },
+  "touching (10 to 50%)": {
+   "people": 80,
+   "photos": 29,
+   "found": "86%",
+   "95% interval over photos": [
+    78,
+    93
+   ]
+  },
+  "covered (50% or more)": {
+   "people": 8,
+   "photos": 7,
+   "found": "75%",
+   "95% interval over photos": [
+    43,
+    100
+   ]
+  }
+ },
+ "new, plant": {
+  "alone (under 10%)": {
+   "people": 366,
+   "photos": 289,
+   "found": "85%",
+   "95% interval over photos": [
+    82,
+    89
+   ]
+  },
+  "touching (10 to 50%)": {
+   "people": 24,
+   "photos": 14,
+   "found": "79%",
+   "95% interval over photos": [
+    62,
+    92
+   ]
+  },
+  "covered (50% or more)": {
+   "people": 8,
+   "photos": 5,
+   "found": "38%",
+   "95% interval over photos": [
+    17,
+    50
+   ]
+  }
+ },
+ "new, SH17": {
+  "alone (under 10%)": {
+   "people": 112,
+   "photos": 93,
+   "found": "86%",
+   "95% interval over photos": [
+    79,
+    92
+   ]
+  },
+  "touching (10 to 50%)": {
+   "people": 44,
+   "photos": 19,
+   "found": "84%",
+   "95% interval over photos": [
+    72,
+    93
+   ]
+  },
+  "covered (50% or more)": {
+   "people": 19,
+   "photos": 12,
+   "found": "47%",
+   "95% interval over photos": [
+    23,
+    76
+   ]
+  }
+ },
+ "trained on: chv": {
+  "alone (under 10%)": {
+   "people": 153,
+   "photos": 64,
+   "found": "97%",
+   "95% interval over photos": [
+    93,
+    100
+   ]
+  },
+  "touching (10 to 50%)": {
+   "people": 21,
+   "photos": 10,
+   "found": "100%",
+   "95% interval over photos": [
+    100,
+    100
+   ]
+  },
+  "covered (50% or more)": {
+   "people": 3,
+   "photos": 2,
+   "found": "67%",
+   "95% interval over photos": [
+    50,
+    100
+   ]
+  }
+ },
+ "trained on: atharion": {
+  "alone (under 10%)": {
+   "people": 59,
+   "photos": 38,
+   "found": "98%",
+   "95% interval over photos": [
+    94,
+    100
+   ]
+  },
+  "touching (10 to 50%)": {
+   "people": 36,
+   "photos": 14,
+   "found": "92%",
+   "95% interval over photos": [
+    79,
+    100
+   ]
+  },
+  "covered (50% or more)": {
+   "people": 30,
+   "photos": 12,
+   "found": "60%",
+   "95% interval over photos": [
+    50,
+    71
+   ]
+  }
+ },
+ "trained on: sh17": {
+  "alone (under 10%)": {
+   "people": 116,
+   "photos": 60,
+   "found": "90%",
+   "95% interval over photos": [
+    83,
+    96
+   ]
+  },
+  "touching (10 to 50%)": {
+   "people": 28,
+   "photos": 13,
+   "found": "93%",
+   "95% interval over photos": [
+    78,
+    100
+   ]
+  },
+  "covered (50% or more)": {
+   "people": 10,
+   "photos": 10,
+   "found": "40%",
+   "95% interval over photos": [
+    10,
+    70
+   ]
+  }
+ },
+ "trained on: carried": {
+  "alone (under 10%)": {
+   "people": 139,
+   "photos": 24,
+   "found": "99%",
+   "95% interval over photos": [
+    98,
+    100
+   ]
+  },
+  "touching (10 to 50%)": {
+   "people": 60,
+   "photos": 12,
+   "found": "98%",
+   "95% interval over photos": [
+    94,
+    100
+   ]
+  },
+  "covered (50% or more)": {
+   "people": 24,
+   "photos": 9,
+   "found": "71%",
+   "95% interval over photos": [
+    56,
+    88
+   ]
+  }
+ }
+}

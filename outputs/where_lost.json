@@ -1,0 +1,546 @@
+{
+ "43 photos": {
+  "person": {
+   "objects": 167,
+   "found up to each stage": {
+    "any peak": 141,
+    "best 100": 131,
+    "over 0.01": 131,
+    "no double": 125,
+    "jacket rule": 125,
+    "app cut-off": 97
+   },
+   "no usable peak": {
+    "all": 26,
+    "good box at the surest cell": 2,
+    "good box somewhere in the object": 8,
+    "score in the object over the cut-off": 2
+   },
+   "median IoU of near and right boxes": 0.71,
+   "median side error, left top right bottom": [
+    0.002,
+    -0.016,
+    -0.009,
+    0.002
+   ]
+  },
+  "hard hat": {
+   "objects": 126,
+   "found up to each stage": {
+    "any peak": 113,
+    "best 100": 108,
+    "over 0.01": 107,
+    "no double": 107,
+    "jacket rule": 107,
+    "app cut-off": 91
+   },
+   "no usable peak": {
+    "all": 13,
+    "good box at the surest cell": 0,
+    "good box somewhere in the object": 5,
+    "score in the object over the cut-off": 3
+   },
+   "median IoU of near and right boxes": 0.736,
+   "median side error, left top right bottom": [
+    -0.01,
+    0.017,
+    -0.0,
+    -0.023
+   ]
+  },
+  "safety vest": {
+   "objects": 60,
+   "found up to each stage": {
+    "any peak": 57,
+    "best 100": 56,
+    "over 0.01": 56,
+    "no double": 55,
+    "jacket rule": 48,
+    "app cut-off": 39
+   },
+   "no usable peak": {
+    "all": 3,
+    "good box at the surest cell": 0,
+    "good box somewhere in the object": 2,
+    "score in the object over the cut-off": 0
+   },
+   "median IoU of near and right boxes": 0.737,
+   "median side error, left top right bottom": [
+    -0.034,
+    -0.012,
+    0.0,
+    -0.001
+   ]
+  }
+ },
+ "final test": {
+  "person": {
+   "objects": 420,
+   "found up to each stage": {
+    "any peak": 394,
+    "best 100": 393,
+    "over 0.01": 393,
+    "no double": 388,
+    "jacket rule": 388,
+    "app cut-off": 367
+   },
+   "no usable peak": {
+    "all": 26,
+    "good box at the surest cell": 2,
+    "good box somewhere in the object": 18,
+    "score in the object over the cut-off": 15
+   },
+   "median IoU of near and right boxes": 0.78,
+   "median side error, left top right bottom": [
+    0.026,
+    0.002,
+    0.008,
+    0.01
+   ]
+  },
+  "hard hat": {
+   "objects": 394,
+   "found up to each stage": {
+    "any peak": 361,
+    "best 100": 361,
+    "over 0.01": 361,
+    "no double": 361,
+    "jacket rule": 361,
+    "app cut-off": 347
+   },
+   "no usable peak": {
+    "all": 33,
+    "good box at the surest cell": 7,
+    "good box somewhere in the object": 12,
+    "score in the object over the cut-off": 15
+   },
+   "median IoU of near and right boxes": 0.772,
+   "median side error, left top right bottom": [
+    0.01,
+    0.014,
+    0.006,
+    0.015
+   ]
+  },
+  "safety vest": {
+   "objects": 202,
+   "found up to each stage": {
+    "any peak": 188,
+    "best 100": 185,
+    "over 0.01": 185,
+    "no double": 184,
+    "jacket rule": 169,
+    "app cut-off": 160
+   },
+   "no usable peak": {
+    "all": 14,
+    "good box at the surest cell": 1,
+    "good box somewhere in the object": 10,
+    "score in the object over the cut-off": 5
+   },
+   "median IoU of near and right boxes": 0.776,
+   "median side error, left top right bottom": [
+    0.03,
+    0.008,
+    -0.004,
+    -0.003
+   ]
+  }
+ },
+ "plant": {
+  "person": {
+   "objects": 398,
+   "found up to each stage": {
+    "any peak": 376,
+    "best 100": 376,
+    "over 0.01": 376,
+    "no double": 373,
+    "jacket rule": 373,
+    "app cut-off": 334
+   },
+   "no usable peak": {
+    "all": 22,
+    "good box at the surest cell": 8,
+    "good box somewhere in the object": 18,
+    "score in the object over the cut-off": 7
+   },
+   "median IoU of near and right boxes": 0.803,
+   "median side error, left top right bottom": [
+    -0.018,
+    0.009,
+    -0.016,
+    -0.003
+   ]
+  }
+ },
+ "sh17": {
+  "person": {
+   "objects": 175,
+   "found up to each stage": {
+    "any peak": 169,
+    "best 100": 169,
+    "over 0.01": 169,
+    "no double": 168,
+    "jacket rule": 168,
+    "app cut-off": 142
+   },
+   "no usable peak": {
+    "all": 6,
+    "good box at the surest cell": 1,
+    "good box somewhere in the object": 2,
+    "score in the object over the cut-off": 0
+   },
+   "median IoU of near and right boxes": 0.875,
+   "median side error, left top right bottom": [
+    -0.001,
+    -0.002,
+    -0.002,
+    -0.002
+   ]
+  },
+  "hard hat": {
+   "objects": 7,
+   "found up to each stage": {
+    "any peak": 7,
+    "best 100": 7,
+    "over 0.01": 7,
+    "no double": 7,
+    "jacket rule": 7,
+    "app cut-off": 7
+   },
+   "no usable peak": {
+    "all": 0,
+    "good box at the surest cell": 0,
+    "good box somewhere in the object": 0,
+    "score in the object over the cut-off": 0
+   },
+   "median IoU of near and right boxes": 0.868,
+   "median side error, left top right bottom": [
+    0.028,
+    0.024,
+    0.024,
+    -0.073
+   ]
+  },
+  "safety vest": {
+   "objects": 1,
+   "found up to each stage": {
+    "any peak": 1,
+    "best 100": 1,
+    "over 0.01": 1,
+    "no double": 1,
+    "jacket rule": 1,
+    "app cut-off": 1
+   },
+   "no usable peak": {
+    "all": 0,
+    "good box at the surest cell": 0,
+    "good box somewhere in the object": 0,
+    "score in the object over the cut-off": 0
+   },
+   "median IoU of near and right boxes": 0.832,
+   "median side error, left top right bottom": [
+    0.045,
+    -0.086,
+    -0.002,
+    -0.047
+   ]
+  }
+ },
+ "trained on: chv": {
+  "person": {
+   "objects": 177,
+   "found up to each stage": {
+    "any peak": 173,
+    "best 100": 173,
+    "over 0.01": 173,
+    "no double": 172,
+    "jacket rule": 172,
+    "app cut-off": 171
+   },
+   "no usable peak": {
+    "all": 4,
+    "good box at the surest cell": 1,
+    "good box somewhere in the object": 3,
+    "score in the object over the cut-off": 3
+   },
+   "median IoU of near and right boxes": 0.872,
+   "median side error, left top right bottom": [
+    0.013,
+    -0.002,
+    -0.014,
+    0.001
+   ]
+  },
+  "hard hat": {
+   "objects": 165,
+   "found up to each stage": {
+    "any peak": 163,
+    "best 100": 163,
+    "over 0.01": 163,
+    "no double": 163,
+    "jacket rule": 163,
+    "app cut-off": 162
+   },
+   "no usable peak": {
+    "all": 2,
+    "good box at the surest cell": 1,
+    "good box somewhere in the object": 1,
+    "score in the object over the cut-off": 0
+   },
+   "median IoU of near and right boxes": 0.835,
+   "median side error, left top right bottom": [
+    0.006,
+    0.0,
+    0.004,
+    0.015
+   ]
+  },
+  "safety vest": {
+   "objects": 85,
+   "found up to each stage": {
+    "any peak": 83,
+    "best 100": 82,
+    "over 0.01": 82,
+    "no double": 82,
+    "jacket rule": 82,
+    "app cut-off": 80
+   },
+   "no usable peak": {
+    "all": 2,
+    "good box at the surest cell": 2,
+    "good box somewhere in the object": 2,
+    "score in the object over the cut-off": 0
+   },
+   "median IoU of near and right boxes": 0.853,
+   "median side error, left top right bottom": [
+    0.012,
+    0.007,
+    -0.015,
+    -0.0
+   ]
+  }
+ },
+ "trained on: atharion": {
+  "person": {
+   "objects": 125,
+   "found up to each stage": {
+    "any peak": 124,
+    "best 100": 124,
+    "over 0.01": 124,
+    "no double": 118,
+    "jacket rule": 118,
+    "app cut-off": 109
+   },
+   "no usable peak": {
+    "all": 1,
+    "good box at the surest cell": 1,
+    "good box somewhere in the object": 1,
+    "score in the object over the cut-off": 1
+   },
+   "median IoU of near and right boxes": 0.837,
+   "median side error, left top right bottom": [
+    -0.006,
+    -0.004,
+    -0.01,
+    -0.002
+   ]
+  },
+  "hard hat": {
+   "objects": 114,
+   "found up to each stage": {
+    "any peak": 110,
+    "best 100": 110,
+    "over 0.01": 110,
+    "no double": 110,
+    "jacket rule": 110,
+    "app cut-off": 103
+   },
+   "no usable peak": {
+    "all": 4,
+    "good box at the surest cell": 1,
+    "good box somewhere in the object": 3,
+    "score in the object over the cut-off": 2
+   },
+   "median IoU of near and right boxes": 0.804,
+   "median side error, left top right bottom": [
+    0.007,
+    0.008,
+    -0.008,
+    0.012
+   ]
+  },
+  "safety vest": {
+   "objects": 68,
+   "found up to each stage": {
+    "any peak": 67,
+    "best 100": 67,
+    "over 0.01": 67,
+    "no double": 67,
+    "jacket rule": 67,
+    "app cut-off": 66
+   },
+   "no usable peak": {
+    "all": 1,
+    "good box at the surest cell": 0,
+    "good box somewhere in the object": 0,
+    "score in the object over the cut-off": 1
+   },
+   "median IoU of near and right boxes": 0.851,
+   "median side error, left top right bottom": [
+    0.003,
+    0.006,
+    0.018,
+    0.013
+   ]
+  }
+ },
+ "trained on: sh17": {
+  "person": {
+   "objects": 154,
+   "found up to each stage": {
+    "any peak": 146,
+    "best 100": 145,
+    "over 0.01": 145,
+    "no double": 145,
+    "jacket rule": 145,
+    "app cut-off": 134
+   },
+   "no usable peak": {
+    "all": 8,
+    "good box at the surest cell": 2,
+    "good box somewhere in the object": 3,
+    "score in the object over the cut-off": 4
+   },
+   "median IoU of near and right boxes": 0.821,
+   "median side error, left top right bottom": [
+    -0.025,
+    0.001,
+    -0.012,
+    -0.004
+   ]
+  },
+  "hard hat": {
+   "objects": 101,
+   "found up to each stage": {
+    "any peak": 93,
+    "best 100": 93,
+    "over 0.01": 93,
+    "no double": 93,
+    "jacket rule": 93,
+    "app cut-off": 87
+   },
+   "no usable peak": {
+    "all": 8,
+    "good box at the surest cell": 1,
+    "good box somewhere in the object": 1,
+    "score in the object over the cut-off": 0
+   },
+   "median IoU of near and right boxes": 0.815,
+   "median side error, left top right bottom": [
+    0.023,
+    0.032,
+    0.01,
+    -0.023
+   ]
+  },
+  "safety vest": {
+   "objects": 59,
+   "found up to each stage": {
+    "any peak": 56,
+    "best 100": 56,
+    "over 0.01": 56,
+    "no double": 56,
+    "jacket rule": 56,
+    "app cut-off": 47
+   },
+   "no usable peak": {
+    "all": 3,
+    "good box at the surest cell": 1,
+    "good box somewhere in the object": 1,
+    "score in the object over the cut-off": 0
+   },
+   "median IoU of near and right boxes": 0.796,
+   "median side error, left top right bottom": [
+    0.026,
+    0.001,
+    0.022,
+    -0.015
+   ]
+  }
+ },
+ "trained on: carried": {
+  "person": {
+   "objects": 223,
+   "found up to each stage": {
+    "any peak": 219,
+    "best 100": 217,
+    "over 0.01": 217,
+    "no double": 217,
+    "jacket rule": 217,
+    "app cut-off": 214
+   },
+   "no usable peak": {
+    "all": 4,
+    "good box at the surest cell": 4,
+    "good box somewhere in the object": 4,
+    "score in the object over the cut-off": 4
+   },
+   "median IoU of near and right boxes": 0.914,
+   "median side error, left top right bottom": [
+    -0.005,
+    -0.001,
+    0.004,
+    0.004
+   ]
+  },
+  "hard hat": {
+   "objects": 143,
+   "found up to each stage": {
+    "any peak": 143,
+    "best 100": 143,
+    "over 0.01": 143,
+    "no double": 143,
+    "jacket rule": 143,
+    "app cut-off": 136
+   },
+   "no usable peak": {
+    "all": 0,
+    "good box at the surest cell": 0,
+    "good box somewhere in the object": 0,
+    "score in the object over the cut-off": 0
+   },
+   "median IoU of near and right boxes": 0.883,
+   "median side error, left top right bottom": [
+    -0.008,
+    0.005,
+    0.002,
+    0.005
+   ]
+  },
+  "safety vest": {
+   "objects": 3,
+   "found up to each stage": {
+    "any peak": 3,
+    "best 100": 3,
+    "over 0.01": 3,
+    "no double": 3,
+    "jacket rule": 3,
+    "app cut-off": 3
+   },
+   "no usable peak": {
+    "all": 0,
+    "good box at the surest cell": 0,
+    "good box somewhere in the object": 0,
+    "score in the object over the cut-off": 0
+   },
+   "median IoU of near and right boxes": 0.747,
+   "median side error, left top right bottom": [
+    0.001,
+    -0.075,
+    0.014,
+    -0.038
+   ]
+  }
+ }
+}

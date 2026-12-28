@@ -1,0 +1,270 @@
+{
+ "512": {
+  "people found": {
+   "bare, own clothes": {
+    "n": 106,
+    "cameras": 23,
+    "share": 0.774,
+    "95%": [
+     0.673,
+     0.869
+    ]
+   },
+   "bare, uniform clothes": {
+    "n": 61,
+    "cameras": 19,
+    "share": 0.557,
+    "95%": [
+     0.45,
+     0.677
+    ]
+   },
+   "helmet, own clothes": {
+    "n": 77,
+    "cameras": 27,
+    "share": 0.662,
+    "95%": [
+     0.533,
+     0.782
+    ]
+   },
+   "helmet, uniform clothes": {
+    "n": 322,
+    "cameras": 40,
+    "share": 0.453,
+    "95%": [
+     0.355,
+     0.549
+    ]
+   }
+  },
+  "median height": {
+   "bare, own clothes": 162,
+   "bare, uniform clothes": 159,
+   "helmet, own clothes": 152,
+   "helmet, uniform clothes": 172
+  },
+  "bare minus helmet, average within camera and height band": {
+   "cameras": 30,
+   "gap": 0.049,
+   "95%": [
+    -0.023,
+    0.149
+   ]
+  },
+  "hats": {
+   "held": {
+    "n": 46,
+    "cameras": 14,
+    "share": 0.022,
+    "95%": [
+     0.0,
+     0.063
+    ]
+   },
+   "worn, same cameras and sizes": {
+    "n": 147,
+    "cameras": 14,
+    "share": 0.354,
+    "95%": [
+     0.238,
+     0.451
+    ]
+   },
+   "held, any score from 0.10": {
+    "n": 46,
+    "cameras": 14,
+    "share": 0.109,
+    "95%": [
+     0.0,
+     0.279
+    ]
+   },
+   "worn, any score from 0.10": {
+    "n": 147,
+    "cameras": 14,
+    "share": 0.714,
+    "95%": [
+     0.621,
+     0.79
+    ]
+   },
+   "median side": [
+    34,
+    34
+   ]
+  },
+  "hat drawn on a bare head": {
+   "n": 169,
+   "cameras": 30,
+   "share": 0.024,
+   "95%": [
+    0.006,
+    0.041
+   ]
+  },
+  "app says hat detected": {
+   "bare head": {
+    "n": 115,
+    "cameras": 25,
+    "share": 0.07,
+    "95%": [
+     0.026,
+     0.121
+    ]
+   },
+   "bare head, hat in hand": {
+    "n": 35,
+    "cameras": 12,
+    "share": 0.029,
+    "95%": [
+     0.0,
+     0.091
+    ]
+   },
+   "helmet": {
+    "n": 198,
+    "cameras": 38,
+    "share": 0.54,
+    "95%": [
+     0.452,
+     0.619
+    ]
+   }
+  }
+ },
+ "384": {
+  "people found": {
+   "bare, own clothes": {
+    "n": 106,
+    "cameras": 23,
+    "share": 0.679,
+    "95%": [
+     0.552,
+     0.802
+    ]
+   },
+   "bare, uniform clothes": {
+    "n": 61,
+    "cameras": 19,
+    "share": 0.525,
+    "95%": [
+     0.434,
+     0.631
+    ]
+   },
+   "helmet, own clothes": {
+    "n": 77,
+    "cameras": 27,
+    "share": 0.506,
+    "95%": [
+     0.394,
+     0.622
+    ]
+   },
+   "helmet, uniform clothes": {
+    "n": 322,
+    "cameras": 40,
+    "share": 0.398,
+    "95%": [
+     0.299,
+     0.495
+    ]
+   }
+  },
+  "median height": {
+   "bare, own clothes": 162,
+   "bare, uniform clothes": 159,
+   "helmet, own clothes": 152,
+   "helmet, uniform clothes": 172
+  },
+  "bare minus helmet, average within camera and height band": {
+   "cameras": 30,
+   "gap": 0.053,
+   "95%": [
+    -0.063,
+    0.189
+   ]
+  },
+  "hats": {
+   "held": {
+    "n": 46,
+    "cameras": 14,
+    "share": 0.043,
+    "95%": [
+     0.0,
+     0.104
+    ]
+   },
+   "worn, same cameras and sizes": {
+    "n": 147,
+    "cameras": 14,
+    "share": 0.218,
+    "95%": [
+     0.129,
+     0.293
+    ]
+   },
+   "held, any score from 0.10": {
+    "n": 46,
+    "cameras": 14,
+    "share": 0.109,
+    "95%": [
+     0.0,
+     0.279
+    ]
+   },
+   "worn, any score from 0.10": {
+    "n": 147,
+    "cameras": 14,
+    "share": 0.619,
+    "95%": [
+     0.487,
+     0.721
+    ]
+   },
+   "median side": [
+    34,
+    34
+   ]
+  },
+  "hat drawn on a bare head": {
+   "n": 169,
+   "cameras": 30,
+   "share": 0.047,
+   "95%": [
+    0.012,
+    0.088
+   ]
+  },
+  "app says hat detected": {
+   "bare head": {
+    "n": 101,
+    "cameras": 23,
+    "share": 0.099,
+    "95%": [
+     0.03,
+     0.188
+    ]
+   },
+   "bare head, hat in hand": {
+    "n": 32,
+    "cameras": 12,
+    "share": 0.0,
+    "95%": [
+     0.0,
+     0.0
+    ]
+   },
+   "helmet": {
+    "n": 167,
+    "cameras": 37,
+    "share": 0.497,
+    "95%": [
+     0.397,
+     0.581
+    ]
+   }
+  }
+ }
+}

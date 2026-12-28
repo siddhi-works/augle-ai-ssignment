@@ -1,0 +1,23 @@
+{
+ "about": "People missed by model D (512 px, single pass, score 0.30, IoU 0.5) on 90 photos with no scene overlap found: 45 Atharion test and 45 Atharion validation photos. Counted per labelled person. Groups differ in more than one way, so this shows where the misses are, not why.",
+ "people": 320,
+ "found": 114,
+ "missed": 206,
+ "found of people, by people in the photo": {
+  "1-2": "22 of 52",
+  "3-4": "43 of 78",
+  "5 or more": "49 of 190"
+ },
+ "found of people, by height as a share of the photo": {
+  "under 10%": "1 of 22",
+  "10-30%": "26 of 91",
+  "30-60%": "65 of 124",
+  "60% or more": "22 of 83"
+ },
+ "found of people, with or without a labelled hat or vest on them": {
+  "with": "102 of 251",
+  "without": "12 of 69"
+ },
+ "share of the missed people in photos with 5 or more": 0.68,
+ "share in photos with 1-2": 0.15
+}

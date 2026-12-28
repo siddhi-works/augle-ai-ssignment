@@ -1,0 +1,94 @@
+{
+ "judged": "by eye on 2026-12-25; the altered pictures of the first 43 after the scores were known",
+ "copies": {
+  "ath_test_a00031.jpg": "ath_valid_a00098.jpg",
+  "ath_valid_a00047.jpg": "ath_valid_a00098.jpg"
+ },
+ "altered": {
+  "ath_test_a00000.jpg": "mirrored edge",
+  "ath_test_a00001.jpg": "mirrored edge",
+  "ath_test_a00002.jpg": "mirrored edge",
+  "ath_test_a00008.jpg": "collage",
+  "ath_test_a00102.jpg": "mirrored edge",
+  "ath_test_a00104.jpg": "mirrored edge",
+  "ath_valid_a00001.jpg": "mirrored edge",
+  "ath_valid_a00093.jpg": "mirrored edge",
+  "ath_valid_a00097.jpg": "mirrored edge"
+ },
+ "shoots": {
+  "timber frame, stock photos": [
+   "ath_test_a00117.jpg",
+   "ath_test_a00120.jpg",
+   "ath_test_a00122.jpg",
+   "ath_valid_a00001.jpg",
+   "ath_valid_a00125.jpg"
+  ],
+  "man in blue and orange, stock photos": [
+   "ath_test_a00134.jpg",
+   "ath_valid_a00132.jpg"
+  ]
+ },
+ "people to ask about": {
+  "ath_test_a00002.jpg": [
+   9578,
+   9579,
+   9597
+  ],
+  "ath_test_a00003.jpg": [
+   9607
+  ],
+  "ath_test_a00007.jpg": [
+   9642
+  ],
+  "ath_test_a00019.jpg": [
+   9733
+  ],
+  "ath_test_a00097.jpg": [
+   10069,
+   10071
+  ],
+  "ath_test_a00099.jpg": [
+   10093
+  ],
+  "ath_test_a00100.jpg": [
+   10111,
+   10113,
+   10114,
+   10115
+  ],
+  "ath_test_a00110.jpg": [
+   10174,
+   10175,
+   10176,
+   10177
+  ],
+  "ath_test_a00119.jpg": [
+   10213
+  ],
+  "ath_test_a00126.jpg": [
+   10244
+  ],
+  "ath_valid_a00025.jpg": [
+   8809
+  ],
+  "ath_valid_a00048.jpg": [
+   8936,
+   8937,
+   8938
+  ],
+  "ath_valid_a00101.jpg": [
+   9219
+  ],
+  "ath_valid_a00104.jpg": [
+   9237,
+   9238,
+   9241
+  ],
+  "ath_valid_a00117.jpg": [
+   9301,
+   9307,
+   9308
+  ]
+ },
+ "rule for altered": "a collage, or a strip of at least 40 of 640 pixels that mirrors the picture next to it (correlation of the fine detail 0.85 or more), confirmed by eye"
+}

@@ -1,0 +1,74 @@
+{
+ "about": "Why model D misses people. 512 px, single pass, person score 0.30, IoU 0.5. The breakdowns use 45 Atharion test photos; two of them were later found to be copies of training photos, and the scores on the other 43 are the same within 0.001 (outputs/atharion_test_groups.json).",
+ "what one output of D can see, px of a 512 px photo": 215,
+ "same model, same photos, smaller input: people found by size": {
+  "512": {
+   "large (60% of the photo or more)": "7 of 37",
+   "medium": "27 of 60",
+   "small (under 30%)": "9 of 72"
+  },
+  "384": {
+   "large": "15 of 37",
+   "medium": "33 of 60",
+   "small": "9 of 72"
+  },
+  "256": {
+   "large": "23 of 37",
+   "medium": "28 of 60",
+   "small": "8 of 70"
+  },
+  "192": {
+   "large": "26 of 37",
+   "medium": "26 of 60",
+   "small": "10 of 68"
+  }
+ },
+ "person precision at these sizes": {
+  "512": 0.551,
+  "384": 0.655,
+  "256": 0.686,
+  "192": 0.747
+ },
+ "large people D misses at 512": {
+  "right box, score under 0.30": 25,
+  "no box": 4,
+  "wrong box": 1
+ },
+ "D on 45 of its own Atharion training photos": {
+  "large": "20 of 44",
+  "medium": "15 of 24",
+  "small": "5 of 14"
+ },
+ "pretrained RT-DETR-R18 (T2), 640 px, 20.1M weights, same public data": {
+  "large": "36 of 37",
+  "medium": "55 of 60",
+  "small": "37 of 72",
+  "person precision": 0.574,
+  "photos with 5 or more people": "73 of 109 (D 17 of 109)",
+  "person AP at IoU 0.75": "0.347 (D 0.012)",
+  "mAP50 minus D, 95% range": [
+   0.217,
+   0.316
+  ]
+ },
+ "T2 on the other known mistakes": {
+  "hats held in a hand": "7 of 41 at 0.30, 2 of 41 at 0.50 (D 0 of 41)",
+  "false hat on a bare head (80 people)": "7 at 0.30, 0 at 0.50 (D 1 at 0.30)",
+  "real vests": "56 of 71 at 0.50 (D 28 of 71 at 0.40)",
+  "vest drawn on a hi-vis jacket": "5 of 32 at 0.50, 11 of 32 at 0.30 (D 3 of 32 at 0.40)"
+ },
+ "ONNX time on a busy laptop, 4 threads, median ms": {
+  "D 512": 460,
+  "D-FINE-N 640": 236,
+  "D-FINE-S 640": 638,
+  "T2 640": 1233,
+  "note": "15 runs each, in turns; D-FINE with untrained weights, denormals set to zero"
+ },
+ "D at 512, billion multiply-adds": 11.5,
+ "T2 ONNX file against PyTorch, 8 photos": "208 of 208 boxes the same, largest score difference 0.00003",
+ "T2 on the 43 photos, vests right of drawn": {
+  "0.40": "50 of 96",
+  "0.50": "48 of 73",
+  "0.60": "42 of 55"
+ }
+}

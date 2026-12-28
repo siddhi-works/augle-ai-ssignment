@@ -1,0 +1,40 @@
+{
+ "model D": {
+  "workers": 398,
+  "small workers": 149,
+  "50 false boxes": {
+   "found": 159,
+   "small": 35,
+   "score": 0.295
+  },
+  "100 false boxes": {
+   "found": 179,
+   "small": 38,
+   "score": 0.242
+  },
+  "150 false boxes": {
+   "found": 190,
+   "small": 42,
+   "score": 0.209
+  }
+ },
+ "version 2": {
+  "workers": 398,
+  "small workers": 149,
+  "50 false boxes": {
+   "found": 291,
+   "small": 99,
+   "score": 0.411
+  },
+  "100 false boxes": {
+   "found": 305,
+   "small": 107,
+   "score": 0.355
+  },
+  "150 false boxes": {
+   "found": 313,
+   "small": 111,
+   "score": 0.327
+  }
+ }
+}

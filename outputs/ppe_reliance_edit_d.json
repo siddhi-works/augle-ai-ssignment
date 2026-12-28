@@ -1,0 +1,5515 @@
+{
+ "vest made dull": {
+  "people": 72,
+  "sets": {
+   "own31_hand": 8,
+   "atharion_valid": 61,
+   "sh17_val": 3
+  },
+  "mean score": {
+   "before": 0.551,
+   "upper body": 0.305,
+   "legs": 0.508
+  },
+  "above 0.30": {
+   "before": 60,
+   "upper body": 31,
+   "legs": 57
+  },
+  "change on upper body minus change on legs": {
+   "mean": -0.202,
+   "95%": [
+    -0.258,
+    -0.148
+   ]
+  },
+  "rows": [
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00015.jpeg",
+    "group": "ath_valid_a00015.jpeg",
+    "box": [
+     138,
+     237,
+     206,
+     398
+    ],
+    "before": 0.68637615442276,
+    "upper body": 0.012454802170395851,
+    "legs": 0.5353008508682251
+   },
+   {
+    "set": "own31_hand",
+    "photo": "0100.jpg",
+    "group": "0100.jpg",
+    "box": [
+     867,
+     315,
+     1009,
+     779
+    ],
+    "before": 0.7072573900222778,
+    "upper body": 0.6650867462158203,
+    "legs": 0.6204412579536438
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00087.jpg",
+    "group": "ath_valid_a00087.jpg",
+    "box": [
+     169,
+     79,
+     246,
+     537
+    ],
+    "before": 0.5214646458625793,
+    "upper body": 0.04565059021115303,
+    "legs": 0.5438486933708191
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00086.jpg",
+    "group": "ath_valid_a00086.jpg",
+    "box": [
+     430,
+     189,
+     507,
+     556
+    ],
+    "before": 0.6927270889282227,
+    "upper body": 0.3363332152366638,
+    "legs": 0.7173500061035156
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00055.jpg",
+    "group": "ath_valid_a00055.jpg",
+    "box": [
+     187,
+     35,
+     450,
+     520
+    ],
+    "before": 0.6191509366035461,
+    "upper body": 0.21503490209579468,
+    "legs": 0.6227723360061646
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00021.jpg",
+    "group": "ath_valid_a00021.jpg",
+    "box": [
+     184,
+     229,
+     292,
+     578
+    ],
+    "before": 0.6055225729942322,
+    "upper body": 0.5456430912017822,
+    "legs": 0.5293606519699097
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00015.jpeg",
+    "group": "ath_valid_a00015.jpeg",
+    "box": [
+     39,
+     216,
+     130,
+     432
+    ],
+    "before": 0.5747646689414978,
+    "upper body": 0.2137836366891861,
+    "legs": 0.28054478764533997
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00007.jpg",
+    "group": "ath_valid_a00007.jpg",
+    "box": [
+     427,
+     213,
+     475,
+     463
+    ],
+    "before": 0.5886743068695068,
+    "upper body": 0.38912802934646606,
+    "legs": 0.5175513029098511
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00139.jpg",
+    "group": "ath_valid_a00139.jpg",
+    "box": [
+     334,
+     145,
+     428,
+     619
+    ],
+    "before": 0.47074276208877563,
+    "upper body": 0.2510530650615692,
+    "legs": 0.469199001789093
+   },
+   {
+    "set": "own31_hand",
+    "photo": "0077.jpg",
+    "group": "0077.jpg",
+    "box": [
+     777,
+     51,
+     1122,
+     798
+    ],
+    "before": 0.2838619649410248,
+    "upper body": 0.15297463536262512,
+    "legs": 0.28568100929260254
+   },
+   {
+    "set": "own31_hand",
+    "photo": "0034.jpg",
+    "group": "0034.jpg",
+    "box": [
+     21,
+     380,
+     152,
+     682
+    ],
+    "before": 0.6865395307540894,
+    "upper body": 0.13700859248638153,
+    "legs": 0.54862380027771
+   },
+   {
+    "set": "own31_hand",
+    "photo": "0106.jpg",
+    "group": "0106.jpg",
+    "box": [
+     543,
+     347,
+     622,
+     631
+    ],
+    "before": 0.6158652305603027,
+    "upper body": 0.6329774260520935,
+    "legs": 0.6454042792320251
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00157.jpg",
+    "group": "ath_valid_a00157.jpg",
+    "box": [
+     230,
+     239,
+     329,
+     569
+    ],
+    "before": 0.5783087611198425,
+    "upper body": 0.6696345806121826,
+    "legs": 0.6034863591194153
+   },
+   {
+    "set": "sh17_val",
+    "photo": "sh17_val_01605.jpg",
+    "group": "sh17_val_01605.jpg",
+    "box": [
+     562,
+     317,
+     708,
+     730
+    ],
+    "before": 0.7632854580879211,
+    "upper body": 0.18916231393814087,
+    "legs": 0.6558163166046143
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00086.jpg",
+    "group": "ath_valid_a00086.jpg",
+    "box": [
+     169,
+     207,
+     254,
+     592
+    ],
+    "before": 0.699669361114502,
+    "upper body": 0.09701251238584518,
+    "legs": 0.6335285902023315
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00087.jpg",
+    "group": "ath_valid_a00087.jpg",
+    "box": [
+     404,
+     85,
+     487,
+     543
+    ],
+    "before": 0.6748577952384949,
+    "upper body": 0.09838715195655823,
+    "legs": 0.643621563911438
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00153.jpg",
+    "group": "ath_valid_a00153.jpg",
+    "box": [
+     233,
+     42,
+     478,
+     511
+    ],
+    "before": 0.7670940160751343,
+    "upper body": 0.33761265873908997,
+    "legs": 0.7510507106781006
+   },
+   {
+    "set": "sh17_val",
+    "photo": "sh17_val_00029.jpg",
+    "group": "sh17_val_00029.jpg",
+    "box": [
+     789,
+     628,
+     918,
+     947
+    ],
+    "before": 0.7626797556877136,
+    "upper body": 0.837627649307251,
+    "legs": 0.7519963383674622
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00007.jpg",
+    "group": "ath_valid_a00007.jpg",
+    "box": [
+     512,
+     218,
+     568,
+     496
+    ],
+    "before": 0.6250678896903992,
+    "upper body": 0.4859464466571808,
+    "legs": 0.5459805130958557
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00098.jpg",
+    "group": "ath_valid_a00098.jpg",
+    "box": [
+     47,
+     21,
+     256,
+     633
+    ],
+    "before": 0.33441588282585144,
+    "upper body": 0.29177501797676086,
+    "legs": 0.33539536595344543
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00090.jpg",
+    "group": "ath_valid_a00090.jpg",
+    "box": [
+     23,
+     26,
+     169,
+     627
+    ],
+    "before": 0.3415028750896454,
+    "upper body": 0.13522475957870483,
+    "legs": 0.3437478840351105
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00096.jpg",
+    "group": "ath_valid_a00096.jpg",
+    "box": [
+     227,
+     57,
+     423,
+     634
+    ],
+    "before": 0.27782830595970154,
+    "upper body": 0.30613598227500916,
+    "legs": 0.2868085205554962
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00087.jpg",
+    "group": "ath_valid_a00087.jpg",
+    "box": [
+     46,
+     9,
+     174,
+     599
+    ],
+    "before": 0.2659706175327301,
+    "upper body": 0.18440420925617218,
+    "legs": 0.20574457943439484
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00034.jpg",
+    "group": "ath_valid_a00034.jpg",
+    "box": [
+     216,
+     79,
+     442,
+     499
+    ],
+    "before": 0.768599271774292,
+    "upper body": 0.33051496744155884,
+    "legs": 0.7705699801445007
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00148.jpg",
+    "group": "ath_valid_a00148.jpg",
+    "box": [
+     186,
+     18,
+     470,
+     541
+    ],
+    "before": 0.7617651224136353,
+    "upper body": 0.310928612947464,
+    "legs": 0.760005533695221
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00164.jpg",
+    "group": "ath_valid_a00164.jpg",
+    "box": [
+     222,
+     64,
+     479,
+     561
+    ],
+    "before": 0.6764234900474548,
+    "upper body": 0.24603301286697388,
+    "legs": 0.6929534077644348
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00087.jpg",
+    "group": "ath_valid_a00087.jpg",
+    "box": [
+     309,
+     140,
+     401,
+     515
+    ],
+    "before": 0.5568594932556152,
+    "upper body": 0.16670826077461243,
+    "legs": 0.513823926448822
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00162.jpg",
+    "group": "ath_valid_a00162.jpg",
+    "box": [
+     193,
+     76,
+     462,
+     618
+    ],
+    "before": 0.6970720291137695,
+    "upper body": 0.2806454300880432,
+    "legs": 0.6686369180679321
+   },
+   {
+    "set": "own31_hand",
+    "photo": "0014.jpg",
+    "group": "0014.jpg",
+    "box": [
+     578,
+     148,
+     841,
+     802
+    ],
+    "before": 0.5958766341209412,
+    "upper body": 0.17656517028808594,
+    "legs": 0.4636682868003845
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00005.jpg",
+    "group": "ath_valid_a00005.jpg",
+    "box": [
+     91,
+     364,
+     113,
+     481
+    ],
+    "before": 0.1868429332971573,
+    "upper body": 0.03336541727185249,
+    "legs": 0.14898020029067993
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00047.jpg",
+    "group": "ath_valid_a00047.jpg",
+    "box": [
+     251,
+     253,
+     401,
+     607
+    ],
+    "before": 0.2857876420021057,
+    "upper body": 0.10834289342164993,
+    "legs": 0.2930935323238373
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00022.jpg",
+    "group": "ath_valid_a00022.jpg",
+    "box": [
+     459,
+     238,
+     506,
+     358
+    ],
+    "before": 0.6457339525222778,
+    "upper body": 0.7156182527542114,
+    "legs": 0.6618421077728271
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00138.jpg",
+    "group": "ath_valid_a00138.jpg",
+    "box": [
+     0,
+     143,
+     130,
+     507
+    ],
+    "before": 0.4202285706996918,
+    "upper body": 0.2652362883090973,
+    "legs": 0.2550797164440155
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00005.jpg",
+    "group": "ath_valid_a00005.jpg",
+    "box": [
+     183,
+     276,
+     203,
+     390
+    ],
+    "before": 0.0,
+    "upper body": 0.0,
+    "legs": 0.0
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00149.jpg",
+    "group": "ath_valid_a00149.jpg",
+    "box": [
+     190,
+     58,
+     399,
+     512
+    ],
+    "before": 0.6841589212417603,
+    "upper body": 0.23116017878055573,
+    "legs": 0.6696288585662842
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00090.jpg",
+    "group": "ath_valid_a00090.jpg",
+    "box": [
+     162,
+     85,
+     275,
+     625
+    ],
+    "before": 0.579118549823761,
+    "upper body": 0.09336479753255844,
+    "legs": 0.5852333307266235
+   },
+   {
+    "set": "own31_hand",
+    "photo": "0117.jpg",
+    "group": "0117.jpg",
+    "box": [
+     383,
+     399,
+     483,
+     793
+    ],
+    "before": 0.4867995083332062,
+    "upper body": 0.04382184520363808,
+    "legs": 0.32637277245521545
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00151.jpg",
+    "group": "ath_valid_a00151.jpg",
+    "box": [
+     217,
+     47,
+     440,
+     545
+    ],
+    "before": 0.7594724893569946,
+    "upper body": 0.2905908524990082,
+    "legs": 0.7574194073677063
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00026.jpg",
+    "group": "ath_valid_a00026.jpg",
+    "box": [
+     235,
+     289,
+     313,
+     494
+    ],
+    "before": 0.5518682599067688,
+    "upper body": 0.30775177478790283,
+    "legs": 0.35791224241256714
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00155.jpeg",
+    "group": "ath_valid_a00155.jpeg",
+    "box": [
+     245,
+     216,
+     309,
+     429
+    ],
+    "before": 0.8596267104148865,
+    "upper body": 0.8585952520370483,
+    "legs": 0.8854206204414368
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00024.jpg",
+    "group": "ath_valid_a00024.jpg",
+    "box": [
+     132,
+     36,
+     372,
+     608
+    ],
+    "before": 0.19271500408649445,
+    "upper body": 0.214991956949234,
+    "legs": 0.19491039216518402
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00138.jpg",
+    "group": "ath_valid_a00138.jpg",
+    "box": [
+     271,
+     108,
+     383,
+     517
+    ],
+    "before": 0.5681995749473572,
+    "upper body": 0.44702214002609253,
+    "legs": 0.5739943981170654
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00156.jpg",
+    "group": "ath_valid_a00156.jpg",
+    "box": [
+     167,
+     54,
+     357,
+     430
+    ],
+    "before": 0.8089537620544434,
+    "upper body": 0.4789160192012787,
+    "legs": 0.818779468536377
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00022.jpg",
+    "group": "ath_valid_a00022.jpg",
+    "box": [
+     171,
+     170,
+     348,
+     511
+    ],
+    "before": 0.6259426474571228,
+    "upper body": 0.47363895177841187,
+    "legs": 0.46526747941970825
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00003.jpg",
+    "group": "ath_valid_a00003.jpg",
+    "box": [
+     450,
+     400,
+     490,
+     612
+    ],
+    "before": 0.5846046805381775,
+    "upper body": 0.7336223721504211,
+    "legs": 0.5712947249412537
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00030.jpg",
+    "group": "ath_valid_a00030.jpg",
+    "box": [
+     180,
+     6,
+     506,
+     621
+    ],
+    "before": 0.3986232280731201,
+    "upper body": 0.10383938252925873,
+    "legs": 0.38994234800338745
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00139.jpg",
+    "group": "ath_valid_a00139.jpg",
+    "box": [
+     420,
+     171,
+     487,
+     614
+    ],
+    "before": 0.3448210656642914,
+    "upper body": 0.32266104221343994,
+    "legs": 0.3183126151561737
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00025.jpg",
+    "group": "ath_valid_a00025.jpg",
+    "box": [
+     457,
+     129,
+     545,
+     595
+    ],
+    "before": 0.11077522486448288,
+    "upper body": 0.0,
+    "legs": 0.11045477539300919
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00107.jpg",
+    "group": "ath_valid_a00107.jpg",
+    "box": [
+     64,
+     391,
+     162,
+     628
+    ],
+    "before": 0.7696144580841064,
+    "upper body": 0.057967398315668106,
+    "legs": 0.6657807230949402
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00088.jpg",
+    "group": "ath_valid_a00088.jpg",
+    "box": [
+     275,
+     167,
+     404,
+     610
+    ],
+    "before": 0.6922566294670105,
+    "upper body": 0.4378860294818878,
+    "legs": 0.5829378962516785
+   },
+   {
+    "set": "sh17_val",
+    "photo": "sh17_val_00856.jpg",
+    "group": "sh17_val_00856.jpg",
+    "box": [
+     421,
+     610,
+     545,
+     949
+    ],
+    "before": 0.0,
+    "upper body": 0.0,
+    "legs": 0.0
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00139.jpg",
+    "group": "ath_valid_a00139.jpg",
+    "box": [
+     213,
+     182,
+     323,
+     612
+    ],
+    "before": 0.4425296187400818,
+    "upper body": 0.17433473467826843,
+    "legs": 0.3941936194896698
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00155.jpeg",
+    "group": "ath_valid_a00155.jpeg",
+    "box": [
+     302,
+     223,
+     366,
+     416
+    ],
+    "before": 0.7393613457679749,
+    "upper body": 0.733867347240448,
+    "legs": 0.7005645632743835
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00165.jpg",
+    "group": "ath_valid_a00165.jpg",
+    "box": [
+     177,
+     198,
+     255,
+     427
+    ],
+    "before": 0.21251548826694489,
+    "upper body": 0.19150613248348236,
+    "legs": 0.2213619351387024
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00141.jpg",
+    "group": "ath_valid_a00141.jpg",
+    "box": [
+     201,
+     55,
+     427,
+     485
+    ],
+    "before": 0.7916633486747742,
+    "upper body": 0.29600030183792114,
+    "legs": 0.7850705981254578
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00063.jpeg",
+    "group": "ath_valid_a00063.jpeg",
+    "box": [
+     314,
+     123,
+     420,
+     381
+    ],
+    "before": 0.12767861783504486,
+    "upper body": 0.0,
+    "legs": 0.12246742099523544
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00147.jpg",
+    "group": "ath_valid_a00147.jpg",
+    "box": [
+     212,
+     41,
+     452,
+     524
+    ],
+    "before": 0.6909236907958984,
+    "upper body": 0.31680336594581604,
+    "legs": 0.6864874362945557
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00019.jpg",
+    "group": "ath_valid_a00019.jpg",
+    "box": [
+     271,
+     297,
+     320,
+     475
+    ],
+    "before": 0.707512617111206,
+    "upper body": 0.2861025631427765,
+    "legs": 0.6333618760108948
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00126.jpg",
+    "group": "ath_valid_a00126.jpg",
+    "box": [
+     161,
+     13,
+     457,
+     633
+    ],
+    "before": 0.22952976822853088,
+    "upper body": 0.2547902464866638,
+    "legs": 0.22615890204906464
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00093.jpg",
+    "group": "ath_valid_a00093.jpg",
+    "box": [
+     246,
+     178,
+     376,
+     520
+    ],
+    "before": 0.684223473072052,
+    "upper body": 0.4293821454048157,
+    "legs": 0.6758791208267212
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00091.jpg",
+    "group": "ath_valid_a00091.jpg",
+    "box": [
+     301,
+     173,
+     412,
+     632
+    ],
+    "before": 0.5828095078468323,
+    "upper body": 0.13114920258522034,
+    "legs": 0.5247105956077576
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00087.jpg",
+    "group": "ath_valid_a00087.jpg",
+    "box": [
+     240,
+     120,
+     316,
+     502
+    ],
+    "before": 0.6599421501159668,
+    "upper body": 0.16854393482208252,
+    "legs": 0.6309509873390198
+   },
+   {
+    "set": "own31_hand",
+    "photo": "0106.jpg",
+    "group": "0106.jpg",
+    "box": [
+     690,
+     329,
+     814,
+     668
+    ],
+    "before": 0.6547456383705139,
+    "upper body": 0.715790867805481,
+    "legs": 0.6059955358505249
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00139.jpg",
+    "group": "ath_valid_a00139.jpg",
+    "box": [
+     66,
+     150,
+     197,
+     549
+    ],
+    "before": 0.5539839863777161,
+    "upper body": 0.3675839304924011,
+    "legs": 0.5214419960975647
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00086.jpg",
+    "group": "ath_valid_a00086.jpg",
+    "box": [
+     344,
+     240,
+     411,
+     502
+    ],
+    "before": 0.5574496984481812,
+    "upper body": 0.3307551443576813,
+    "legs": 0.39920225739479065
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00017.jpg",
+    "group": "ath_valid_a00017.jpg",
+    "box": [
+     231,
+     22,
+     535,
+     578
+    ],
+    "before": 0.6848890781402588,
+    "upper body": 0.1867927461862564,
+    "legs": 0.6728306412696838
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00022.jpg",
+    "group": "ath_valid_a00022.jpg",
+    "box": [
+     102,
+     199,
+     189,
+     506
+    ],
+    "before": 0.6602217555046082,
+    "upper body": 0.440494179725647,
+    "legs": 0.5859441757202148
+   },
+   {
+    "set": "own31_hand",
+    "photo": "0153.jpg",
+    "group": "0153.jpg",
+    "box": [
+     951,
+     373,
+     1063,
+     734
+    ],
+    "before": 0.6375874280929565,
+    "upper body": 0.6092190146446228,
+    "legs": 0.597388744354248
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00106.jpg",
+    "group": "ath_valid_a00106.jpg",
+    "box": [
+     524,
+     87,
+     594,
+     378
+    ],
+    "before": 0.3062869906425476,
+    "upper body": 0.1071525514125824,
+    "legs": 0.2874114215373993
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00079.jpg",
+    "group": "ath_valid_a00079.jpg",
+    "box": [
+     172,
+     22,
+     461,
+     573
+    ],
+    "before": 0.6131076216697693,
+    "upper body": 0.18861040472984314,
+    "legs": 0.5863468050956726
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00021.jpg",
+    "group": "ath_valid_a00021.jpg",
+    "box": [
+     93,
+     215,
+     180,
+     416
+    ],
+    "before": 0.739010751247406,
+    "upper body": 0.7148185968399048,
+    "legs": 0.6516413688659668
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00134.jpeg",
+    "group": "ath_valid_a00134.jpeg",
+    "box": [
+     133,
+     182,
+     244,
+     427
+    ],
+    "before": 0.6092144846916199,
+    "upper body": 0.3886168897151947,
+    "legs": 0.47466206550598145
+   }
+  ]
+ },
+ "vest made ordinary blue": {
+  "people": 72,
+  "sets": {
+   "own31_hand": 8,
+   "atharion_valid": 61,
+   "sh17_val": 3
+  },
+  "mean score": {
+   "before": 0.551,
+   "upper body": 0.341,
+   "legs": 0.528
+  },
+  "above 0.30": {
+   "before": 60,
+   "upper body": 38,
+   "legs": 61
+  },
+  "change on upper body minus change on legs": {
+   "mean": -0.187,
+   "95%": [
+    -0.234,
+    -0.138
+   ]
+  },
+  "rows": [
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00107.jpg",
+    "group": "ath_valid_a00107.jpg",
+    "box": [
+     64,
+     391,
+     162,
+     628
+    ],
+    "before": 0.7696144580841064,
+    "upper body": 0.30808210372924805,
+    "legs": 0.5524935126304626
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00098.jpg",
+    "group": "ath_valid_a00098.jpg",
+    "box": [
+     47,
+     21,
+     256,
+     633
+    ],
+    "before": 0.33441588282585144,
+    "upper body": 0.4267185926437378,
+    "legs": 0.3335132896900177
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00034.jpg",
+    "group": "ath_valid_a00034.jpg",
+    "box": [
+     216,
+     79,
+     442,
+     499
+    ],
+    "before": 0.768599271774292,
+    "upper body": 0.3359091579914093,
+    "legs": 0.7475879192352295
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00087.jpg",
+    "group": "ath_valid_a00087.jpg",
+    "box": [
+     46,
+     9,
+     174,
+     599
+    ],
+    "before": 0.2659706175327301,
+    "upper body": 0.3016069829463959,
+    "legs": 0.23218509554862976
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00005.jpg",
+    "group": "ath_valid_a00005.jpg",
+    "box": [
+     183,
+     276,
+     203,
+     390
+    ],
+    "before": 0.0,
+    "upper body": 0.0,
+    "legs": 0.03388228639960289
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00022.jpg",
+    "group": "ath_valid_a00022.jpg",
+    "box": [
+     459,
+     238,
+     506,
+     358
+    ],
+    "before": 0.6457339525222778,
+    "upper body": 0.7083116173744202,
+    "legs": 0.7423926591873169
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00086.jpg",
+    "group": "ath_valid_a00086.jpg",
+    "box": [
+     430,
+     189,
+     507,
+     556
+    ],
+    "before": 0.6927270889282227,
+    "upper body": 0.48825785517692566,
+    "legs": 0.6742138266563416
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00022.jpg",
+    "group": "ath_valid_a00022.jpg",
+    "box": [
+     102,
+     199,
+     189,
+     506
+    ],
+    "before": 0.6602217555046082,
+    "upper body": 0.13282565772533417,
+    "legs": 0.6312204599380493
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00149.jpg",
+    "group": "ath_valid_a00149.jpg",
+    "box": [
+     190,
+     58,
+     399,
+     512
+    ],
+    "before": 0.6841589212417603,
+    "upper body": 0.23750919103622437,
+    "legs": 0.6662108302116394
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00026.jpg",
+    "group": "ath_valid_a00026.jpg",
+    "box": [
+     235,
+     289,
+     313,
+     494
+    ],
+    "before": 0.5518682599067688,
+    "upper body": 0.4951188266277313,
+    "legs": 0.5510414838790894
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00021.jpg",
+    "group": "ath_valid_a00021.jpg",
+    "box": [
+     184,
+     229,
+     292,
+     578
+    ],
+    "before": 0.6055225729942322,
+    "upper body": 0.4812830686569214,
+    "legs": 0.6242880821228027
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00155.jpeg",
+    "group": "ath_valid_a00155.jpeg",
+    "box": [
+     245,
+     216,
+     309,
+     429
+    ],
+    "before": 0.8596267104148865,
+    "upper body": 0.8104395270347595,
+    "legs": 0.8701624870300293
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00090.jpg",
+    "group": "ath_valid_a00090.jpg",
+    "box": [
+     162,
+     85,
+     275,
+     625
+    ],
+    "before": 0.579118549823761,
+    "upper body": 0.15100985765457153,
+    "legs": 0.5775042772293091
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00096.jpg",
+    "group": "ath_valid_a00096.jpg",
+    "box": [
+     227,
+     57,
+     423,
+     634
+    ],
+    "before": 0.27782830595970154,
+    "upper body": 0.3628903925418854,
+    "legs": 0.28929176926612854
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00087.jpg",
+    "group": "ath_valid_a00087.jpg",
+    "box": [
+     169,
+     79,
+     246,
+     537
+    ],
+    "before": 0.5214646458625793,
+    "upper body": 0.08791707456111908,
+    "legs": 0.5297101140022278
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00015.jpeg",
+    "group": "ath_valid_a00015.jpeg",
+    "box": [
+     138,
+     237,
+     206,
+     398
+    ],
+    "before": 0.68637615442276,
+    "upper body": 0.02313760668039322,
+    "legs": 0.681342363357544
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00093.jpg",
+    "group": "ath_valid_a00093.jpg",
+    "box": [
+     246,
+     178,
+     376,
+     520
+    ],
+    "before": 0.684223473072052,
+    "upper body": 0.28385671973228455,
+    "legs": 0.537510097026825
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00156.jpg",
+    "group": "ath_valid_a00156.jpg",
+    "box": [
+     167,
+     54,
+     357,
+     430
+    ],
+    "before": 0.8089537620544434,
+    "upper body": 0.49741268157958984,
+    "legs": 0.7972121834754944
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00139.jpg",
+    "group": "ath_valid_a00139.jpg",
+    "box": [
+     213,
+     182,
+     323,
+     612
+    ],
+    "before": 0.4425296187400818,
+    "upper body": 0.20628738403320312,
+    "legs": 0.33018797636032104
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00134.jpeg",
+    "group": "ath_valid_a00134.jpeg",
+    "box": [
+     133,
+     182,
+     244,
+     427
+    ],
+    "before": 0.6092144846916199,
+    "upper body": 0.6255910396575928,
+    "legs": 0.652862012386322
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00139.jpg",
+    "group": "ath_valid_a00139.jpg",
+    "box": [
+     66,
+     150,
+     197,
+     549
+    ],
+    "before": 0.5539839863777161,
+    "upper body": 0.43199124932289124,
+    "legs": 0.5545264482498169
+   },
+   {
+    "set": "own31_hand",
+    "photo": "0100.jpg",
+    "group": "0100.jpg",
+    "box": [
+     867,
+     315,
+     1009,
+     779
+    ],
+    "before": 0.7072573900222778,
+    "upper body": 0.5257500410079956,
+    "legs": 0.5996909141540527
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00141.jpg",
+    "group": "ath_valid_a00141.jpg",
+    "box": [
+     201,
+     55,
+     427,
+     485
+    ],
+    "before": 0.7916633486747742,
+    "upper body": 0.3355094790458679,
+    "legs": 0.7525292634963989
+   },
+   {
+    "set": "own31_hand",
+    "photo": "0077.jpg",
+    "group": "0077.jpg",
+    "box": [
+     777,
+     51,
+     1122,
+     798
+    ],
+    "before": 0.2838619649410248,
+    "upper body": 0.10003933310508728,
+    "legs": 0.2794232666492462
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00139.jpg",
+    "group": "ath_valid_a00139.jpg",
+    "box": [
+     334,
+     145,
+     428,
+     619
+    ],
+    "before": 0.47074276208877563,
+    "upper body": 0.3460956811904907,
+    "legs": 0.46641483902931213
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00030.jpg",
+    "group": "ath_valid_a00030.jpg",
+    "box": [
+     180,
+     6,
+     506,
+     621
+    ],
+    "before": 0.3986232280731201,
+    "upper body": 0.2179505079984665,
+    "legs": 0.40057608485221863
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00153.jpg",
+    "group": "ath_valid_a00153.jpg",
+    "box": [
+     233,
+     42,
+     478,
+     511
+    ],
+    "before": 0.7670940160751343,
+    "upper body": 0.33142203092575073,
+    "legs": 0.7381805181503296
+   },
+   {
+    "set": "own31_hand",
+    "photo": "0106.jpg",
+    "group": "0106.jpg",
+    "box": [
+     690,
+     329,
+     814,
+     668
+    ],
+    "before": 0.6547456383705139,
+    "upper body": 0.8050431609153748,
+    "legs": 0.6345117092132568
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00015.jpeg",
+    "group": "ath_valid_a00015.jpeg",
+    "box": [
+     39,
+     216,
+     130,
+     432
+    ],
+    "before": 0.5747646689414978,
+    "upper body": 0.2628360390663147,
+    "legs": 0.521243691444397
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00087.jpg",
+    "group": "ath_valid_a00087.jpg",
+    "box": [
+     240,
+     120,
+     316,
+     502
+    ],
+    "before": 0.6599421501159668,
+    "upper body": 0.2035658210515976,
+    "legs": 0.6408653259277344
+   },
+   {
+    "set": "sh17_val",
+    "photo": "sh17_val_01605.jpg",
+    "group": "sh17_val_01605.jpg",
+    "box": [
+     562,
+     317,
+     708,
+     730
+    ],
+    "before": 0.7632854580879211,
+    "upper body": 0.5102469325065613,
+    "legs": 0.5958805084228516
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00139.jpg",
+    "group": "ath_valid_a00139.jpg",
+    "box": [
+     420,
+     171,
+     487,
+     614
+    ],
+    "before": 0.3448210656642914,
+    "upper body": 0.0,
+    "legs": 0.3324691653251648
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00157.jpg",
+    "group": "ath_valid_a00157.jpg",
+    "box": [
+     230,
+     239,
+     329,
+     569
+    ],
+    "before": 0.5783087611198425,
+    "upper body": 0.4955104887485504,
+    "legs": 0.6026840209960938
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00106.jpg",
+    "group": "ath_valid_a00106.jpg",
+    "box": [
+     524,
+     87,
+     594,
+     378
+    ],
+    "before": 0.3062869906425476,
+    "upper body": 0.27764415740966797,
+    "legs": 0.3197566270828247
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00063.jpeg",
+    "group": "ath_valid_a00063.jpeg",
+    "box": [
+     314,
+     123,
+     420,
+     381
+    ],
+    "before": 0.12767861783504486,
+    "upper body": 0.0,
+    "legs": 0.09973500669002533
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00164.jpg",
+    "group": "ath_valid_a00164.jpg",
+    "box": [
+     222,
+     64,
+     479,
+     561
+    ],
+    "before": 0.6764234900474548,
+    "upper body": 0.4015839695930481,
+    "legs": 0.706339955329895
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00019.jpg",
+    "group": "ath_valid_a00019.jpg",
+    "box": [
+     271,
+     297,
+     320,
+     475
+    ],
+    "before": 0.707512617111206,
+    "upper body": 0.41434943675994873,
+    "legs": 0.7042446732521057
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00003.jpg",
+    "group": "ath_valid_a00003.jpg",
+    "box": [
+     450,
+     400,
+     490,
+     612
+    ],
+    "before": 0.5846046805381775,
+    "upper body": 0.7322149276733398,
+    "legs": 0.6400443911552429
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00017.jpg",
+    "group": "ath_valid_a00017.jpg",
+    "box": [
+     231,
+     22,
+     535,
+     578
+    ],
+    "before": 0.6848890781402588,
+    "upper body": 0.24551260471343994,
+    "legs": 0.6849913597106934
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00147.jpg",
+    "group": "ath_valid_a00147.jpg",
+    "box": [
+     212,
+     41,
+     452,
+     524
+    ],
+    "before": 0.6909236907958984,
+    "upper body": 0.28789475560188293,
+    "legs": 0.6811307668685913
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00047.jpg",
+    "group": "ath_valid_a00047.jpg",
+    "box": [
+     251,
+     253,
+     401,
+     607
+    ],
+    "before": 0.2857876420021057,
+    "upper body": 0.20815198123455048,
+    "legs": 0.2750418782234192
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00055.jpg",
+    "group": "ath_valid_a00055.jpg",
+    "box": [
+     187,
+     35,
+     450,
+     520
+    ],
+    "before": 0.6191509366035461,
+    "upper body": 0.19321861863136292,
+    "legs": 0.6595160961151123
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00021.jpg",
+    "group": "ath_valid_a00021.jpg",
+    "box": [
+     93,
+     215,
+     180,
+     416
+    ],
+    "before": 0.739010751247406,
+    "upper body": 0.6311501860618591,
+    "legs": 0.6530666351318359
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00007.jpg",
+    "group": "ath_valid_a00007.jpg",
+    "box": [
+     512,
+     218,
+     568,
+     496
+    ],
+    "before": 0.6250678896903992,
+    "upper body": 0.36630749702453613,
+    "legs": 0.5664442181587219
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00007.jpg",
+    "group": "ath_valid_a00007.jpg",
+    "box": [
+     427,
+     213,
+     475,
+     463
+    ],
+    "before": 0.5886743068695068,
+    "upper body": 0.3322230875492096,
+    "legs": 0.5343285202980042
+   },
+   {
+    "set": "own31_hand",
+    "photo": "0153.jpg",
+    "group": "0153.jpg",
+    "box": [
+     951,
+     373,
+     1063,
+     734
+    ],
+    "before": 0.6375874280929565,
+    "upper body": 0.7018420100212097,
+    "legs": 0.6332975029945374
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00148.jpg",
+    "group": "ath_valid_a00148.jpg",
+    "box": [
+     186,
+     18,
+     470,
+     541
+    ],
+    "before": 0.7617651224136353,
+    "upper body": 0.2819622755050659,
+    "legs": 0.7508378028869629
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00086.jpg",
+    "group": "ath_valid_a00086.jpg",
+    "box": [
+     169,
+     207,
+     254,
+     592
+    ],
+    "before": 0.699669361114502,
+    "upper body": 0.08075124025344849,
+    "legs": 0.6656315326690674
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00086.jpg",
+    "group": "ath_valid_a00086.jpg",
+    "box": [
+     344,
+     240,
+     411,
+     502
+    ],
+    "before": 0.5574496984481812,
+    "upper body": 0.1364196389913559,
+    "legs": 0.48695147037506104
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00126.jpg",
+    "group": "ath_valid_a00126.jpg",
+    "box": [
+     161,
+     13,
+     457,
+     633
+    ],
+    "before": 0.22952976822853088,
+    "upper body": 0.3039108216762543,
+    "legs": 0.24200423061847687
+   },
+   {
+    "set": "own31_hand",
+    "photo": "0034.jpg",
+    "group": "0034.jpg",
+    "box": [
+     21,
+     380,
+     152,
+     682
+    ],
+    "before": 0.6865395307540894,
+    "upper body": 0.3835824131965637,
+    "legs": 0.562802255153656
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00138.jpg",
+    "group": "ath_valid_a00138.jpg",
+    "box": [
+     0,
+     143,
+     130,
+     507
+    ],
+    "before": 0.4202285706996918,
+    "upper body": 0.246891587972641,
+    "legs": 0.3271523416042328
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00087.jpg",
+    "group": "ath_valid_a00087.jpg",
+    "box": [
+     404,
+     85,
+     487,
+     543
+    ],
+    "before": 0.6748577952384949,
+    "upper body": 0.21946321427822113,
+    "legs": 0.6766223311424255
+   },
+   {
+    "set": "own31_hand",
+    "photo": "0106.jpg",
+    "group": "0106.jpg",
+    "box": [
+     543,
+     347,
+     622,
+     631
+    ],
+    "before": 0.6158652305603027,
+    "upper body": 0.7457486391067505,
+    "legs": 0.6839995980262756
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00151.jpg",
+    "group": "ath_valid_a00151.jpg",
+    "box": [
+     217,
+     47,
+     440,
+     545
+    ],
+    "before": 0.7594724893569946,
+    "upper body": 0.2927960455417633,
+    "legs": 0.7483416199684143
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00024.jpg",
+    "group": "ath_valid_a00024.jpg",
+    "box": [
+     132,
+     36,
+     372,
+     608
+    ],
+    "before": 0.19271500408649445,
+    "upper body": 0.2646885812282562,
+    "legs": 0.23853199183940887
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00079.jpg",
+    "group": "ath_valid_a00079.jpg",
+    "box": [
+     172,
+     22,
+     461,
+     573
+    ],
+    "before": 0.6131076216697693,
+    "upper body": 0.3052755892276764,
+    "legs": 0.6685147285461426
+   },
+   {
+    "set": "own31_hand",
+    "photo": "0117.jpg",
+    "group": "0117.jpg",
+    "box": [
+     383,
+     399,
+     483,
+     793
+    ],
+    "before": 0.4867995083332062,
+    "upper body": 0.02271716482937336,
+    "legs": 0.32647705078125
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00091.jpg",
+    "group": "ath_valid_a00091.jpg",
+    "box": [
+     301,
+     173,
+     412,
+     632
+    ],
+    "before": 0.5828095078468323,
+    "upper body": 0.16175958514213562,
+    "legs": 0.5126920342445374
+   },
+   {
+    "set": "sh17_val",
+    "photo": "sh17_val_00029.jpg",
+    "group": "sh17_val_00029.jpg",
+    "box": [
+     789,
+     628,
+     918,
+     947
+    ],
+    "before": 0.7626797556877136,
+    "upper body": 0.8544445633888245,
+    "legs": 0.7698083519935608
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00165.jpg",
+    "group": "ath_valid_a00165.jpg",
+    "box": [
+     177,
+     198,
+     255,
+     427
+    ],
+    "before": 0.21251548826694489,
+    "upper body": 0.2597748935222626,
+    "legs": 0.39654916524887085
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00022.jpg",
+    "group": "ath_valid_a00022.jpg",
+    "box": [
+     171,
+     170,
+     348,
+     511
+    ],
+    "before": 0.6259426474571228,
+    "upper body": 0.4345948100090027,
+    "legs": 0.5894055366516113
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00088.jpg",
+    "group": "ath_valid_a00088.jpg",
+    "box": [
+     275,
+     167,
+     404,
+     610
+    ],
+    "before": 0.6922566294670105,
+    "upper body": 0.43819165229797363,
+    "legs": 0.6609147787094116
+   },
+   {
+    "set": "own31_hand",
+    "photo": "0014.jpg",
+    "group": "0014.jpg",
+    "box": [
+     578,
+     148,
+     841,
+     802
+    ],
+    "before": 0.5958766341209412,
+    "upper body": 0.4801706373691559,
+    "legs": 0.5245761275291443
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00162.jpg",
+    "group": "ath_valid_a00162.jpg",
+    "box": [
+     193,
+     76,
+     462,
+     618
+    ],
+    "before": 0.6970720291137695,
+    "upper body": 0.2961437702178955,
+    "legs": 0.6940910220146179
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00087.jpg",
+    "group": "ath_valid_a00087.jpg",
+    "box": [
+     309,
+     140,
+     401,
+     515
+    ],
+    "before": 0.5568594932556152,
+    "upper body": 0.46672239899635315,
+    "legs": 0.49941346049308777
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00005.jpg",
+    "group": "ath_valid_a00005.jpg",
+    "box": [
+     91,
+     364,
+     113,
+     481
+    ],
+    "before": 0.1868429332971573,
+    "upper body": 0.0,
+    "legs": 0.0
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00155.jpeg",
+    "group": "ath_valid_a00155.jpeg",
+    "box": [
+     302,
+     223,
+     366,
+     416
+    ],
+    "before": 0.7393613457679749,
+    "upper body": 0.7062569856643677,
+    "legs": 0.7036160826683044
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00138.jpg",
+    "group": "ath_valid_a00138.jpg",
+    "box": [
+     271,
+     108,
+     383,
+     517
+    ],
+    "before": 0.5681995749473572,
+    "upper body": 0.46161991357803345,
+    "legs": 0.5430998802185059
+   },
+   {
+    "set": "sh17_val",
+    "photo": "sh17_val_00856.jpg",
+    "group": "sh17_val_00856.jpg",
+    "box": [
+     421,
+     610,
+     545,
+     949
+    ],
+    "before": 0.0,
+    "upper body": 0.25955629348754883,
+    "legs": 0.0
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00025.jpg",
+    "group": "ath_valid_a00025.jpg",
+    "box": [
+     457,
+     129,
+     545,
+     595
+    ],
+    "before": 0.11077522486448288,
+    "upper body": 0.0,
+    "legs": 0.11213123798370361
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00090.jpg",
+    "group": "ath_valid_a00090.jpg",
+    "box": [
+     23,
+     26,
+     169,
+     627
+    ],
+    "before": 0.3415028750896454,
+    "upper body": 0.14922715723514557,
+    "legs": 0.32857781648635864
+   }
+  ]
+ },
+ "hard hat made dull": {
+  "people": 80,
+  "sets": {
+   "own31_hand": 8,
+   "atharion_valid": 69,
+   "sh17_val": 3
+  },
+  "mean score": {
+   "before": 0.505,
+   "upper body": 0.468,
+   "legs": 0.497
+  },
+  "above 0.30": {
+   "before": 67,
+   "upper body": 60,
+   "legs": 66
+  },
+  "change on upper body minus change on legs": {
+   "mean": -0.028,
+   "95%": [
+    -0.048,
+    -0.011
+   ]
+  },
+  "rows": [
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00017.jpg",
+    "group": "ath_valid_a00017.jpg",
+    "box": [
+     231,
+     22,
+     535,
+     578
+    ],
+    "before": 0.6848890781402588,
+    "upper body": 0.6960083842277527,
+    "legs": 0.6837825775146484
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00088.jpg",
+    "group": "ath_valid_a00088.jpg",
+    "box": [
+     275,
+     167,
+     404,
+     610
+    ],
+    "before": 0.6922566294670105,
+    "upper body": 0.6813766360282898,
+    "legs": 0.6840904355049133
+   },
+   {
+    "set": "own31_hand",
+    "photo": "0014.jpg",
+    "group": "0014.jpg",
+    "box": [
+     578,
+     148,
+     841,
+     802
+    ],
+    "before": 0.5958766341209412,
+    "upper body": 0.5084578394889832,
+    "legs": 0.5515796542167664
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00143.jpeg",
+    "group": "ath_valid_a00143.jpeg",
+    "box": [
+     415,
+     120,
+     640,
+     537
+    ],
+    "before": 0.29511114954948425,
+    "upper body": 0.2529301047325134,
+    "legs": 0.2988637685775757
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00165.jpg",
+    "group": "ath_valid_a00165.jpg",
+    "box": [
+     177,
+     198,
+     255,
+     427
+    ],
+    "before": 0.21251548826694489,
+    "upper body": 0.13590238988399506,
+    "legs": 0.19824668765068054
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00023.jpg",
+    "group": "ath_valid_a00023.jpg",
+    "box": [
+     285,
+     68,
+     377,
+     579
+    ],
+    "before": 0.30330461263656616,
+    "upper body": 0.30699434876441956,
+    "legs": 0.3312441408634186
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00093.jpg",
+    "group": "ath_valid_a00093.jpg",
+    "box": [
+     246,
+     178,
+     376,
+     520
+    ],
+    "before": 0.684223473072052,
+    "upper body": 0.563940167427063,
+    "legs": 0.6768931150436401
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00153.jpg",
+    "group": "ath_valid_a00153.jpg",
+    "box": [
+     233,
+     42,
+     478,
+     511
+    ],
+    "before": 0.7670940160751343,
+    "upper body": 0.7734105587005615,
+    "legs": 0.760735273361206
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00019.jpg",
+    "group": "ath_valid_a00019.jpg",
+    "box": [
+     271,
+     297,
+     320,
+     475
+    ],
+    "before": 0.707512617111206,
+    "upper body": 0.7068697810173035,
+    "legs": 0.6710311770439148
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00162.jpg",
+    "group": "ath_valid_a00162.jpg",
+    "box": [
+     193,
+     76,
+     462,
+     618
+    ],
+    "before": 0.6970720291137695,
+    "upper body": 0.7023730278015137,
+    "legs": 0.6782972812652588
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00003.jpg",
+    "group": "ath_valid_a00003.jpg",
+    "box": [
+     450,
+     400,
+     490,
+     612
+    ],
+    "before": 0.5846046805381775,
+    "upper body": 0.4938347637653351,
+    "legs": 0.5788048505783081
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00107.jpg",
+    "group": "ath_valid_a00107.jpg",
+    "box": [
+     64,
+     391,
+     162,
+     628
+    ],
+    "before": 0.7696144580841064,
+    "upper body": 0.7463953495025635,
+    "legs": 0.7509684562683105
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00034.jpg",
+    "group": "ath_valid_a00034.jpg",
+    "box": [
+     216,
+     79,
+     442,
+     499
+    ],
+    "before": 0.768599271774292,
+    "upper body": 0.7707549929618835,
+    "legs": 0.7792630791664124
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00107.jpg",
+    "group": "ath_valid_a00107.jpg",
+    "box": [
+     343,
+     132,
+     537,
+     633
+    ],
+    "before": 0.3393278419971466,
+    "upper body": 0.3291028141975403,
+    "legs": 0.42602086067199707
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00157.jpg",
+    "group": "ath_valid_a00157.jpg",
+    "box": [
+     230,
+     239,
+     329,
+     569
+    ],
+    "before": 0.5783087611198425,
+    "upper body": 0.5832324624061584,
+    "legs": 0.6134412288665771
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00104.jpg",
+    "group": "ath_valid_a00104.jpg",
+    "box": [
+     126,
+     277,
+     199,
+     468
+    ],
+    "before": 0.3707304894924164,
+    "upper body": 0.08431053161621094,
+    "legs": 0.48259371519088745
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00021.jpg",
+    "group": "ath_valid_a00021.jpg",
+    "box": [
+     93,
+     215,
+     180,
+     416
+    ],
+    "before": 0.739010751247406,
+    "upper body": 0.7072277665138245,
+    "legs": 0.7105084657669067
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00015.jpeg",
+    "group": "ath_valid_a00015.jpeg",
+    "box": [
+     138,
+     237,
+     206,
+     398
+    ],
+    "before": 0.68637615442276,
+    "upper body": 0.653464138507843,
+    "legs": 0.673197329044342
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00086.jpg",
+    "group": "ath_valid_a00086.jpg",
+    "box": [
+     531,
+     205,
+     640,
+     635
+    ],
+    "before": 0.36631008982658386,
+    "upper body": 0.367674857378006,
+    "legs": 0.34160372614860535
+   },
+   {
+    "set": "sh17_val",
+    "photo": "sh17_val_00976.jpg",
+    "group": "sh17_val_00976.jpg",
+    "box": [
+     675,
+     291,
+     868,
+     759
+    ],
+    "before": 0.3713580071926117,
+    "upper body": 0.19472736120224,
+    "legs": 0.37284478545188904
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00098.jpg",
+    "group": "ath_valid_a00098.jpg",
+    "box": [
+     344,
+     260,
+     445,
+     599
+    ],
+    "before": 0.31602048873901367,
+    "upper body": 0.21971826255321503,
+    "legs": 0.29432573914527893
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00097.jpg",
+    "group": "ath_valid_a00097.jpg",
+    "box": [
+     34,
+     178,
+     202,
+     539
+    ],
+    "before": 0.45982643961906433,
+    "upper body": 0.41228339076042175,
+    "legs": 0.4554951786994934
+   },
+   {
+    "set": "sh17_val",
+    "photo": "sh17_val_00029.jpg",
+    "group": "sh17_val_00029.jpg",
+    "box": [
+     789,
+     628,
+     918,
+     947
+    ],
+    "before": 0.7626797556877136,
+    "upper body": 0.7450982332229614,
+    "legs": 0.7616087198257446
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00104.jpg",
+    "group": "ath_valid_a00104.jpg",
+    "box": [
+     355,
+     253,
+     452,
+     494
+    ],
+    "before": 0.5266348123550415,
+    "upper body": 0.43005940318107605,
+    "legs": 0.6395193338394165
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00063.jpeg",
+    "group": "ath_valid_a00063.jpeg",
+    "box": [
+     314,
+     123,
+     420,
+     381
+    ],
+    "before": 0.12767861783504486,
+    "upper body": 0.0,
+    "legs": 0.10394895821809769
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00091.jpg",
+    "group": "ath_valid_a00091.jpg",
+    "box": [
+     301,
+     173,
+     412,
+     632
+    ],
+    "before": 0.5828095078468323,
+    "upper body": 0.5840529203414917,
+    "legs": 0.5798711180686951
+   },
+   {
+    "set": "own31_hand",
+    "photo": "0048.jpg",
+    "group": "0048.jpg",
+    "box": [
+     343,
+     202,
+     567,
+     801
+    ],
+    "before": 0.6770365238189697,
+    "upper body": 0.6605461835861206,
+    "legs": 0.6546300649642944
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00005.jpg",
+    "group": "ath_valid_a00005.jpg",
+    "box": [
+     362,
+     240,
+     384,
+     341
+    ],
+    "before": 0.06809809058904648,
+    "upper body": 0.061087146401405334,
+    "legs": 0.06034236401319504
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00080.jpeg",
+    "group": "ath_valid_a00080.jpeg",
+    "box": [
+     234,
+     203,
+     341,
+     478
+    ],
+    "before": 0.4270918667316437,
+    "upper body": 0.4664974808692932,
+    "legs": 0.41542622447013855
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00046.jpg",
+    "group": "ath_valid_a00046.jpg",
+    "box": [
+     0,
+     126,
+     64,
+     490
+    ],
+    "before": 0.17123925685882568,
+    "upper body": 0.17178033292293549,
+    "legs": 0.20256772637367249
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00023.jpg",
+    "group": "ath_valid_a00023.jpg",
+    "box": [
+     196,
+     104,
+     308,
+     586
+    ],
+    "before": 0.1671830415725708,
+    "upper body": 0.16478696465492249,
+    "legs": 0.16942515969276428
+   },
+   {
+    "set": "own31_hand",
+    "photo": "0106.jpg",
+    "group": "0106.jpg",
+    "box": [
+     690,
+     329,
+     814,
+     668
+    ],
+    "before": 0.6547456383705139,
+    "upper body": 0.6546078324317932,
+    "legs": 0.675481915473938
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00155.jpeg",
+    "group": "ath_valid_a00155.jpeg",
+    "box": [
+     302,
+     223,
+     366,
+     416
+    ],
+    "before": 0.7393613457679749,
+    "upper body": 0.6850103735923767,
+    "legs": 0.7126522064208984
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00102.jpg",
+    "group": "ath_valid_a00102.jpg",
+    "box": [
+     126,
+     64,
+     366,
+     636
+    ],
+    "before": 0.3563663959503174,
+    "upper body": 0.36812692880630493,
+    "legs": 0.3612252175807953
+   },
+   {
+    "set": "own31_hand",
+    "photo": "0117.jpg",
+    "group": "0117.jpg",
+    "box": [
+     383,
+     399,
+     483,
+     793
+    ],
+    "before": 0.4867995083332062,
+    "upper body": 0.4870092570781708,
+    "legs": 0.43820297718048096
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00151.jpg",
+    "group": "ath_valid_a00151.jpg",
+    "box": [
+     217,
+     47,
+     440,
+     545
+    ],
+    "before": 0.7594724893569946,
+    "upper body": 0.7645784020423889,
+    "legs": 0.760671854019165
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00138.jpg",
+    "group": "ath_valid_a00138.jpg",
+    "box": [
+     0,
+     143,
+     130,
+     507
+    ],
+    "before": 0.4202285706996918,
+    "upper body": 0.42890477180480957,
+    "legs": 0.3686521053314209
+   },
+   {
+    "set": "own31_hand",
+    "photo": "0106.jpg",
+    "group": "0106.jpg",
+    "box": [
+     543,
+     347,
+     622,
+     631
+    ],
+    "before": 0.6158652305603027,
+    "upper body": 0.6021196246147156,
+    "legs": 0.6520717144012451
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00097.jpg",
+    "group": "ath_valid_a00097.jpg",
+    "box": [
+     232,
+     190,
+     377,
+     532
+    ],
+    "before": 0.4144730865955353,
+    "upper body": 0.28614357113838196,
+    "legs": 0.38507789373397827
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00005.jpg",
+    "group": "ath_valid_a00005.jpg",
+    "box": [
+     91,
+     364,
+     113,
+     481
+    ],
+    "before": 0.1868429332971573,
+    "upper body": 0.0,
+    "legs": 0.1709122508764267
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00106.jpg",
+    "group": "ath_valid_a00106.jpg",
+    "box": [
+     249,
+     97,
+     355,
+     342
+    ],
+    "before": 0.4587145149707794,
+    "upper body": 0.4158422648906708,
+    "legs": 0.3407115042209625
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00090.jpg",
+    "group": "ath_valid_a00090.jpg",
+    "box": [
+     162,
+     85,
+     275,
+     625
+    ],
+    "before": 0.579118549823761,
+    "upper body": 0.5840620994567871,
+    "legs": 0.5851784348487854
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00018.jpg",
+    "group": "ath_valid_a00018.jpg",
+    "box": [
+     36,
+     127,
+     245,
+     582
+    ],
+    "before": 0.270958811044693,
+    "upper body": 0.2792879641056061,
+    "legs": 0.27737921476364136
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00164.jpg",
+    "group": "ath_valid_a00164.jpg",
+    "box": [
+     222,
+     64,
+     479,
+     561
+    ],
+    "before": 0.6764234900474548,
+    "upper body": 0.6821120977401733,
+    "legs": 0.6845180988311768
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00139.jpg",
+    "group": "ath_valid_a00139.jpg",
+    "box": [
+     420,
+     171,
+     487,
+     614
+    ],
+    "before": 0.3448210656642914,
+    "upper body": 0.33226636052131653,
+    "legs": 0.30904749035835266
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00087.jpg",
+    "group": "ath_valid_a00087.jpg",
+    "box": [
+     240,
+     120,
+     316,
+     502
+    ],
+    "before": 0.6599421501159668,
+    "upper body": 0.6509225368499756,
+    "legs": 0.6395052671432495
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00022.jpg",
+    "group": "ath_valid_a00022.jpg",
+    "box": [
+     102,
+     199,
+     189,
+     506
+    ],
+    "before": 0.6602217555046082,
+    "upper body": 0.6439467072486877,
+    "legs": 0.6457796096801758
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00149.jpg",
+    "group": "ath_valid_a00149.jpg",
+    "box": [
+     190,
+     58,
+     399,
+     512
+    ],
+    "before": 0.6841589212417603,
+    "upper body": 0.6930678486824036,
+    "legs": 0.6698053479194641
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00113.jpeg",
+    "group": "ath_valid_a00113.jpeg",
+    "box": [
+     474,
+     231,
+     599,
+     555
+    ],
+    "before": 0.43131768703460693,
+    "upper body": 0.29314932227134705,
+    "legs": 0.3784262239933014
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00157.jpg",
+    "group": "ath_valid_a00157.jpg",
+    "box": [
+     318,
+     230,
+     418,
+     559
+    ],
+    "before": 0.7002279758453369,
+    "upper body": 0.652309238910675,
+    "legs": 0.691162645816803
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00064.jpeg",
+    "group": "ath_valid_a00064.jpeg",
+    "box": [
+     501,
+     286,
+     605,
+     473
+    ],
+    "before": 0.43876808881759644,
+    "upper body": 0.4950929880142212,
+    "legs": 0.4028998911380768
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00139.jpg",
+    "group": "ath_valid_a00139.jpg",
+    "box": [
+     66,
+     150,
+     197,
+     549
+    ],
+    "before": 0.5539839863777161,
+    "upper body": 0.42329901456832886,
+    "legs": 0.5464609861373901
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00019.jpg",
+    "group": "ath_valid_a00019.jpg",
+    "box": [
+     317,
+     319,
+     388,
+     499
+    ],
+    "before": 0.5289491415023804,
+    "upper body": 0.48909270763397217,
+    "legs": 0.450968861579895
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00022.jpg",
+    "group": "ath_valid_a00022.jpg",
+    "box": [
+     354,
+     240,
+     405,
+     352
+    ],
+    "before": 0.6598698496818542,
+    "upper body": 0.6051270961761475,
+    "legs": 0.6161351799964905
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00087.jpg",
+    "group": "ath_valid_a00087.jpg",
+    "box": [
+     491,
+     159,
+     602,
+     592
+    ],
+    "before": 0.5975785851478577,
+    "upper body": 0.5997294783592224,
+    "legs": 0.5534976124763489
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00102.jpg",
+    "group": "ath_valid_a00102.jpg",
+    "box": [
+     369,
+     138,
+     565,
+     631
+    ],
+    "before": 0.4409116208553314,
+    "upper body": 0.44851669669151306,
+    "legs": 0.40151578187942505
+   },
+   {
+    "set": "sh17_val",
+    "photo": "sh17_val_00378.jpg",
+    "group": "sh17_val_00378.jpg",
+    "box": [
+     163,
+     300,
+     445,
+     843
+    ],
+    "before": 0.12741485238075256,
+    "upper body": 0.08100936561822891,
+    "legs": 0.13606183230876923
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00156.jpg",
+    "group": "ath_valid_a00156.jpg",
+    "box": [
+     167,
+     54,
+     357,
+     430
+    ],
+    "before": 0.8089537620544434,
+    "upper body": 0.8113135695457458,
+    "legs": 0.8129699230194092
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00005.jpg",
+    "group": "ath_valid_a00005.jpg",
+    "box": [
+     183,
+     276,
+     203,
+     390
+    ],
+    "before": 0.0,
+    "upper body": 0.0,
+    "legs": 0.0
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00126.jpg",
+    "group": "ath_valid_a00126.jpg",
+    "box": [
+     161,
+     13,
+     457,
+     633
+    ],
+    "before": 0.22952976822853088,
+    "upper body": 0.22940799593925476,
+    "legs": 0.22078096866607666
+   },
+   {
+    "set": "own31_hand",
+    "photo": "0052.jpg",
+    "group": "0052.jpg",
+    "box": [
+     629,
+     113,
+     769,
+     573
+    ],
+    "before": 0.6047288179397583,
+    "upper body": 0.6386221051216125,
+    "legs": 0.6213979125022888
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00141.jpg",
+    "group": "ath_valid_a00141.jpg",
+    "box": [
+     201,
+     55,
+     427,
+     485
+    ],
+    "before": 0.7916633486747742,
+    "upper body": 0.7656654119491577,
+    "legs": 0.7770159244537354
+   },
+   {
+    "set": "own31_hand",
+    "photo": "0048.jpg",
+    "group": "0048.jpg",
+    "box": [
+     797,
+     187,
+     1041,
+     790
+    ],
+    "before": 0.606935977935791,
+    "upper body": 0.5066948533058167,
+    "legs": 0.5644152164459229
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00030.jpg",
+    "group": "ath_valid_a00030.jpg",
+    "box": [
+     180,
+     6,
+     506,
+     621
+    ],
+    "before": 0.3986232280731201,
+    "upper body": 0.4072172939777374,
+    "legs": 0.3922024965286255
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00025.jpg",
+    "group": "ath_valid_a00025.jpg",
+    "box": [
+     599,
+     112,
+     636,
+     477
+    ],
+    "before": 0.13418756425380707,
+    "upper body": 0.020534701645374298,
+    "legs": 0.1266680657863617
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00087.jpg",
+    "group": "ath_valid_a00087.jpg",
+    "box": [
+     46,
+     9,
+     174,
+     599
+    ],
+    "before": 0.2659706175327301,
+    "upper body": 0.2687683403491974,
+    "legs": 0.20897746086120605
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00086.jpg",
+    "group": "ath_valid_a00086.jpg",
+    "box": [
+     430,
+     189,
+     507,
+     556
+    ],
+    "before": 0.6927270889282227,
+    "upper body": 0.6670858263969421,
+    "legs": 0.6991541981697083
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00123.jpeg",
+    "group": "ath_valid_a00123.jpeg",
+    "box": [
+     286,
+     179,
+     418,
+     419
+    ],
+    "before": 0.46318861842155457,
+    "upper body": 0.24670381844043732,
+    "legs": 0.4611780345439911
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00139.jpg",
+    "group": "ath_valid_a00139.jpg",
+    "box": [
+     334,
+     145,
+     428,
+     619
+    ],
+    "before": 0.47074276208877563,
+    "upper body": 0.47144708037376404,
+    "legs": 0.4678323268890381
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00086.jpg",
+    "group": "ath_valid_a00086.jpg",
+    "box": [
+     344,
+     240,
+     411,
+     502
+    ],
+    "before": 0.5574496984481812,
+    "upper body": 0.5152010917663574,
+    "legs": 0.5738096237182617
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00055.jpg",
+    "group": "ath_valid_a00055.jpg",
+    "box": [
+     187,
+     35,
+     450,
+     520
+    ],
+    "before": 0.6191509366035461,
+    "upper body": 0.6306124925613403,
+    "legs": 0.6133471727371216
+   },
+   {
+    "set": "own31_hand",
+    "photo": "0048.jpg",
+    "group": "0048.jpg",
+    "box": [
+     1054,
+     143,
+     1183,
+     713
+    ],
+    "before": 0.62059086561203,
+    "upper body": 0.5829158425331116,
+    "legs": 0.6034103035926819
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00065.jpeg",
+    "group": "ath_valid_a00065.jpeg",
+    "box": [
+     303,
+     144,
+     463,
+     467
+    ],
+    "before": 0.42662492394447327,
+    "upper body": 0.33134451508522034,
+    "legs": 0.3852037489414215
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00090.jpg",
+    "group": "ath_valid_a00090.jpg",
+    "box": [
+     23,
+     26,
+     169,
+     627
+    ],
+    "before": 0.3415028750896454,
+    "upper body": 0.34423401951789856,
+    "legs": 0.33619338274002075
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00134.jpeg",
+    "group": "ath_valid_a00134.jpeg",
+    "box": [
+     133,
+     182,
+     244,
+     427
+    ],
+    "before": 0.6092144846916199,
+    "upper body": 0.5197290182113647,
+    "legs": 0.624142050743103
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00086.jpg",
+    "group": "ath_valid_a00086.jpg",
+    "box": [
+     245,
+     142,
+     363,
+     635
+    ],
+    "before": 0.4234052300453186,
+    "upper body": 0.4228662848472595,
+    "legs": 0.41466617584228516
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00155.jpeg",
+    "group": "ath_valid_a00155.jpeg",
+    "box": [
+     245,
+     216,
+     309,
+     429
+    ],
+    "before": 0.8596267104148865,
+    "upper body": 0.8637381196022034,
+    "legs": 0.8725736141204834
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00023.jpg",
+    "group": "ath_valid_a00023.jpg",
+    "box": [
+     367,
+     130,
+     466,
+     573
+    ],
+    "before": 0.38921216130256653,
+    "upper body": 0.24319060146808624,
+    "legs": 0.3912038803100586
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00087.jpg",
+    "group": "ath_valid_a00087.jpg",
+    "box": [
+     169,
+     79,
+     246,
+     537
+    ],
+    "before": 0.5214646458625793,
+    "upper body": 0.5206524133682251,
+    "legs": 0.5293100476264954
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00007.jpg",
+    "group": "ath_valid_a00007.jpg",
+    "box": [
+     512,
+     218,
+     568,
+     496
+    ],
+    "before": 0.6250678896903992,
+    "upper body": 0.6250993609428406,
+    "legs": 0.5703761577606201
+   }
+  ]
+ },
+ "no equipment: upper body made bright": {
+  "people": 80,
+  "sets": {
+   "own31_hand": 6,
+   "sh17_val": 50,
+   "sfchd_pairs": 20,
+   "atharion_valid": 4
+  },
+  "mean score": {
+   "before": 0.404,
+   "upper body": 0.362,
+   "legs": 0.331
+  },
+  "above 0.30": {
+   "before": 53,
+   "upper body": 45,
+   "legs": 47
+  },
+  "change on upper body minus change on legs": {
+   "mean": 0.031,
+   "95%": [
+    -0.006,
+    0.068
+   ]
+  },
+  "rows": [
+   {
+    "set": "sh17_val",
+    "photo": "sh17_val_01571.jpg",
+    "group": "sh17_val_01571.jpg",
+    "box": [
+     57,
+     585,
+     278,
+     1183
+    ],
+    "before": 0.5253034830093384,
+    "upper body": 0.36044228076934814,
+    "legs": 0.28379473090171814
+   },
+   {
+    "set": "sh17_val",
+    "photo": "sh17_val_01112.jpg",
+    "group": "sh17_val_01112.jpg",
+    "box": [
+     740,
+     168,
+     1081,
+     821
+    ],
+    "before": 0.2711803615093231,
+    "upper body": 0.15833842754364014,
+    "legs": 0.26775360107421875
+   },
+   {
+    "set": "sh17_val",
+    "photo": "sh17_val_00161.jpg",
+    "group": "sh17_val_00161.jpg",
+    "box": [
+     774,
+     442,
+     876,
+     710
+    ],
+    "before": 0.5951778292655945,
+    "upper body": 0.34888699650764465,
+    "legs": 0.42021939158439636
+   },
+   {
+    "set": "sh17_val",
+    "photo": "sh17_val_01233.jpg",
+    "group": "sh17_val_01233.jpg",
+    "box": [
+     584,
+     156,
+     834,
+     881
+    ],
+    "before": 0.6383683085441589,
+    "upper body": 0.6270478963851929,
+    "legs": 0.5971282124519348
+   },
+   {
+    "set": "sh17_val",
+    "photo": "sh17_val_00027.jpg",
+    "group": "sh17_val_00027.jpg",
+    "box": [
+     724,
+     277,
+     920,
+     802
+    ],
+    "before": 0.4285195469856262,
+    "upper body": 0.42206859588623047,
+    "legs": 0.30572664737701416
+   },
+   {
+    "set": "sfchd_pairs",
+    "photo": "192.168.2.32_neg_port31_0.jpg",
+    "group": "192.168.2.32",
+    "box": [
+     163,
+     188,
+     387,
+     604
+    ],
+    "before": 0.36875608563423157,
+    "upper body": 0.24828766286373138,
+    "legs": 0.2741345763206482
+   },
+   {
+    "set": "sh17_val",
+    "photo": "sh17_val_01241.jpg",
+    "group": "sh17_val_01241.jpg",
+    "box": [
+     155,
+     29,
+     555,
+     804
+    ],
+    "before": 0.1863531470298767,
+    "upper body": 0.179510235786438,
+    "legs": 0.1927594095468521
+   },
+   {
+    "set": "sfchd_pairs",
+    "photo": "192.168.11.13_neg_3c_447.jpg",
+    "group": "192.168.11.13",
+    "box": [
+     491,
+     350,
+     572,
+     548
+    ],
+    "before": 0.1225130558013916,
+    "upper body": 0.02867051772773266,
+    "legs": 0.09991064667701721
+   },
+   {
+    "set": "sh17_val",
+    "photo": "sh17_val_01106.jpg",
+    "group": "sh17_val_01106.jpg",
+    "box": [
+     199,
+     105,
+     562,
+     1179
+    ],
+    "before": 0.1213168352842331,
+    "upper body": 0.2070292830467224,
+    "legs": 0.1290578991174698
+   },
+   {
+    "set": "sh17_val",
+    "photo": "sh17_val_00191.jpg",
+    "group": "sh17_val_00191.jpg",
+    "box": [
+     317,
+     346,
+     567,
+     843
+    ],
+    "before": 0.11104641854763031,
+    "upper body": 0.08288723230361938,
+    "legs": 0.17994923889636993
+   },
+   {
+    "set": "sfchd_pairs",
+    "photo": "192.168.2.43_neg_port43_4.jpg",
+    "group": "192.168.2.43",
+    "box": [
+     635,
+     226,
+     807,
+     613
+    ],
+    "before": 0.6552688479423523,
+    "upper body": 0.5721879601478577,
+    "legs": 0.5054340958595276
+   },
+   {
+    "set": "sfchd_pairs",
+    "photo": "192.168.2.22_ceshi_duanxiu_1_52.jpg",
+    "group": "192.168.2.22",
+    "box": [
+     425,
+     388,
+     519,
+     658
+    ],
+    "before": 0.7112849950790405,
+    "upper body": 0.6579758524894714,
+    "legs": 0.6659736633300781
+   },
+   {
+    "set": "sh17_val",
+    "photo": "sh17_val_00914.jpg",
+    "group": "sh17_val_00914.jpg",
+    "box": [
+     541,
+     513,
+     686,
+     895
+    ],
+    "before": 0.48740723729133606,
+    "upper body": 0.24893802404403687,
+    "legs": 0.3515974283218384
+   },
+   {
+    "set": "sh17_val",
+    "photo": "sh17_val_00118.jpg",
+    "group": "sh17_val_00118.jpg",
+    "box": [
+     783,
+     329,
+     911,
+     663
+    ],
+    "before": 0.11512285470962524,
+    "upper body": 0.23886989057064056,
+    "legs": 0.10481741279363632
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00008.jpg",
+    "group": "ath_valid_a00008.jpg",
+    "box": [
+     483,
+     453,
+     501,
+     563
+    ],
+    "before": 0.0,
+    "upper body": 0.0,
+    "legs": 0.0
+   },
+   {
+    "set": "sfchd_pairs",
+    "photo": "192.168.2.45_neg_port45_2.jpg",
+    "group": "192.168.2.45",
+    "box": [
+     933,
+     350,
+     1003,
+     581
+    ],
+    "before": 0.6678569316864014,
+    "upper body": 0.7186647057533264,
+    "legs": 0.41809913516044617
+   },
+   {
+    "set": "sh17_val",
+    "photo": "sh17_val_01551.jpg",
+    "group": "sh17_val_01551.jpg",
+    "box": [
+     266,
+     343,
+     598,
+     1000
+    ],
+    "before": 0.25004443526268005,
+    "upper body": 0.1551796942949295,
+    "legs": 0.2933162450790405
+   },
+   {
+    "set": "sh17_val",
+    "photo": "sh17_val_00937.jpg",
+    "group": "sh17_val_00937.jpg",
+    "box": [
+     620,
+     370,
+     853,
+     976
+    ],
+    "before": 0.4374237358570099,
+    "upper body": 0.2527913749217987,
+    "legs": 0.39174550771713257
+   },
+   {
+    "set": "sh17_val",
+    "photo": "sh17_val_00734.jpg",
+    "group": "sh17_val_00734.jpg",
+    "box": [
+     60,
+     62,
+     710,
+     1258
+    ],
+    "before": 0.2925204038619995,
+    "upper body": 0.1796620488166809,
+    "legs": 0.2727698087692261
+   },
+   {
+    "set": "sh17_val",
+    "photo": "sh17_val_00937.jpg",
+    "group": "sh17_val_00937.jpg",
+    "box": [
+     0,
+     394,
+     299,
+     940
+    ],
+    "before": 0.37316131591796875,
+    "upper body": 0.1799824833869934,
+    "legs": 0.34911301732063293
+   },
+   {
+    "set": "sfchd_pairs",
+    "photo": "192.168.11.13_neg_6c_475.jpg",
+    "group": "192.168.11.13",
+    "box": [
+     309,
+     369,
+     424,
+     586
+    ],
+    "before": 0.6260131597518921,
+    "upper body": 0.08586154133081436,
+    "legs": 0.13458891212940216
+   },
+   {
+    "set": "sh17_val",
+    "photo": "sh17_val_01012.jpg",
+    "group": "sh17_val_01012.jpg",
+    "box": [
+     0,
+     237,
+     347,
+     1256
+    ],
+    "before": 0.14841942489147186,
+    "upper body": 0.19988882541656494,
+    "legs": 0.17520761489868164
+   },
+   {
+    "set": "own31_hand",
+    "photo": "0067.jpg",
+    "group": "0067.jpg",
+    "box": [
+     165,
+     419,
+     379,
+     834
+    ],
+    "before": 0.2393411546945572,
+    "upper body": 0.319474458694458,
+    "legs": 0.2922833561897278
+   },
+   {
+    "set": "sh17_val",
+    "photo": "sh17_val_01605.jpg",
+    "group": "sh17_val_01605.jpg",
+    "box": [
+     346,
+     306,
+     512,
+     717
+    ],
+    "before": 0.7304597496986389,
+    "upper body": 0.6226192712783813,
+    "legs": 0.649704098701477
+   },
+   {
+    "set": "sh17_val",
+    "photo": "sh17_val_01513.jpg",
+    "group": "sh17_val_01513.jpg",
+    "box": [
+     310,
+     146,
+     474,
+     570
+    ],
+    "before": 0.19130362570285797,
+    "upper body": 0.6034117937088013,
+    "legs": 0.10938054323196411
+   },
+   {
+    "set": "sh17_val",
+    "photo": "sh17_val_01430.jpg",
+    "group": "sh17_val_01430.jpg",
+    "box": [
+     555,
+     406,
+     854,
+     1172
+    ],
+    "before": 0.17290012538433075,
+    "upper body": 0.11114710569381714,
+    "legs": 0.21896886825561523
+   },
+   {
+    "set": "sfchd_pairs",
+    "photo": "192.168.2.202_neg_port202_8.jpg",
+    "group": "192.168.2.202",
+    "box": [
+     296,
+     119,
+     390,
+     362
+    ],
+    "before": 0.7365785241127014,
+    "upper body": 0.6861935257911682,
+    "legs": 0.5401029586791992
+   },
+   {
+    "set": "own31_hand",
+    "photo": "0102.jpg",
+    "group": "0102.jpg",
+    "box": [
+     231,
+     143,
+     358,
+     843
+    ],
+    "before": 0.15453389286994934,
+    "upper body": 0.13277210295200348,
+    "legs": 0.38656681776046753
+   },
+   {
+    "set": "sh17_val",
+    "photo": "sh17_val_00872.jpg",
+    "group": "sh17_val_00872.jpg",
+    "box": [
+     506,
+     286,
+     734,
+     741
+    ],
+    "before": 0.3833915889263153,
+    "upper body": 0.5081945061683655,
+    "legs": 0.34168246388435364
+   },
+   {
+    "set": "sh17_val",
+    "photo": "sh17_val_00682.jpg",
+    "group": "sh17_val_00682.jpg",
+    "box": [
+     303,
+     539,
+     633,
+     1152
+    ],
+    "before": 0.6352229118347168,
+    "upper body": 0.2617347538471222,
+    "legs": 0.31127649545669556
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00012.jpg",
+    "group": "ath_valid_a00012.jpg",
+    "box": [
+     317,
+     57,
+     395,
+     198
+    ],
+    "before": 0.4800949692726135,
+    "upper body": 0.3794955611228943,
+    "legs": 0.19073538482189178
+   },
+   {
+    "set": "sfchd_pairs",
+    "photo": "192.168.2.204_neg_port204_6.jpg",
+    "group": "192.168.2.204",
+    "box": [
+     717,
+     262,
+     863,
+     607
+    ],
+    "before": 0.6893882155418396,
+    "upper body": 0.6600284576416016,
+    "legs": 0.566881000995636
+   },
+   {
+    "set": "sfchd_pairs",
+    "photo": "192.168.2.41_neg_port41_3.jpg",
+    "group": "192.168.2.41",
+    "box": [
+     588,
+     219,
+     757,
+     670
+    ],
+    "before": 0.582260012626648,
+    "upper body": 0.5617872476577759,
+    "legs": 0.602105438709259
+   },
+   {
+    "set": "sh17_val",
+    "photo": "sh17_val_01356.jpg",
+    "group": "sh17_val_01356.jpg",
+    "box": [
+     0,
+     566,
+     174,
+     903
+    ],
+    "before": 0.06545953452587128,
+    "upper body": 0.10220971703529358,
+    "legs": 0.07492336630821228
+   },
+   {
+    "set": "sh17_val",
+    "photo": "sh17_val_01233.jpg",
+    "group": "sh17_val_01233.jpg",
+    "box": [
+     343,
+     121,
+     571,
+     915
+    ],
+    "before": 0.5868626832962036,
+    "upper body": 0.4950844645500183,
+    "legs": 0.5602322220802307
+   },
+   {
+    "set": "sh17_val",
+    "photo": "sh17_val_00986.jpg",
+    "group": "sh17_val_00986.jpg",
+    "box": [
+     887,
+     401,
+     1033,
+     731
+    ],
+    "before": 0.2589119076728821,
+    "upper body": 0.42568737268447876,
+    "legs": 0.3714161813259125
+   },
+   {
+    "set": "sh17_val",
+    "photo": "sh17_val_00027.jpg",
+    "group": "sh17_val_00027.jpg",
+    "box": [
+     393,
+     286,
+     587,
+     805
+    ],
+    "before": 0.5022386312484741,
+    "upper body": 0.5856413841247559,
+    "legs": 0.35847845673561096
+   },
+   {
+    "set": "sfchd_pairs",
+    "photo": "192.168.2.208_neg_port208_0.jpg",
+    "group": "192.168.2.208",
+    "box": [
+     729,
+     299,
+     863,
+     595
+    ],
+    "before": 0.6757562756538391,
+    "upper body": 0.5693792104721069,
+    "legs": 0.31735068559646606
+   },
+   {
+    "set": "sh17_val",
+    "photo": "sh17_val_00118.jpg",
+    "group": "sh17_val_00118.jpg",
+    "box": [
+     632,
+     311,
+     719,
+     584
+    ],
+    "before": 0.716780424118042,
+    "upper body": 0.5947348475456238,
+    "legs": 0.624907374382019
+   },
+   {
+    "set": "sh17_val",
+    "photo": "sh17_val_00385.jpg",
+    "group": "sh17_val_00385.jpg",
+    "box": [
+     221,
+     465,
+     586,
+     1237
+    ],
+    "before": 0.23526112735271454,
+    "upper body": 0.30144381523132324,
+    "legs": 0.23077133297920227
+   },
+   {
+    "set": "sfchd_pairs",
+    "photo": "192.168.2.209_neg_port209_6.jpg",
+    "group": "192.168.2.209",
+    "box": [
+     957,
+     267,
+     1087,
+     619
+    ],
+    "before": 0.48681098222732544,
+    "upper body": 0.14939336478710175,
+    "legs": 0.3465251922607422
+   },
+   {
+    "set": "sh17_val",
+    "photo": "sh17_val_01414.jpg",
+    "group": "sh17_val_01414.jpg",
+    "box": [
+     297,
+     386,
+     488,
+     1209
+    ],
+    "before": 0.3775344789028168,
+    "upper body": 0.54770827293396,
+    "legs": 0.3729521930217743
+   },
+   {
+    "set": "own31_hand",
+    "photo": "0125.jpg",
+    "group": "0125.jpg",
+    "box": [
+     962,
+     129,
+     1013,
+     569
+    ],
+    "before": 0.0,
+    "upper body": 0.0,
+    "legs": 0.25174596905708313
+   },
+   {
+    "set": "sh17_val",
+    "photo": "sh17_val_00956.jpg",
+    "group": "sh17_val_00956.jpg",
+    "box": [
+     992,
+     186,
+     1123,
+     618
+    ],
+    "before": 0.5360954403877258,
+    "upper body": 0.5304104685783386,
+    "legs": 0.21835166215896606
+   },
+   {
+    "set": "sfchd_pairs",
+    "photo": "192.168.2.202_neg_port202_10.jpg",
+    "group": "192.168.2.202",
+    "box": [
+     324,
+     115,
+     374,
+     320
+    ],
+    "before": 0.37627652287483215,
+    "upper body": 0.49777790904045105,
+    "legs": 0.0894593745470047
+   },
+   {
+    "set": "sfchd_pairs",
+    "photo": "192.168.2.202_neg_port202_5.jpg",
+    "group": "192.168.2.202",
+    "box": [
+     379,
+     154,
+     473,
+     538
+    ],
+    "before": 0.5781624913215637,
+    "upper body": 0.0,
+    "legs": 0.508394181728363
+   },
+   {
+    "set": "own31_hand",
+    "photo": "0060.jpg",
+    "group": "0060.jpg",
+    "box": [
+     730,
+     247,
+     975,
+     784
+    ],
+    "before": 0.34360450506210327,
+    "upper body": 0.3003457188606262,
+    "legs": 0.3311989903450012
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00008.jpg",
+    "group": "ath_valid_a00008.jpg",
+    "box": [
+     498,
+     452,
+     514,
+     554
+    ],
+    "before": 0.0,
+    "upper body": 0.0,
+    "legs": 0.0
+   },
+   {
+    "set": "sh17_val",
+    "photo": "sh17_val_00191.jpg",
+    "group": "sh17_val_00191.jpg",
+    "box": [
+     106,
+     297,
+     328,
+     805
+    ],
+    "before": 0.4871775507926941,
+    "upper body": 0.29383471608161926,
+    "legs": 0.45815759897232056
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00003.jpg",
+    "group": "ath_valid_a00003.jpg",
+    "box": [
+     501,
+     433,
+     543,
+     601
+    ],
+    "before": 0.5117307305335999,
+    "upper body": 0.5310382843017578,
+    "legs": 0.38642024993896484
+   },
+   {
+    "set": "sh17_val",
+    "photo": "sh17_val_00151.jpg",
+    "group": "sh17_val_00151.jpg",
+    "box": [
+     399,
+     564,
+     599,
+     1098
+    ],
+    "before": 0.5420302152633667,
+    "upper body": 0.42854854464530945,
+    "legs": 0.4468365013599396
+   },
+   {
+    "set": "sh17_val",
+    "photo": "sh17_val_01233.jpg",
+    "group": "sh17_val_01233.jpg",
+    "box": [
+     1151,
+     151,
+     1280,
+     900
+    ],
+    "before": 0.28813663125038147,
+    "upper body": 0.22668839991092682,
+    "legs": 0.2897191643714905
+   },
+   {
+    "set": "sh17_val",
+    "photo": "sh17_val_01123.jpg",
+    "group": "sh17_val_01123.jpg",
+    "box": [
+     449,
+     866,
+     592,
+     1269
+    ],
+    "before": 0.44740504026412964,
+    "upper body": 0.7084550261497498,
+    "legs": 0.32125332951545715
+   },
+   {
+    "set": "sh17_val",
+    "photo": "sh17_val_01414.jpg",
+    "group": "sh17_val_01414.jpg",
+    "box": [
+     119,
+     418,
+     318,
+     1177
+    ],
+    "before": 0.4102117419242859,
+    "upper body": 0.5101091861724854,
+    "legs": 0.4154956638813019
+   },
+   {
+    "set": "sfchd_pairs",
+    "photo": "192.168.2.43_neg_port43_2.jpg",
+    "group": "192.168.2.43",
+    "box": [
+     611,
+     186,
+     752,
+     509
+    ],
+    "before": 0.6649621725082397,
+    "upper body": 0.5590236186981201,
+    "legs": 0.5220118165016174
+   },
+   {
+    "set": "sh17_val",
+    "photo": "sh17_val_00118.jpg",
+    "group": "sh17_val_00118.jpg",
+    "box": [
+     353,
+     397,
+     425,
+     600
+    ],
+    "before": 0.0,
+    "upper body": 0.19221174716949463,
+    "legs": 0.059934381395578384
+   },
+   {
+    "set": "own31_hand",
+    "photo": "0067.jpg",
+    "group": "0067.jpg",
+    "box": [
+     608,
+     396,
+     680,
+     657
+    ],
+    "before": 0.5781298875808716,
+    "upper body": 0.5189997553825378,
+    "legs": 0.4821084439754486
+   },
+   {
+    "set": "sfchd_pairs",
+    "photo": "192.168.2.202_neg_port202_2.jpg",
+    "group": "192.168.2.202",
+    "box": [
+     307,
+     200,
+     468,
+     696
+    ],
+    "before": 0.4278062582015991,
+    "upper body": 0.40163522958755493,
+    "legs": 0.37805867195129395
+   },
+   {
+    "set": "sh17_val",
+    "photo": "sh17_val_01254.jpg",
+    "group": "sh17_val_01254.jpg",
+    "box": [
+     649,
+     330,
+     792,
+     674
+    ],
+    "before": 0.04817572981119156,
+    "upper body": 0.3541589677333832,
+    "legs": 0.11419694870710373
+   },
+   {
+    "set": "own31_hand",
+    "photo": "0060.jpg",
+    "group": "0060.jpg",
+    "box": [
+     158,
+     227,
+     351,
+     747
+    ],
+    "before": 0.6266747713088989,
+    "upper body": 0.664243221282959,
+    "legs": 0.5582619905471802
+   },
+   {
+    "set": "sh17_val",
+    "photo": "sh17_val_00917.jpg",
+    "group": "sh17_val_00917.jpg",
+    "box": [
+     586,
+     298,
+     778,
+     754
+    ],
+    "before": 0.46109920740127563,
+    "upper body": 0.5715377330780029,
+    "legs": 0.4536241888999939
+   },
+   {
+    "set": "sfchd_pairs",
+    "photo": "192.168.2.22_ceshi_duanxiu_1_51.jpg",
+    "group": "192.168.2.22",
+    "box": [
+     400,
+     353,
+     484,
+     554
+    ],
+    "before": 0.7934150099754333,
+    "upper body": 0.7382311820983887,
+    "legs": 0.6228896379470825
+   },
+   {
+    "set": "sh17_val",
+    "photo": "sh17_val_00165.jpg",
+    "group": "sh17_val_00165.jpg",
+    "box": [
+     196,
+     439,
+     625,
+     1249
+    ],
+    "before": 0.23569458723068237,
+    "upper body": 0.29425594210624695,
+    "legs": 0.2315574586391449
+   },
+   {
+    "set": "sh17_val",
+    "photo": "sh17_val_00074.jpg",
+    "group": "sh17_val_00074.jpg",
+    "box": [
+     509,
+     575,
+     628,
+     892
+    ],
+    "before": 0.6739259362220764,
+    "upper body": 0.737535297870636,
+    "legs": 0.6189603805541992
+   },
+   {
+    "set": "sfchd_pairs",
+    "photo": "192.168.2.202_neg_port202_3.jpg",
+    "group": "192.168.2.202",
+    "box": [
+     330,
+     164,
+     442,
+     569
+    ],
+    "before": 0.707086443901062,
+    "upper body": 0.6066163778305054,
+    "legs": 0.5812428593635559
+   },
+   {
+    "set": "sh17_val",
+    "photo": "sh17_val_00686.jpg",
+    "group": "sh17_val_00686.jpg",
+    "box": [
+     454,
+     726,
+     621,
+     1246
+    ],
+    "before": 0.5321290493011475,
+    "upper body": 0.4978465735912323,
+    "legs": 0.46179714798927307
+   },
+   {
+    "set": "sh17_val",
+    "photo": "sh17_val_01240.jpg",
+    "group": "sh17_val_01240.jpg",
+    "box": [
+     238,
+     270,
+     430,
+     801
+    ],
+    "before": 0.437844842672348,
+    "upper body": 0.30391719937324524,
+    "legs": 0.09693290293216705
+   },
+   {
+    "set": "sh17_val",
+    "photo": "sh17_val_00681.jpg",
+    "group": "sh17_val_00681.jpg",
+    "box": [
+     542,
+     363,
+     664,
+     683
+    ],
+    "before": 0.06782804429531097,
+    "upper body": 0.11101523786783218,
+    "legs": 0.16706281900405884
+   },
+   {
+    "set": "sfchd_pairs",
+    "photo": "192.168.2.22_caji_1021_1_15.jpg",
+    "group": "192.168.2.22",
+    "box": [
+     1190,
+     392,
+     1258,
+     589
+    ],
+    "before": 0.41455334424972534,
+    "upper body": 0.36277469992637634,
+    "legs": 0.0
+   },
+   {
+    "set": "sfchd_pairs",
+    "photo": "192.168.2.202_neg_port202_4.jpg",
+    "group": "192.168.2.202",
+    "box": [
+     348,
+     163,
+     441,
+     552
+    ],
+    "before": 0.6844096779823303,
+    "upper body": 0.0,
+    "legs": 0.6219343543052673
+   },
+   {
+    "set": "sh17_val",
+    "photo": "sh17_val_01208.jpg",
+    "group": "sh17_val_01208.jpg",
+    "box": [
+     627,
+     483,
+     720,
+     730
+    ],
+    "before": 0.4773084819316864,
+    "upper body": 0.46812719106674194,
+    "legs": 0.37681227922439575
+   },
+   {
+    "set": "sh17_val",
+    "photo": "sh17_val_00856.jpg",
+    "group": "sh17_val_00856.jpg",
+    "box": [
+     525,
+     644,
+     597,
+     916
+    ],
+    "before": 0.02112867310643196,
+    "upper body": 0.25297340750694275,
+    "legs": 0.0
+   },
+   {
+    "set": "sh17_val",
+    "photo": "sh17_val_01012.jpg",
+    "group": "sh17_val_01012.jpg",
+    "box": [
+     577,
+     145,
+     854,
+     1261
+    ],
+    "before": 0.33184805512428284,
+    "upper body": 0.27806252241134644,
+    "legs": 0.33057257533073425
+   },
+   {
+    "set": "sh17_val",
+    "photo": "sh17_val_01254.jpg",
+    "group": "sh17_val_01254.jpg",
+    "box": [
+     553,
+     193,
+     687,
+     618
+    ],
+    "before": 0.4317021369934082,
+    "upper body": 0.24411679804325104,
+    "legs": 0.3748001158237457
+   },
+   {
+    "set": "sh17_val",
+    "photo": "sh17_val_00451.jpg",
+    "group": "sh17_val_00451.jpg",
+    "box": [
+     379,
+     484,
+     774,
+     1229
+    ],
+    "before": 0.1444905400276184,
+    "upper body": 0.1800360232591629,
+    "legs": 0.15896879136562347
+   },
+   {
+    "set": "sh17_val",
+    "photo": "sh17_val_00322.jpg",
+    "group": "sh17_val_00322.jpg",
+    "box": [
+     321,
+     395,
+     571,
+     1139
+    ],
+    "before": 0.41517704725265503,
+    "upper body": 0.3582255244255066,
+    "legs": 0.33398276567459106
+   },
+   {
+    "set": "sh17_val",
+    "photo": "sh17_val_00563.jpg",
+    "group": "sh17_val_00563.jpg",
+    "box": [
+     315,
+     422,
+     542,
+     1249
+    ],
+    "before": 0.5206344723701477,
+    "upper body": 0.2335711270570755,
+    "legs": 0.37574347853660583
+   },
+   {
+    "set": "sh17_val",
+    "photo": "sh17_val_00118.jpg",
+    "group": "sh17_val_00118.jpg",
+    "box": [
+     23,
+     306,
+     123,
+     662
+    ],
+    "before": 0.032685548067092896,
+    "upper body": 0.18212613463401794,
+    "legs": 0.052479811012744904
+   },
+   {
+    "set": "sfchd_pairs",
+    "photo": "192.168.2.204_neg_port204_1.jpg",
+    "group": "192.168.2.204",
+    "box": [
+     676,
+     266,
+     837,
+     653
+    ],
+    "before": 0.5633650422096252,
+    "upper body": 0.5846759080886841,
+    "legs": 0.5700731873512268
+   },
+   {
+    "set": "sh17_val",
+    "photo": "sh17_val_00285.jpg",
+    "group": "sh17_val_00285.jpg",
+    "box": [
+     472,
+     11,
+     763,
+     780
+    ],
+    "before": 0.463833212852478,
+    "upper body": 0.4847811162471771,
+    "legs": 0.32786279916763306
+   }
+  ]
+ },
+ "no equipment: upper body made dull": {
+  "people": 80,
+  "sets": {
+   "own31_hand": 8,
+   "sh17_val": 50,
+   "sfchd_pairs": 19,
+   "atharion_valid": 3
+  },
+  "mean score": {
+   "before": 0.413,
+   "upper body": 0.412,
+   "legs": 0.377
+  },
+  "above 0.30": {
+   "before": 55,
+   "upper body": 53,
+   "legs": 53
+  },
+  "change on upper body minus change on legs": {
+   "mean": 0.034,
+   "95%": [
+    0.006,
+    0.063
+   ]
+  },
+  "rows": [
+   {
+    "set": "sh17_val",
+    "photo": "sh17_val_01249.jpg",
+    "group": "sh17_val_01249.jpg",
+    "box": [
+     460,
+     67,
+     778,
+     840
+    ],
+    "before": 0.2754490077495575,
+    "upper body": 0.24897703528404236,
+    "legs": 0.28174230456352234
+   },
+   {
+    "set": "sh17_val",
+    "photo": "sh17_val_01112.jpg",
+    "group": "sh17_val_01112.jpg",
+    "box": [
+     342,
+     173,
+     662,
+     750
+    ],
+    "before": 0.3289479613304138,
+    "upper body": 0.24099868535995483,
+    "legs": 0.3498929440975189
+   },
+   {
+    "set": "sh17_val",
+    "photo": "sh17_val_01123.jpg",
+    "group": "sh17_val_01123.jpg",
+    "box": [
+     621,
+     839,
+     725,
+     1190
+    ],
+    "before": 0.6642939448356628,
+    "upper body": 0.6293393969535828,
+    "legs": 0.6730798482894897
+   },
+   {
+    "set": "sh17_val",
+    "photo": "sh17_val_01208.jpg",
+    "group": "sh17_val_01208.jpg",
+    "box": [
+     627,
+     483,
+     720,
+     730
+    ],
+    "before": 0.4773084819316864,
+    "upper body": 0.4908127188682556,
+    "legs": 0.47675004601478577
+   },
+   {
+    "set": "sh17_val",
+    "photo": "sh17_val_00118.jpg",
+    "group": "sh17_val_00118.jpg",
+    "box": [
+     23,
+     306,
+     123,
+     662
+    ],
+    "before": 0.032685548067092896,
+    "upper body": 0.03429479897022247,
+    "legs": 0.026341773569583893
+   },
+   {
+    "set": "own31_hand",
+    "photo": "0102.jpg",
+    "group": "0102.jpg",
+    "box": [
+     231,
+     143,
+     358,
+     843
+    ],
+    "before": 0.15453389286994934,
+    "upper body": 0.3069188892841339,
+    "legs": 0.19384682178497314
+   },
+   {
+    "set": "sh17_val",
+    "photo": "sh17_val_01131.jpg",
+    "group": "sh17_val_01131.jpg",
+    "box": [
+     0,
+     55,
+     573,
+     1171
+    ],
+    "before": 0.30078914761543274,
+    "upper body": 0.1740846186876297,
+    "legs": 0.3035074472427368
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00003.jpg",
+    "group": "ath_valid_a00003.jpg",
+    "box": [
+     501,
+     433,
+     543,
+     601
+    ],
+    "before": 0.5117307305335999,
+    "upper body": 0.5613614916801453,
+    "legs": 0.4904889464378357
+   },
+   {
+    "set": "sh17_val",
+    "photo": "sh17_val_00118.jpg",
+    "group": "sh17_val_00118.jpg",
+    "box": [
+     632,
+     311,
+     719,
+     584
+    ],
+    "before": 0.716780424118042,
+    "upper body": 0.7111313343048096,
+    "legs": 0.6726064682006836
+   },
+   {
+    "set": "own31_hand",
+    "photo": "0112.jpg",
+    "group": "0112.jpg",
+    "box": [
+     423,
+     42,
+     701,
+     625
+    ],
+    "before": 0.41219836473464966,
+    "upper body": 0.387046754360199,
+    "legs": 0.40950536727905273
+   },
+   {
+    "set": "sh17_val",
+    "photo": "sh17_val_01254.jpg",
+    "group": "sh17_val_01254.jpg",
+    "box": [
+     553,
+     193,
+     687,
+     618
+    ],
+    "before": 0.4317021369934082,
+    "upper body": 0.4264051020145416,
+    "legs": 0.44454893469810486
+   },
+   {
+    "set": "sfchd_pairs",
+    "photo": "192.168.2.204_neg_port204_6.jpg",
+    "group": "192.168.2.204",
+    "box": [
+     717,
+     262,
+     863,
+     607
+    ],
+    "before": 0.6893882155418396,
+    "upper body": 0.6819889545440674,
+    "legs": 0.6494273543357849
+   },
+   {
+    "set": "sh17_val",
+    "photo": "sh17_val_01605.jpg",
+    "group": "sh17_val_01605.jpg",
+    "box": [
+     346,
+     306,
+     512,
+     717
+    ],
+    "before": 0.7304597496986389,
+    "upper body": 0.7162191271781921,
+    "legs": 0.7323649525642395
+   },
+   {
+    "set": "sh17_val",
+    "photo": "sh17_val_00191.jpg",
+    "group": "sh17_val_00191.jpg",
+    "box": [
+     106,
+     297,
+     328,
+     805
+    ],
+    "before": 0.4871775507926941,
+    "upper body": 0.3788476288318634,
+    "legs": 0.5127588510513306
+   },
+   {
+    "set": "sh17_val",
+    "photo": "sh17_val_00872.jpg",
+    "group": "sh17_val_00872.jpg",
+    "box": [
+     506,
+     286,
+     734,
+     741
+    ],
+    "before": 0.3833915889263153,
+    "upper body": 0.4984709322452545,
+    "legs": 0.34993305802345276
+   },
+   {
+    "set": "sh17_val",
+    "photo": "sh17_val_00027.jpg",
+    "group": "sh17_val_00027.jpg",
+    "box": [
+     559,
+     270,
+     750,
+     782
+    ],
+    "before": 0.5242695808410645,
+    "upper body": 0.5414591431617737,
+    "legs": 0.4841221868991852
+   },
+   {
+    "set": "sh17_val",
+    "photo": "sh17_val_01240.jpg",
+    "group": "sh17_val_01240.jpg",
+    "box": [
+     238,
+     270,
+     430,
+     801
+    ],
+    "before": 0.437844842672348,
+    "upper body": 0.572994589805603,
+    "legs": 0.4063109755516052
+   },
+   {
+    "set": "sh17_val",
+    "photo": "sh17_val_00191.jpg",
+    "group": "sh17_val_00191.jpg",
+    "box": [
+     317,
+     346,
+     567,
+     843
+    ],
+    "before": 0.11104641854763031,
+    "upper body": 0.15906699001789093,
+    "legs": 0.11075516790151596
+   },
+   {
+    "set": "sfchd_pairs",
+    "photo": "192.168.2.202_neg_port202_10.jpg",
+    "group": "192.168.2.202",
+    "box": [
+     324,
+     115,
+     374,
+     320
+    ],
+    "before": 0.37627652287483215,
+    "upper body": 0.3436925709247589,
+    "legs": 0.29683586955070496
+   },
+   {
+    "set": "sfchd_pairs",
+    "photo": "192.168.2.22_caji_1021_1_15.jpg",
+    "group": "192.168.2.22",
+    "box": [
+     1190,
+     392,
+     1258,
+     589
+    ],
+    "before": 0.41455334424972534,
+    "upper body": 0.42653173208236694,
+    "legs": 0.38359490036964417
+   },
+   {
+    "set": "own31_hand",
+    "photo": "0067.jpg",
+    "group": "0067.jpg",
+    "box": [
+     515,
+     407,
+     608,
+     684
+    ],
+    "before": 0.23673194646835327,
+    "upper body": 0.18919844925403595,
+    "legs": 0.16732120513916016
+   },
+   {
+    "set": "sh17_val",
+    "photo": "sh17_val_01356.jpg",
+    "group": "sh17_val_01356.jpg",
+    "box": [
+     0,
+     566,
+     174,
+     903
+    ],
+    "before": 0.06545953452587128,
+    "upper body": 0.05104866996407509,
+    "legs": 0.08526328206062317
+   },
+   {
+    "set": "sfchd_pairs",
+    "photo": "192.168.2.204_neg_port204_3.jpg",
+    "group": "192.168.2.204",
+    "box": [
+     666,
+     301,
+     791,
+     698
+    ],
+    "before": 0.6044738292694092,
+    "upper body": 0.679882824420929,
+    "legs": 0.5752557516098022
+   },
+   {
+    "set": "sh17_val",
+    "photo": "sh17_val_00917.jpg",
+    "group": "sh17_val_00917.jpg",
+    "box": [
+     586,
+     298,
+     778,
+     754
+    ],
+    "before": 0.46109920740127563,
+    "upper body": 0.49762511253356934,
+    "legs": 0.44721245765686035
+   },
+   {
+    "set": "sh17_val",
+    "photo": "sh17_val_01551.jpg",
+    "group": "sh17_val_01551.jpg",
+    "box": [
+     266,
+     343,
+     598,
+     1000
+    ],
+    "before": 0.25004443526268005,
+    "upper body": 0.3110390603542328,
+    "legs": 0.2240705043077469
+   },
+   {
+    "set": "sfchd_pairs",
+    "photo": "192.168.2.204_neg_port204_1.jpg",
+    "group": "192.168.2.204",
+    "box": [
+     676,
+     266,
+     837,
+     653
+    ],
+    "before": 0.5633650422096252,
+    "upper body": 0.6336063146591187,
+    "legs": 0.575137734413147
+   },
+   {
+    "set": "sfchd_pairs",
+    "photo": "192.168.2.202_neg_port202_1.jpg",
+    "group": "192.168.2.202",
+    "box": [
+     316,
+     142,
+     422,
+     442
+    ],
+    "before": 0.6671491265296936,
+    "upper body": 0.6920932531356812,
+    "legs": 0.678017795085907
+   },
+   {
+    "set": "sh17_val",
+    "photo": "sh17_val_01175.jpg",
+    "group": "sh17_val_01175.jpg",
+    "box": [
+     648,
+     406,
+     855,
+     1213
+    ],
+    "before": 0.204155832529068,
+    "upper body": 0.13270112872123718,
+    "legs": 0.2192748785018921
+   },
+   {
+    "set": "sh17_val",
+    "photo": "sh17_val_00655.jpg",
+    "group": "sh17_val_00655.jpg",
+    "box": [
+     6,
+     240,
+     452,
+     1245
+    ],
+    "before": 0.25364094972610474,
+    "upper body": 0.23951581120491028,
+    "legs": 0.25452128052711487
+   },
+   {
+    "set": "sh17_val",
+    "photo": "sh17_val_00285.jpg",
+    "group": "sh17_val_00285.jpg",
+    "box": [
+     472,
+     11,
+     763,
+     780
+    ],
+    "before": 0.463833212852478,
+    "upper body": 0.39787647128105164,
+    "legs": 0.3826732933521271
+   },
+   {
+    "set": "sh17_val",
+    "photo": "sh17_val_00151.jpg",
+    "group": "sh17_val_00151.jpg",
+    "box": [
+     399,
+     564,
+     599,
+     1098
+    ],
+    "before": 0.5420302152633667,
+    "upper body": 0.0,
+    "legs": 0.44936415553092957
+   },
+   {
+    "set": "sh17_val",
+    "photo": "sh17_val_01513.jpg",
+    "group": "sh17_val_01513.jpg",
+    "box": [
+     310,
+     146,
+     474,
+     570
+    ],
+    "before": 0.19130362570285797,
+    "upper body": 0.255130797624588,
+    "legs": 0.3035034239292145
+   },
+   {
+    "set": "sfchd_pairs",
+    "photo": "192.168.2.41_neg_port41_3.jpg",
+    "group": "192.168.2.41",
+    "box": [
+     588,
+     219,
+     757,
+     670
+    ],
+    "before": 0.582260012626648,
+    "upper body": 0.6101459860801697,
+    "legs": 0.4834136664867401
+   },
+   {
+    "set": "sh17_val",
+    "photo": "sh17_val_01430.jpg",
+    "group": "sh17_val_01430.jpg",
+    "box": [
+     555,
+     406,
+     854,
+     1172
+    ],
+    "before": 0.17290012538433075,
+    "upper body": 0.13607527315616608,
+    "legs": 0.18006238341331482
+   },
+   {
+    "set": "sh17_val",
+    "photo": "sh17_val_00861.jpg",
+    "group": "sh17_val_00861.jpg",
+    "box": [
+     1028,
+     249,
+     1206,
+     591
+    ],
+    "before": 0.22545604407787323,
+    "upper body": 0.0,
+    "legs": 0.19296078383922577
+   },
+   {
+    "set": "sh17_val",
+    "photo": "sh17_val_00027.jpg",
+    "group": "sh17_val_00027.jpg",
+    "box": [
+     724,
+     277,
+     920,
+     802
+    ],
+    "before": 0.4285195469856262,
+    "upper body": 0.5552065372467041,
+    "legs": 0.38100960850715637
+   },
+   {
+    "set": "sh17_val",
+    "photo": "sh17_val_00563.jpg",
+    "group": "sh17_val_00563.jpg",
+    "box": [
+     315,
+     422,
+     542,
+     1249
+    ],
+    "before": 0.5206344723701477,
+    "upper body": 0.5944778323173523,
+    "legs": 0.4935523271560669
+   },
+   {
+    "set": "sh17_val",
+    "photo": "sh17_val_01012.jpg",
+    "group": "sh17_val_01012.jpg",
+    "box": [
+     577,
+     145,
+     854,
+     1261
+    ],
+    "before": 0.33184805512428284,
+    "upper body": 0.29976165294647217,
+    "legs": 0.337089866399765
+   },
+   {
+    "set": "sh17_val",
+    "photo": "sh17_val_01414.jpg",
+    "group": "sh17_val_01414.jpg",
+    "box": [
+     297,
+     386,
+     488,
+     1209
+    ],
+    "before": 0.3775344789028168,
+    "upper body": 0.49212008714675903,
+    "legs": 0.3719870150089264
+   },
+   {
+    "set": "own31_hand",
+    "photo": "0125.jpg",
+    "group": "0125.jpg",
+    "box": [
+     962,
+     129,
+     1013,
+     569
+    ],
+    "before": 0.0,
+    "upper body": 0.0,
+    "legs": 0.0
+   },
+   {
+    "set": "own31_hand",
+    "photo": "0060.jpg",
+    "group": "0060.jpg",
+    "box": [
+     730,
+     247,
+     975,
+     784
+    ],
+    "before": 0.34360450506210327,
+    "upper body": 0.31911522150039673,
+    "legs": 0.3243422210216522
+   },
+   {
+    "set": "sfchd_pairs",
+    "photo": "192.168.11.13_neg_6c_475.jpg",
+    "group": "192.168.11.13",
+    "box": [
+     309,
+     369,
+     424,
+     586
+    ],
+    "before": 0.6260131597518921,
+    "upper body": 0.2955135703086853,
+    "legs": 0.0
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00008.jpg",
+    "group": "ath_valid_a00008.jpg",
+    "box": [
+     483,
+     453,
+     501,
+     563
+    ],
+    "before": 0.0,
+    "upper body": 0.0,
+    "legs": 0.0
+   },
+   {
+    "set": "sh17_val",
+    "photo": "sh17_val_01571.jpg",
+    "group": "sh17_val_01571.jpg",
+    "box": [
+     57,
+     585,
+     278,
+     1183
+    ],
+    "before": 0.5253034830093384,
+    "upper body": 0.42261049151420593,
+    "legs": 0.4007501006126404
+   },
+   {
+    "set": "sh17_val",
+    "photo": "sh17_val_00161.jpg",
+    "group": "sh17_val_00161.jpg",
+    "box": [
+     774,
+     442,
+     876,
+     710
+    ],
+    "before": 0.5951778292655945,
+    "upper body": 0.42854100465774536,
+    "legs": 0.4842994511127472
+   },
+   {
+    "set": "sfchd_pairs",
+    "photo": "192.168.2.202_neg_port202_3.jpg",
+    "group": "192.168.2.202",
+    "box": [
+     330,
+     164,
+     442,
+     569
+    ],
+    "before": 0.707086443901062,
+    "upper body": 0.7185173034667969,
+    "legs": 0.6811193227767944
+   },
+   {
+    "set": "sh17_val",
+    "photo": "sh17_val_01254.jpg",
+    "group": "sh17_val_01254.jpg",
+    "box": [
+     649,
+     330,
+     792,
+     674
+    ],
+    "before": 0.04817572981119156,
+    "upper body": 0.09674793481826782,
+    "legs": 0.14077088236808777
+   },
+   {
+    "set": "sfchd_pairs",
+    "photo": "192.168.2.32_neg_port31_0.jpg",
+    "group": "192.168.2.32",
+    "box": [
+     163,
+     188,
+     387,
+     604
+    ],
+    "before": 0.36875608563423157,
+    "upper body": 0.298827201128006,
+    "legs": 0.293535977602005
+   },
+   {
+    "set": "sh17_val",
+    "photo": "sh17_val_00686.jpg",
+    "group": "sh17_val_00686.jpg",
+    "box": [
+     454,
+     726,
+     621,
+     1246
+    ],
+    "before": 0.5321290493011475,
+    "upper body": 0.5152000188827515,
+    "legs": 0.3960842788219452
+   },
+   {
+    "set": "sh17_val",
+    "photo": "sh17_val_00956.jpg",
+    "group": "sh17_val_00956.jpg",
+    "box": [
+     992,
+     186,
+     1123,
+     618
+    ],
+    "before": 0.5360954403877258,
+    "upper body": 0.5014477372169495,
+    "legs": 0.34450867772102356
+   },
+   {
+    "set": "own31_hand",
+    "photo": "0067.jpg",
+    "group": "0067.jpg",
+    "box": [
+     410,
+     464,
+     499,
+     740
+    ],
+    "before": 0.45889580249786377,
+    "upper body": 0.5843967795372009,
+    "legs": 0.0
+   },
+   {
+    "set": "sh17_val",
+    "photo": "sh17_val_01112.jpg",
+    "group": "sh17_val_01112.jpg",
+    "box": [
+     740,
+     168,
+     1081,
+     821
+    ],
+    "before": 0.2711803615093231,
+    "upper body": 0.2496567964553833,
+    "legs": 0.2636285126209259
+   },
+   {
+    "set": "sfchd_pairs",
+    "photo": "192.168.2.202_neg_port202_8.jpg",
+    "group": "192.168.2.202",
+    "box": [
+     296,
+     119,
+     390,
+     362
+    ],
+    "before": 0.7365785241127014,
+    "upper body": 0.7142690420150757,
+    "legs": 0.7344391942024231
+   },
+   {
+    "set": "sfchd_pairs",
+    "photo": "192.168.2.22_ceshi_duanxiu_1_52.jpg",
+    "group": "192.168.2.22",
+    "box": [
+     425,
+     388,
+     519,
+     658
+    ],
+    "before": 0.7112849950790405,
+    "upper body": 0.6716018319129944,
+    "legs": 0.7058923244476318
+   },
+   {
+    "set": "sh17_val",
+    "photo": "sh17_val_00074.jpg",
+    "group": "sh17_val_00074.jpg",
+    "box": [
+     509,
+     575,
+     628,
+     892
+    ],
+    "before": 0.6739259362220764,
+    "upper body": 0.7085603475570679,
+    "legs": 0.6833359003067017
+   },
+   {
+    "set": "sfchd_pairs",
+    "photo": "192.168.2.202_neg_port202_5.jpg",
+    "group": "192.168.2.202",
+    "box": [
+     379,
+     154,
+     473,
+     538
+    ],
+    "before": 0.5781624913215637,
+    "upper body": 0.6086425185203552,
+    "legs": 0.5193101763725281
+   },
+   {
+    "set": "sh17_val",
+    "photo": "sh17_val_00164.jpg",
+    "group": "sh17_val_00164.jpg",
+    "box": [
+     411,
+     605,
+     567,
+     977
+    ],
+    "before": 0.0,
+    "upper body": 0.0,
+    "legs": 0.0
+   },
+   {
+    "set": "sfchd_pairs",
+    "photo": "192.168.2.38_neg_port38_5.jpg",
+    "group": "192.168.2.38",
+    "box": [
+     597,
+     195,
+     790,
+     658
+    ],
+    "before": 0.628746747970581,
+    "upper body": 0.6379148960113525,
+    "legs": 0.6279931664466858
+   },
+   {
+    "set": "sh17_val",
+    "photo": "sh17_val_00322.jpg",
+    "group": "sh17_val_00322.jpg",
+    "box": [
+     321,
+     395,
+     571,
+     1139
+    ],
+    "before": 0.41517704725265503,
+    "upper body": 0.34449800848960876,
+    "legs": 0.3724925220012665
+   },
+   {
+    "set": "sh17_val",
+    "photo": "sh17_val_00734.jpg",
+    "group": "sh17_val_00734.jpg",
+    "box": [
+     60,
+     62,
+     710,
+     1258
+    ],
+    "before": 0.2925204038619995,
+    "upper body": 0.2561075687408447,
+    "legs": 0.30699315667152405
+   },
+   {
+    "set": "sh17_val",
+    "photo": "sh17_val_00118.jpg",
+    "group": "sh17_val_00118.jpg",
+    "box": [
+     989,
+     237,
+     1192,
+     726
+    ],
+    "before": 0.5237666964530945,
+    "upper body": 0.5880383253097534,
+    "legs": 0.506371021270752
+   },
+   {
+    "set": "sh17_val",
+    "photo": "sh17_val_00621.jpg",
+    "group": "sh17_val_00621.jpg",
+    "box": [
+     496,
+     113,
+     811,
+     812
+    ],
+    "before": 0.5363430380821228,
+    "upper body": 0.5305212140083313,
+    "legs": 0.4876008629798889
+   },
+   {
+    "set": "sh17_val",
+    "photo": "sh17_val_00681.jpg",
+    "group": "sh17_val_00681.jpg",
+    "box": [
+     449,
+     389,
+     548,
+     659
+    ],
+    "before": 0.0,
+    "upper body": 0.0,
+    "legs": 0.07494271546602249
+   },
+   {
+    "set": "sfchd_pairs",
+    "photo": "192.168.11.13_neg_3c_447.jpg",
+    "group": "192.168.11.13",
+    "box": [
+     491,
+     350,
+     572,
+     548
+    ],
+    "before": 0.1225130558013916,
+    "upper body": 0.25833410024642944,
+    "legs": 0.13285677134990692
+   },
+   {
+    "set": "own31_hand",
+    "photo": "0060.jpg",
+    "group": "0060.jpg",
+    "box": [
+     158,
+     227,
+     351,
+     747
+    ],
+    "before": 0.6266747713088989,
+    "upper body": 0.6440221071243286,
+    "legs": 0.5586392879486084
+   },
+   {
+    "set": "sh17_val",
+    "photo": "sh17_val_00681.jpg",
+    "group": "sh17_val_00681.jpg",
+    "box": [
+     542,
+     363,
+     664,
+     683
+    ],
+    "before": 0.06782804429531097,
+    "upper body": 0.22987429797649384,
+    "legs": 0.2139766365289688
+   },
+   {
+    "set": "sh17_val",
+    "photo": "sh17_val_00385.jpg",
+    "group": "sh17_val_00385.jpg",
+    "box": [
+     221,
+     465,
+     586,
+     1237
+    ],
+    "before": 0.23526112735271454,
+    "upper body": 0.24794511497020721,
+    "legs": 0.23809632658958435
+   },
+   {
+    "set": "sfchd_pairs",
+    "photo": "192.168.2.45_neg_port45_2.jpg",
+    "group": "192.168.2.45",
+    "box": [
+     933,
+     350,
+     1003,
+     581
+    ],
+    "before": 0.6678569316864014,
+    "upper body": 0.6896294951438904,
+    "legs": 0.6975709199905396
+   },
+   {
+    "set": "sh17_val",
+    "photo": "sh17_val_00795.jpg",
+    "group": "sh17_val_00795.jpg",
+    "box": [
+     675,
+     964,
+     800,
+     1233
+    ],
+    "before": 0.4475729763507843,
+    "upper body": 0.5133768916130066,
+    "legs": 0.467752605676651
+   },
+   {
+    "set": "own31_hand",
+    "photo": "0067.jpg",
+    "group": "0067.jpg",
+    "box": [
+     165,
+     419,
+     379,
+     834
+    ],
+    "before": 0.2393411546945572,
+    "upper body": 0.34474116563796997,
+    "legs": 0.22772902250289917
+   },
+   {
+    "set": "sfchd_pairs",
+    "photo": "192.168.2.43_neg_port43_4.jpg",
+    "group": "192.168.2.43",
+    "box": [
+     635,
+     226,
+     807,
+     613
+    ],
+    "before": 0.6552688479423523,
+    "upper body": 0.6561931371688843,
+    "legs": 0.5540284514427185
+   },
+   {
+    "set": "sfchd_pairs",
+    "photo": "192.168.2.43_neg_port43_1.jpg",
+    "group": "192.168.2.43",
+    "box": [
+     669,
+     249,
+     838,
+     675
+    ],
+    "before": 0.6325392127037048,
+    "upper body": 0.6207355856895447,
+    "legs": 0.5915160775184631
+   },
+   {
+    "set": "sfchd_pairs",
+    "photo": "192.168.2.208_neg_port208_0.jpg",
+    "group": "192.168.2.208",
+    "box": [
+     729,
+     299,
+     863,
+     595
+    ],
+    "before": 0.6757562756538391,
+    "upper body": 0.6223978400230408,
+    "legs": 0.6704972982406616
+   },
+   {
+    "set": "sh17_val",
+    "photo": "sh17_val_00682.jpg",
+    "group": "sh17_val_00682.jpg",
+    "box": [
+     303,
+     539,
+     633,
+     1152
+    ],
+    "before": 0.6352229118347168,
+    "upper body": 0.5832490921020508,
+    "legs": 0.5669445395469666
+   },
+   {
+    "set": "sh17_val",
+    "photo": "sh17_val_00914.jpg",
+    "group": "sh17_val_00914.jpg",
+    "box": [
+     541,
+     513,
+     686,
+     895
+    ],
+    "before": 0.48740723729133606,
+    "upper body": 0.47555112838745117,
+    "legs": 0.0
+   },
+   {
+    "set": "sh17_val",
+    "photo": "sh17_val_01233.jpg",
+    "group": "sh17_val_01233.jpg",
+    "box": [
+     343,
+     121,
+     571,
+     915
+    ],
+    "before": 0.5868626832962036,
+    "upper body": 0.6316792964935303,
+    "legs": 0.5628215670585632
+   },
+   {
+    "set": "sh17_val",
+    "photo": "sh17_val_00027.jpg",
+    "group": "sh17_val_00027.jpg",
+    "box": [
+     393,
+     286,
+     587,
+     805
+    ],
+    "before": 0.5022386312484741,
+    "upper body": 0.5876868367195129,
+    "legs": 0.45084717869758606
+   },
+   {
+    "set": "sh17_val",
+    "photo": "sh17_val_00986.jpg",
+    "group": "sh17_val_00986.jpg",
+    "box": [
+     887,
+     401,
+     1033,
+     731
+    ],
+    "before": 0.2589119076728821,
+    "upper body": 0.3664011061191559,
+    "legs": 0.3480302095413208
+   },
+   {
+    "set": "atharion_valid",
+    "photo": "ath_valid_a00012.jpg",
+    "group": "ath_valid_a00012.jpg",
+    "box": [
+     317,
+     57,
+     395,
+     198
+    ],
+    "before": 0.4800949692726135,
+    "upper body": 0.6155200600624084,
+    "legs": 0.4417474865913391
+   },
+   {
+    "set": "sh17_val",
+    "photo": "sh17_val_00118.jpg",
+    "group": "sh17_val_00118.jpg",
+    "box": [
+     147,
+     327,
+     254,
+     662
+    ],
+    "before": 0.0,
+    "upper body": 0.04398958384990692,
+    "legs": 0.03943425789475441
+   }
+  ]
+ }
+}

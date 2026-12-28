@@ -15,6 +15,9 @@ import sys
 from collections import defaultdict
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from paths import STORE  # noqa: E402
+
 ROOT = Path(__file__).resolve().parents[1]
 PER_SET = 300
 
@@ -36,7 +39,7 @@ def spread(items, n):
 
 
 def main():
-    public = Path(sys.argv[1] if len(sys.argv) > 1 else "D:/Downloads new/ppe_datasets") / "images"
+    public = Path(sys.argv[1] if len(sys.argv) > 1 else f"{STORE}/ppe_datasets") / "images"
     out = ROOT / "data_tests"
     out.mkdir(exist_ok=True)
 

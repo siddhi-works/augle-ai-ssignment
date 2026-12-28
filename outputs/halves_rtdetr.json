@@ -1,0 +1,50 @@
+{
+ "sfchd_unseen": {
+  "photos": 300,
+  "whole": {
+   "AP50": 0.889
+  },
+  "whole+nms": {
+   "AP50": 0.894,
+   "minus whole": 0.005,
+   "95% interval": [
+    0.003,
+    0.007
+   ],
+   "verdict": "better"
+  },
+  "halves": {
+   "AP50": 0.924,
+   "minus whole": 0.035,
+   "95% interval": [
+    0.022,
+    0.051
+   ],
+   "verdict": "better"
+  }
+ },
+ "atharion_test": {
+  "photos": 43,
+  "whole": {
+   "AP50": 0.789
+  },
+  "whole+nms": {
+   "AP50": 0.799,
+   "minus whole": 0.01,
+   "95% interval": [
+    0.004,
+    0.015
+   ],
+   "verdict": "better"
+  },
+  "halves": {
+   "AP50": 0.803,
+   "minus whole": 0.014,
+   "95% interval": [
+    0.005,
+    0.025
+   ],
+   "verdict": "better"
+  }
+ }
+}

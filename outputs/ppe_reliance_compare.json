@@ -1,0 +1,486 @@
+{
+ "own31_hand": {
+  "groups": {
+   "both": {
+    "people": 34,
+    "found": 26,
+    "good_box_0.10_to_0.30": 5,
+    "found_by_T2": 34,
+    "crowded": 8,
+    "median_score": 0.459
+   },
+   "hat only": {
+    "people": 17,
+    "found": 12,
+    "good_box_0.10_to_0.30": 4,
+    "found_by_T2": 17,
+    "crowded": 1,
+    "median_score": 0.397
+   },
+   "neither": {
+    "people": 49,
+    "found": 11,
+    "good_box_0.10_to_0.30": 10,
+    "found_by_T2": 41,
+    "crowded": 27,
+    "median_score": 0.086
+   },
+   "unclear": {
+    "people": 25,
+    "found": 8,
+    "good_box_0.10_to_0.30": 8,
+    "found_by_T2": 20,
+    "crowded": 24,
+    "median_score": 0.157
+   },
+   "vest only": {
+    "people": 16,
+    "found": 8,
+    "good_box_0.10_to_0.30": 3,
+    "found_by_T2": 14,
+    "crowded": 2,
+    "median_score": 0.335
+   }
+  },
+  "plain": {
+   "people": [
+    67,
+    49
+   ],
+   "D": {
+    "gap": 0.462,
+    "95%": [
+     0.295,
+     0.593
+    ]
+   },
+   "T2": {
+    "gap": 0.133,
+    "95%": [
+     0.0,
+     0.25
+    ]
+   },
+   "D gap minus T2 gap": {
+    "gap": 0.329,
+    "95%": [
+     0.184,
+     0.469
+    ]
+   }
+  },
+  "same height, crowding, edge": {
+   "people": [
+    67,
+    49
+   ],
+   "D": {
+    "gap": 0.357,
+    "95%": [
+     0.157,
+     0.531
+    ]
+   },
+   "T2": {
+    "gap": 0.019,
+    "95%": [
+     -0.115,
+     0.154
+    ]
+   },
+   "D gap minus T2 gap": {
+    "gap": 0.338,
+    "95%": [
+     0.147,
+     0.512
+    ]
+   }
+  },
+  "photos holding both": {
+   "people": [
+    26,
+    28
+   ],
+   "D": {
+    "gap": 0.514,
+    "95%": [
+     0.304,
+     0.667
+    ]
+   },
+   "T2": {
+    "gap": 0.14,
+    "95%": [
+     -0.074,
+     0.308
+    ]
+   },
+   "D gap minus T2 gap": {
+    "gap": 0.374,
+    "95%": [
+     0.175,
+     0.561
+    ]
+   }
+  }
+ },
+ "atharion_valid": {
+  "groups": {
+   "both": {
+    "people": 223,
+    "found": 157,
+    "good_box_0.10_to_0.30": 60,
+    "found_by_T2": 218,
+    "crowded": 10,
+    "median_score": 0.427
+   },
+   "hat only": {
+    "people": 36,
+    "found": 19,
+    "good_box_0.10_to_0.30": 14,
+    "found_by_T2": 33,
+    "crowded": 3,
+    "median_score": 0.319
+   },
+   "neither": {
+    "people": 21,
+    "found": 5,
+    "good_box_0.10_to_0.30": 5,
+    "found_by_T2": 17,
+    "crowded": 9,
+    "median_score": 0.131
+   },
+   "unclear": {
+    "people": 47,
+    "found": 22,
+    "good_box_0.10_to_0.30": 13,
+    "found_by_T2": 34,
+    "crowded": 46,
+    "median_score": 0.297
+   },
+   "vest only": {
+    "people": 11,
+    "found": 4,
+    "good_box_0.10_to_0.30": 5,
+    "found_by_T2": 10,
+    "crowded": 2,
+    "median_score": 0.273
+   }
+  },
+  "plain": {
+   "people": [
+    270,
+    21
+   ],
+   "D": {
+    "gap": 0.429,
+    "95%": [
+     0.014,
+     0.67
+    ]
+   },
+   "T2": {
+    "gap": 0.157,
+    "95%": [
+     -0.058,
+     0.263
+    ]
+   },
+   "D gap minus T2 gap": {
+    "gap": 0.271,
+    "95%": [
+     0.043,
+     0.703
+    ]
+   }
+  },
+  "same height, crowding, edge": {
+   "people": [
+    270,
+    21
+   ],
+   "D": {
+    "gap": 0.271,
+    "95%": [
+     -0.069,
+     0.609
+    ]
+   },
+   "T2": {
+    "gap": -0.116,
+    "95%": [
+     -0.257,
+     0.0
+    ]
+   },
+   "D gap minus T2 gap": {
+    "gap": 0.387,
+    "95%": [
+     0.063,
+     0.64
+    ]
+   }
+  },
+  "photos holding both": {
+   "people": [
+    6,
+    4
+   ],
+   "D": {
+    "gap": 0.417,
+    "95%": [
+     -0.25,
+     1.0
+    ]
+   },
+   "T2": {
+    "gap": 0.0,
+    "95%": [
+     0.0,
+     0.0
+    ]
+   },
+   "D gap minus T2 gap": {
+    "gap": 0.417,
+    "95%": [
+     -0.25,
+     1.0
+    ]
+   }
+  }
+ },
+ "sh17_val": {
+  "groups": {
+   "both": {
+    "people": 5,
+    "found": 3,
+    "good_box_0.10_to_0.30": 2,
+    "found_by_T2": 4,
+    "crowded": 0,
+    "median_score": 0.324
+   },
+   "hat only": {
+    "people": 8,
+    "found": 4,
+    "good_box_0.10_to_0.30": 3,
+    "found_by_T2": 7,
+    "crowded": 0,
+    "median_score": 0.246
+   },
+   "neither": {
+    "people": 420,
+    "found": 136,
+    "good_box_0.10_to_0.30": 219,
+    "found_by_T2": 411,
+    "crowded": 77,
+    "median_score": 0.223
+   },
+   "unclear": {
+    "people": 12,
+    "found": 6,
+    "good_box_0.10_to_0.30": 5,
+    "found_by_T2": 12,
+    "crowded": 0,
+    "median_score": 0.336
+   },
+   "vest only": {
+    "people": 3,
+    "found": 1,
+    "good_box_0.10_to_0.30": 1,
+    "found_by_T2": 3,
+    "crowded": 0,
+    "median_score": 0.249
+   }
+  },
+  "plain": {
+   "people": [
+    16,
+    420
+   ],
+   "D": {
+    "gap": 0.176,
+    "95%": [
+     -0.093,
+     0.461
+    ]
+   },
+   "T2": {
+    "gap": -0.104,
+    "95%": [
+     -0.278,
+     0.029
+    ]
+   },
+   "D gap minus T2 gap": {
+    "gap": 0.28,
+    "95%": [
+     -0.017,
+     0.585
+    ]
+   }
+  },
+  "same height, crowding, edge": {
+   "people": [
+    16,
+    420
+   ],
+   "D": {
+    "gap": 0.088,
+    "95%": [
+     -0.144,
+     0.321
+    ]
+   },
+   "T2": {
+    "gap": -0.11,
+    "95%": [
+     -0.28,
+     0.023
+    ]
+   },
+   "D gap minus T2 gap": {
+    "gap": 0.198,
+    "95%": [
+     -0.076,
+     0.459
+    ]
+   }
+  },
+  "photos holding both": {
+   "people": [
+    4,
+    6
+   ],
+   "D": {
+    "gap": -0.083,
+    "95%": [
+     -0.375,
+     0.167
+    ]
+   },
+   "T2": {
+    "gap": 0.0,
+    "95%": [
+     0.0,
+     0.0
+    ]
+   },
+   "D gap minus T2 gap": {
+    "gap": -0.083,
+    "95%": [
+     -0.375,
+     0.167
+    ]
+   }
+  }
+ },
+ "sfchd_pairs": {
+  "groups": {
+   "bare": {
+    "people": 69,
+    "found": 51,
+    "good_box_0.10_to_0.30": 10,
+    "found_by_T2": 65,
+    "crowded": 0,
+    "median_score": 0.54
+   },
+   "helmet": {
+    "people": 84,
+    "found": 39,
+    "good_box_0.10_to_0.30": 26,
+    "found_by_T2": 76,
+    "crowded": 9,
+    "median_score": 0.266
+   },
+   "unclear": {
+    "people": 2,
+    "found": 0,
+    "good_box_0.10_to_0.30": 0,
+    "found_by_T2": 0,
+    "crowded": 0,
+    "median_score": 0.0
+   }
+  },
+  "plain": {
+   "people": [
+    84,
+    69
+   ],
+   "D": {
+    "gap": -0.275,
+    "95%": [
+     -0.471,
+     -0.103
+    ]
+   },
+   "T2": {
+    "gap": -0.037,
+    "95%": [
+     -0.115,
+     0.037
+    ]
+   },
+   "D gap minus T2 gap": {
+    "gap": -0.238,
+    "95%": [
+     -0.439,
+     -0.07
+    ]
+   }
+  },
+  "same height, crowding, edge": {
+   "people": [
+    84,
+    69
+   ],
+   "D": {
+    "gap": -0.209,
+    "95%": [
+     -0.421,
+     -0.035
+    ]
+   },
+   "T2": {
+    "gap": 0.014,
+    "95%": [
+     -0.062,
+     0.106
+    ]
+   },
+   "D gap minus T2 gap": {
+    "gap": -0.222,
+    "95%": [
+     -0.451,
+     -0.047
+    ]
+   }
+  },
+  "photos holding both": {
+   "people": [
+    84,
+    69
+   ],
+   "D": {
+    "gap": -0.275,
+    "95%": [
+     -0.471,
+     -0.103
+    ]
+   },
+   "T2": {
+    "gap": -0.037,
+    "95%": [
+     -0.115,
+     0.037
+    ]
+   },
+   "D gap minus T2 gap": {
+    "gap": -0.238,
+    "95%": [
+     -0.439,
+     -0.07
+    ]
+   }
+  }
+ }
+}

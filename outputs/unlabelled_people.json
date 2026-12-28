@@ -1,0 +1,29 @@
+{
+ "atharion": {
+  "photos": 40,
+  "photos_with_candidate": 0,
+  "candidates": []
+ },
+ "chv": {
+  "photos": 40,
+  "photos_with_candidate": 0,
+  "candidates": []
+ },
+ "sh17": {
+  "photos": 40,
+  "photos_with_candidate": 1,
+  "candidates": [
+   {
+    "photo": "sh17_train_03044.jpg",
+    "score": 0.831,
+    "box": [
+     459,
+     546,
+     727,
+     1067
+    ],
+    "labelled_equipment": []
+   }
+  ]
+ }
+}

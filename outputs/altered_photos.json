@@ -1,0 +1,129 @@
+{
+ "altered": {
+  "0": "ath_test_a00000.jpg",
+  "1": "ath_test_a00001.jpg",
+  "2": "ath_test_a00002.jpg",
+  "7": "ath_test_a00008.jpg",
+  "25": "ath_test_a00102.jpg",
+  "27": "ath_test_a00104.jpg"
+ },
+ "labels": {
+  "all": 353,
+  "two crowded altered": 70,
+  "six altered": 99
+ },
+ "version 2": {
+  "all 43": {
+   "mAP50": 70.8,
+   "person, hat, vest": [
+    62.7,
+    79.1,
+    70.6
+   ],
+   "95% interval over photos": [
+    62.7,
+    78.3
+   ]
+  },
+  "without the two crowded altered ones": {
+   "mAP50": 77.4,
+   "person, hat, vest": [
+    74.4,
+    85.7,
+    72.2
+   ],
+   "95% interval over photos": [
+    70.5,
+    83.7
+   ]
+  },
+  "without all six altered ones": {
+   "mAP50": 77.5,
+   "person, hat, vest": [
+    73.6,
+    87.4,
+    71.4
+   ],
+   "95% interval over photos": [
+    70.4,
+    84.2
+   ]
+  }
+ },
+ "RT-DETR": {
+  "all 43": {
+   "mAP50": 78.9,
+   "person, hat, vest": [
+    71.5,
+    85.0,
+    80.2
+   ],
+   "95% interval over photos": [
+    72.9,
+    85.5
+   ]
+  },
+  "without the two crowded altered ones": {
+   "mAP50": 84.9,
+   "person, hat, vest": [
+    82.9,
+    89.3,
+    82.6
+   ],
+   "95% interval over photos": [
+    80.3,
+    90.1
+   ]
+  },
+  "without all six altered ones": {
+   "mAP50": 84.9,
+   "person, hat, vest": [
+    82.6,
+    90.8,
+    81.4
+   ],
+   "95% interval over photos": [
+    79.1,
+    90.1
+   ]
+  }
+ },
+ "chosen pair": {
+  "all 43": {
+   "mAP50": 83.0,
+   "person, hat, vest": [
+    76.6,
+    87.4,
+    84.9
+   ],
+   "95% interval over photos": [
+    77.6,
+    88.7
+   ]
+  },
+  "without the two crowded altered ones": {
+   "mAP50": 87.7,
+   "person, hat, vest": [
+    85.5,
+    91.1,
+    86.4
+   ],
+   "95% interval over photos": [
+    83.2,
+    92.0
+   ]
+  },
+  "without all six altered ones": {
+   "mAP50": 88.0,
+   "person, hat, vest": [
+    85.5,
+    92.7,
+    85.8
+   ],
+   "95% interval over photos": [
+    83.2,
+    92.6
+   ]
+  }
+ }
+}

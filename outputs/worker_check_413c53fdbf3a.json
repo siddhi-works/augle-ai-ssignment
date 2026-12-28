@@ -1,0 +1,231 @@
+{
+ "sha256": "413c53fdbf3ae40497c8fe5495a6a1443bb43348c41f2b534d7e4d0b48c630f3",
+ "cut_offs": {
+  "person": 0.3,
+  "hard hat": 0.4,
+  "safety vest": 0.4
+ },
+ "sets": {
+  "own31_hand": {
+   "counts": {
+    "384": {
+     "photos": 31,
+     "workers": 178,
+     "found": 56,
+     "extra_box": 0,
+     "partial_only": 8,
+     "elsewhere": 13,
+     "right_count": 7,
+     "wrong_owner": 0,
+     "credited": 55,
+     "hat_small": 35,
+     "hat_unclear": 24,
+     "hat_no_answer": 69,
+     "hat_right": 38,
+     "hat_wrongly_not_seen": 7,
+     "hat_wrongly_seen": 5,
+     "vest_small": 35,
+     "vest_unclear": 20,
+     "vest_no_answer": 74,
+     "vest_right": 44,
+     "vest_wrongly_not_seen": 4,
+     "vest_wrongly_seen": 1,
+     "large_workers": 143,
+     "large_found": 55
+    },
+    "512": {
+     "photos": 31,
+     "workers": 178,
+     "found": 62,
+     "extra_box": 0,
+     "partial_only": 5,
+     "elsewhere": 6,
+     "right_count": 6,
+     "wrong_owner": 0,
+     "credited": 67,
+     "hat_small": 35,
+     "hat_unclear": 24,
+     "hat_no_answer": 63,
+     "hat_right": 42,
+     "hat_wrongly_not_seen": 8,
+     "hat_wrongly_seen": 6,
+     "vest_small": 35,
+     "vest_unclear": 20,
+     "vest_no_answer": 68,
+     "vest_right": 46,
+     "vest_wrongly_not_seen": 8,
+     "vest_wrongly_seen": 1,
+     "large_workers": 143,
+     "large_found": 61
+    }
+   },
+   "rates": {
+    "workers found": {
+     "384": 0.315,
+     "512": 0.348,
+     "difference": -0.034,
+     "95%": [
+      -0.093,
+      0.016
+     ]
+    },
+    "large workers found": {
+     "384": 0.385,
+     "512": 0.427,
+     "difference": -0.042,
+     "95%": [
+      -0.117,
+      0.019
+     ]
+    },
+    "extra boxes per photo": {
+     "384": 0.0,
+     "512": 0.0,
+     "difference": 0.0,
+     "95%": [
+      0.0,
+      0.0
+     ]
+    },
+    "photos with the right worker count": {
+     "384": 0.226,
+     "512": 0.194,
+     "difference": 0.032,
+     "95%": [
+      -0.097,
+      0.161
+     ]
+    },
+    "hat answer right": {
+     "384": 0.319,
+     "512": 0.353,
+     "difference": -0.034,
+     "95%": [
+      -0.111,
+      0.044
+     ]
+    },
+    "vest answer right": {
+     "384": 0.358,
+     "512": 0.374,
+     "difference": -0.016,
+     "95%": [
+      -0.101,
+      0.046
+     ]
+    }
+   }
+  },
+  "atharion_valid": {
+   "counts": {
+    "384": {
+     "photos": 170,
+     "workers": 354,
+     "found": 241,
+     "extra_box": 5,
+     "partial_only": 21,
+     "elsewhere": 9,
+     "right_count": 128,
+     "wrong_owner": 4,
+     "credited": 382,
+     "hat_small": 7,
+     "hat_unclear": 47,
+     "hat_no_answer": 76,
+     "hat_right": 202,
+     "hat_wrongly_not_seen": 21,
+     "hat_wrongly_seen": 1,
+     "vest_small": 7,
+     "vest_unclear": 54,
+     "vest_no_answer": 73,
+     "vest_right": 180,
+     "vest_wrongly_not_seen": 33,
+     "vest_wrongly_seen": 7,
+     "large_workers": 347,
+     "large_found": 239
+    },
+    "512": {
+     "photos": 170,
+     "workers": 354,
+     "found": 202,
+     "extra_box": 4,
+     "partial_only": 16,
+     "elsewhere": 6,
+     "right_count": 95,
+     "wrong_owner": 6,
+     "credited": 324,
+     "hat_small": 7,
+     "hat_unclear": 47,
+     "hat_no_answer": 114,
+     "hat_right": 172,
+     "hat_wrongly_not_seen": 14,
+     "hat_wrongly_seen": 0,
+     "vest_small": 7,
+     "vest_unclear": 54,
+     "vest_no_answer": 111,
+     "vest_right": 152,
+     "vest_wrongly_not_seen": 22,
+     "vest_wrongly_seen": 8,
+     "large_workers": 347,
+     "large_found": 198
+    }
+   },
+   "rates": {
+    "workers found": {
+     "384": 0.681,
+     "512": 0.571,
+     "difference": 0.11,
+     "95%": [
+      0.061,
+      0.171
+     ]
+    },
+    "large workers found": {
+     "384": 0.689,
+     "512": 0.571,
+     "difference": 0.118,
+     "95%": [
+      0.072,
+      0.175
+     ]
+    },
+    "extra boxes per photo": {
+     "384": 0.029,
+     "512": 0.024,
+     "difference": 0.006,
+     "95%": [
+      -0.024,
+      0.035
+     ]
+    },
+    "photos with the right worker count": {
+     "384": 0.753,
+     "512": 0.559,
+     "difference": 0.194,
+     "95%": [
+      0.124,
+      0.265
+     ]
+    },
+    "hat answer right": {
+     "384": 0.673,
+     "512": 0.573,
+     "difference": 0.1,
+     "95%": [
+      0.044,
+      0.164
+     ]
+    },
+    "vest answer right": {
+     "384": 0.614,
+     "512": 0.519,
+     "difference": 0.096,
+     "95%": [
+      0.051,
+      0.148
+     ]
+    }
+   }
+  }
+ },
+ "to_review": 164
+}

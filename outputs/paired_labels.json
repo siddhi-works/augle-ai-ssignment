@@ -1,0 +1,47 @@
+{
+ "atharion_test": {
+  "photos": 43,
+  "old": {
+   "AP50": 0.802
+  },
+  "new": {
+   "AP50": 0.794,
+   "minus old": -0.008,
+   "95% interval": [
+    -0.045,
+    0.02
+   ],
+   "verdict": "not shown"
+  }
+ },
+ "sfchd_unseen": {
+  "photos": 300,
+  "old": {
+   "AP50": 0.872
+  },
+  "new": {
+   "AP50": 0.878,
+   "minus old": 0.006,
+   "95% interval": [
+    -0.004,
+    0.019
+   ],
+   "verdict": "not shown"
+  }
+ },
+ "sh17_val": {
+  "photos": 300,
+  "old": {
+   "AP50": 0.735
+  },
+  "new": {
+   "AP50": 0.707,
+   "minus old": -0.027,
+   "95% interval": [
+    -0.115,
+    0.035
+   ],
+   "verdict": "not shown"
+  }
+ }
+}

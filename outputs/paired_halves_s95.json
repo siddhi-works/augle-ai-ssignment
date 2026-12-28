@@ -1,0 +1,101 @@
+{
+ "atharion_test": {
+  "photos": 43,
+  "RT-DETR": {
+   "AP50": 0.789
+  },
+  "joined94": {
+   "AP50": 0.825,
+   "minus RT-DETR": 0.036,
+   "95% interval": [
+    0.016,
+    0.059
+   ],
+   "verdict": "better"
+  },
+  "s95 halves": {
+   "AP50": 0.808,
+   "minus RT-DETR": 0.019,
+   "95% interval": [
+    -0.034,
+    0.061
+   ],
+   "verdict": "not shown"
+  },
+  "joined s95": {
+   "AP50": 0.83,
+   "minus RT-DETR": 0.041,
+   "95% interval": [
+    0.01,
+    0.067
+   ],
+   "verdict": "better"
+  }
+ },
+ "sfchd_unseen": {
+  "photos": 300,
+  "RT-DETR": {
+   "AP50": 0.889
+  },
+  "joined94": {
+   "AP50": 0.936,
+   "minus RT-DETR": 0.048,
+   "95% interval": [
+    0.031,
+    0.069
+   ],
+   "verdict": "better"
+  },
+  "s95 halves": {
+   "AP50": 0.931,
+   "minus RT-DETR": 0.042,
+   "95% interval": [
+    0.024,
+    0.061
+   ],
+   "verdict": "better"
+  },
+  "joined s95": {
+   "AP50": 0.947,
+   "minus RT-DETR": 0.058,
+   "95% interval": [
+    0.042,
+    0.079
+   ],
+   "verdict": "better"
+  }
+ },
+ "sh17_val": {
+  "photos": 300,
+  "RT-DETR": {
+   "AP50": 0.668
+  },
+  "joined94": {
+   "AP50": 0.739,
+   "minus RT-DETR": 0.071,
+   "95% interval": [
+    0.0,
+    0.138
+   ],
+   "verdict": "better"
+  },
+  "s95 halves": {
+   "AP50": 0.713,
+   "minus RT-DETR": 0.045,
+   "95% interval": [
+    -0.084,
+    0.145
+   ],
+   "verdict": "not shown"
+  },
+  "joined s95": {
+   "AP50": 0.7,
+   "minus RT-DETR": 0.031,
+   "95% interval": [
+    -0.095,
+    0.12
+   ],
+   "verdict": "not shown"
+  }
+ }
+}

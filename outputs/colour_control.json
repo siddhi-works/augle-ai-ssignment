@@ -1,0 +1,810 @@
+[
+ {
+  "kind": "vest",
+  "group": "0014.jpg",
+  "photo": "0014.jpg",
+  "chroma": 58.111244765214295,
+  "before": 0.5958766341209412,
+  "grey": 0.5423269271850586
+ },
+ {
+  "kind": "vest",
+  "group": "0100.jpg",
+  "photo": "0100.jpg",
+  "chroma": 47.47652243589744,
+  "before": 0.7072573900222778,
+  "grey": 0.6567668318748474
+ },
+ {
+  "kind": "vest",
+  "group": "0106.jpg",
+  "photo": "0106.jpg",
+  "chroma": 88.70194137799771,
+  "before": 0.6158652305603027,
+  "grey": 0.5405510067939758
+ },
+ {
+  "kind": "vest",
+  "group": "0106.jpg",
+  "photo": "0106.jpg",
+  "chroma": 97.14826413743737,
+  "before": 0.6547456383705139,
+  "grey": 0.688582718372345
+ },
+ {
+  "kind": "vest",
+  "group": "0153.jpg",
+  "photo": "0153.jpg",
+  "chroma": 120.25394548063127,
+  "before": 0.6375874280929565,
+  "grey": 0.686055064201355
+ },
+ {
+  "kind": "vest",
+  "group": "ath_valid_a00003.jpg",
+  "photo": "ath_valid_a00003.jpg",
+  "chroma": 58.00880444856349,
+  "before": 0.5846046805381775,
+  "grey": 0.7021193504333496
+ },
+ {
+  "kind": "vest",
+  "group": "ath_valid_a00005.jpg",
+  "photo": "ath_valid_a00005.jpg",
+  "chroma": 42.05698005698006,
+  "before": 0.1868429332971573,
+  "grey": 0.0
+ },
+ {
+  "kind": "vest",
+  "group": "ath_valid_a00007.jpg",
+  "photo": "ath_valid_a00007.jpg",
+  "chroma": 54.846363636363634,
+  "before": 0.5886743068695068,
+  "grey": 0.3042193055152893
+ },
+ {
+  "kind": "vest",
+  "group": "ath_valid_a00007.jpg",
+  "photo": "ath_valid_a00007.jpg",
+  "chroma": 63.658979734451435,
+  "before": 0.6250678896903992,
+  "grey": 0.37835225462913513
+ },
+ {
+  "kind": "vest",
+  "group": "ath_valid_a00015.jpeg",
+  "photo": "ath_valid_a00015.jpeg",
+  "chroma": 36.54528985507246,
+  "before": 0.5747646689414978,
+  "grey": 0.32950666546821594
+ },
+ {
+  "kind": "vest",
+  "group": "ath_valid_a00015.jpeg",
+  "photo": "ath_valid_a00015.jpeg",
+  "chroma": 51.72963400236127,
+  "before": 0.68637615442276,
+  "grey": 0.05134901776909828
+ },
+ {
+  "kind": "vest",
+  "group": "roof man",
+  "photo": "ath_valid_a00017.jpg",
+  "chroma": 87.76977876106194,
+  "before": 0.6848890781402588,
+  "grey": 0.18640018999576569
+ },
+ {
+  "kind": "vest",
+  "group": "ath_valid_a00019.jpg",
+  "photo": "ath_valid_a00019.jpg",
+  "chroma": 43.82909698996656,
+  "before": 0.707512617111206,
+  "grey": 0.5229944586753845
+ },
+ {
+  "kind": "vest",
+  "group": "ath_valid_a00021.jpg",
+  "photo": "ath_valid_a00021.jpg",
+  "chroma": 6.114970645792564,
+  "before": 0.739010751247406,
+  "grey": 0.7452024221420288
+ },
+ {
+  "kind": "vest",
+  "group": "ath_valid_a00022.jpg",
+  "photo": "ath_valid_a00022.jpg",
+  "chroma": 91.89925857275254,
+  "before": 0.6602217555046082,
+  "grey": 0.44435545802116394
+ },
+ {
+  "kind": "vest",
+  "group": "ath_valid_a00022.jpg",
+  "photo": "ath_valid_a00022.jpg",
+  "chroma": 90.74775750077328,
+  "before": 0.6259426474571228,
+  "grey": 0.5130133628845215
+ },
+ {
+  "kind": "vest",
+  "group": "ath_valid_a00022.jpg",
+  "photo": "ath_valid_a00022.jpg",
+  "chroma": 77.9553488372093,
+  "before": 0.6457339525222778,
+  "grey": 0.5959754586219788
+ },
+ {
+  "kind": "vest",
+  "group": "ath_valid_a00026.jpg",
+  "photo": "ath_valid_a00026.jpg",
+  "chroma": 92.24412393162393,
+  "before": 0.5518682599067688,
+  "grey": 0.18166518211364746
+ },
+ {
+  "kind": "vest",
+  "group": "roof man",
+  "photo": "ath_valid_a00030.jpg",
+  "chroma": 138.22997364626323,
+  "before": 0.3986232280731201,
+  "grey": 0.12451624870300293
+ },
+ {
+  "kind": "vest",
+  "group": "roof man",
+  "photo": "ath_valid_a00034.jpg",
+  "chroma": 105.64077212806026,
+  "before": 0.768599271774292,
+  "grey": 0.40831413865089417
+ },
+ {
+  "kind": "vest",
+  "group": "roof man",
+  "photo": "ath_valid_a00055.jpg",
+  "chroma": 75.51905498050813,
+  "before": 0.6191509366035461,
+  "grey": 0.22061190009117126
+ },
+ {
+  "kind": "vest",
+  "group": "roof man",
+  "photo": "ath_valid_a00079.jpg",
+  "chroma": 124.91972461273666,
+  "before": 0.6131076216697693,
+  "grey": 0.1809612214565277
+ },
+ {
+  "kind": "vest",
+  "group": "lake group",
+  "photo": "ath_valid_a00086.jpg",
+  "chroma": 81.67212404712404,
+  "before": 0.699669361114502,
+  "grey": 0.14917965233325958
+ },
+ {
+  "kind": "vest",
+  "group": "lake group",
+  "photo": "ath_valid_a00086.jpg",
+  "chroma": 67.20862385321101,
+  "before": 0.5574496984481812,
+  "grey": 0.40751707553863525
+ },
+ {
+  "kind": "vest",
+  "group": "lake group",
+  "photo": "ath_valid_a00086.jpg",
+  "chroma": 61.769940787182165,
+  "before": 0.6927270889282227,
+  "grey": 0.2505384385585785
+ },
+ {
+  "kind": "vest",
+  "group": "lake group",
+  "photo": "ath_valid_a00087.jpg",
+  "chroma": 68.03185354691075,
+  "before": 0.2659706175327301,
+  "grey": 0.04353730380535126
+ },
+ {
+  "kind": "vest",
+  "group": "lake group",
+  "photo": "ath_valid_a00087.jpg",
+  "chroma": 75.0528083028083,
+  "before": 0.5214646458625793,
+  "grey": 0.07802872359752655
+ },
+ {
+  "kind": "vest",
+  "group": "lake group",
+  "photo": "ath_valid_a00087.jpg",
+  "chroma": 66.54883681149504,
+  "before": 0.6599421501159668,
+  "grey": 0.3591573238372803
+ },
+ {
+  "kind": "vest",
+  "group": "lake group",
+  "photo": "ath_valid_a00087.jpg",
+  "chroma": 67.14796816087139,
+  "before": 0.5568594932556152,
+  "grey": 0.2894575297832489
+ },
+ {
+  "kind": "vest",
+  "group": "lake group",
+  "photo": "ath_valid_a00087.jpg",
+  "chroma": 70.33063670411985,
+  "before": 0.6748577952384949,
+  "grey": 0.18466278910636902
+ },
+ {
+  "kind": "vest",
+  "group": "ath_valid_a00088.jpg",
+  "photo": "ath_valid_a00088.jpg",
+  "chroma": 93.61868024867051,
+  "before": 0.6922566294670105,
+  "grey": 0.4612187445163727
+ },
+ {
+  "kind": "vest",
+  "group": "lake group",
+  "photo": "ath_valid_a00090.jpg",
+  "chroma": 93.23406360906361,
+  "before": 0.3415028750896454,
+  "grey": 0.1099148690700531
+ },
+ {
+  "kind": "vest",
+  "group": "lake group",
+  "photo": "ath_valid_a00090.jpg",
+  "chroma": 78.60481197309842,
+  "before": 0.579118549823761,
+  "grey": 0.15318329632282257
+ },
+ {
+  "kind": "vest",
+  "group": "lake group",
+  "photo": "ath_valid_a00091.jpg",
+  "chroma": 84.87653708298869,
+  "before": 0.5828095078468323,
+  "grey": 0.1697845607995987
+ },
+ {
+  "kind": "vest",
+  "group": "ath_valid_a00093.jpg",
+  "photo": "ath_valid_a00093.jpg",
+  "chroma": 65.30625,
+  "before": 0.684223473072052,
+  "grey": 0.5086727142333984
+ },
+ {
+  "kind": "vest",
+  "group": "ath_valid_a00096.jpg",
+  "photo": "ath_valid_a00096.jpg",
+  "chroma": 26.75527108433735,
+  "before": 0.27782830595970154,
+  "grey": 0.273777574300766
+ },
+ {
+  "kind": "vest",
+  "group": "ath_valid_a00098.jpg",
+  "photo": "ath_valid_a00098.jpg",
+  "chroma": 51.497732884399554,
+  "before": 0.33441588282585144,
+  "grey": 0.2888607084751129
+ },
+ {
+  "kind": "vest",
+  "group": "ath_valid_a00107.jpg",
+  "photo": "ath_valid_a00107.jpg",
+  "chroma": 41.22156862745098,
+  "before": 0.7696144580841064,
+  "grey": 0.06067447364330292
+ },
+ {
+  "kind": "vest",
+  "group": "ath_valid_a00126.jpg",
+  "photo": "ath_valid_a00126.jpg",
+  "chroma": 111.59935483870967,
+  "before": 0.22952976822853088,
+  "grey": 0.2673816680908203
+ },
+ {
+  "kind": "vest",
+  "group": "ath_valid_a00134.jpeg",
+  "photo": "ath_valid_a00134.jpeg",
+  "chroma": 76.0073417721519,
+  "before": 0.6092144846916199,
+  "grey": 0.43543535470962524
+ },
+ {
+  "kind": "vest",
+  "group": "ath_valid_a00138.jpg",
+  "photo": "ath_valid_a00138.jpg",
+  "chroma": 73.36242261505184,
+  "before": 0.4202285706996918,
+  "grey": 0.295065313577652
+ },
+ {
+  "kind": "vest",
+  "group": "ath_valid_a00138.jpg",
+  "photo": "ath_valid_a00138.jpg",
+  "chroma": 96.62374860956618,
+  "before": 0.5681995749473572,
+  "grey": 0.4582458436489105
+ },
+ {
+  "kind": "vest",
+  "group": "ath_valid_a00139.jpg",
+  "photo": "ath_valid_a00139.jpg",
+  "chroma": 50.74120603015076,
+  "before": 0.4425296187400818,
+  "grey": 0.26198631525039673
+ },
+ {
+  "kind": "vest",
+  "group": "ath_valid_a00139.jpg",
+  "photo": "ath_valid_a00139.jpg",
+  "chroma": 42.21091954022989,
+  "before": 0.47074276208877563,
+  "grey": 0.3076733946800232
+ },
+ {
+  "kind": "vest",
+  "group": "ath_valid_a00139.jpg",
+  "photo": "ath_valid_a00139.jpg",
+  "chroma": 42.51510446075663,
+  "before": 0.3448210656642914,
+  "grey": 0.2695283889770508
+ },
+ {
+  "kind": "vest",
+  "group": "roof man",
+  "photo": "ath_valid_a00141.jpg",
+  "chroma": 94.92321461868357,
+  "before": 0.7916633486747742,
+  "grey": 0.4054596424102783
+ },
+ {
+  "kind": "vest",
+  "group": "roof man",
+  "photo": "ath_valid_a00147.jpg",
+  "chroma": 60.76482213438735,
+  "before": 0.6909236907958984,
+  "grey": 0.4041062891483307
+ },
+ {
+  "kind": "vest",
+  "group": "roof man",
+  "photo": "ath_valid_a00148.jpg",
+  "chroma": 109.95486640251956,
+  "before": 0.7617651224136353,
+  "grey": 0.2708846926689148
+ },
+ {
+  "kind": "vest",
+  "group": "roof man",
+  "photo": "ath_valid_a00149.jpg",
+  "chroma": 57.89654741446649,
+  "before": 0.6841589212417603,
+  "grey": 0.4169568121433258
+ },
+ {
+  "kind": "vest",
+  "group": "roof man",
+  "photo": "ath_valid_a00151.jpg",
+  "chroma": 80.19742333006582,
+  "before": 0.7594724893569946,
+  "grey": 0.4157804250717163
+ },
+ {
+  "kind": "vest",
+  "group": "roof man",
+  "photo": "ath_valid_a00153.jpg",
+  "chroma": 91.0851871314299,
+  "before": 0.7670940160751343,
+  "grey": 0.40157538652420044
+ },
+ {
+  "kind": "vest",
+  "group": "ath_valid_a00155.jpeg",
+  "photo": "ath_valid_a00155.jpeg",
+  "chroma": 49.838667707520166,
+  "before": 0.8596267104148865,
+  "grey": 0.8811593651771545
+ },
+ {
+  "kind": "vest",
+  "group": "ath_valid_a00155.jpeg",
+  "photo": "ath_valid_a00155.jpeg",
+  "chroma": 65.0520426749935,
+  "before": 0.7393613457679749,
+  "grey": 0.7399200201034546
+ },
+ {
+  "kind": "vest",
+  "group": "roof man",
+  "photo": "ath_valid_a00156.jpg",
+  "chroma": 116.38295934959349,
+  "before": 0.8089537620544434,
+  "grey": 0.6182770729064941
+ },
+ {
+  "kind": "vest",
+  "group": "ath_valid_a00157.jpg",
+  "photo": "ath_valid_a00157.jpg",
+  "chroma": 83.1079523869824,
+  "before": 0.5783087611198425,
+  "grey": 0.687641441822052
+ },
+ {
+  "kind": "vest",
+  "group": "roof man",
+  "photo": "ath_valid_a00162.jpg",
+  "chroma": 113.55770225978955,
+  "before": 0.6970720291137695,
+  "grey": 0.3018496334552765
+ },
+ {
+  "kind": "vest",
+  "group": "roof man",
+  "photo": "ath_valid_a00164.jpg",
+  "chroma": 80.53897754137115,
+  "before": 0.6764234900474548,
+  "grey": 0.27562016248703003
+ },
+ {
+  "kind": "vest",
+  "group": "ath_valid_a00165.jpg",
+  "photo": "ath_valid_a00165.jpg",
+  "chroma": 130.06470588235294,
+  "before": 0.21251548826694489,
+  "grey": 0.27216285467147827
+ },
+ {
+  "kind": "vest",
+  "group": "sh17_val_00029.jpg",
+  "photo": "sh17_val_00029.jpg",
+  "chroma": 105.07228915662651,
+  "before": 0.7626797556877136,
+  "grey": 0.7911373972892761
+ },
+ {
+  "kind": "vest",
+  "group": "sh17_val_00856.jpg",
+  "photo": "sh17_val_00856.jpg",
+  "chroma": 0.0,
+  "before": 0.0,
+  "grey": 0.0
+ },
+ {
+  "kind": "vest",
+  "group": "sh17_val_01605.jpg",
+  "photo": "sh17_val_01605.jpg",
+  "chroma": 61.14690098261527,
+  "before": 0.7632854580879211,
+  "grey": 0.5011488199234009
+ },
+ {
+  "kind": "ordinary clothes",
+  "group": "sh17_val_00237.jpg",
+  "photo": "sh17_val_00237.jpg",
+  "chroma": 180.05077452667814,
+  "before": 0.6079930663108826,
+  "grey": 0.6852592825889587
+ },
+ {
+  "kind": "ordinary clothes",
+  "group": "sh17_val_00151.jpg",
+  "photo": "sh17_val_00151.jpg",
+  "chroma": 121.61253235620399,
+  "before": 0.5420302152633667,
+  "grey": 0.495657354593277
+ },
+ {
+  "kind": "ordinary clothes",
+  "group": "192.168.2.32",
+  "photo": "192.168.2.32_31.jpg",
+  "chroma": 99.0379767291532,
+  "before": 0.10566911846399307,
+  "grey": 0.04621341824531555
+ },
+ {
+  "kind": "ordinary clothes",
+  "group": "192.168.2.32",
+  "photo": "192.168.2.32_9.jpg",
+  "chroma": 86.15876543209876,
+  "before": 0.05764726549386978,
+  "grey": 0.0
+ },
+ {
+  "kind": "ordinary clothes",
+  "group": "192.168.2.213",
+  "photo": "192.168.2.213_neg_12c_224.jpg",
+  "chroma": 80.20179427307362,
+  "before": 0.5610383749008179,
+  "grey": 0.4003135859966278
+ },
+ {
+  "kind": "ordinary clothes",
+  "group": "sh17_val_01175.jpg",
+  "photo": "sh17_val_01175.jpg",
+  "chroma": 79.62120570678634,
+  "before": 0.204155832529068,
+  "grey": 0.17840683460235596
+ },
+ {
+  "kind": "ordinary clothes",
+  "group": "192.168.2.32",
+  "photo": "192.168.2.32_7.jpg",
+  "chroma": 76.620625,
+  "before": 0.21453452110290527,
+  "grey": 0.05824699252843857
+ },
+ {
+  "kind": "ordinary clothes",
+  "group": "192.168.2.32",
+  "photo": "192.168.2.32_37.jpg",
+  "chroma": 72.57569204152249,
+  "before": 0.4211432635784149,
+  "grey": 0.4002106785774231
+ },
+ {
+  "kind": "ordinary clothes",
+  "group": "sh17_val_00191.jpg",
+  "photo": "sh17_val_00191.jpg",
+  "chroma": 68.39283016492509,
+  "before": 0.4871775507926941,
+  "grey": 0.3902950584888458
+ },
+ {
+  "kind": "ordinary clothes",
+  "group": "sh17_val_00795.jpg",
+  "photo": "sh17_val_00795.jpg",
+  "chroma": 67.8861052631579,
+  "before": 0.4475729763507843,
+  "grey": 0.46230238676071167
+ },
+ {
+  "kind": "ordinary clothes",
+  "group": "192.168.2.213",
+  "photo": "192.168.2.213_neg_12c_148.jpg",
+  "chroma": 66.19354838709677,
+  "before": 0.6460408568382263,
+  "grey": 0.6581426858901978
+ },
+ {
+  "kind": "ordinary clothes",
+  "group": "sh17_val_00937.jpg",
+  "photo": "sh17_val_00937.jpg",
+  "chroma": 63.85754786932438,
+  "before": 0.37316131591796875,
+  "grey": 0.3567226231098175
+ },
+ {
+  "kind": "ordinary clothes",
+  "group": "192.168.2.32",
+  "photo": "192.168.2.32_7.jpg",
+  "chroma": 63.18090543994158,
+  "before": 0.48432546854019165,
+  "grey": 0.49540525674819946
+ },
+ {
+  "kind": "ordinary clothes",
+  "group": "192.168.2.37",
+  "photo": "192.168.2.37_caji_1021_1_55.jpg",
+  "chroma": 61.454613095238095,
+  "before": 0.08846766501665115,
+  "grey": 0.10970418900251389
+ },
+ {
+  "kind": "ordinary clothes",
+  "group": "192.168.2.213",
+  "photo": "192.168.2.213_caiji_1_67.jpg",
+  "chroma": 59.30440996325031,
+  "before": 0.7628423571586609,
+  "grey": 0.6539846062660217
+ },
+ {
+  "kind": "ordinary clothes",
+  "group": "192.168.2.22",
+  "photo": "192.168.2.22_caji_1021_1_15.jpg",
+  "chroma": 56.61751275852807,
+  "before": 0.41455334424972534,
+  "grey": 0.40938863158226013
+ },
+ {
+  "kind": "ordinary clothes",
+  "group": "192.168.2.37",
+  "photo": "192.168.2.37_caji_1021_1_54.jpg",
+  "chroma": 55.03381840541095,
+  "before": 0.06333497911691666,
+  "grey": 0.03555043041706085
+ },
+ {
+  "kind": "ordinary clothes",
+  "group": "sh17_val_01254.jpg",
+  "photo": "sh17_val_01254.jpg",
+  "chroma": 54.320095486111114,
+  "before": 0.04817572981119156,
+  "grey": 0.10892778635025024
+ },
+ {
+  "kind": "ordinary clothes",
+  "group": "192.168.2.44",
+  "photo": "192.168.2.44_caji_1021_1_75.jpg",
+  "chroma": 53.785964912280704,
+  "before": 0.6958579421043396,
+  "grey": 0.5447433590888977
+ },
+ {
+  "kind": "ordinary clothes",
+  "group": "192.168.2.204",
+  "photo": "192.168.2.204_caji_1021_1_2.jpg",
+  "chroma": 51.61792114695341,
+  "before": 0.41879892349243164,
+  "grey": 0.5322278141975403
+ },
+ {
+  "kind": "ordinary clothes",
+  "group": "192.168.2.33",
+  "photo": "192.168.2.33_neg_12c_269.jpg",
+  "chroma": 49.414926339647074,
+  "before": 0.2910211980342865,
+  "grey": 0.15352319180965424
+ },
+ {
+  "kind": "ordinary clothes",
+  "group": "192.168.2.34",
+  "photo": "192.168.2.34_neg_10c_59.jpg",
+  "chroma": 49.410185185185185,
+  "before": 0.14979472756385803,
+  "grey": 0.07938244193792343
+ },
+ {
+  "kind": "ordinary clothes",
+  "group": "sh17_val_01112.jpg",
+  "photo": "sh17_val_01112.jpg",
+  "chroma": 48.71129956540133,
+  "before": 0.3289479613304138,
+  "grey": 0.28957682847976685
+ },
+ {
+  "kind": "ordinary clothes",
+  "group": "sh17_val_00322.jpg",
+  "photo": "sh17_val_00322.jpg",
+  "chroma": 48.24474733532705,
+  "before": 0.41517704725265503,
+  "grey": 0.43061956763267517
+ },
+ {
+  "kind": "ordinary clothes",
+  "group": "192.168.2.35",
+  "photo": "192.168.2.35_neg_12c_248.jpg",
+  "chroma": 48.09051724137931,
+  "before": 0.4587157368659973,
+  "grey": 0.17982929944992065
+ },
+ {
+  "kind": "ordinary clothes",
+  "group": "192.168.11.13",
+  "photo": "192.168.11.13_neg_2c_954.jpg",
+  "chroma": 47.63071811909021,
+  "before": 0.36023104190826416,
+  "grey": 0.44052693247795105
+ },
+ {
+  "kind": "ordinary clothes",
+  "group": "192.168.2.201",
+  "photo": "192.168.2.201_caji_1021_1_9.jpg",
+  "chroma": 47.37868179623371,
+  "before": 0.7733916640281677,
+  "grey": 0.70455002784729
+ },
+ {
+  "kind": "ordinary clothes",
+  "group": "sh17_val_01112.jpg",
+  "photo": "sh17_val_01112.jpg",
+  "chroma": 47.001818820000636,
+  "before": 0.2711803615093231,
+  "grey": 0.342804878950119
+ },
+ {
+  "kind": "ordinary clothes",
+  "group": "sh17_val_00816.jpg",
+  "photo": "sh17_val_00816.jpg",
+  "chroma": 46.959592234295066,
+  "before": 0.37891897559165955,
+  "grey": 0.3262121379375458
+ },
+ {
+  "kind": "ordinary clothes",
+  "group": "192.168.2.210",
+  "photo": "192.168.2.210_neg_12c_209.jpg",
+  "chroma": 46.86747720364742,
+  "before": 0.48997023701667786,
+  "grey": 0.48705947399139404
+ },
+ {
+  "kind": "ordinary clothes",
+  "group": "192.168.2.32",
+  "photo": "192.168.2.32_4.jpg",
+  "chroma": 46.78753577933906,
+  "before": 0.2816700041294098,
+  "grey": 0.3716247081756592
+ },
+ {
+  "kind": "ordinary clothes",
+  "group": "sh17_val_00937.jpg",
+  "photo": "sh17_val_00937.jpg",
+  "chroma": 46.78059008160703,
+  "before": 0.4374237358570099,
+  "grey": 0.368949294090271
+ },
+ {
+  "kind": "ordinary clothes",
+  "group": "sh17_val_01254.jpg",
+  "photo": "sh17_val_01254.jpg",
+  "chroma": 45.836722488038276,
+  "before": 0.4901520311832428,
+  "grey": 0.49692636728286743
+ },
+ {
+  "kind": "ordinary clothes",
+  "group": "192.168.2.213",
+  "photo": "192.168.2.213_neg_12c_232.jpg",
+  "chroma": 45.65699027796796,
+  "before": 0.5394952297210693,
+  "grey": 0.40539059042930603
+ },
+ {
+  "kind": "ordinary clothes",
+  "group": "sh17_val_01131.jpg",
+  "photo": "sh17_val_01131.jpg",
+  "chroma": 44.75755825577004,
+  "before": 0.30078914761543274,
+  "grey": 0.22227540612220764
+ },
+ {
+  "kind": "ordinary clothes",
+  "group": "192.168.2.204",
+  "photo": "192.168.2.204_neg_12c_5.jpg",
+  "chroma": 44.7226643088712,
+  "before": 0.6682797074317932,
+  "grey": 0.6799359917640686
+ },
+ {
+  "kind": "ordinary clothes",
+  "group": "sh17_val_00191.jpg",
+  "photo": "sh17_val_00191.jpg",
+  "chroma": 44.67151029748284,
+  "before": 0.11104641854763031,
+  "grey": 0.10188616067171097
+ },
+ {
+  "kind": "ordinary clothes",
+  "group": "192.168.2.35",
+  "photo": "192.168.2.35_neg_10c_336.jpg",
+  "chroma": 43.72033613445378,
+  "before": 0.5259124636650085,
+  "grey": 0.5243142247200012
+ },
+ {
+  "kind": "ordinary clothes",
+  "group": "192.168.11.13",
+  "photo": "192.168.11.13_neg_3c_302.jpg",
+  "chroma": 43.34175479827654,
+  "before": 0.6229749917984009,
+  "grey": 0.5363231301307678
+ },
+ {
+  "kind": "ordinary clothes",
+  "group": "192.168.2.43",
+  "photo": "192.168.2.43_neg_10c_23.jpg",
+  "chroma": 42.45231822971549,
+  "before": 0.52637779712677,
+  "grey": 0.42287278175354004
+ }
+]

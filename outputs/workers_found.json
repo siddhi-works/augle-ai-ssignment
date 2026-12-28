@@ -1,0 +1,78 @@
+{
+ "RT-DETR": {
+  "workers": 398,
+  "small workers": 149,
+  "50 false boxes": {
+   "found": 333,
+   "small": 110,
+   "score": 0.406
+  },
+  "100 false boxes": {
+   "found": 343,
+   "small": 117,
+   "score": 0.341
+  },
+  "150 false boxes": {
+   "found": 350,
+   "small": 120,
+   "score": 0.304
+  }
+ },
+ "RT-DETR, halves": {
+  "workers": 398,
+  "small workers": 149,
+  "50 false boxes": {
+   "found": 350,
+   "small": 123,
+   "score": 0.53
+  },
+  "100 false boxes": {
+   "found": 365,
+   "small": 132,
+   "score": 0.443
+  },
+  "150 false boxes": {
+   "found": 372,
+   "small": 135,
+   "score": 0.386
+  }
+ },
+ "D-FINE-S, halves": {
+  "workers": 398,
+  "small workers": 149,
+  "50 false boxes": {
+   "found": 345,
+   "small": 125,
+   "score": 0.682
+  },
+  "100 false boxes": {
+   "found": 356,
+   "small": 129,
+   "score": 0.61
+  },
+  "150 false boxes": {
+   "found": 360,
+   "small": 131,
+   "score": 0.536
+  }
+ },
+ "joined, halves": {
+  "workers": 398,
+  "small workers": 149,
+  "50 false boxes": {
+   "found": 361,
+   "small": 132,
+   "score": 0.5
+  },
+  "100 false boxes": {
+   "found": 367,
+   "small": 133,
+   "score": 0.435
+  },
+  "150 false boxes": {
+   "found": 374,
+   "small": 137,
+   "score": 0.388
+  }
+ }
+}

@@ -1,0 +1,684 @@
+[
+{
+"photo": "sh17_val_00850.jpg",
+"box": [
+274.64448,
+95.23361149999997,
+547.23584,
+757.7663885000001
+],
+"kind": "uniform",
+"before": "other clothes"
+},
+{
+"photo": "sh17_val_01512.jpg",
+"box": [
+314.85376,
+396.102492,
+72.04735999999997,
+61.72990400000003
+],
+"kind": "uniform",
+"before": "hi-vis jacket, shirt or overall"
+},
+{
+"photo": "sh17_val_01315.jpg",
+"box": [
+385.02975999999995,
+362.6653185,
+88.42112000000003,
+211.846815
+],
+"kind": "uniform",
+"before": "hi-vis jacket, shirt or overall"
+},
+{
+"photo": "sh17_val_01511.jpg",
+"box": [
+258.764135,
+496.40704000000005,
+313.1746099999999,
+667.3433600000001
+],
+"kind": "hi-vis jacket",
+"before": "hi-vis jacket, shirt or overall"
+},
+{
+"photo": "sh17_val_00977.jpg",
+"box": [
+527.50272,
+293.603492,
+342.3040000000001,
+559.095012
+],
+"kind": "uniform",
+"before": "other clothes"
+},
+{
+"photo": "sh17_val_01171.jpg",
+"box": [
+60.8,
+530.3,
+481.4,
+371.7
+],
+"kind": "normal",
+"before": "new"
+},
+{
+"photo": "sh17_val_01440.jpg",
+"box": [
+603.4604800000001,
+515.0730199999999,
+33.48095999999998,
+43.79482800000005
+],
+"kind": "hi-vis jacket",
+"before": "hi-vis jacket, shirt or overall"
+},
+{
+"photo": "sh17_val_00295.jpg",
+"box": [
+321.2,
+421.5,
+270.6,
+162.9
+],
+"kind": "uniform",
+"before": "new"
+},
+{
+"photo": "sh17_val_01616.jpg",
+"box": [
+358.62857099999997,
+588.82816,
+52.60202000000004,
+76.64127999999994
+],
+"kind": "uniform",
+"before": "other clothes"
+},
+{
+"photo": "sh17_val_01440.jpg",
+"box": [
+644.34624,
+517.6491110000001,
+34.44607999999994,
+35.74416999999994
+],
+"kind": "vest",
+"before": "hi-vis jacket, shirt or overall"
+},
+{
+"photo": "sh17_val_00130.jpg",
+"box": [
+299.01183999999995,
+391.20499250000006,
+43.704319999999996,
+54.29942099999994
+],
+"kind": "uniform",
+"before": "other clothes"
+},
+{
+"photo": "sh17_val_00176.jpg",
+"box": [
+148.71744,
+275.12496,
+139.8976,
+272.6654400000001
+],
+"kind": "hi-vis jacket",
+"before": "hi-vis jacket, shirt or overall"
+},
+{
+"photo": "sh17_val_00523.jpg",
+"box": [
+27.99999999999999,
+296.666816,
+270.66624,
+371.333184
+],
+"kind": "hi-vis jacket",
+"before": "hi-vis jacket, shirt or overall"
+},
+{
+"photo": "sh17_val_01322.jpg",
+"box": [
+756.4614399999999,
+365.13901849999996,
+127.48160000000018,
+270.505919
+],
+"kind": "hi-vis jacket",
+"before": "hi-vis jacket, shirt or overall"
+},
+{
+"photo": "sh17_val_01152.jpg",
+"box": [
+332.81088000000005,
+24.802254500000004,
+159.66335999999995,
+468.0180689999999
+],
+"kind": "normal",
+"before": "hi-vis jacket, shirt or overall"
+},
+{
+"photo": "sh17_val_01111.jpg",
+"box": [
+393.487194,
+586.2566400000001,
+276.40441400000003,
+603.0771199999999
+],
+"kind": "normal",
+"before": "other clothes"
+},
+{
+"photo": "sh17_val_00868.jpg",
+"box": [
+314.757,
+210.34688,
+178.06374999999997,
+626.77376
+],
+"kind": "uniform",
+"before": "other clothes"
+},
+{
+"photo": "sh17_val_00903.jpg",
+"box": [
+643.9763199999999,
+401.71437900000006,
+65.96480000000008,
+57.75492400000002
+],
+"kind": "uniform",
+"before": "hi-vis jacket, shirt or overall"
+},
+{
+"photo": "sh17_val_00240.jpg",
+"box": [
+465.68512,
+436.793513,
+80.9254400000001,
+82.37305399999997
+],
+"kind": "hi-vis jacket",
+"before": "hi-vis jacket, shirt or overall"
+},
+{
+"photo": "sh17_val_01166.jpg",
+"box": [
+414.93376,
+325.41949999999997,
+534.4,
+527.5805
+],
+"kind": "uniform",
+"before": "hi-vis jacket, shirt or overall"
+},
+{
+"photo": "sh17_val_00284.jpg",
+"box": [
+608.7,
+230.0,
+426.5,
+450.4
+],
+"kind": "hi-vis jacket",
+"before": "new"
+},
+{
+"photo": "sh17_val_01512.jpg",
+"box": [
+450.75968,
+401.94852749999995,
+53.099519999999984,
+54.94940700000001
+],
+"kind": "uniform",
+"before": "hi-vis jacket, shirt or overall"
+},
+{
+"photo": "sh17_val_00176.jpg",
+"box": [
+718.1536,
+272.66544000000005,
+159.38432,
+346.0593599999999
+],
+"kind": "uniform",
+"before": "hi-vis jacket, shirt or overall"
+},
+{
+"photo": "sh17_val_00415.jpg",
+"box": [
+171.3,
+275.3,
+227.8,
+262.2
+],
+"kind": "uniform",
+"before": "new"
+},
+{
+"photo": "sh17_val_00959.jpg",
+"box": [
+323.1,
+56.8,
+268.6,
+200.6
+],
+"kind": "uniform",
+"before": "new"
+},
+{
+"photo": "sh17_val_00765.jpg",
+"box": [
+296.75327999999996,
+309.01588350000003,
+144.54912000000007,
+288.084543
+],
+"kind": "uniform",
+"before": "other clothes"
+},
+{
+"photo": "sh17_val_00415.jpg",
+"box": [
+427.6,
+308.0,
+202.7,
+247.2
+],
+"kind": "uniform",
+"before": "new"
+},
+{
+"photo": "sh17_val_00545.jpg",
+"box": [
+513.5,
+521.3,
+119.2,
+146.0
+],
+"kind": "bad fit",
+"before": "new"
+},
+{
+"photo": "sh17_val_01152.jpg",
+"box": [
+792.9203200000001,
+35.31718549999999,
+292.8947199999999,
+527.3288650000001
+],
+"kind": "hi-vis jacket",
+"before": "hi-vis jacket, shirt or overall"
+},
+{
+"photo": "sh17_val_00602.jpg",
+"box": [
+72.20531199999999,
+285.53856,
+842.502144,
+809.6819200000002
+],
+"kind": "hi-vis jacket",
+"before": "other clothes"
+},
+{
+"photo": "sh17_val_01512.jpg",
+"box": [
+600.23424,
+423.9277785,
+71.11167999999998,
+50.97442699999999
+],
+"kind": "uniform",
+"before": "hi-vis jacket, shirt or overall"
+},
+{
+"photo": "sh17_val_01420.jpg",
+"box": [
+661.5,
+345.9,
+285.4,
+270.5
+],
+"kind": "hi-vis jacket",
+"before": "new"
+},
+{
+"photo": "sh17_val_00025.jpg",
+"box": [
+596.92608,
+147.534478,
+222.89280000000008,
+622.876856
+],
+"kind": "uniform",
+"before": "other clothes"
+},
+{
+"photo": "sh17_val_00523.jpg",
+"box": [
+232.66623999999996,
+310.66676,
+197.33376000000004,
+357.33324
+],
+"kind": "hi-vis jacket",
+"before": "hi-vis jacket, shirt or overall"
+},
+{
+"photo": "sh17_val_01543.jpg",
+"box": [
+866.0,
+347.2,
+128.1,
+179.2
+],
+"kind": "normal",
+"before": "new"
+},
+{
+"photo": "sh17_val_01069.jpg",
+"box": [
+249.0,
+490.1,
+70.1,
+71.8
+],
+"kind": "vest",
+"before": "new"
+},
+{
+"photo": "sh17_val_01470.jpg",
+"box": [
+492.4134399999999,
+580.25152,
+182.54950400000007,
+487.00288
+],
+"kind": "hi-vis jacket",
+"before": "hi-vis jacket, shirt or overall"
+},
+{
+"photo": "sh17_val_00903.jpg",
+"box": [
+789.94112,
+407.79371000000003,
+67.13472000000002,
+53.54622200000006
+],
+"kind": "uniform",
+"before": "hi-vis jacket, shirt or overall"
+},
+{
+"photo": "sh17_val_00415.jpg",
+"box": [
+881.0,
+276.8,
+220.6,
+261.5
+],
+"kind": "uniform",
+"before": "new"
+},
+{
+"photo": "sh17_val_00903.jpg",
+"box": [
+514.15168,
+412.23613400000005,
+63.85919999999999,
+56.35259199999996
+],
+"kind": "uniform",
+"before": "hi-vis jacket, shirt or overall"
+},
+{
+"photo": "sh17_val_00482.jpg",
+"box": [
+412.46064999999993,
+527.69024,
+174.02128800000008,
+396.04736
+],
+"kind": "uniform",
+"before": "other clothes"
+},
+{
+"photo": "sh17_val_01344.jpg",
+"box": [
+380.4576,
+117.580079,
+535.7017600000001,
+517.0886
+],
+"kind": "uniform",
+"before": "other clothes"
+},
+{
+"photo": "sh17_val_00794.jpg",
+"box": [
+206.42048000000003,
+105.43247999999997,
+573.82656,
+854.5675200000001
+],
+"kind": "uniform",
+"before": "other clothes"
+},
+{
+"photo": "sh17_val_00286.jpg",
+"box": [
+0.21325000000002386,
+565.76,
+852.78675,
+714.24
+],
+"kind": "hi-vis jacket",
+"before": "hi-vis jacket, shirt or overall"
+},
+{
+"photo": "sh17_val_00295.jpg",
+"box": [
+674.9,
+388.9,
+224.9,
+179.0
+],
+"kind": "uniform",
+"before": "new"
+},
+{
+"photo": "sh17_val_01069.jpg",
+"box": [
+487.1,
+369.0,
+108.5,
+94.7
+],
+"kind": "vest",
+"before": "new"
+},
+{
+"photo": "sh17_val_00989.jpg",
+"box": [
+1042.0,
+164.9,
+175.9,
+181.7
+],
+"kind": "normal",
+"before": "new"
+},
+{
+"photo": "sh17_val_01470.jpg",
+"box": [
+899.42784,
+609.6358399999999,
+95.19206400000007,
+325.5833600000001
+],
+"kind": "hi-vis jacket",
+"before": "hi-vis jacket, shirt or overall"
+},
+{
+"photo": "sh17_val_00989.jpg",
+"box": [
+417.9,
+215.3,
+167.3,
+216.2
+],
+"kind": "normal",
+"before": "new"
+},
+{
+"photo": "sh17_val_01397.jpg",
+"box": [
+522.1049599999999,
+479.345056,
+286.5497600000001,
+243.88122999999996
+],
+"kind": "normal",
+"before": "other clothes"
+},
+{
+"photo": "sh17_val_00778.jpg",
+"box": [
+392.32192,
+583.86,
+118.88512000000003,
+91.80575999999996
+],
+"kind": "hi-vis jacket",
+"before": "hi-vis jacket, shirt or overall"
+},
+{
+"photo": "sh17_val_00989.jpg",
+"box": [
+559.4,
+167.6,
+72.6,
+98.3
+],
+"kind": "normal",
+"before": "new"
+},
+{
+"photo": "sh17_val_00903.jpg",
+"box": [
+285.61408,
+413.63974549999995,
+72.98304000000002,
+62.899366999999984
+],
+"kind": "uniform",
+"before": "hi-vis jacket, shirt or overall"
+},
+{
+"photo": "sh17_val_01152.jpg",
+"box": [
+1075.0272,
+76.02618399999999,
+166.13631999999984,
+377.703282
+],
+"kind": "hi-vis jacket",
+"before": "hi-vis jacket, shirt or overall"
+},
+{
+"photo": "sh17_val_01512.jpg",
+"box": [
+382.22208,
+332.969403,
+45.61408,
+122.29119800000001
+],
+"kind": "uniform",
+"before": "hi-vis jacket, shirt or overall"
+},
+{
+"photo": "sh17_val_01470.jpg",
+"box": [
+301.637632,
+651.55776,
+215.84691200000003,
+409.03552
+],
+"kind": "hi-vis jacket",
+"before": "hi-vis jacket, shirt or overall"
+},
+{
+"photo": "sh17_val_01191.jpg",
+"box": [
+272.43454,
+472.54400000000004,
+249.20915599999995,
+492.03968000000003
+],
+"kind": "uniform",
+"before": "hi-vis jacket, shirt or overall"
+},
+{
+"photo": "sh17_val_01440.jpg",
+"box": [
+545.67424,
+517.648684,
+40.56319999999994,
+48.464500000000044
+],
+"kind": "vest",
+"before": "hi-vis jacket, shirt or overall"
+},
+{
+"photo": "sh17_val_00240.jpg",
+"box": [
+690.03712,
+440.04534299999995,
+74.42304000000001,
+111.63692600000007
+],
+"kind": "hi-vis jacket",
+"before": "hi-vis jacket, shirt or overall"
+},
+{
+"photo": "sh17_val_01322.jpg",
+"box": [
+881.78304,
+387.82498,
+130.50623999999993,
+254.94975799999997
+],
+"kind": "hi-vis jacket",
+"before": "hi-vis jacket, shirt or overall"
+},
+{
+"photo": "sh17_val_01609.jpg",
+"box": [
+552.4,
+70.2,
+48.5,
+51.2
+],
+"kind": "normal",
+"before": "new"
+},
+{
+"photo": "sh17_val_01152.jpg",
+"box": [
+456.8736,
+97.59343600000001,
+385.94176000000004,
+553.209738
+],
+"kind": "hi-vis jacket",
+"before": "hi-vis jacket, shirt or overall"
+}
+]

@@ -1,0 +1,74 @@
+{
+ "atharion_test": {
+  "photos": 43,
+  "control": {
+   "AP50": 0.794
+  },
+  "checked": {
+   "AP50": 0.777,
+   "minus control": -0.017,
+   "95% interval": [
+    -0.043,
+    0.003
+   ],
+   "verdict": "not shown"
+  },
+  "often": {
+   "AP50": 0.77,
+   "minus control": -0.025,
+   "95% interval": [
+    -0.055,
+    0.001
+   ],
+   "verdict": "not shown"
+  }
+ },
+ "sfchd_unseen": {
+  "photos": 300,
+  "control": {
+   "AP50": 0.878
+  },
+  "checked": {
+   "AP50": 0.871,
+   "minus control": -0.006,
+   "95% interval": [
+    -0.013,
+    0.001
+   ],
+   "verdict": "not shown"
+  },
+  "often": {
+   "AP50": 0.87,
+   "minus control": -0.008,
+   "95% interval": [
+    -0.02,
+    0.002
+   ],
+   "verdict": "not shown"
+  }
+ },
+ "sh17_val": {
+  "photos": 300,
+  "control": {
+   "AP50": 0.707
+  },
+  "checked": {
+   "AP50": 0.705,
+   "minus control": -0.002,
+   "95% interval": [
+    -0.026,
+    0.03
+   ],
+   "verdict": "not shown"
+  },
+  "often": {
+   "AP50": 0.724,
+   "minus control": 0.017,
+   "95% interval": [
+    -0.024,
+    0.067
+   ],
+   "verdict": "not shown"
+  }
+ }
+}

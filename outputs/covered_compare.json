@@ -1,0 +1,36 @@
+{
+ "version 2": {
+  "alone (under 10%)": {
+   "found": 642,
+   "people": 745,
+   "share": "86%"
+  },
+  "touching (10 to 50%)": {
+   "found": 140,
+   "people": 179,
+   "share": "78%"
+  },
+  "covered (50% or more)": {
+   "found": 24,
+   "people": 57,
+   "share": "42%"
+  }
+ },
+ "RT-DETR": {
+  "alone (under 10%)": {
+   "found": 683,
+   "people": 745,
+   "share": "92%"
+  },
+  "touching (10 to 50%)": {
+   "found": 155,
+   "people": 179,
+   "share": "87%"
+  },
+  "covered (50% or more)": {
+   "found": 29,
+   "people": 57,
+   "share": "51%"
+  }
+ }
+}

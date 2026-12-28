@@ -1,0 +1,90 @@
+{
+ "development set (77 photos)": {
+  "person": {
+   "sure boxes": 250,
+   "right %": [
+    81.2,
+    74.3,
+    87.7
+   ],
+   "labelled": 251,
+   "missed without a don't know area %": [
+    9.2,
+    4.3,
+    14.6
+   ]
+  },
+  "hard hat": {
+   "sure boxes": 168,
+   "right %": [
+    96.4,
+    91.7,
+    99.5
+   ],
+   "labelled": 220,
+   "missed without a don't know area %": [
+    10.0,
+    4.9,
+    15.5
+   ]
+  },
+  "safety vest": {
+   "sure boxes": 93,
+   "right %": [
+    84.9,
+    76.1,
+    92.9
+   ],
+   "labelled": 113,
+   "missed without a don't know area %": [
+    10.6,
+    4.2,
+    17.7
+   ]
+  }
+ },
+ "CHV test (122 photos)": {
+  "person": {
+   "sure boxes": 427,
+   "right %": [
+    88.5,
+    85.1,
+    91.9
+   ],
+   "labelled": 420,
+   "missed without a don't know area %": [
+    4.5,
+    2.3,
+    7.2
+   ]
+  },
+  "hard hat": {
+   "sure boxes": 362,
+   "right %": [
+    95.9,
+    93.2,
+    98.2
+   ],
+   "labelled": 394,
+   "missed without a don't know area %": [
+    4.3,
+    1.9,
+    7.0
+   ]
+  },
+  "safety vest": {
+   "sure boxes": 168,
+   "right %": [
+    89.9,
+    85.2,
+    94.1
+   ],
+   "labelled": 202,
+   "missed without a don't know area %": [
+    7.4,
+    2.7,
+    13.1
+   ]
+  }
+ }
+}

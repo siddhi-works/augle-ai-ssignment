@@ -1,0 +1,82 @@
+{
+ "choice, written before": "RT-DETR joined with D-FINE-S trained on the new labels, both with halves (decisions.md, D97): highest mean of the three development numbers among the pairs within 0.01, with the fewest weights. Second comparison: own CNN version 2 against model D.",
+ "photos": 122,
+ "scenes": 95,
+ "models": {
+  "RT-DETR": {
+   "mAP50": 0.896,
+   "the same before the jacket rule": 0.896,
+   "per item": {
+    "person": 0.908,
+    "hard hat": 0.939,
+    "safety vest": 0.841
+   }
+  },
+  "RT-DETR halves": {
+   "mAP50": 0.892,
+   "the same before the jacket rule": 0.892,
+   "per item": {
+    "person": 0.903,
+    "hard hat": 0.936,
+    "safety vest": 0.838
+   }
+  },
+  "D-FINE-S halves": {
+   "mAP50": 0.901,
+   "the same before the jacket rule": 0.919,
+   "per item": {
+    "person": 0.934,
+    "hard hat": 0.945,
+    "safety vest": 0.824
+   }
+  },
+  "model D": {
+   "mAP50": 0.705,
+   "the same before the jacket rule": 0.705,
+   "per item": {
+    "person": 0.631,
+    "hard hat": 0.768,
+    "safety vest": 0.717
+   }
+  },
+  "version 2": {
+   "mAP50": 0.853,
+   "the same before the jacket rule": 0.87,
+   "per item": {
+    "person": 0.879,
+    "hard hat": 0.886,
+    "safety vest": 0.794
+   }
+  },
+  "chosen pair": {
+   "mAP50": 0.913,
+   "the same before the jacket rule": 0.922,
+   "per item": {
+    "person": 0.94,
+    "hard hat": 0.946,
+    "safety vest": 0.852
+   }
+  },
+  "RT-DETR, one box per object": {
+   "mAP50": 0.899,
+   "the same before the jacket rule": 0.899,
+   "per item": {
+    "person": 0.914,
+    "hard hat": 0.938,
+    "safety vest": 0.845
+   }
+  }
+ },
+ "differences": {
+  "chosen pair minus RT-DETR, 95% interval": [
+   0.017,
+   0.002,
+   0.031
+  ],
+  "version 2 minus model D, 95% interval": [
+   0.148,
+   0.099,
+   0.201
+  ]
+ }
+}

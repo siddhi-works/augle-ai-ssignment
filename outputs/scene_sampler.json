@@ -1,0 +1,114 @@
+{
+ "control": {
+  "share per dataset": {
+   "own": 0.2,
+   "atharion": 0.37,
+   "chv": 0.13,
+   "sh17": 0.22,
+   "hfppe": 0.08
+  },
+  "largest scenes, share of all draws": [
+   [
+    "atharion",
+    "man on a roof",
+    0.1371
+   ],
+   [
+    "atharion",
+    "stairs with a creeper",
+    0.0215
+   ],
+   [
+    "atharion",
+    "lobby with a palm",
+    0.0085
+   ],
+   [
+    "hfppe",
+    "office with a panelled ceiling",
+    0.0072
+   ],
+   [
+    "atharion",
+    "ath_train_a00101.jpeg",
+    0.0051
+   ]
+  ],
+  "scenes that count (1 / sum of squared shares)": 50,
+  "per 1000 draws": {
+   "people": 2516.9,
+   "hard hats": 1480.2,
+   "vests": 1180.9,
+   "people under 30% of the photo": 1278.4,
+   "people 30 to 60%": 708.1,
+   "people over 60%": 530.5,
+   "people wider than tall": 144.9,
+   "photos with a hat low on a person": 14.9
+  },
+  "photos never drawn in 100 epochs": 96,
+  "most draws of one photo": 99,
+  "most draws, by dataset": {
+   "own": 81,
+   "atharion": 99,
+   "chv": 28,
+   "sh17": 14,
+   "hfppe": 25
+  }
+ },
+ "capped": {
+  "share per dataset": {
+   "own": 0.2,
+   "atharion": 0.37,
+   "chv": 0.13,
+   "sh17": 0.22,
+   "hfppe": 0.08
+  },
+  "largest scenes, share of all draws": [
+   [
+    "atharion",
+    "man on a roof",
+    0.0095
+   ],
+   [
+    "atharion",
+    "stairs with a creeper",
+    0.0095
+   ],
+   [
+    "atharion",
+    "lobby with a palm",
+    0.0095
+   ],
+   [
+    "atharion",
+    "ath_train_a00101.jpeg",
+    0.0086
+   ],
+   [
+    "atharion",
+    "ath_train_a00038.jpg",
+    0.0076
+   ]
+  ],
+  "scenes that count (1 / sum of squared shares)": 673,
+  "per 1000 draws": {
+   "people": 2698.9,
+   "hard hats": 1589.5,
+   "vests": 1290.0,
+   "people under 30% of the photo": 1360.8,
+   "people 30 to 60%": 798.4,
+   "people over 60%": 539.7,
+   "people wider than tall": 165.1,
+   "photos with a hat low on a person": 19.9
+  },
+  "photos never drawn in 100 epochs": 101,
+  "most draws of one photo": 158,
+  "most draws, by dataset": {
+   "own": 81,
+   "atharion": 158,
+   "chv": 28,
+   "sh17": 13,
+   "hfppe": 26
+  }
+ }
+}

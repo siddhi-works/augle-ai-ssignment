@@ -1,0 +1,71 @@
+{
+ "valid": {
+  "photos": 45,
+  "scenes": 37,
+  "people": 151,
+  "models": {
+   "0: D:/Downloads new/round2_unpacked/runs_C/best.pt": {
+    "people found": 0.4437,
+    "people precision": 0.6091,
+    "person AP50": 0.4738,
+    "hard hat AP50": 0.7154,
+    "safety vest AP50": 0.5288,
+    "people found by height": {
+     "small (under 30% of the photo)": "15 of 41",
+     "middle": "39 of 64",
+     "large (60% or more)": "13 of 46"
+    }
+   },
+   "1: models/ppe_cnn_round2_D.pt": {
+    "people found": 0.4967,
+    "people precision": 0.7576,
+    "person AP50": 0.5894,
+    "hard hat AP50": 0.7258,
+    "safety vest AP50": 0.509,
+    "people found by height": {
+     "small (under 30% of the photo)": "19 of 41",
+     "middle": "40 of 64",
+     "large (60% or more)": "16 of 46"
+    }
+   }
+  },
+  "second minus first": {
+   "people found": {
+    "gain": 0.053,
+    "95%": [
+     -0.0143,
+     0.1318
+    ],
+    "least gain without one of the 10 largest scenes": 0.0347
+   },
+   "people precision": {
+    "gain": 0.1485,
+    "95%": [
+     0.0827,
+     0.224
+    ]
+   },
+   "person AP50": {
+    "gain": 0.1156,
+    "95%": [
+     0.0479,
+     0.2005
+    ]
+   },
+   "hard hat AP50": {
+    "gain": 0.0103,
+    "95%": [
+     -0.0432,
+     0.0657
+    ]
+   },
+   "safety vest AP50": {
+    "gain": -0.0199,
+    "95%": [
+     -0.0779,
+     0.031
+    ]
+   }
+  }
+ }
+}

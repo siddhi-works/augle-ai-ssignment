@@ -1,0 +1,244 @@
+{
+ "objects": {
+  "person, missed": {
+   "count": 70,
+   "over the cut-off, mirror": "9%",
+   "over the cut-off, usual size": "20%",
+   "over the cut-off, rest grey": "43%",
+   "mean score": {
+    "as it is": 0.062,
+    "mirror": 0.094,
+    "usual size": 0.128,
+    "rest grey": 0.257
+   }
+  },
+  "person, found": {
+   "count": 94,
+   "over the cut-off, mirror": "93%",
+   "over the cut-off, usual size": "88%",
+   "over the cut-off, rest grey": "91%",
+   "mean score": {
+    "as it is": 0.577,
+    "mirror": 0.57,
+    "usual size": 0.579,
+    "rest grey": 0.606
+   }
+  },
+  "person, false under the cut-off": {
+   "count": 156,
+   "over the cut-off, mirror": "3%",
+   "over the cut-off, usual size": "4%",
+   "over the cut-off, rest grey": "47%",
+   "mean score": {
+    "as it is": 0.067,
+    "mirror": 0.048,
+    "usual size": 0.035,
+    "rest grey": 0.276
+   }
+  },
+  "person: a missed one scores higher than a false box": {
+   "as it is": "30%",
+   "mirror": "49%",
+   "usual size": "58%",
+   "rest grey": "43%"
+  },
+  "hard hat, missed": {
+   "count": 42,
+   "over the cut-off, mirror": "14%",
+   "over the cut-off, usual size": "10%",
+   "over the cut-off, rest grey": "2%",
+   "mean score": {
+    "as it is": 0.063,
+    "mirror": 0.103,
+    "usual size": 0.105,
+    "rest grey": 0.073
+   }
+  },
+  "hard hat, found": {
+   "count": 75,
+   "over the cut-off, mirror": "92%",
+   "over the cut-off, usual size": "91%",
+   "over the cut-off, rest grey": "48%",
+   "mean score": {
+    "as it is": 0.625,
+    "mirror": 0.6,
+    "usual size": 0.588,
+    "rest grey": 0.335
+   }
+  },
+  "hard hat, false under the cut-off": {
+   "count": 160,
+   "over the cut-off, mirror": "2%",
+   "over the cut-off, usual size": "1%",
+   "over the cut-off, rest grey": "1%",
+   "mean score": {
+    "as it is": 0.092,
+    "mirror": 0.068,
+    "usual size": 0.04,
+    "rest grey": 0.051
+   }
+  },
+  "hard hat: a missed one scores higher than a false box": {
+   "as it is": "26%",
+   "mirror": "43%",
+   "usual size": "57%",
+   "rest grey": "51%"
+  }
+ },
+ "photos": {
+  "trained on: chv (65)": {
+   "as it is": [
+    96.6,
+    [
+     96.7,
+     97.7,
+     95.3
+    ]
+   ],
+   "blurred": [
+    93.0,
+    [
+     94.4,
+     92.4,
+     92.3
+    ]
+   ],
+   "no colour": [
+    82.4,
+    [
+     92.9,
+     90.3,
+     64.0
+    ]
+   ],
+   "contrast": [
+    94.8,
+    [
+     94.7,
+     95.7,
+     94.0
+    ]
+   ]
+  },
+  "43 photos (36)": {
+   "as it is": [
+    81.5,
+    [
+     75.1,
+     88.0,
+     81.3
+    ]
+   ],
+   "blurred": [
+    81.1,
+    [
+     78.3,
+     85.0,
+     80.0
+    ]
+   ],
+   "no colour": [
+    60.7,
+    [
+     69.4,
+     72.6,
+     40.0
+    ]
+   ],
+   "contrast": [
+    79.9,
+    [
+     76.5,
+     85.8,
+     77.3
+    ]
+   ]
+  },
+  "trained on: atharion (50)": {
+   "as it is": [
+    94.5,
+    [
+     91.0,
+     95.5,
+     96.9
+    ]
+   ],
+   "blurred": [
+    92.6,
+    [
+     90.4,
+     89.5,
+     97.9
+    ]
+   ],
+   "no colour": [
+    67.4,
+    [
+     77.5,
+     73.3,
+     51.6
+    ]
+   ],
+   "contrast": [
+    94.1,
+    [
+     91.0,
+     93.3,
+     98.1
+    ]
+   ]
+  },
+  "45 photos (41)": {
+   "as it is": [
+    72.8,
+    [
+     74.8,
+     80.0,
+     63.7
+    ]
+   ],
+   "blurred": [
+    70.9,
+    [
+     74.6,
+     75.2,
+     62.8
+    ]
+   ],
+   "no colour": [
+    54.0,
+    [
+     69.6,
+     59.1,
+     33.3
+    ]
+   ],
+   "contrast": [
+    70.3,
+    [
+     73.3,
+     78.6,
+     59.0
+    ]
+   ]
+  }
+ },
+ "people pasted into another photo": {
+  "known": {
+   "count": 155,
+   "still found": "96%",
+   "mean score": [
+    0.675,
+    0.668
+   ]
+  },
+  "new": {
+   "count": 82,
+   "still found": "93%",
+   "mean score": [
+    0.65,
+    0.632
+   ]
+  }
+ }
+}

@@ -1,0 +1,38 @@
+{
+ "answers": 67,
+ "single vests and jackets": {},
+ "strange photos": 0,
+ "all right": 41,
+ "right photos of all, per kind": {
+  "person": {
+   "trusted": [
+    33,
+    36
+   ],
+   "not trusted": [
+    19,
+    30
+   ]
+  },
+  "hard hat": {
+   "trusted": [
+    33,
+    34
+   ],
+   "not trusted": [
+    16,
+    32
+   ]
+  },
+  "vest": {
+   "trusted": [
+    26,
+    30
+   ],
+   "not trusted": [
+    26,
+    36
+   ]
+  }
+ }
+}

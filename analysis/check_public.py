@@ -14,8 +14,11 @@ from pathlib import Path
 import cv2
 import numpy as np
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from paths import STORE  # noqa: E402
+
 ROOT = Path(__file__).resolve().parents[1]
-PUBLIC = Path(sys.argv[1] if len(sys.argv) > 1 else "D:/Downloads new/ppe_datasets") / "images"
+PUBLIC = Path(sys.argv[1] if len(sys.argv) > 1 else f"{STORE}/ppe_datasets") / "images"
 NAMES = {1: "person", 2: "hard hat", 3: "safety vest"}
 
 

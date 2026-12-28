@@ -1,0 +1,953 @@
+{
+ "version": 1,
+ "date": "2026-12-23",
+ "rule": "Only removals, judged by eye on the photo without looking at any model's boxes. No box was drawn, moved or added. Doubtful cases were left as they are and are listed under open_questions.",
+ "known_gaps": [
+  "Unlabelled people and equipment were not added: for example 2 of 6 workers in ath_test_a00068.jpg and hi-vis jackets on the ship in 0077.jpg have no box.",
+  "The hard hat rule (D84) was applied here to the 31 hand-checked photos only; the Atharion sets still count other helmets as hard hats.",
+  "Overlaps under IoU 0.55 were looked at only when one box lay almost inside the other."
+ ],
+ "originals": {
+  "own31_hand": {
+   "file": "data/val_gold.json",
+   "sha256": "1279d43d4e400b6d03e3216deee252af09bbbe99938291234a45f0c99af96abc"
+  },
+  "atharion_valid": {
+   "file": "data_ext/atharion_valid.json",
+   "sha256": "4a0b1dad41db52c4c8c49964a5b8ac3efbbc4f9e1c6b1e50fb1c3ee59bfd90cf"
+  },
+  "atharion_test": {
+   "file": "data_ext/test.json",
+   "sha256": "8d469e1432ff4ae9d7209767b99993008825c5110a807df6ecbb66adb64d2ef5"
+  },
+  "sfchd_unseen": {
+   "file": "data_tests/sfchd_unseen.json",
+   "sha256": "40a8c909a675c7f71a74d908e74b5f1abddca7aaaf767c280fcb37c872e35b15"
+  },
+  "sh17_val": {
+   "file": "data_tests/sh17_val.json",
+   "sha256": "73f0d845133f5b4b8c3a36ac3a7bbafe58c4c9a2b223dc3b88f0cc69c31ce536"
+  }
+ },
+ "changes": [
+  {
+   "set": "own31_hand",
+   "remove": 1450,
+   "keep": 120,
+   "photo": "0014.jpg",
+   "label": "person",
+   "bbox": [
+    579.9780363265733,
+    150.85974392301821,
+    259.4203752229971,
+    646.0696914717685
+   ],
+   "why": "same object labelled twice"
+  },
+  {
+   "set": "own31_hand",
+   "remove": 1452,
+   "keep": 121,
+   "photo": "0014.jpg",
+   "label": "safety vest",
+   "bbox": [
+    570.0638818594523,
+    215.30147785498488,
+    209.84960288739262,
+    289.16162661779924
+   ],
+   "why": "same object labelled twice"
+  },
+  {
+   "set": "own31_hand",
+   "remove": 1451,
+   "keep": 122,
+   "photo": "0014.jpg",
+   "label": "hard hat",
+   "bbox": [
+    639.4629631292987,
+    155.81680037932333,
+    117.31749452759743,
+    99.14112912610258
+   ],
+   "why": "same object labelled twice"
+  },
+  {
+   "set": "own31_hand",
+   "remove": 1564,
+   "keep": 1466,
+   "photo": "0077.jpg",
+   "label": "person",
+   "bbox": [
+    1024,
+    1,
+    131,
+    55
+   ],
+   "why": "same object labelled twice"
+  },
+  {
+   "set": "own31_hand",
+   "remove": 1489,
+   "keep": 1501,
+   "photo": "0102.jpg",
+   "label": "person",
+   "bbox": [
+    963.2211695627145,
+    80.6076991489679,
+    125.70586225940815,
+    383.3972777271272
+   ],
+   "why": "same object labelled twice"
+  },
+  {
+   "set": "own31_hand",
+   "remove": 1044,
+   "keep": null,
+   "photo": "0102.jpg",
+   "label": "hard hat",
+   "bbox": [
+    979.0,
+    174.0,
+    86.0,
+    74.0
+   ],
+   "why": "military helmet, not a construction hard hat (D84)"
+  },
+  {
+   "set": "own31_hand",
+   "remove": 1472,
+   "keep": null,
+   "photo": "0102.jpg",
+   "label": "hard hat",
+   "bbox": [
+    619.1013716275849,
+    181.17091953641108,
+    142.99041832007674,
+    109.99102229876598
+   ],
+   "why": "military helmet, not a construction hard hat (D84)"
+  },
+  {
+   "set": "own31_hand",
+   "remove": 1473,
+   "keep": null,
+   "photo": "0102.jpg",
+   "label": "hard hat",
+   "bbox": [
+    466.68301363805256,
+    277.02023896819287,
+    153.98968126777493,
+    81.70761656479755
+   ],
+   "why": "military helmet, not a construction hard hat (D84)"
+  },
+  {
+   "set": "own31_hand",
+   "remove": 1474,
+   "keep": null,
+   "photo": "0102.jpg",
+   "label": "hard hat",
+   "bbox": [
+    516.9653585418158,
+    206.31172463327187,
+    124.1345389811654,
+    58.13811178649058
+   ],
+   "why": "military helmet, not a construction hard hat (D84)"
+  },
+  {
+   "set": "own31_hand",
+   "remove": 1475,
+   "keep": null,
+   "photo": "0102.jpg",
+   "label": "hard hat",
+   "bbox": [
+    466.68301363805256,
+    156.0301144395503,
+    149.27571143304715,
+    53.42421083082917
+   ],
+   "why": "military helmet, not a construction hard hat (D84)"
+  },
+  {
+   "set": "own31_hand",
+   "remove": 1476,
+   "keep": null,
+   "photo": "0102.jpg",
+   "label": "hard hat",
+   "bbox": [
+    369.2609703870113,
+    206.31172463327187,
+    128.8485088158933,
+    89.56411815756661
+   ],
+   "why": "military helmet, not a construction hard hat (D84)"
+  },
+  {
+   "set": "own31_hand",
+   "remove": 1477,
+   "keep": null,
+   "photo": "0102.jpg",
+   "label": "hard hat",
+   "bbox": [
+    237.26981501463277,
+    200.02652335905665,
+    103.7073363640117,
+    81.70761656479758
+   ],
+   "why": "military helmet, not a construction hard hat (D84)"
+  },
+  {
+   "set": "own31_hand",
+   "remove": 1478,
+   "keep": null,
+   "photo": "0102.jpg",
+   "label": "hard hat",
+   "bbox": [
+    160.2749743807453,
+    170.17181730653448,
+    131.99115537237853,
+    65.99461337925959
+   ],
+   "why": "military helmet, not a construction hard hat (D84)"
+  },
+  {
+   "set": "own31_hand",
+   "remove": 1479,
+   "keep": null,
+   "photo": "0102.jpg",
+   "label": "hard hat",
+   "bbox": [
+    127.2771855376507,
+    244.02293227856305,
+    97.42204325104126,
+    80.13631624624381
+   ],
+   "why": "military helmet, not a construction hard hat (D84)"
+  },
+  {
+   "set": "own31_hand",
+   "remove": 1480,
+   "keep": null,
+   "photo": "0102.jpg",
+   "label": "hard hat",
+   "bbox": [
+    69.13822424267445,
+    234.59513036724027,
+    91.13675013807085,
+    72.2798146534748
+   ],
+   "why": "military helmet, not a construction hard hat (D84)"
+  },
+  {
+   "set": "own31_hand",
+   "remove": 1481,
+   "keep": null,
+   "photo": "0102.jpg",
+   "label": "hard hat",
+   "bbox": [
+    342.54847465688704,
+    190.59872144773388,
+    73.85219407740226,
+    45.56770923806019
+   ],
+   "why": "military helmet, not a construction hard hat (D84)"
+  },
+  {
+   "set": "own31_hand",
+   "remove": 1482,
+   "keep": null,
+   "photo": "0102.jpg",
+   "label": "hard hat",
+   "bbox": [
+    700.8101820962002,
+    159.17271507665788,
+    65.99557768618922,
+    81.70761656479758
+   ],
+   "why": "military helmet, not a construction hard hat (D84)"
+  },
+  {
+   "set": "own31_hand",
+   "remove": 1483,
+   "keep": null,
+   "photo": "0102.jpg",
+   "label": "hard hat",
+   "bbox": [
+    730.6653243828096,
+    137.17451061690468,
+    100.5646898075264,
+    67.56591369781339
+   ],
+   "why": "military helmet, not a construction hard hat (D84)"
+  },
+  {
+   "set": "own31_hand",
+   "remove": 1484,
+   "keep": null,
+   "photo": "0102.jpg",
+   "label": "hard hat",
+   "bbox": [
+    802.9461951819692,
+    116.74760647570528,
+    76.99484063388752,
+    51.8529105122754
+   ],
+   "why": "military helmet, not a construction hard hat (D84)"
+  },
+  {
+   "set": "own31_hand",
+   "remove": 1486,
+   "keep": null,
+   "photo": "0102.jpg",
+   "label": "hard hat",
+   "bbox": [
+    1046.5013033095724,
+    156.0301144395503,
+    59.710284573218814,
+    51.85291051227537
+   ],
+   "why": "military helmet, not a construction hard hat (D84)"
+  },
+  {
+   "set": "own31_hand",
+   "remove": 1096,
+   "keep": null,
+   "photo": "0106.jpg",
+   "label": "hard hat",
+   "bbox": [
+    202.0,
+    295.0,
+    80.0,
+    47.0
+   ],
+   "why": "military helmet, not a construction hard hat (D84)"
+  },
+  {
+   "set": "own31_hand",
+   "remove": 1100,
+   "keep": null,
+   "photo": "0106.jpg",
+   "label": "hard hat",
+   "bbox": [
+    273.0,
+    302.0,
+    48.0,
+    40.0
+   ],
+   "why": "military helmet, not a construction hard hat (D84)"
+  },
+  {
+   "set": "own31_hand",
+   "remove": 1510,
+   "keep": null,
+   "photo": "0106.jpg",
+   "label": "hard hat",
+   "bbox": [
+    328.40656515270365,
+    319.44534756914544,
+    64.42425440794665,
+    37.71120764529121
+   ],
+   "why": "military helmet, not a construction hard hat (D84)"
+  },
+  {
+   "set": "own31_hand",
+   "remove": 1276,
+   "keep": null,
+   "photo": "0130.jpg",
+   "label": "hard hat",
+   "bbox": [
+    618.0,
+    408.0,
+    165.0,
+    99.0
+   ],
+   "why": "baseball cap, not a hard hat (D84)"
+  },
+  {
+   "set": "own31_hand",
+   "remove": 1421,
+   "keep": null,
+   "photo": "0149.jpg",
+   "label": "hard hat",
+   "bbox": [
+    708.0,
+    423.0,
+    21.0,
+    20.0
+   ],
+   "why": "head scarf, not a hard hat (D84)"
+  },
+  {
+   "set": "atharion_valid",
+   "remove": 8608,
+   "keep": 8615,
+   "photo": "ath_valid_a00007.jpg",
+   "label": "hard hat",
+   "bbox": [
+    394.75008,
+    227.00032,
+    21.500159999999937,
+    48.0
+   ],
+   "why": "same object labelled twice"
+  },
+  {
+   "set": "atharion_valid",
+   "remove": 8685,
+   "keep": 8684,
+   "photo": "ath_valid_a00014.jpeg",
+   "label": "person",
+   "bbox": [
+    429.96992,
+    260.75008,
+    205.42976,
+    272.59008000000006
+   ],
+   "why": "same object labelled twice"
+  },
+  {
+   "set": "atharion_valid",
+   "remove": 8795,
+   "keep": 8796,
+   "photo": "ath_valid_a00024.jpg",
+   "label": "person",
+   "bbox": [
+    123.36032,
+    24.870400000000004,
+    261.67999999999995,
+    595.66976
+   ],
+   "why": "same object labelled twice"
+  },
+  {
+   "set": "atharion_valid",
+   "remove": 8802,
+   "keep": 8797,
+   "photo": "ath_valid_a00025.jpg",
+   "label": "person",
+   "bbox": [
+    101.02976,
+    27.27007999999998,
+    228.36991999999998,
+    607.77024
+   ],
+   "why": "same object labelled twice"
+  },
+  {
+   "set": "atharion_valid",
+   "remove": 8798,
+   "keep": 8803,
+   "photo": "ath_valid_a00025.jpg",
+   "label": "person",
+   "bbox": [
+    11.009919999999997,
+    173.33983999999998,
+    160.84991999999997,
+    428.9299199999999
+   ],
+   "why": "same object labelled twice"
+  },
+  {
+   "set": "atharion_valid",
+   "remove": 8812,
+   "keep": 8804,
+   "photo": "ath_valid_a00025.jpg",
+   "label": "person",
+   "bbox": [
+    295.73024,
+    121.56992,
+    153.47008,
+    473.3299199999999
+   ],
+   "why": "same object labelled twice"
+  },
+  {
+   "set": "atharion_valid",
+   "remove": 8805,
+   "keep": 8811,
+   "photo": "ath_valid_a00025.jpg",
+   "label": "person",
+   "bbox": [
+    448.2,
+    123.96031999999998,
+    109.58016000000003,
+    455.82976
+   ],
+   "why": "same object labelled twice"
+  },
+  {
+   "set": "atharion_valid",
+   "remove": 8806,
+   "keep": 8809,
+   "photo": "ath_valid_a00025.jpg",
+   "label": "person",
+   "bbox": [
+    601.0598400000001,
+    124.87968000000001,
+    38.94015999999988,
+    261.53023999999994
+   ],
+   "why": "same object labelled twice"
+  },
+  {
+   "set": "atharion_valid",
+   "remove": 8807,
+   "keep": 8810,
+   "photo": "ath_valid_a00025.jpg",
+   "label": "person",
+   "bbox": [
+    507.12991999999997,
+    212.35999999999996,
+    94.84992000000011,
+    261.53024000000005
+   ],
+   "why": "same object labelled twice"
+  },
+  {
+   "set": "atharion_valid",
+   "remove": 9017,
+   "keep": 9014,
+   "photo": "ath_valid_a00068.jpg",
+   "label": "person",
+   "bbox": [
+    258.96000000000004,
+    156.23968000000002,
+    357.13023999999996,
+    475.6601599999999
+   ],
+   "why": "same object labelled twice"
+  },
+  {
+   "set": "atharion_valid",
+   "remove": 9355,
+   "keep": 9352,
+   "photo": "ath_valid_a00134.jpeg",
+   "label": "safety vest",
+   "bbox": [
+    418.28992,
+    211.87967999999998,
+    74.94016000000005,
+    106.67008000000001
+   ],
+   "why": "same object labelled twice"
+  },
+  {
+   "set": "atharion_valid",
+   "remove": 9353,
+   "keep": 9364,
+   "photo": "ath_valid_a00134.jpeg",
+   "label": "safety vest",
+   "bbox": [
+    146.90976,
+    229.89024,
+    89.90016000000003,
+    116.49983999999995
+   ],
+   "why": "same object labelled twice"
+  },
+  {
+   "set": "atharion_valid",
+   "remove": 9354,
+   "keep": 9365,
+   "photo": "ath_valid_a00134.jpeg",
+   "label": "safety vest",
+   "bbox": [
+    279.76032,
+    285.30015999999995,
+    110.96000000000004,
+    132.99008000000003
+   ],
+   "why": "same object labelled twice"
+  },
+  {
+   "set": "atharion_valid",
+   "remove": 9363,
+   "keep": 9356,
+   "photo": "ath_valid_a00134.jpeg",
+   "label": "hard hat",
+   "bbox": [
+    427.32959999999997,
+    184.37024000000002,
+    61.90016000000003,
+    40.81983999999997
+   ],
+   "why": "same object labelled twice"
+  },
+  {
+   "set": "atharion_valid",
+   "remove": 9361,
+   "keep": 9360,
+   "photo": "ath_valid_a00134.jpeg",
+   "label": "hard hat",
+   "bbox": [
+    154.73984,
+    196.22016000000002,
+    52.67967999999999,
+    47.40992
+   ],
+   "why": "same object labelled twice"
+  },
+  {
+   "set": "atharion_valid",
+   "remove": 9362,
+   "keep": 9366,
+   "photo": "ath_valid_a00134.jpeg",
+   "label": "hard hat",
+   "bbox": [
+    299.59968,
+    239.67968,
+    56.62016,
+    56.62016000000003
+   ],
+   "why": "same object labelled twice"
+  },
+  {
+   "set": "atharion_valid",
+   "remove": 9367,
+   "keep": 9369,
+   "photo": "ath_valid_a00135.jpg",
+   "label": "safety vest",
+   "bbox": [
+    247.90015999999997,
+    242.34976000000003,
+    155.15008,
+    122.04991999999996
+   ],
+   "why": "same object labelled twice"
+  },
+  {
+   "set": "atharion_valid",
+   "remove": 9370,
+   "keep": 9371,
+   "photo": "ath_valid_a00135.jpg",
+   "label": "hard hat",
+   "bbox": [
+    178.44032,
+    271.67968,
+    47.40992,
+    73.74016
+   ],
+   "why": "same object labelled twice"
+  },
+  {
+   "set": "atharion_valid",
+   "remove": 9374,
+   "keep": 9372,
+   "photo": "ath_valid_a00136.jpg",
+   "label": "safety vest",
+   "bbox": [
+    317.30016,
+    250.67008,
+    89.90015999999997,
+    65.24031999999997
+   ],
+   "why": "same object labelled twice"
+  },
+  {
+   "set": "atharion_valid",
+   "remove": 9375,
+   "keep": 9373,
+   "photo": "ath_valid_a00136.jpg",
+   "label": "hard hat",
+   "bbox": [
+    282.52992,
+    256.21024,
+    33.37984,
+    61.089920000000006
+   ],
+   "why": "same object labelled twice"
+  },
+  {
+   "set": "atharion_valid",
+   "remove": 8799,
+   "keep": null,
+   "photo": "ath_valid_a00025.jpg",
+   "label": "person",
+   "bbox": [
+    149.66976,
+    419.22976,
+    5.550080000000008,
+    12.940159999999992
+   ],
+   "why": "10 px box on nothing: no person there"
+  },
+  {
+   "set": "atharion_test",
+   "remove": 9753,
+   "keep": 9752,
+   "photo": "ath_test_a00024.jpg",
+   "label": "person",
+   "bbox": [
+    125.63968,
+    72.63967999999998,
+    399.03999999999996,
+    530.0
+   ],
+   "why": "same object labelled twice"
+  },
+  {
+   "set": "atharion_test",
+   "remove": 9758,
+   "keep": 9759,
+   "photo": "ath_test_a00025.jpg",
+   "label": "person",
+   "bbox": [
+    0.0003200000000092018,
+    2.4102399999999946,
+    520.01984,
+    636.30976
+   ],
+   "why": "same object labelled twice"
+  },
+  {
+   "set": "atharion_test",
+   "remove": 9925,
+   "keep": 9930,
+   "photo": "ath_test_a00068.jpg",
+   "label": "person",
+   "bbox": [
+    81.99968,
+    181.52991999999998,
+    121.90015999999999,
+    376.0697600000001
+   ],
+   "why": "same object labelled twice"
+  },
+  {
+   "set": "atharion_test",
+   "remove": 9926,
+   "keep": 9931,
+   "photo": "ath_test_a00068.jpg",
+   "label": "person",
+   "bbox": [
+    203.59967999999998,
+    119.89984000000004,
+    104.30016,
+    426.70015999999987
+   ],
+   "why": "same object labelled twice"
+  },
+  {
+   "set": "atharion_test",
+   "remove": 9929,
+   "keep": 9932,
+   "photo": "ath_test_a00068.jpg",
+   "label": "person",
+   "bbox": [
+    317.96992,
+    115.68032000000001,
+    74.25023999999996,
+    312.86976
+   ],
+   "why": "same object labelled twice"
+  },
+  {
+   "set": "atharion_test",
+   "remove": 10265,
+   "keep": 10263,
+   "photo": "ath_test_a00133.jpg",
+   "label": "safety vest",
+   "bbox": [
+    205.08992,
+    229.88959999999997,
+    192.41984000000002,
+    148.36032000000006
+   ],
+   "why": "same object labelled twice"
+  },
+  {
+   "set": "atharion_test",
+   "remove": 10266,
+   "keep": 10264,
+   "photo": "ath_test_a00133.jpg",
+   "label": "hard hat",
+   "bbox": [
+    116.2896,
+    257.73024,
+    56.940160000000006,
+    99.60000000000002
+   ],
+   "why": "same object labelled twice"
+  },
+  {
+   "set": "atharion_test",
+   "remove": 10272,
+   "keep": 10268,
+   "photo": "ath_test_a00134.jpg",
+   "label": "hard hat",
+   "bbox": [
+    224.35008000000005,
+    31.929920000000003,
+    194.06975999999997,
+    163.32992
+   ],
+   "why": "same object labelled twice"
+  },
+  {
+   "set": "atharion_test",
+   "remove": 10271,
+   "keep": 10270,
+   "photo": "ath_test_a00134.jpg",
+   "label": "safety vest",
+   "bbox": [
+    224.35008,
+    252.19008000000002,
+    338.1401600000001,
+    385.10976
+   ],
+   "why": "same object labelled twice"
+  },
+  {
+   "set": "atharion_test",
+   "remove": 10276,
+   "keep": 10273,
+   "photo": "ath_test_a00135.jpg",
+   "label": "hard hat",
+   "bbox": [
+    325.60992000000005,
+    278.51008,
+    56.659839999999974,
+    44.33023999999995
+   ],
+   "why": "same object labelled twice"
+  },
+  {
+   "set": "atharion_test",
+   "remove": 10275,
+   "keep": 10274,
+   "photo": "ath_test_a00135.jpg",
+   "label": "safety vest",
+   "bbox": [
+    320.06976,
+    314.52992,
+    69.12,
+    94.20031999999998
+   ],
+   "why": "same object labelled twice"
+  },
+  {
+   "set": "atharion_test",
+   "remove": 9594,
+   "keep": 9569,
+   "photo": "ath_test_a00002.jpg",
+   "label": "hard hat",
+   "bbox": [
+    482.00032,
+    130.00032,
+    106.99968000000001,
+    150.99968
+   ],
+   "why": "same object labelled twice"
+  },
+  {
+   "set": "sfchd_unseen",
+   "remove": 6245,
+   "keep": 6244,
+   "photo": "sfchd_val_01487.jpg",
+   "label": "person",
+   "bbox": [
+    552.9990399999999,
+    562.0000319999999,
+    42.000639999999976,
+    81.99980800000003
+   ],
+   "why": "same object labelled twice"
+  }
+ ],
+ "open_questions": [
+  {
+   "set": "own31_hand",
+   "first": 1303,
+   "second": 1309,
+   "photo": "0133.jpg",
+   "label": "person",
+   "bbox": [
+    1062.0,
+    538.0,
+    24.0,
+    53.0
+   ]
+  },
+  {
+   "set": "own31_hand",
+   "first": 1494,
+   "second": 1504,
+   "photo": "0102.jpg",
+   "label": "person",
+   "bbox": [
+    40.85440523430763,
+    234.59513036724027,
+    100.56468980752649,
+    598.6654213689977
+   ]
+  },
+  {
+   "set": "atharion_valid",
+   "first": 9461,
+   "second": 9462,
+   "photo": "ath_valid_a00150.jpg",
+   "label": "hard hat",
+   "bbox": [
+    257.7296,
+    172.66976,
+    34.49023999999997,
+    31.870079999999973
+   ]
+  },
+  {
+   "set": "atharion_test",
+   "first": 9665,
+   "second": 9666,
+   "photo": "ath_test_a00008.jpg",
+   "label": "person",
+   "bbox": [
+    417.75008,
+    48.500159999999994,
+    99.50016000000005,
+    133.00032
+   ]
+  },
+  {
+   "set": "sh17_val",
+   "first": 550,
+   "second": 551,
+   "photo": "sh17_val_00267.jpg",
+   "label": "person",
+   "bbox": [
+    57.59242750000001,
+    375.95072000000005,
+    510.44287699999995,
+    904.04928
+   ]
+  },
+  {
+   "set": "sh17_val",
+   "first": 2054,
+   "second": 2056,
+   "photo": "sh17_val_01107.jpg",
+   "label": "person",
+   "bbox": [
+    374.94612,
+    566.1689600000001,
+    30.665520000000015,
+    61.07519999999988
+   ]
+  },
+  {
+   "set": "own31_hand",
+   "first": 1419,
+   "second": null,
+   "photo": "0149.jpg",
+   "label": "hard hat",
+   "bbox": [
+    922.0,
+    409.0,
+    20.0,
+    10.0
+   ]
+  }
+ ]
+}

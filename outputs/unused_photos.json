@@ -1,0 +1,18 @@
+{
+ "photos": 45,
+ "labels": [
+  151,
+  151,
+  106
+ ],
+ "person, hat, vest": [
+  77.3,
+  79.6,
+  61.2
+ ],
+ "mAP50": 72.7,
+ "95% interval over photos": [
+  65.0,
+  80.5
+ ]
+}

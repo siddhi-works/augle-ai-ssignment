@@ -1,0 +1,607 @@
+{
+"note": "Boxes of the photo pair without a matching label, looked at once with the box visible. missing: a real object without a label; loose: a real object, its label box fits badly; wrong: neither.",
+"people": [
+{
+"photo": "ath_test_a00019.jpg",
+"box": [
+516.8,
+108.5,
+544.6,
+181.9
+],
+"verdict": "missing"
+},
+{
+"photo": "ath_test_a00088.jpeg",
+"box": [
+64.1,
+249.8,
+113.1,
+350.5
+],
+"verdict": "missing"
+},
+{
+"photo": "ath_test_a00088.jpeg",
+"box": [
+0.0,
+233.7,
+47.3,
+355.2
+],
+"verdict": "missing"
+},
+{
+"photo": "ath_test_a00088.jpeg",
+"box": [
+193.9,
+235.3,
+228.2,
+311.0
+],
+"verdict": "missing"
+},
+{
+"photo": "ath_test_a00088.jpeg",
+"box": [
+139.2,
+242.7,
+171.1,
+310.1
+],
+"verdict": "missing"
+},
+{
+"photo": "ath_test_a00088.jpeg",
+"box": [
+393.0,
+221.3,
+426.2,
+306.1
+],
+"verdict": "missing"
+},
+{
+"photo": "ath_test_a00097.jpg",
+"box": [
+453.9,
+283.1,
+505.5,
+518.8
+],
+"verdict": "loose"
+},
+{
+"photo": "ath_test_a00100.jpg",
+"box": [
+219.4,
+105.9,
+283.8,
+260.7
+],
+"verdict": "wrong or unclear"
+},
+{
+"photo": "ath_test_a00114.jpg",
+"box": [
+518.3,
+265.2,
+614.9,
+432.2
+],
+"verdict": "missing"
+},
+{
+"photo": "ath_test_a00114.jpg",
+"box": [
+102.1,
+233.5,
+132.5,
+293.2
+],
+"verdict": "missing"
+},
+{
+"photo": "ath_test_a00114.jpg",
+"box": [
+220.0,
+218.6,
+274.6,
+309.6
+],
+"verdict": "missing"
+},
+{
+"photo": "ath_test_a00117.jpg",
+"box": [
+17.1,
+107.3,
+345.0,
+500.1
+],
+"verdict": "missing"
+},
+{
+"photo": "ath_test_a00119.jpg",
+"box": [
+325.2,
+237.8,
+425.4,
+517.2
+],
+"verdict": "wrong or unclear"
+},
+{
+"photo": "ath_test_a00145.jpg",
+"box": [
+332.6,
+230.5,
+394.7,
+493.5
+],
+"verdict": "loose"
+},
+{
+"photo": "ath_test_a00145.jpg",
+"box": [
+156.3,
+240.5,
+212.7,
+502.3
+],
+"verdict": "missing"
+},
+{
+"photo": "ath_test_a00159.jpg",
+"box": [
+0.0,
+365.3,
+25.1,
+423.7
+],
+"verdict": "missing"
+},
+{
+"photo": "ath_valid_a00007.jpg",
+"box": [
+148.6,
+206.6,
+176.1,
+279.7
+],
+"verdict": "loose"
+},
+{
+"photo": "ath_valid_a00007.jpg",
+"box": [
+95.8,
+203.7,
+128.6,
+281.0
+],
+"verdict": "loose"
+},
+{
+"photo": "ath_valid_a00007.jpg",
+"box": [
+492.1,
+196.2,
+525.5,
+294.6
+],
+"verdict": "loose"
+},
+{
+"photo": "ath_valid_a00007.jpg",
+"box": [
+253.5,
+213.7,
+281.1,
+275.8
+],
+"verdict": "loose"
+},
+{
+"photo": "ath_valid_a00020.jpg",
+"box": [
+37.8,
+245.7,
+78.5,
+319.7
+],
+"verdict": "missing"
+},
+{
+"photo": "ath_valid_a00022.jpg",
+"box": [
+422.5,
+263.2,
+440.6,
+294.9
+],
+"verdict": "missing"
+},
+{
+"photo": "ath_valid_a00048.jpg",
+"box": [
+17.8,
+186.9,
+159.7,
+493.5
+],
+"verdict": "missing"
+},
+{
+"photo": "ath_valid_a00048.jpg",
+"box": [
+123.6,
+210.9,
+234.5,
+493.8
+],
+"verdict": "loose"
+},
+{
+"photo": "ath_valid_a00089.jpg",
+"box": [
+0.0,
+191.9,
+69.0,
+419.1
+],
+"verdict": "wrong or unclear"
+},
+{
+"photo": "ath_valid_a00096.jpg",
+"box": [
+438.2,
+235.5,
+496.8,
+408.1
+],
+"verdict": "missing"
+},
+{
+"photo": "ath_valid_a00104.jpg",
+"box": [
+466.1,
+303.8,
+541.0,
+485.3
+],
+"verdict": "missing"
+},
+{
+"photo": "ath_valid_a00106.jpg",
+"box": [
+169.4,
+111.2,
+211.7,
+387.4
+],
+"verdict": "wrong or unclear"
+},
+{
+"photo": "ath_valid_a00106.jpg",
+"box": [
+282.3,
+106.6,
+333.8,
+363.5
+],
+"verdict": "loose"
+},
+{
+"photo": "ath_valid_a00106.jpg",
+"box": [
+77.1,
+308.7,
+134.0,
+553.7
+],
+"verdict": "wrong or unclear"
+},
+{
+"photo": "ath_valid_a00107.jpg",
+"box": [
+78.8,
+426.5,
+122.6,
+634.4
+],
+"verdict": "loose"
+},
+{
+"photo": "ath_valid_a00117.jpg",
+"box": [
+296.8,
+303.3,
+478.1,
+500.0
+],
+"verdict": "wrong or unclear"
+},
+{
+"photo": "ath_valid_a00117.jpg",
+"box": [
+264.1,
+238.7,
+382.4,
+352.8
+],
+"verdict": "missing"
+},
+{
+"photo": "ath_valid_a00150.jpg",
+"box": [
+153.3,
+179.5,
+200.3,
+308.3
+],
+"verdict": "wrong or unclear"
+},
+{
+"photo": "ath_valid_a00157.jpg",
+"box": [
+577.3,
+268.3,
+614.2,
+359.1
+],
+"verdict": "missing"
+},
+{
+"photo": "ath_valid_a00157.jpg",
+"box": [
+611.1,
+284.2,
+634.5,
+336.4
+],
+"verdict": "missing"
+}
+],
+"items": [
+{
+"photo": "ath_test_a00006.jpg",
+"kind": "safety vest",
+"box": [
+205.1,
+108.4,
+417.5,
+321.5
+],
+"verdict": "wrong",
+"counts_as_false": true
+},
+{
+"photo": "ath_test_a00019.jpg",
+"kind": "hard hat",
+"box": [
+350.5,
+155.0,
+425.7,
+212.8
+],
+"verdict": "real object",
+"counts_as_false": true
+},
+{
+"photo": "ath_test_a00100.jpg",
+"kind": "safety vest",
+"box": [
+414.0,
+95.4,
+497.4,
+294.4
+],
+"verdict": "wrong",
+"counts_as_false": true
+},
+{
+"photo": "ath_test_a00100.jpg",
+"kind": "safety vest",
+"box": [
+2.4,
+26.0,
+79.8,
+179.6
+],
+"verdict": "real object",
+"counts_as_false": true
+},
+{
+"photo": "ath_test_a00100.jpg",
+"kind": "safety vest",
+"box": [
+220.3,
+151.1,
+272.6,
+254.3
+],
+"verdict": "real object",
+"counts_as_false": true
+},
+{
+"photo": "ath_test_a00127.jpg",
+"kind": "safety vest",
+"box": [
+338.2,
+339.9,
+548.1,
+639.1
+],
+"verdict": "real object",
+"counts_as_false": false
+},
+{
+"photo": "ath_valid_a00007.jpg",
+"kind": "safety vest",
+"box": [
+163.5,
+258.9,
+210.0,
+350.1
+],
+"verdict": "real object",
+"counts_as_false": true
+},
+{
+"photo": "ath_valid_a00016.jpeg",
+"kind": "safety vest",
+"box": [
+322.5,
+317.1,
+494.0,
+477.3
+],
+"verdict": "wrong",
+"counts_as_false": true
+},
+{
+"photo": "ath_valid_a00022.jpg",
+"kind": "hard hat",
+"box": [
+474.3,
+257.3,
+492.7,
+272.2
+],
+"verdict": "real object",
+"counts_as_false": true
+},
+{
+"photo": "ath_valid_a00023.jpg",
+"kind": "safety vest",
+"box": [
+218.9,
+192.0,
+304.1,
+356.3
+],
+"verdict": "real object",
+"counts_as_false": false
+},
+{
+"photo": "ath_valid_a00023.jpg",
+"kind": "safety vest",
+"box": [
+489.9,
+194.2,
+573.8,
+436.2
+],
+"verdict": "wrong",
+"counts_as_false": true
+},
+{
+"photo": "ath_valid_a00048.jpg",
+"kind": "safety vest",
+"box": [
+47.1,
+266.5,
+169.8,
+459.2
+],
+"verdict": "real object",
+"counts_as_false": true
+},
+{
+"photo": "ath_valid_a00089.jpg",
+"kind": "safety vest",
+"box": [
+0.9,
+243.4,
+72.5,
+399.5
+],
+"verdict": "real object",
+"counts_as_false": true
+},
+{
+"photo": "ath_valid_a00104.jpg",
+"kind": "safety vest",
+"box": [
+342.3,
+322.6,
+454.5,
+483.9
+],
+"verdict": "wrong",
+"counts_as_false": true
+},
+{
+"photo": "ath_valid_a00106.jpg",
+"kind": "hard hat",
+"box": [
+542.9,
+102.4,
+565.6,
+127.5
+],
+"verdict": "real object",
+"counts_as_false": true
+},
+{
+"photo": "ath_valid_a00106.jpg",
+"kind": "hard hat",
+"box": [
+184.3,
+110.5,
+204.3,
+136.5
+],
+"verdict": "real object",
+"counts_as_false": true
+},
+{
+"photo": "ath_valid_a00106.jpg",
+"kind": "hard hat",
+"box": [
+295.8,
+106.4,
+317.1,
+129.4
+],
+"verdict": "real object",
+"counts_as_false": true
+},
+{
+"photo": "ath_valid_a00124.jpeg",
+"kind": "safety vest",
+"box": [
+290.2,
+256.4,
+504.0,
+516.9
+],
+"verdict": "wrong",
+"counts_as_false": true
+},
+{
+"photo": "ath_valid_a00139.jpg",
+"kind": "hard hat",
+"box": [
+424.3,
+183.4,
+466.6,
+223.3
+],
+"verdict": "real object",
+"counts_as_false": true
+},
+{
+"photo": "ath_valid_a00157.jpg",
+"kind": "safety vest",
+"box": [
+581.0,
+286.9,
+609.5,
+322.4
+],
+"verdict": "real object",
+"counts_as_false": true
+}
+]
+}

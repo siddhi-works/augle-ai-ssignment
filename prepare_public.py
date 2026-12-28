@@ -1,6 +1,6 @@
 """Convert public PPE datasets to our COCO format, with per-image class masks.
 
-Usage: python prepare_public.py <downloads folder>   (default: D:/Downloads new/ppe_datasets)
+Usage: python prepare_public.py <downloads folder>   (default: STORE/ppe_datasets)
 Reads the zips without running anything inside them. Writes:
   <folder>/images/<set>_<split>_<n>.jpg     short names (Windows path limit)
   data_pub/<set>_<split>.json               COCO, one file per set and split
@@ -35,6 +35,7 @@ from pathlib import Path
 import cv2
 import numpy as np
 from PIL import Image
+from paths import STORE
 
 CATEGORIES = [{"id": 1, "name": "person"}, {"id": 2, "name": "hard hat"}, {"id": 3, "name": "safety vest"}]
 IDS = {c["name"]: c["id"] for c in CATEGORIES}
@@ -269,7 +270,7 @@ def review_sh17(folder=None, out=Path("data_pub")):
 SETS = {"review_sh17": review_sh17, "chv": chv, "sfchd": sfchd, "hardhats": hardhats, "sh17": sh17, "hf_ppe": hf_ppe}
 
 if __name__ == "__main__":
-    folder = Path(sys.argv[1] if len(sys.argv) > 1 else "D:/Downloads new/ppe_datasets")
+    folder = Path(sys.argv[1] if len(sys.argv) > 1 else f"{STORE}/ppe_datasets")
     which = sys.argv[2:] or ["chv", "sfchd", "hardhats"]
     for name in which:
         SETS[name](folder, Path("data_pub"))

@@ -1,0 +1,113 @@
+{
+ "own 31 / person": {
+  "right": 62,
+  "on nothing labelled": 3,
+  "wrong place or size": 8,
+  "  either fixes it": 2,
+  "  object already has a right box": 0,
+  "  fixed by right size only": 4,
+  "  fixed by right centre only": 1,
+  "  needs both": 1,
+  "labels": 175,
+  "median height ratio": 0.87,
+  "median width ratio": 1.46,
+  "median centre shift down, in heights": -0.06
+ },
+ "own 31 / hard hat": {
+  "right": 39,
+  "on nothing labelled": 9,
+  "wrong place or size": 6,
+  "  needs both": 2,
+  "  object already has a right box": 1,
+  "  either fixes it": 2,
+  "  fixed by right size only": 2,
+  "labels": 81,
+  "median height ratio": 0.67,
+  "median width ratio": 0.49,
+  "median centre shift down, in heights": -0.11
+ },
+ "own 31 / safety vest": {
+  "right": 30,
+  "wrong place or size": 2,
+  "  either fixes it": 2,
+  "  object already has a right box": 0,
+  "on nothing labelled": 2,
+  "labels": 74,
+  "median height ratio": 0.74,
+  "median width ratio": 0.72,
+  "median centre shift down, in heights": -0.2
+ },
+ "Atharion new scenes / person": {
+  "right": 61,
+  "wrong place or size": 21,
+  "  fixed by right size only": 15,
+  "  object already has a right box": 2,
+  "on nothing labelled": 8,
+  "  needs both": 2,
+  "  either fixes it": 4,
+  "labels": 202,
+  "median height ratio": 0.59,
+  "median width ratio": 0.87,
+  "median centre shift down, in heights": 0.01
+ },
+ "Atharion new scenes / hard hat": {
+  "right": 95,
+  "wrong place or size": 6,
+  "  fixed by right size only": 3,
+  "  object already has a right box": 1,
+  "on nothing labelled": 10,
+  "  fixed by right centre only": 2,
+  "  either fixes it": 1,
+  "labels": 154,
+  "median height ratio": 1.45,
+  "median width ratio": 1.2,
+  "median centre shift down, in heights": -0.09
+ },
+ "Atharion new scenes / safety vest": {
+  "right": 52,
+  "wrong place or size": 3,
+  "  fixed by right size only": 3,
+  "  object already has a right box": 1,
+  "on nothing labelled": 1,
+  "labels": 88,
+  "median height ratio": 0.76,
+  "median width ratio": 0.69,
+  "median centre shift down, in heights": 0.11
+ },
+ "Atharion shared scenes / person": {
+  "right": 90,
+  "wrong place or size": 6,
+  "  fixed by right centre only": 2,
+  "  object already has a right box": 1,
+  "  either fixes it": 1,
+  "  fixed by right size only": 2,
+  "  needs both": 1,
+  "labels": 109,
+  "median height ratio": 0.94,
+  "median width ratio": 1.08,
+  "median centre shift down, in heights": -0.18
+ },
+ "Atharion shared scenes / hard hat": {
+  "right": 98,
+  "wrong place or size": 2,
+  "  fixed by right size only": 1,
+  "  object already has a right box": 1,
+  "  either fixes it": 1,
+  "labels": 105,
+  "median height ratio": 0.74,
+  "median width ratio": 0.72,
+  "median centre shift down, in heights": -0.22
+ },
+ "Atharion shared scenes / safety vest": {
+  "right": 93,
+  "second box": 2,
+  "on nothing labelled": 1,
+  "wrong place or size": 1,
+  "  fixed by right size only": 1,
+  "  object already has a right box": 0,
+  "labels": 102,
+  "median height ratio": 2.42,
+  "median width ratio": 1.56,
+  "median centre shift down, in heights": 0.19
+ }
+}

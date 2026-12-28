@@ -12,6 +12,7 @@ import io
 import json
 import math
 import random
+from collections import Counter
 from pathlib import Path
 
 import cv2
@@ -437,9 +438,13 @@ def parse_mix(text):
     return {k: v / total for k, v in shares.items()}
 
 
-def mix_weights(images, shares):
+def mix_weights(images, shares, scene_cap=0):
     """Chance of each photo, so that dataset d gets about shares[d] of all draws,
-    spread evenly over its own photos. Sums to 1."""
+    spread evenly over its own photos. Sums to 1.
+
+    scene_cap: a scene with more photos than this counts as only `scene_cap`
+    photos of its dataset, spread evenly over all of them (0: no cap).
+    """
     names = [image.get("dataset") for image in images]
     counts = {n: names.count(n) for n in set(names)}
     if missing := set(counts) - set(shares):
@@ -447,7 +452,15 @@ def mix_weights(images, shares):
     if empty := [n for n, v in shares.items() if v > 0 and n not in counts]:
         raise ValueError(f"--mix names {empty}, which have no training photos")
     used = sum(v for n, v in shares.items() if n in counts)
-    return np.array([shares[n] / counts[n] / used for n in names])
+    if not scene_cap:
+        return np.array([shares[n] / counts[n] / used for n in names])
+    if any("scene" not in image for image in images):
+        raise ValueError("--scene-cap needs a scene for every photo (analysis/scene_manifest.py)")
+    scenes = [(image["dataset"], image["scene"]) for image in images]
+    size = Counter(scenes)
+    worth = {s: min(n, scene_cap) for s, n in size.items()}  # photos this scene counts as
+    total = {n: sum(w for (d, _), w in worth.items() if d == n) for n in counts}
+    return np.array([shares[s[0]] * worth[s] / size[s] / total[s[0]] / used for s in scenes])
 
 
 def mix_sampler(weights, count, seed):
@@ -488,8 +501,10 @@ def train(args):
         copy_paste=args.copy_paste if augment else 0.0, **common)
     val_set = CocoDetectionDataset(image_ids=val_ids, **common)
     sampler = None
+    if args.scene_cap and not args.mix:
+        raise SystemExit("--scene-cap works only together with --mix")
     if args.mix:  # dataset shares per epoch (and per mosaic tile) instead of a plain shuffle
-        weights = mix_weights(train_set.images, parse_mix(args.mix))
+        weights = mix_weights(train_set.images, parse_mix(args.mix), args.scene_cap)
         train_set.pick_weights = weights
         sampler = mix_sampler(weights, args.epoch_size or len(train_set), args.seed)
     train_loader = build_loader(
@@ -540,7 +555,7 @@ def train(args):
                   "val_map50": round(val_map, 4), "lr": lr,
                   "ap50_per_class": per_class,
                   "train_images": len(train_set), "size_loss": args.size_loss,
-                  "mix": args.mix, "epoch_samples": len(train_loader.sampler),
+                  "mix": args.mix, "scene_cap": args.scene_cap, "epoch_samples": len(train_loader.sampler),
                   "val_images": len(val_set)}
         with log_path.open("a", encoding="utf-8") as handle:
             handle.write(json.dumps(record) + "\n")
@@ -589,6 +604,8 @@ def main():
                         help='share of each epoch per dataset, e.g. "own=0.2,atharion=0.4,chv=0.1,sh17=0.3"')
     parser.add_argument("--epoch-size", type=int, default=0,
                         help="photos per epoch with --mix (default: all training photos)")
+    parser.add_argument("--scene-cap", type=int, default=0,
+                        help="with --mix: a scene counts as at most this many photos of its dataset (0: no cap)")
     parser.add_argument("--workers", type=int, default=2)
     parser.add_argument("--overfit", type=int, default=0)
     parser.add_argument("--limit", type=int, default=0,

@@ -1,0 +1,47 @@
+{
+ "valid": {
+  "photos": 170,
+  "closest training photo at least": {
+   "0.95": 6,
+   "0.9": 22,
+   "0.85": 32,
+   "0.8": 41,
+   "0.75": 60,
+   "0.7": 74
+  },
+  "scene groups inside": {
+   "groups": 145,
+   "largest": [
+    15,
+    6,
+    2,
+    2,
+    2,
+    2
+   ]
+  }
+ },
+ "test": {
+  "photos": 169,
+  "closest training photo at least": {
+   "0.95": 2,
+   "0.9": 17,
+   "0.85": 24,
+   "0.8": 38,
+   "0.75": 52,
+   "0.7": 67
+  },
+  "scene groups inside": {
+   "groups": 151,
+   "largest": [
+    8,
+    3,
+    3,
+    2,
+    2,
+    2
+   ]
+  }
+ },
+ "test photos close to validation": 25
+}

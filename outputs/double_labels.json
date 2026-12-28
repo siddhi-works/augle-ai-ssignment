@@ -1,0 +1,119 @@
+{
+ "photos": {
+  "chv + sh17": 3,
+  "atharion + hfppe": 86,
+  "chv + hfppe": 2
+ },
+ "chv + sh17": {
+  "person": {
+   "boxes": [
+    11,
+    13
+   ],
+   "F1 at IoU 0.3 / 0.5 / 0.75": [
+    0.833,
+    0.833,
+    0.417
+   ],
+   "matched at 0.5: median IoU": 0.747,
+   "identical boxes": 0.0
+  },
+  "hard hat": {
+   "boxes": [
+    11,
+    7
+   ],
+   "F1 at IoU 0.3 / 0.5 / 0.75": [
+    0.778,
+    0.778,
+    0.333
+   ],
+   "matched at 0.5: median IoU": 0.727,
+   "identical boxes": 0.0
+  },
+  "safety vest": {
+   "boxes": [
+    6,
+    7
+   ],
+   "F1 at IoU 0.3 / 0.5 / 0.75": [
+    0.923,
+    0.462,
+    0.154
+   ],
+   "matched at 0.5: median IoU": 0.736,
+   "identical boxes": 0.0
+  }
+ },
+ "atharion + hfppe": {
+  "safety vest": {
+   "boxes": [
+    208,
+    229
+   ],
+   "F1 at IoU 0.3 / 0.5 / 0.75": [
+    0.824,
+    0.732,
+    0.421
+   ],
+   "matched at 0.5: median IoU": 0.774,
+   "identical boxes": 0.0
+  }
+ },
+ "chv + hfppe": {
+  "safety vest": {
+   "boxes": [
+    2,
+    2
+   ],
+   "F1 at IoU 0.3 / 0.5 / 0.75": [
+    1.0,
+    1.0,
+    0.0
+   ],
+   "matched at 0.5: median IoU": 0.652,
+   "identical boxes": 0.0
+  }
+ },
+ "all": {
+  "person": {
+   "boxes": [
+    11,
+    13
+   ],
+   "F1 at IoU 0.3 / 0.5 / 0.75": [
+    0.833,
+    0.833,
+    0.417
+   ],
+   "matched at 0.5: median IoU": 0.747,
+   "identical boxes": 0.0
+  },
+  "hard hat": {
+   "boxes": [
+    11,
+    7
+   ],
+   "F1 at IoU 0.3 / 0.5 / 0.75": [
+    0.778,
+    0.778,
+    0.333
+   ],
+   "matched at 0.5: median IoU": 0.727,
+   "identical boxes": 0.0
+  },
+  "safety vest": {
+   "boxes": [
+    216,
+    238
+   ],
+   "F1 at IoU 0.3 / 0.5 / 0.75": [
+    0.828,
+    0.727,
+    0.41
+   ],
+   "matched at 0.5: median IoU": 0.772,
+   "identical boxes": 0.0
+  }
+ }
+}

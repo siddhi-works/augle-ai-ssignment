@@ -1,0 +1,3731 @@
+{
+ "sha256": "413c53fdbf3ae40497c8fe5495a6a1443bb43348c41f2b534d7e4d0b48c630f3",
+ "size": 512,
+ "person_cut_off": 0.3,
+ "sets": {
+  "own31_hand": {
+   "large_workers": 143,
+   "missed": 82,
+   "reasons": {
+    "matched to another worker": 1,
+    "suppressed": 3,
+    "wrong box": 7,
+    "low confidence": 29,
+    "weak and wrong box": 24,
+    "almost no response": 18
+   },
+   "workers": [
+    {
+     "photo": "0014.jpg",
+     "worker": 1,
+     "box": [
+      580,
+      151,
+      839,
+      797
+     ],
+     "reason": "matched to another worker",
+     "best_good_score": 0.596,
+     "best_poor_score": 0.025,
+     "covered_by_others": 1.0,
+     "cut_off_by_photo": false,
+     "height_share": 0.505
+    },
+    {
+     "photo": "0016.jpg",
+     "worker": 0,
+     "box": [
+      0,
+      4,
+      1048,
+      1812
+     ],
+     "reason": "almost no response",
+     "best_good_score": 0.099,
+     "best_poor_score": 0.041,
+     "covered_by_others": 0.0,
+     "cut_off_by_photo": true,
+     "height_share": 0.991
+    },
+    {
+     "photo": "0034.jpg",
+     "worker": 1,
+     "box": [
+      772,
+      184,
+      854,
+      350
+     ],
+     "reason": "weak and wrong box",
+     "best_good_score": 0.0,
+     "best_poor_score": 0.266,
+     "covered_by_others": 0.0,
+     "cut_off_by_photo": false,
+     "height_share": 0.13
+    },
+    {
+     "photo": "0041.jpg",
+     "worker": 0,
+     "box": [
+      662,
+      423,
+      1082,
+      959
+     ],
+     "reason": "low confidence",
+     "best_good_score": 0.234,
+     "best_poor_score": 0.113,
+     "covered_by_others": 0.0,
+     "cut_off_by_photo": true,
+     "height_share": 0.419
+    },
+    {
+     "photo": "0041.jpg",
+     "worker": 2,
+     "box": [
+      150,
+      268,
+      608,
+      959
+     ],
+     "reason": "low confidence",
+     "best_good_score": 0.298,
+     "best_poor_score": 0.242,
+     "covered_by_others": 0.22,
+     "cut_off_by_photo": true,
+     "height_share": 0.54
+    },
+    {
+     "photo": "0060.jpg",
+     "worker": 3,
+     "box": [
+      1109,
+      347,
+      1191,
+      599
+     ],
+     "reason": "low confidence",
+     "best_good_score": 0.111,
+     "best_poor_score": 0.173,
+     "covered_by_others": 0.85,
+     "cut_off_by_photo": false,
+     "height_share": 0.197
+    },
+    {
+     "photo": "0060.jpg",
+     "worker": 4,
+     "box": [
+      926,
+      227,
+      1039,
+      500
+     ],
+     "reason": "low confidence",
+     "best_good_score": 0.278,
+     "best_poor_score": 0.163,
+     "covered_by_others": 0.45,
+     "cut_off_by_photo": false,
+     "height_share": 0.213
+    },
+    {
+     "photo": "0060.jpg",
+     "worker": 5,
+     "box": [
+      960,
+      138,
+      1017,
+      328
+     ],
+     "reason": "almost no response",
+     "best_good_score": 0.0,
+     "best_poor_score": 0.027,
+     "covered_by_others": 1.0,
+     "cut_off_by_photo": false,
+     "height_share": 0.148
+    },
+    {
+     "photo": "0060.jpg",
+     "worker": 6,
+     "box": [
+      883,
+      84,
+      1028,
+      362
+     ],
+     "reason": "weak and wrong box",
+     "best_good_score": 0.0,
+     "best_poor_score": 0.175,
+     "covered_by_others": 0.34,
+     "cut_off_by_photo": false,
+     "height_share": 0.217
+    },
+    {
+     "photo": "0060.jpg",
+     "worker": 7,
+     "box": [
+      1014,
+      254,
+      1179,
+      719
+     ],
+     "reason": "weak and wrong box",
+     "best_good_score": 0.077,
+     "best_poor_score": 0.182,
+     "covered_by_others": 0.23,
+     "cut_off_by_photo": false,
+     "height_share": 0.363
+    },
+    {
+     "photo": "0067.jpg",
+     "worker": 2,
+     "box": [
+      352,
+      428,
+      417,
+      660
+     ],
+     "reason": "weak and wrong box",
+     "best_good_score": 0.074,
+     "best_poor_score": 0.122,
+     "covered_by_others": 0.49,
+     "cut_off_by_photo": false,
+     "height_share": 0.193
+    },
+    {
+     "photo": "0067.jpg",
+     "worker": 3,
+     "box": [
+      642,
+      729,
+      830,
+      934
+     ],
+     "reason": "almost no response",
+     "best_good_score": 0.023,
+     "best_poor_score": 0.025,
+     "covered_by_others": 0.0,
+     "cut_off_by_photo": true,
+     "height_share": 0.171
+    },
+    {
+     "photo": "0067.jpg",
+     "worker": 4,
+     "box": [
+      297,
+      459,
+      389,
+      687
+     ],
+     "reason": "almost no response",
+     "best_good_score": 0.0,
+     "best_poor_score": 0.058,
+     "covered_by_others": 0.89,
+     "cut_off_by_photo": false,
+     "height_share": 0.19
+    },
+    {
+     "photo": "0067.jpg",
+     "worker": 5,
+     "box": [
+      101,
+      450,
+      192,
+      713
+     ],
+     "reason": "low confidence",
+     "best_good_score": 0.149,
+     "best_poor_score": 0.03,
+     "covered_by_others": 0.67,
+     "cut_off_by_photo": false,
+     "height_share": 0.219
+    },
+    {
+     "photo": "0067.jpg",
+     "worker": 6,
+     "box": [
+      515,
+      407,
+      608,
+      684
+     ],
+     "reason": "low confidence",
+     "best_good_score": 0.237,
+     "best_poor_score": 0.096,
+     "covered_by_others": 0.0,
+     "cut_off_by_photo": false,
+     "height_share": 0.231
+    },
+    {
+     "photo": "0067.jpg",
+     "worker": 7,
+     "box": [
+      2,
+      391,
+      90,
+      586
+     ],
+     "reason": "almost no response",
+     "best_good_score": 0.075,
+     "best_poor_score": 0.074,
+     "covered_by_others": 0.72,
+     "cut_off_by_photo": true,
+     "height_share": 0.162
+    },
+    {
+     "photo": "0067.jpg",
+     "worker": 8,
+     "box": [
+      7,
+      436,
+      98,
+      729
+     ],
+     "reason": "low confidence",
+     "best_good_score": 0.207,
+     "best_poor_score": 0.121,
+     "covered_by_others": 0.46,
+     "cut_off_by_photo": false,
+     "height_share": 0.244
+    },
+    {
+     "photo": "0067.jpg",
+     "worker": 9,
+     "box": [
+      165,
+      419,
+      379,
+      834
+     ],
+     "reason": "low confidence",
+     "best_good_score": 0.239,
+     "best_poor_score": 0.126,
+     "covered_by_others": 0.21,
+     "cut_off_by_photo": false,
+     "height_share": 0.346
+    },
+    {
+     "photo": "0067.jpg",
+     "worker": 10,
+     "box": [
+      88,
+      417,
+      212,
+      626
+     ],
+     "reason": "low confidence",
+     "best_good_score": 0.108,
+     "best_poor_score": 0.041,
+     "covered_by_others": 0.62,
+     "cut_off_by_photo": false,
+     "height_share": 0.174
+    },
+    {
+     "photo": "0077.jpg",
+     "worker": 0,
+     "box": [
+      777,
+      51,
+      1122,
+      798
+     ],
+     "reason": "low confidence",
+     "best_good_score": 0.284,
+     "best_poor_score": 0.294,
+     "covered_by_others": 0.04,
+     "cut_off_by_photo": false,
+     "height_share": 0.584
+    },
+    {
+     "photo": "0077.jpg",
+     "worker": 1,
+     "box": [
+      404,
+      1,
+      562,
+      139
+     ],
+     "reason": "weak and wrong box",
+     "best_good_score": 0.0,
+     "best_poor_score": 0.228,
+     "covered_by_others": 0.0,
+     "cut_off_by_photo": true,
+     "height_share": 0.108
+    },
+    {
+     "photo": "0077.jpg",
+     "worker": 3,
+     "box": [
+      717,
+      1,
+      799,
+      163
+     ],
+     "reason": "almost no response",
+     "best_good_score": 0.077,
+     "best_poor_score": 0.074,
+     "covered_by_others": 0.19,
+     "cut_off_by_photo": true,
+     "height_share": 0.127
+    },
+    {
+     "photo": "0102.jpg",
+     "worker": 1,
+     "box": [
+      963,
+      81,
+      1089,
+      464
+     ],
+     "reason": "weak and wrong box",
+     "best_good_score": 0.082,
+     "best_poor_score": 0.234,
+     "covered_by_others": 0.73,
+     "cut_off_by_photo": false,
+     "height_share": 0.3
+    },
+    {
+     "photo": "0102.jpg",
+     "worker": 3,
+     "box": [
+      709,
+      137,
+      864,
+      840
+     ],
+     "reason": "weak and wrong box",
+     "best_good_score": 0.093,
+     "best_poor_score": 0.137,
+     "covered_by_others": 0.34,
+     "cut_off_by_photo": false,
+     "height_share": 0.549
+    },
+    {
+     "photo": "0102.jpg",
+     "worker": 4,
+     "box": [
+      633,
+      172,
+      761,
+      841
+     ],
+     "reason": "wrong box",
+     "best_good_score": 0.0,
+     "best_poor_score": 0.39,
+     "covered_by_others": 0.41,
+     "cut_off_by_photo": false,
+     "height_share": 0.523
+    },
+    {
+     "photo": "0102.jpg",
+     "worker": 6,
+     "box": [
+      41,
+      235,
+      141,
+      833
+     ],
+     "reason": "wrong box",
+     "best_good_score": 0.0,
+     "best_poor_score": 0.377,
+     "covered_by_others": 0.42,
+     "cut_off_by_photo": false,
+     "height_share": 0.468
+    },
+    {
+     "photo": "0102.jpg",
+     "worker": 7,
+     "box": [
+      97,
+      250,
+      181,
+      829
+     ],
+     "reason": "almost no response",
+     "best_good_score": 0.0,
+     "best_poor_score": 0.042,
+     "covered_by_others": 0.53,
+     "cut_off_by_photo": false,
+     "height_share": 0.452
+    },
+    {
+     "photo": "0102.jpg",
+     "worker": 8,
+     "box": [
+      143,
+      169,
+      239,
+      841
+     ],
+     "reason": "weak and wrong box",
+     "best_good_score": 0.0,
+     "best_poor_score": 0.246,
+     "covered_by_others": 0.34,
+     "cut_off_by_photo": false,
+     "height_share": 0.525
+    },
+    {
+     "photo": "0102.jpg",
+     "worker": 9,
+     "box": [
+      231,
+      143,
+      358,
+      843
+     ],
+     "reason": "wrong box",
+     "best_good_score": 0.155,
+     "best_poor_score": 0.413,
+     "covered_by_others": 0.06,
+     "cut_off_by_photo": false,
+     "height_share": 0.546
+    },
+    {
+     "photo": "0102.jpg",
+     "worker": 10,
+     "box": [
+      366,
+      195,
+      504,
+      841
+     ],
+     "reason": "low confidence",
+     "best_good_score": 0.223,
+     "best_poor_score": 0.102,
+     "covered_by_others": 0.31,
+     "cut_off_by_photo": false,
+     "height_share": 0.505
+    },
+    {
+     "photo": "0102.jpg",
+     "worker": 12,
+     "box": [
+      514,
+      200,
+      646,
+      577
+     ],
+     "reason": "weak and wrong box",
+     "best_good_score": 0.086,
+     "best_poor_score": 0.202,
+     "covered_by_others": 0.7,
+     "cut_off_by_photo": false,
+     "height_share": 0.295
+    },
+    {
+     "photo": "0102.jpg",
+     "worker": 13,
+     "box": [
+      977,
+      159,
+      1109,
+      451
+     ],
+     "reason": "weak and wrong box",
+     "best_good_score": 0.082,
+     "best_poor_score": 0.123,
+     "covered_by_others": 0.85,
+     "cut_off_by_photo": false,
+     "height_share": 0.228
+    },
+    {
+     "photo": "0102.jpg",
+     "worker": 14,
+     "box": [
+      704,
+      169,
+      812,
+      349
+     ],
+     "reason": "weak and wrong box",
+     "best_good_score": 0.087,
+     "best_poor_score": 0.124,
+     "covered_by_others": 0.96,
+     "cut_off_by_photo": false,
+     "height_share": 0.141
+    },
+    {
+     "photo": "0102.jpg",
+     "worker": 15,
+     "box": [
+      8,
+      211,
+      47,
+      673
+     ],
+     "reason": "low confidence",
+     "best_good_score": 0.123,
+     "best_poor_score": 0.1,
+     "covered_by_others": 0.3,
+     "cut_off_by_photo": false,
+     "height_share": 0.361
+    },
+    {
+     "photo": "0102.jpg",
+     "worker": 16,
+     "box": [
+      35,
+      238,
+      90,
+      692
+     ],
+     "reason": "weak and wrong box",
+     "best_good_score": 0.0,
+     "best_poor_score": 0.161,
+     "covered_by_others": 0.89,
+     "cut_off_by_photo": false,
+     "height_share": 0.355
+    },
+    {
+     "photo": "0106.jpg",
+     "worker": 4,
+     "box": [
+      1197,
+      201,
+      1276,
+      374
+     ],
+     "reason": "almost no response",
+     "best_good_score": 0.047,
+     "best_poor_score": 0.049,
+     "covered_by_others": 0.6,
+     "cut_off_by_photo": false,
+     "height_share": 0.135
+    },
+    {
+     "photo": "0106.jpg",
+     "worker": 5,
+     "box": [
+      260,
+      301,
+      342,
+      760
+     ],
+     "reason": "weak and wrong box",
+     "best_good_score": 0.0,
+     "best_poor_score": 0.238,
+     "covered_by_others": 0.59,
+     "cut_off_by_photo": false,
+     "height_share": 0.359
+    },
+    {
+     "photo": "0106.jpg",
+     "worker": 7,
+     "box": [
+      317,
+      327,
+      380,
+      715
+     ],
+     "reason": "wrong box",
+     "best_good_score": 0.0,
+     "best_poor_score": 0.505,
+     "covered_by_others": 0.39,
+     "cut_off_by_photo": false,
+     "height_share": 0.303
+    },
+    {
+     "photo": "0106.jpg",
+     "worker": 8,
+     "box": [
+      358,
+      313,
+      390,
+      634
+     ],
+     "reason": "almost no response",
+     "best_good_score": 0.0,
+     "best_poor_score": 0.0,
+     "covered_by_others": 0.67,
+     "cut_off_by_photo": false,
+     "height_share": 0.25
+    },
+    {
+     "photo": "0110.jpg",
+     "worker": 3,
+     "box": [
+      1,
+      111,
+      115,
+      853
+     ],
+     "reason": "low confidence",
+     "best_good_score": 0.157,
+     "best_poor_score": 0.165,
+     "covered_by_others": 0.88,
+     "cut_off_by_photo": true,
+     "height_share": 0.58
+    },
+    {
+     "photo": "0120.jpg",
+     "worker": 0,
+     "box": [
+      984,
+      361,
+      1031,
+      504
+     ],
+     "reason": "wrong box",
+     "best_good_score": 0.0,
+     "best_poor_score": 0.558,
+     "covered_by_others": 0.0,
+     "cut_off_by_photo": false,
+     "height_share": 0.112
+    },
+    {
+     "photo": "0121.jpg",
+     "worker": 0,
+     "box": [
+      29,
+      217,
+      318,
+      768
+     ],
+     "reason": "suppressed",
+     "best_good_score": 0.495,
+     "best_poor_score": 0.215,
+     "covered_by_others": 0.11,
+     "cut_off_by_photo": true,
+     "height_share": 0.538
+    },
+    {
+     "photo": "0121.jpg",
+     "worker": 3,
+     "box": [
+      76,
+      159,
+      147,
+      371
+     ],
+     "reason": "almost no response",
+     "best_good_score": 0.0,
+     "best_poor_score": 0.071,
+     "covered_by_others": 0.73,
+     "cut_off_by_photo": false,
+     "height_share": 0.207
+    },
+    {
+     "photo": "0121.jpg",
+     "worker": 4,
+     "box": [
+      879,
+      162,
+      1024,
+      766
+     ],
+     "reason": "wrong box",
+     "best_good_score": 0.335,
+     "best_poor_score": 0.354,
+     "covered_by_others": 0.33,
+     "cut_off_by_photo": true,
+     "height_share": 0.59
+    },
+    {
+     "photo": "0121.jpg",
+     "worker": 5,
+     "box": [
+      352,
+      159,
+      453,
+      560
+     ],
+     "reason": "almost no response",
+     "best_good_score": 0.085,
+     "best_poor_score": 0.049,
+     "covered_by_others": 0.4,
+     "cut_off_by_photo": false,
+     "height_share": 0.392
+    },
+    {
+     "photo": "0121.jpg",
+     "worker": 8,
+     "box": [
+      314,
+      177,
+      372,
+      420
+     ],
+     "reason": "low confidence",
+     "best_good_score": 0.204,
+     "best_poor_score": 0.167,
+     "covered_by_others": 0.34,
+     "cut_off_by_photo": false,
+     "height_share": 0.237
+    },
+    {
+     "photo": "0121.jpg",
+     "worker": 10,
+     "box": [
+      537,
+      174,
+      595,
+      372
+     ],
+     "reason": "weak and wrong box",
+     "best_good_score": 0.0,
+     "best_poor_score": 0.196,
+     "covered_by_others": 0.75,
+     "cut_off_by_photo": false,
+     "height_share": 0.193
+    },
+    {
+     "photo": "0121.jpg",
+     "worker": 14,
+     "box": [
+      727,
+      185,
+      806,
+      470
+     ],
+     "reason": "low confidence",
+     "best_good_score": 0.253,
+     "best_poor_score": 0.152,
+     "covered_by_others": 0.96,
+     "cut_off_by_photo": false,
+     "height_share": 0.278
+    },
+    {
+     "photo": "0123.jpg",
+     "worker": 0,
+     "box": [
+      904,
+      494,
+      936,
+      585
+     ],
+     "reason": "low confidence",
+     "best_good_score": 0.138,
+     "best_poor_score": 0.136,
+     "covered_by_others": 0.0,
+     "cut_off_by_photo": false,
+     "height_share": 0.071
+    },
+    {
+     "photo": "0123.jpg",
+     "worker": 2,
+     "box": [
+      751,
+      563,
+      797,
+      667
+     ],
+     "reason": "weak and wrong box",
+     "best_good_score": 0.0,
+     "best_poor_score": 0.201,
+     "covered_by_others": 0.68,
+     "cut_off_by_photo": false,
+     "height_share": 0.081
+    },
+    {
+     "photo": "0125.jpg",
+     "worker": 3,
+     "box": [
+      831,
+      222,
+      893,
+      446
+     ],
+     "reason": "weak and wrong box",
+     "best_good_score": 0.0,
+     "best_poor_score": 0.119,
+     "covered_by_others": 0.48,
+     "cut_off_by_photo": false,
+     "height_share": 0.219
+    },
+    {
+     "photo": "0125.jpg",
+     "worker": 4,
+     "box": [
+      419,
+      252,
+      487,
+      437
+     ],
+     "reason": "low confidence",
+     "best_good_score": 0.232,
+     "best_poor_score": 0.246,
+     "covered_by_others": 1.0,
+     "cut_off_by_photo": false,
+     "height_share": 0.181
+    },
+    {
+     "photo": "0125.jpg",
+     "worker": 5,
+     "box": [
+      82,
+      253,
+      178,
+      700
+     ],
+     "reason": "weak and wrong box",
+     "best_good_score": 0.0,
+     "best_poor_score": 0.143,
+     "covered_by_others": 0.33,
+     "cut_off_by_photo": false,
+     "height_share": 0.437
+    },
+    {
+     "photo": "0125.jpg",
+     "worker": 6,
+     "box": [
+      507,
+      254,
+      563,
+      465
+     ],
+     "reason": "almost no response",
+     "best_good_score": 0.0,
+     "best_poor_score": 0.0,
+     "covered_by_others": 1.0,
+     "cut_off_by_photo": false,
+     "height_share": 0.206
+    },
+    {
+     "photo": "0125.jpg",
+     "worker": 7,
+     "box": [
+      1,
+      240,
+      88,
+      767
+     ],
+     "reason": "low confidence",
+     "best_good_score": 0.256,
+     "best_poor_score": 0.197,
+     "covered_by_others": 0.06,
+     "cut_off_by_photo": true,
+     "height_share": 0.515
+    },
+    {
+     "photo": "0125.jpg",
+     "worker": 8,
+     "box": [
+      962,
+      129,
+      1013,
+      569
+     ],
+     "reason": "weak and wrong box",
+     "best_good_score": 0.0,
+     "best_poor_score": 0.214,
+     "covered_by_others": 0.0,
+     "cut_off_by_photo": false,
+     "height_share": 0.43
+    },
+    {
+     "photo": "0126.jpg",
+     "worker": 0,
+     "box": [
+      446,
+      16,
+      894,
+      979
+     ],
+     "reason": "low confidence",
+     "best_good_score": 0.229,
+     "best_poor_score": 0.259,
+     "covered_by_others": 0.0,
+     "cut_off_by_photo": true,
+     "height_share": 0.752
+    },
+    {
+     "photo": "0127.jpg",
+     "worker": 2,
+     "box": [
+      1,
+      517,
+      17,
+      614
+     ],
+     "reason": "almost no response",
+     "best_good_score": 0.0,
+     "best_poor_score": 0.073,
+     "covered_by_others": 0.0,
+     "cut_off_by_photo": true,
+     "height_share": 0.076
+    },
+    {
+     "photo": "0130.jpg",
+     "worker": 0,
+     "box": [
+      1058,
+      221,
+      1280,
+      853
+     ],
+     "reason": "low confidence",
+     "best_good_score": 0.189,
+     "best_poor_score": 0.205,
+     "covered_by_others": 0.2,
+     "cut_off_by_photo": true,
+     "height_share": 0.494
+    },
+    {
+     "photo": "0130.jpg",
+     "worker": 2,
+     "box": [
+      307,
+      366,
+      632,
+      854
+     ],
+     "reason": "low confidence",
+     "best_good_score": 0.201,
+     "best_poor_score": 0.202,
+     "covered_by_others": 0.34,
+     "cut_off_by_photo": true,
+     "height_share": 0.381
+    },
+    {
+     "photo": "0130.jpg",
+     "worker": 3,
+     "box": [
+      148,
+      384,
+      344,
+      854
+     ],
+     "reason": "almost no response",
+     "best_good_score": 0.065,
+     "best_poor_score": 0.082,
+     "covered_by_others": 0.35,
+     "cut_off_by_photo": true,
+     "height_share": 0.367
+    },
+    {
+     "photo": "0130.jpg",
+     "worker": 4,
+     "box": [
+      617,
+      408,
+      813,
+      853
+     ],
+     "reason": "low confidence",
+     "best_good_score": 0.143,
+     "best_poor_score": 0.295,
+     "covered_by_others": 0.47,
+     "cut_off_by_photo": true,
+     "height_share": 0.348
+    },
+    {
+     "photo": "0130.jpg",
+     "worker": 5,
+     "box": [
+      1,
+      466,
+      230,
+      854
+     ],
+     "reason": "low confidence",
+     "best_good_score": 0.125,
+     "best_poor_score": 0.09,
+     "covered_by_others": 0.44,
+     "cut_off_by_photo": true,
+     "height_share": 0.303
+    },
+    {
+     "photo": "0130.jpg",
+     "worker": 6,
+     "box": [
+      602,
+      499,
+      693,
+      657
+     ],
+     "reason": "low confidence",
+     "best_good_score": 0.208,
+     "best_poor_score": 0.038,
+     "covered_by_others": 0.87,
+     "cut_off_by_photo": false,
+     "height_share": 0.123
+    },
+    {
+     "photo": "0130.jpg",
+     "worker": 7,
+     "box": [
+      9,
+      380,
+      126,
+      801
+     ],
+     "reason": "weak and wrong box",
+     "best_good_score": 0.094,
+     "best_poor_score": 0.119,
+     "covered_by_others": 0.8,
+     "cut_off_by_photo": false,
+     "height_share": 0.329
+    },
+    {
+     "photo": "0130.jpg",
+     "worker": 8,
+     "box": [
+      450,
+      321,
+      681,
+      660
+     ],
+     "reason": "almost no response",
+     "best_good_score": 0.06,
+     "best_poor_score": 0.072,
+     "covered_by_others": 0.68,
+     "cut_off_by_photo": false,
+     "height_share": 0.264
+    },
+    {
+     "photo": "0137.jpg",
+     "worker": 0,
+     "box": [
+      278,
+      212,
+      704,
+      851
+     ],
+     "reason": "low confidence",
+     "best_good_score": 0.24,
+     "best_poor_score": 0.212,
+     "covered_by_others": 0.07,
+     "cut_off_by_photo": true,
+     "height_share": 0.499
+    },
+    {
+     "photo": "0137.jpg",
+     "worker": 3,
+     "box": [
+      1028,
+      156,
+      1280,
+      544
+     ],
+     "reason": "suppressed",
+     "best_good_score": 0.345,
+     "best_poor_score": 0.199,
+     "covered_by_others": 0.63,
+     "cut_off_by_photo": true,
+     "height_share": 0.303
+    },
+    {
+     "photo": "0137.jpg",
+     "worker": 5,
+     "box": [
+      264,
+      232,
+      365,
+      445
+     ],
+     "reason": "weak and wrong box",
+     "best_good_score": 0.0,
+     "best_poor_score": 0.146,
+     "covered_by_others": 0.86,
+     "cut_off_by_photo": false,
+     "height_share": 0.166
+    },
+    {
+     "photo": "0141.jpg",
+     "worker": 1,
+     "box": [
+      526,
+      544,
+      552,
+      636
+     ],
+     "reason": "low confidence",
+     "best_good_score": 0.253,
+     "best_poor_score": 0.0,
+     "covered_by_others": 0.0,
+     "cut_off_by_photo": false,
+     "height_share": 0.072
+    },
+    {
+     "photo": "0141.jpg",
+     "worker": 2,
+     "box": [
+      710,
+      541,
+      734,
+      653
+     ],
+     "reason": "low confidence",
+     "best_good_score": 0.133,
+     "best_poor_score": 0.0,
+     "covered_by_others": 0.0,
+     "cut_off_by_photo": false,
+     "height_share": 0.087
+    },
+    {
+     "photo": "0141.jpg",
+     "worker": 5,
+     "box": [
+      273,
+      554,
+      341,
+      642
+     ],
+     "reason": "wrong box",
+     "best_good_score": 0.0,
+     "best_poor_score": 0.388,
+     "covered_by_others": 0.0,
+     "cut_off_by_photo": false,
+     "height_share": 0.069
+    },
+    {
+     "photo": "0146.jpg",
+     "worker": 0,
+     "box": [
+      1048,
+      387,
+      1084,
+      480
+     ],
+     "reason": "almost no response",
+     "best_good_score": 0.096,
+     "best_poor_score": 0.0,
+     "covered_by_others": 0.0,
+     "cut_off_by_photo": false,
+     "height_share": 0.077
+    },
+    {
+     "photo": "0146.jpg",
+     "worker": 1,
+     "box": [
+      737,
+      619,
+      776,
+      753
+     ],
+     "reason": "almost no response",
+     "best_good_score": 0.0,
+     "best_poor_score": 0.0,
+     "covered_by_others": 0.1,
+     "cut_off_by_photo": false,
+     "height_share": 0.112
+    },
+    {
+     "photo": "0146.jpg",
+     "worker": 2,
+     "box": [
+      689,
+      576,
+      750,
+      659
+     ],
+     "reason": "weak and wrong box",
+     "best_good_score": 0.0,
+     "best_poor_score": 0.11,
+     "covered_by_others": 0.1,
+     "cut_off_by_photo": false,
+     "height_share": 0.069
+    },
+    {
+     "photo": "0146.jpg",
+     "worker": 3,
+     "box": [
+      844,
+      537,
+      889,
+      621
+     ],
+     "reason": "almost no response",
+     "best_good_score": 0.0,
+     "best_poor_score": 0.085,
+     "covered_by_others": 0.0,
+     "cut_off_by_photo": false,
+     "height_share": 0.07
+    },
+    {
+     "photo": "0146.jpg",
+     "worker": 4,
+     "box": [
+      15,
+      212,
+      679,
+      1030
+     ],
+     "reason": "low confidence",
+     "best_good_score": 0.241,
+     "best_poor_score": 0.246,
+     "covered_by_others": 0.01,
+     "cut_off_by_photo": true,
+     "height_share": 0.682
+    },
+    {
+     "photo": "0146.jpg",
+     "worker": 5,
+     "box": [
+      621,
+      554,
+      660,
+      663
+     ],
+     "reason": "low confidence",
+     "best_good_score": 0.105,
+     "best_poor_score": 0.084,
+     "covered_by_others": 1.0,
+     "cut_off_by_photo": false,
+     "height_share": 0.091
+    },
+    {
+     "photo": "0149.jpg",
+     "worker": 2,
+     "box": [
+      824,
+      423,
+      913,
+      551
+     ],
+     "reason": "weak and wrong box",
+     "best_good_score": 0.0,
+     "best_poor_score": 0.143,
+     "covered_by_others": 0.21,
+     "cut_off_by_photo": false,
+     "height_share": 0.099
+    },
+    {
+     "photo": "0152.jpg",
+     "worker": 0,
+     "box": [
+      249,
+      209,
+      309,
+      323
+     ],
+     "reason": "weak and wrong box",
+     "best_good_score": 0.0,
+     "best_poor_score": 0.111,
+     "covered_by_others": 0.0,
+     "cut_off_by_photo": false,
+     "height_share": 0.089
+    },
+    {
+     "photo": "0153.jpg",
+     "worker": 3,
+     "box": [
+      928,
+      402,
+      966,
+      543
+     ],
+     "reason": "suppressed",
+     "best_good_score": 0.382,
+     "best_poor_score": 0.0,
+     "covered_by_others": 0.39,
+     "cut_off_by_photo": false,
+     "height_share": 0.11
+    },
+    {
+     "photo": "0153.jpg",
+     "worker": 4,
+     "box": [
+      1258,
+      401,
+      1280,
+      607
+     ],
+     "reason": "weak and wrong box",
+     "best_good_score": 0.0,
+     "best_poor_score": 0.177,
+     "covered_by_others": 0.0,
+     "cut_off_by_photo": true,
+     "height_share": 0.161
+    }
+   ]
+  },
+  "atharion_valid": {
+   "large_workers": 347,
+   "missed": 149,
+   "reasons": {
+    "matched to another worker": 4,
+    "suppressed": 0,
+    "wrong box": 18,
+    "low confidence": 97,
+    "weak and wrong box": 18,
+    "almost no response": 12
+   },
+   "workers": [
+    {
+     "photo": "ath_valid_a00000.jpg",
+     "worker": 0,
+     "box": [
+      184,
+      125,
+      491,
+      579
+     ],
+     "reason": "low confidence",
+     "best_good_score": 0.181,
+     "best_poor_score": 0.123,
+     "covered_by_others": 0.0,
+     "cut_off_by_photo": false,
+     "height_share": 0.709
+    },
+    {
+     "photo": "ath_valid_a00001.jpg",
+     "worker": 0,
+     "box": [
+      212,
+      115,
+      450,
+      640
+     ],
+     "reason": "low confidence",
+     "best_good_score": 0.281,
+     "best_poor_score": 0.072,
+     "covered_by_others": 0.0,
+     "cut_off_by_photo": true,
+     "height_share": 0.82
+    },
+    {
+     "photo": "ath_valid_a00002.jpg",
+     "worker": 0,
+     "box": [
+      1,
+      139,
+      151,
+      534
+     ],
+     "reason": "low confidence",
+     "best_good_score": 0.156,
+     "best_poor_score": 0.174,
+     "covered_by_others": 0.0,
+     "cut_off_by_photo": true,
+     "height_share": 0.618
+    },
+    {
+     "photo": "ath_valid_a00002.jpg",
+     "worker": 1,
+     "box": [
+      288,
+      116,
+      640,
+      508
+     ],
+     "reason": "low confidence",
+     "best_good_score": 0.146,
+     "best_poor_score": 0.135,
+     "covered_by_others": 0.0,
+     "cut_off_by_photo": true,
+     "height_share": 0.614
+    },
+    {
+     "photo": "ath_valid_a00003.jpg",
+     "worker": 4,
+     "box": [
+      4,
+      219,
+      191,
+      640
+     ],
+     "reason": "low confidence",
+     "best_good_score": 0.213,
+     "best_poor_score": 0.101,
+     "covered_by_others": 0.03,
+     "cut_off_by_photo": true,
+     "height_share": 0.658
+    },
+    {
+     "photo": "ath_valid_a00004.jpg",
+     "worker": 2,
+     "box": [
+      43,
+      202,
+      211,
+      640
+     ],
+     "reason": "low confidence",
+     "best_good_score": 0.131,
+     "best_poor_score": 0.129,
+     "covered_by_others": 0.13,
+     "cut_off_by_photo": true,
+     "height_share": 0.684
+    },
+    {
+     "photo": "ath_valid_a00004.jpg",
+     "worker": 3,
+     "box": [
+      190,
+      111,
+      321,
+      640
+     ],
+     "reason": "low confidence",
+     "best_good_score": 0.207,
+     "best_poor_score": 0.147,
+     "covered_by_others": 0.14,
+     "cut_off_by_photo": true,
+     "height_share": 0.827
+    },
+    {
+     "photo": "ath_valid_a00004.jpg",
+     "worker": 4,
+     "box": [
+      338,
+      116,
+      491,
+      640
+     ],
+     "reason": "low confidence",
+     "best_good_score": 0.208,
+     "best_poor_score": 0.18,
+     "covered_by_others": 0.0,
+     "cut_off_by_photo": true,
+     "height_share": 0.819
+    },
+    {
+     "photo": "ath_valid_a00005.jpg",
+     "worker": 0,
+     "box": [
+      362,
+      240,
+      384,
+      341
+     ],
+     "reason": "almost no response",
+     "best_good_score": 0.068,
+     "best_poor_score": 0.041,
+     "covered_by_others": 0.0,
+     "cut_off_by_photo": false,
+     "height_share": 0.159
+    },
+    {
+     "photo": "ath_valid_a00005.jpg",
+     "worker": 1,
+     "box": [
+      183,
+      276,
+      203,
+      390
+     ],
+     "reason": "almost no response",
+     "best_good_score": 0.0,
+     "best_poor_score": 0.019,
+     "covered_by_others": 0.0,
+     "cut_off_by_photo": false,
+     "height_share": 0.178
+    },
+    {
+     "photo": "ath_valid_a00005.jpg",
+     "worker": 2,
+     "box": [
+      121,
+      357,
+      138,
+      467
+     ],
+     "reason": "almost no response",
+     "best_good_score": 0.0,
+     "best_poor_score": 0.035,
+     "covered_by_others": 0.59,
+     "cut_off_by_photo": false,
+     "height_share": 0.171
+    },
+    {
+     "photo": "ath_valid_a00005.jpg",
+     "worker": 3,
+     "box": [
+      104,
+      395,
+      136,
+      505
+     ],
+     "reason": "almost no response",
+     "best_good_score": 0.0,
+     "best_poor_score": 0.0,
+     "covered_by_others": 0.32,
+     "cut_off_by_photo": false,
+     "height_share": 0.17
+    },
+    {
+     "photo": "ath_valid_a00005.jpg",
+     "worker": 4,
+     "box": [
+      91,
+      364,
+      113,
+      481
+     ],
+     "reason": "low confidence",
+     "best_good_score": 0.187,
+     "best_poor_score": 0.052,
+     "covered_by_others": 0.29,
+     "cut_off_by_photo": false,
+     "height_share": 0.183
+    },
+    {
+     "photo": "ath_valid_a00006.jpg",
+     "worker": 0,
+     "box": [
+      210,
+      338,
+      474,
+      640
+     ],
+     "reason": "low confidence",
+     "best_good_score": 0.168,
+     "best_poor_score": 0.099,
+     "covered_by_others": 0.0,
+     "cut_off_by_photo": true,
+     "height_share": 0.472
+    },
+    {
+     "photo": "ath_valid_a00007.jpg",
+     "worker": 0,
+     "box": [
+      85,
+      207,
+      131,
+      442
+     ],
+     "reason": "matched to another worker",
+     "best_good_score": 0.572,
+     "best_poor_score": 0.153,
+     "covered_by_others": 0.65,
+     "cut_off_by_photo": false,
+     "height_share": 0.368
+    },
+    {
+     "photo": "ath_valid_a00007.jpg",
+     "worker": 3,
+     "box": [
+      150,
+      209,
+      178,
+      433
+     ],
+     "reason": "weak and wrong box",
+     "best_good_score": 0.0,
+     "best_poor_score": 0.285,
+     "covered_by_others": 0.66,
+     "cut_off_by_photo": false,
+     "height_share": 0.351
+    },
+    {
+     "photo": "ath_valid_a00007.jpg",
+     "worker": 7,
+     "box": [
+      251,
+      214,
+      287,
+      429
+     ],
+     "reason": "weak and wrong box",
+     "best_good_score": 0.0,
+     "best_poor_score": 0.401,
+     "covered_by_others": 0.53,
+     "cut_off_by_photo": false,
+     "height_share": 0.336
+    },
+    {
+     "photo": "ath_valid_a00007.jpg",
+     "worker": 10,
+     "box": [
+      306,
+      219,
+      340,
+      435
+     ],
+     "reason": "low confidence",
+     "best_good_score": 0.105,
+     "best_poor_score": 0.212,
+     "covered_by_others": 0.53,
+     "cut_off_by_photo": false,
+     "height_share": 0.338
+    },
+    {
+     "photo": "ath_valid_a00007.jpg",
+     "worker": 13,
+     "box": [
+      359,
+      213,
+      397,
+      441
+     ],
+     "reason": "weak and wrong box",
+     "best_good_score": 0.0,
+     "best_poor_score": 0.336,
+     "covered_by_others": 0.4,
+     "cut_off_by_photo": false,
+     "height_share": 0.355
+    },
+    {
+     "photo": "ath_valid_a00007.jpg",
+     "worker": 14,
+     "box": [
+      383,
+      209,
+      413,
+      427
+     ],
+     "reason": "weak and wrong box",
+     "best_good_score": 0.0,
+     "best_poor_score": 0.213,
+     "covered_by_others": 0.9,
+     "cut_off_by_photo": false,
+     "height_share": 0.342
+    },
+    {
+     "photo": "ath_valid_a00007.jpg",
+     "worker": 16,
+     "box": [
+      403,
+      221,
+      441,
+      444
+     ],
+     "reason": "weak and wrong box",
+     "best_good_score": 0.0,
+     "best_poor_score": 0.236,
+     "covered_by_others": 0.64,
+     "cut_off_by_photo": false,
+     "height_share": 0.348
+    },
+    {
+     "photo": "ath_valid_a00007.jpg",
+     "worker": 19,
+     "box": [
+      478,
+      199,
+      529,
+      465
+     ],
+     "reason": "matched to another worker",
+     "best_good_score": 0.52,
+     "best_poor_score": 0.235,
+     "covered_by_others": 0.57,
+     "cut_off_by_photo": false,
+     "height_share": 0.416
+    },
+    {
+     "photo": "ath_valid_a00008.jpg",
+     "worker": 0,
+     "box": [
+      347,
+      458,
+      368,
+      558
+     ],
+     "reason": "almost no response",
+     "best_good_score": 0.0,
+     "best_poor_score": 0.019,
+     "covered_by_others": 0.8,
+     "cut_off_by_photo": false,
+     "height_share": 0.157
+    },
+    {
+     "photo": "ath_valid_a00008.jpg",
+     "worker": 2,
+     "box": [
+      360,
+      468,
+      386,
+      570
+     ],
+     "reason": "matched to another worker",
+     "best_good_score": 0.701,
+     "best_poor_score": 0.0,
+     "covered_by_others": 0.56,
+     "cut_off_by_photo": false,
+     "height_share": 0.159
+    },
+    {
+     "photo": "ath_valid_a00008.jpg",
+     "worker": 3,
+     "box": [
+      150,
+      453,
+      166,
+      549
+     ],
+     "reason": "almost no response",
+     "best_good_score": 0.0,
+     "best_poor_score": 0.063,
+     "covered_by_others": 0.99,
+     "cut_off_by_photo": false,
+     "height_share": 0.149
+    },
+    {
+     "photo": "ath_valid_a00008.jpg",
+     "worker": 4,
+     "box": [
+      149,
+      454,
+      178,
+      557
+     ],
+     "reason": "low confidence",
+     "best_good_score": 0.168,
+     "best_poor_score": 0.025,
+     "covered_by_others": 0.51,
+     "cut_off_by_photo": false,
+     "height_share": 0.161
+    },
+    {
+     "photo": "ath_valid_a00008.jpg",
+     "worker": 5,
+     "box": [
+      41,
+      447,
+      62,
+      541
+     ],
+     "reason": "almost no response",
+     "best_good_score": 0.0,
+     "best_poor_score": 0.0,
+     "covered_by_others": 0.8,
+     "cut_off_by_photo": false,
+     "height_share": 0.147
+    },
+    {
+     "photo": "ath_valid_a00008.jpg",
+     "worker": 6,
+     "box": [
+      24,
+      461,
+      44,
+      550
+     ],
+     "reason": "almost no response",
+     "best_good_score": 0.0,
+     "best_poor_score": 0.0,
+     "covered_by_others": 1.0,
+     "cut_off_by_photo": false,
+     "height_share": 0.14
+    },
+    {
+     "photo": "ath_valid_a00008.jpg",
+     "worker": 7,
+     "box": [
+      16,
+      443,
+      37,
+      533
+     ],
+     "reason": "almost no response",
+     "best_good_score": 0.0,
+     "best_poor_score": 0.068,
+     "covered_by_others": 0.64,
+     "cut_off_by_photo": false,
+     "height_share": 0.14
+    },
+    {
+     "photo": "ath_valid_a00008.jpg",
+     "worker": 9,
+     "box": [
+      630,
+      466,
+      640,
+      561
+     ],
+     "reason": "almost no response",
+     "best_good_score": 0.0,
+     "best_poor_score": 0.058,
+     "covered_by_others": 0.0,
+     "cut_off_by_photo": true,
+     "height_share": 0.148
+    },
+    {
+     "photo": "ath_valid_a00008.jpg",
+     "worker": 10,
+     "box": [
+      498,
+      452,
+      514,
+      554
+     ],
+     "reason": "almost no response",
+     "best_good_score": 0.0,
+     "best_poor_score": 0.07,
+     "covered_by_others": 0.25,
+     "cut_off_by_photo": false,
+     "height_share": 0.159
+    },
+    {
+     "photo": "ath_valid_a00008.jpg",
+     "worker": 11,
+     "box": [
+      483,
+      453,
+      501,
+      563
+     ],
+     "reason": "weak and wrong box",
+     "best_good_score": 0.0,
+     "best_poor_score": 0.27,
+     "covered_by_others": 0.2,
+     "cut_off_by_photo": false,
+     "height_share": 0.171
+    },
+    {
+     "photo": "ath_valid_a00009.jpg",
+     "worker": 0,
+     "box": [
+      11,
+      214,
+      271,
+      475
+     ],
+     "reason": "wrong box",
+     "best_good_score": 0.035,
+     "best_poor_score": 0.309,
+     "covered_by_others": 0.03,
+     "cut_off_by_photo": false,
+     "height_share": 0.408
+    },
+    {
+     "photo": "ath_valid_a00009.jpg",
+     "worker": 1,
+     "box": [
+      224,
+      0,
+      387,
+      261
+     ],
+     "reason": "low confidence",
+     "best_good_score": 0.123,
+     "best_poor_score": 0.069,
+     "covered_by_others": 0.05,
+     "cut_off_by_photo": true,
+     "height_share": 0.407
+    },
+    {
+     "photo": "ath_valid_a00010.jpg",
+     "worker": 0,
+     "box": [
+      310,
+      114,
+      562,
+      291
+     ],
+     "reason": "weak and wrong box",
+     "best_good_score": 0.091,
+     "best_poor_score": 0.174,
+     "covered_by_others": 0.12,
+     "cut_off_by_photo": false,
+     "height_share": 0.276
+    },
+    {
+     "photo": "ath_valid_a00011.jpg",
+     "worker": 0,
+     "box": [
+      260,
+      38,
+      544,
+      640
+     ],
+     "reason": "low confidence",
+     "best_good_score": 0.253,
+     "best_poor_score": 0.222,
+     "covered_by_others": 0.0,
+     "cut_off_by_photo": true,
+     "height_share": 0.941
+    },
+    {
+     "photo": "ath_valid_a00013.jpg",
+     "worker": 0,
+     "box": [
+      5,
+      203,
+      639,
+      461
+     ],
+     "reason": "weak and wrong box",
+     "best_good_score": 0.07,
+     "best_poor_score": 0.124,
+     "covered_by_others": 0.0,
+     "cut_off_by_photo": true,
+     "height_share": 0.403
+    },
+    {
+     "photo": "ath_valid_a00014.jpeg",
+     "worker": 0,
+     "box": [
+      320,
+      195,
+      637,
+      531
+     ],
+     "reason": "low confidence",
+     "best_good_score": 0.299,
+     "best_poor_score": 0.21,
+     "covered_by_others": 0.52,
+     "cut_off_by_photo": false,
+     "height_share": 0.524
+    },
+    {
+     "photo": "ath_valid_a00014.jpeg",
+     "worker": 1,
+     "box": [
+      430,
+      261,
+      635,
+      533
+     ],
+     "reason": "low confidence",
+     "best_good_score": 0.299,
+     "best_poor_score": 0.024,
+     "covered_by_others": 0.99,
+     "cut_off_by_photo": false,
+     "height_share": 0.426
+    },
+    {
+     "photo": "ath_valid_a00015.jpeg",
+     "worker": 3,
+     "box": [
+      195,
+      277,
+      285,
+      396
+     ],
+     "reason": "wrong box",
+     "best_good_score": 0.0,
+     "best_poor_score": 0.418,
+     "covered_by_others": 0.71,
+     "cut_off_by_photo": false,
+     "height_share": 0.186
+    },
+    {
+     "photo": "ath_valid_a00015.jpeg",
+     "worker": 4,
+     "box": [
+      222,
+      173,
+      452,
+      507
+     ],
+     "reason": "low confidence",
+     "best_good_score": 0.172,
+     "best_poor_score": 0.33,
+     "covered_by_others": 0.38,
+     "cut_off_by_photo": false,
+     "height_share": 0.522
+    },
+    {
+     "photo": "ath_valid_a00015.jpeg",
+     "worker": 5,
+     "box": [
+      393,
+      219,
+      476,
+      420
+     ],
+     "reason": "weak and wrong box",
+     "best_good_score": 0.058,
+     "best_poor_score": 0.159,
+     "covered_by_others": 1.0,
+     "cut_off_by_photo": false,
+     "height_share": 0.314
+    },
+    {
+     "photo": "ath_valid_a00018.jpg",
+     "worker": 0,
+     "box": [
+      36,
+      127,
+      245,
+      582
+     ],
+     "reason": "low confidence",
+     "best_good_score": 0.271,
+     "best_poor_score": 0.194,
+     "covered_by_others": 0.09,
+     "cut_off_by_photo": false,
+     "height_share": 0.71
+    },
+    {
+     "photo": "ath_valid_a00018.jpg",
+     "worker": 1,
+     "box": [
+      202,
+      344,
+      364,
+      546
+     ],
+     "reason": "low confidence",
+     "best_good_score": 0.212,
+     "best_poor_score": 0.068,
+     "covered_by_others": 0.26,
+     "cut_off_by_photo": false,
+     "height_share": 0.316
+    },
+    {
+     "photo": "ath_valid_a00018.jpg",
+     "worker": 2,
+     "box": [
+      375,
+      174,
+      490,
+      506
+     ],
+     "reason": "low confidence",
+     "best_good_score": 0.125,
+     "best_poor_score": 0.069,
+     "covered_by_others": 0.81,
+     "cut_off_by_photo": false,
+     "height_share": 0.517
+    },
+    {
+     "photo": "ath_valid_a00018.jpg",
+     "worker": 3,
+     "box": [
+      331,
+      237,
+      611,
+      576
+     ],
+     "reason": "low confidence",
+     "best_good_score": 0.248,
+     "best_poor_score": 0.109,
+     "covered_by_others": 0.33,
+     "cut_off_by_photo": false,
+     "height_share": 0.53
+    },
+    {
+     "photo": "ath_valid_a00019.jpg",
+     "worker": 0,
+     "box": [
+      540,
+      288,
+      572,
+      432
+     ],
+     "reason": "weak and wrong box",
+     "best_good_score": 0.0,
+     "best_poor_score": 0.125,
+     "covered_by_others": 1.0,
+     "cut_off_by_photo": false,
+     "height_share": 0.225
+    },
+    {
+     "photo": "ath_valid_a00019.jpg",
+     "worker": 1,
+     "box": [
+      554,
+      312,
+      596,
+      481
+     ],
+     "reason": "low confidence",
+     "best_good_score": 0.182,
+     "best_poor_score": 0.185,
+     "covered_by_others": 0.83,
+     "cut_off_by_photo": false,
+     "height_share": 0.264
+    },
+    {
+     "photo": "ath_valid_a00019.jpg",
+     "worker": 3,
+     "box": [
+      605,
+      297,
+      640,
+      441
+     ],
+     "reason": "weak and wrong box",
+     "best_good_score": 0.0,
+     "best_poor_score": 0.144,
+     "covered_by_others": 0.92,
+     "cut_off_by_photo": true,
+     "height_share": 0.225
+    },
+    {
+     "photo": "ath_valid_a00019.jpg",
+     "worker": 9,
+     "box": [
+      508,
+      277,
+      585,
+      454
+     ],
+     "reason": "weak and wrong box",
+     "best_good_score": 0.0,
+     "best_poor_score": 0.111,
+     "covered_by_others": 0.89,
+     "cut_off_by_photo": false,
+     "height_share": 0.277
+    },
+    {
+     "photo": "ath_valid_a00020.jpg",
+     "worker": 0,
+     "box": [
+      228,
+      176,
+      447,
+      502
+     ],
+     "reason": "wrong box",
+     "best_good_score": 0.214,
+     "best_poor_score": 0.315,
+     "covered_by_others": 0.0,
+     "cut_off_by_photo": false,
+     "height_share": 0.508
+    },
+    {
+     "photo": "ath_valid_a00023.jpg",
+     "worker": 0,
+     "box": [
+      196,
+      104,
+      308,
+      586
+     ],
+     "reason": "wrong box",
+     "best_good_score": 0.167,
+     "best_poor_score": 0.491,
+     "covered_by_others": 0.2,
+     "cut_off_by_photo": false,
+     "height_share": 0.753
+    },
+    {
+     "photo": "ath_valid_a00023.jpg",
+     "worker": 3,
+     "box": [
+      285,
+      68,
+      377,
+      579
+     ],
+     "reason": "wrong box",
+     "best_good_score": 0.303,
+     "best_poor_score": 0.459,
+     "covered_by_others": 0.23,
+     "cut_off_by_photo": false,
+     "height_share": 0.798
+    },
+    {
+     "photo": "ath_valid_a00024.jpg",
+     "worker": 0,
+     "box": [
+      123,
+      25,
+      385,
+      621
+     ],
+     "reason": "low confidence",
+     "best_good_score": 0.193,
+     "best_poor_score": 0.059,
+     "covered_by_others": 0.88,
+     "cut_off_by_photo": false,
+     "height_share": 0.931
+    },
+    {
+     "photo": "ath_valid_a00024.jpg",
+     "worker": 1,
+     "box": [
+      132,
+      36,
+      372,
+      608
+     ],
+     "reason": "low confidence",
+     "best_good_score": 0.193,
+     "best_poor_score": 0.177,
+     "covered_by_others": 1.0,
+     "cut_off_by_photo": false,
+     "height_share": 0.893
+    },
+    {
+     "photo": "ath_valid_a00025.jpg",
+     "worker": 0,
+     "box": [
+      107,
+      61,
+      248,
+      610
+     ],
+     "reason": "weak and wrong box",
+     "best_good_score": 0.096,
+     "best_poor_score": 0.172,
+     "covered_by_others": 1.0,
+     "cut_off_by_photo": false,
+     "height_share": 0.858
+    },
+    {
+     "photo": "ath_valid_a00025.jpg",
+     "worker": 1,
+     "box": [
+      11,
+      173,
+      172,
+      602
+     ],
+     "reason": "low confidence",
+     "best_good_score": 0.119,
+     "best_poor_score": 0.053,
+     "covered_by_others": 0.98,
+     "cut_off_by_photo": false,
+     "height_share": 0.67
+    },
+    {
+     "photo": "ath_valid_a00025.jpg",
+     "worker": 3,
+     "box": [
+      101,
+      27,
+      329,
+      635
+     ],
+     "reason": "low confidence",
+     "best_good_score": 0.203,
+     "best_poor_score": 0.226,
+     "covered_by_others": 0.56,
+     "cut_off_by_photo": false,
+     "height_share": 0.95
+    },
+    {
+     "photo": "ath_valid_a00025.jpg",
+     "worker": 4,
+     "box": [
+      3,
+      184,
+      195,
+      615
+     ],
+     "reason": "low confidence",
+     "best_good_score": 0.298,
+     "best_poor_score": 0.197,
+     "covered_by_others": 0.81,
+     "cut_off_by_photo": false,
+     "height_share": 0.673
+    },
+    {
+     "photo": "ath_valid_a00025.jpg",
+     "worker": 5,
+     "box": [
+      295,
+      123,
+      469,
+      635
+     ],
+     "reason": "low confidence",
+     "best_good_score": 0.122,
+     "best_poor_score": 0.11,
+     "covered_by_others": 0.81,
+     "cut_off_by_photo": false,
+     "height_share": 0.8
+    },
+    {
+     "photo": "ath_valid_a00025.jpg",
+     "worker": 6,
+     "box": [
+      448,
+      124,
+      558,
+      580
+     ],
+     "reason": "low confidence",
+     "best_good_score": 0.114,
+     "best_poor_score": 0.175,
+     "covered_by_others": 0.8,
+     "cut_off_by_photo": false,
+     "height_share": 0.712
+    },
+    {
+     "photo": "ath_valid_a00025.jpg",
+     "worker": 7,
+     "box": [
+      601,
+      125,
+      640,
+      386
+     ],
+     "reason": "low confidence",
+     "best_good_score": 0.223,
+     "best_poor_score": 0.208,
+     "covered_by_others": 0.9,
+     "cut_off_by_photo": true,
+     "height_share": 0.409
+    },
+    {
+     "photo": "ath_valid_a00025.jpg",
+     "worker": 8,
+     "box": [
+      507,
+      212,
+      602,
+      474
+     ],
+     "reason": "low confidence",
+     "best_good_score": 0.13,
+     "best_poor_score": 0.069,
+     "covered_by_others": 0.78,
+     "cut_off_by_photo": false,
+     "height_share": 0.409
+    },
+    {
+     "photo": "ath_valid_a00025.jpg",
+     "worker": 9,
+     "box": [
+      599,
+      112,
+      636,
+      477
+     ],
+     "reason": "low confidence",
+     "best_good_score": 0.134,
+     "best_poor_score": 0.031,
+     "covered_by_others": 0.68,
+     "cut_off_by_photo": false,
+     "height_share": 0.569
+    },
+    {
+     "photo": "ath_valid_a00025.jpg",
+     "worker": 10,
+     "box": [
+      512,
+      129,
+      590,
+      460
+     ],
+     "reason": "almost no response",
+     "best_good_score": 0.0,
+     "best_poor_score": 0.084,
+     "covered_by_others": 0.75,
+     "cut_off_by_photo": false,
+     "height_share": 0.517
+    },
+    {
+     "photo": "ath_valid_a00025.jpg",
+     "worker": 11,
+     "box": [
+      457,
+      129,
+      545,
+      595
+     ],
+     "reason": "low confidence",
+     "best_good_score": 0.111,
+     "best_poor_score": 0.039,
+     "covered_by_others": 0.97,
+     "cut_off_by_photo": false,
+     "height_share": 0.728
+    },
+    {
+     "photo": "ath_valid_a00025.jpg",
+     "worker": 12,
+     "box": [
+      296,
+      122,
+      449,
+      595
+     ],
+     "reason": "low confidence",
+     "best_good_score": 0.122,
+     "best_poor_score": 0.136,
+     "covered_by_others": 1.0,
+     "cut_off_by_photo": false,
+     "height_share": 0.74
+    },
+    {
+     "photo": "ath_valid_a00026.jpg",
+     "worker": 2,
+     "box": [
+      319,
+      190,
+      630,
+      623
+     ],
+     "reason": "low confidence",
+     "best_good_score": 0.292,
+     "best_poor_score": 0.263,
+     "covered_by_others": 0.06,
+     "cut_off_by_photo": false,
+     "height_share": 0.676
+    },
+    {
+     "photo": "ath_valid_a00032.jpeg",
+     "worker": 0,
+     "box": [
+      83,
+      6,
+      587,
+      635
+     ],
+     "reason": "low confidence",
+     "best_good_score": 0.236,
+     "best_poor_score": 0.166,
+     "covered_by_others": 0.0,
+     "cut_off_by_photo": false,
+     "height_share": 0.983
+    },
+    {
+     "photo": "ath_valid_a00033.jpg",
+     "worker": 0,
+     "box": [
+      247,
+      3,
+      625,
+      635
+     ],
+     "reason": "low confidence",
+     "best_good_score": 0.219,
+     "best_poor_score": 0.17,
+     "covered_by_others": 0.0,
+     "cut_off_by_photo": false,
+     "height_share": 0.987
+    },
+    {
+     "photo": "ath_valid_a00043.jpg",
+     "worker": 0,
+     "box": [
+      13,
+      16,
+      627,
+      640
+     ],
+     "reason": "low confidence",
+     "best_good_score": 0.182,
+     "best_poor_score": 0.136,
+     "covered_by_others": 0.0,
+     "cut_off_by_photo": true,
+     "height_share": 0.975
+    },
+    {
+     "photo": "ath_valid_a00045.jpg",
+     "worker": 0,
+     "box": [
+      175,
+      54,
+      487,
+      640
+     ],
+     "reason": "low confidence",
+     "best_good_score": 0.291,
+     "best_poor_score": 0.247,
+     "covered_by_others": 0.0,
+     "cut_off_by_photo": true,
+     "height_share": 0.916
+    },
+    {
+     "photo": "ath_valid_a00046.jpg",
+     "worker": 0,
+     "box": [
+      184,
+      150,
+      401,
+      640
+     ],
+     "reason": "wrong box",
+     "best_good_score": 0.255,
+     "best_poor_score": 0.386,
+     "covered_by_others": 0.14,
+     "cut_off_by_photo": true,
+     "height_share": 0.766
+    },
+    {
+     "photo": "ath_valid_a00046.jpg",
+     "worker": 3,
+     "box": [
+      0,
+      126,
+      64,
+      490
+     ],
+     "reason": "low confidence",
+     "best_good_score": 0.171,
+     "best_poor_score": 0.202,
+     "covered_by_others": 0.0,
+     "cut_off_by_photo": true,
+     "height_share": 0.569
+    },
+    {
+     "photo": "ath_valid_a00047.jpg",
+     "worker": 0,
+     "box": [
+      251,
+      253,
+      401,
+      607
+     ],
+     "reason": "low confidence",
+     "best_good_score": 0.286,
+     "best_poor_score": 0.145,
+     "covered_by_others": 0.01,
+     "cut_off_by_photo": false,
+     "height_share": 0.553
+    },
+    {
+     "photo": "ath_valid_a00047.jpg",
+     "worker": 1,
+     "box": [
+      0,
+      0,
+      253,
+      526
+     ],
+     "reason": "low confidence",
+     "best_good_score": 0.273,
+     "best_poor_score": 0.218,
+     "covered_by_others": 0.0,
+     "cut_off_by_photo": true,
+     "height_share": 0.822
+    },
+    {
+     "photo": "ath_valid_a00047.jpg",
+     "worker": 3,
+     "box": [
+      493,
+      457,
+      580,
+      640
+     ],
+     "reason": "low confidence",
+     "best_good_score": 0.229,
+     "best_poor_score": 0.212,
+     "covered_by_others": 0.06,
+     "cut_off_by_photo": true,
+     "height_share": 0.285
+    },
+    {
+     "photo": "ath_valid_a00048.jpg",
+     "worker": 1,
+     "box": [
+      142,
+      141,
+      329,
+      507
+     ],
+     "reason": "low confidence",
+     "best_good_score": 0.169,
+     "best_poor_score": 0.229,
+     "covered_by_others": 0.41,
+     "cut_off_by_photo": false,
+     "height_share": 0.571
+    },
+    {
+     "photo": "ath_valid_a00048.jpg",
+     "worker": 2,
+     "box": [
+      523,
+      300,
+      640,
+      640
+     ],
+     "reason": "low confidence",
+     "best_good_score": 0.161,
+     "best_poor_score": 0.097,
+     "covered_by_others": 0.0,
+     "cut_off_by_photo": true,
+     "height_share": 0.531
+    },
+    {
+     "photo": "ath_valid_a00053.jpg",
+     "worker": 0,
+     "box": [
+      0,
+      0,
+      376,
+      640
+     ],
+     "reason": "low confidence",
+     "best_good_score": 0.221,
+     "best_poor_score": 0.191,
+     "covered_by_others": 0.0,
+     "cut_off_by_photo": true,
+     "height_share": 1.0
+    },
+    {
+     "photo": "ath_valid_a00054.jpg",
+     "worker": 0,
+     "box": [
+      206,
+      0,
+      640,
+      640
+     ],
+     "reason": "low confidence",
+     "best_good_score": 0.202,
+     "best_poor_score": 0.192,
+     "covered_by_others": 0.0,
+     "cut_off_by_photo": true,
+     "height_share": 1.0
+    },
+    {
+     "photo": "ath_valid_a00063.jpeg",
+     "worker": 1,
+     "box": [
+      314,
+      123,
+      420,
+      381
+     ],
+     "reason": "low confidence",
+     "best_good_score": 0.128,
+     "best_poor_score": 0.152,
+     "covered_by_others": 0.0,
+     "cut_off_by_photo": false,
+     "height_share": 0.404
+    },
+    {
+     "photo": "ath_valid_a00067.jpg",
+     "worker": 0,
+     "box": [
+      158,
+      76,
+      640,
+      640
+     ],
+     "reason": "low confidence",
+     "best_good_score": 0.282,
+     "best_poor_score": 0.157,
+     "covered_by_others": 0.0,
+     "cut_off_by_photo": true,
+     "height_share": 0.881
+    },
+    {
+     "photo": "ath_valid_a00068.jpg",
+     "worker": 0,
+     "box": [
+      181,
+      0,
+      640,
+      604
+     ],
+     "reason": "low confidence",
+     "best_good_score": 0.21,
+     "best_poor_score": 0.171,
+     "covered_by_others": 0.58,
+     "cut_off_by_photo": true,
+     "height_share": 0.944
+    },
+    {
+     "photo": "ath_valid_a00068.jpg",
+     "worker": 1,
+     "box": [
+      259,
+      156,
+      616,
+      632
+     ],
+     "reason": "low confidence",
+     "best_good_score": 0.238,
+     "best_poor_score": 0.148,
+     "covered_by_others": 0.94,
+     "cut_off_by_photo": false,
+     "height_share": 0.743
+    },
+    {
+     "photo": "ath_valid_a00069.jpg",
+     "worker": 0,
+     "box": [
+      191,
+      96,
+      421,
+      631
+     ],
+     "reason": "low confidence",
+     "best_good_score": 0.222,
+     "best_poor_score": 0.223,
+     "covered_by_others": 0.08,
+     "cut_off_by_photo": false,
+     "height_share": 0.835
+    },
+    {
+     "photo": "ath_valid_a00070.jpg",
+     "worker": 0,
+     "box": [
+      4,
+      4,
+      221,
+      639
+     ],
+     "reason": "low confidence",
+     "best_good_score": 0.197,
+     "best_poor_score": 0.143,
+     "covered_by_others": 0.02,
+     "cut_off_by_photo": true,
+     "height_share": 0.992
+    },
+    {
+     "photo": "ath_valid_a00070.jpg",
+     "worker": 1,
+     "box": [
+      369,
+      39,
+      556,
+      637
+     ],
+     "reason": "low confidence",
+     "best_good_score": 0.178,
+     "best_poor_score": 0.152,
+     "covered_by_others": 0.05,
+     "cut_off_by_photo": false,
+     "height_share": 0.934
+    },
+    {
+     "photo": "ath_valid_a00072.jpeg",
+     "worker": 1,
+     "box": [
+      312,
+      190,
+      427,
+      476
+     ],
+     "reason": "wrong box",
+     "best_good_score": 0.339,
+     "best_poor_score": 0.348,
+     "covered_by_others": 0.46,
+     "cut_off_by_photo": false,
+     "height_share": 0.447
+    },
+    {
+     "photo": "ath_valid_a00073.jpg",
+     "worker": 0,
+     "box": [
+      27,
+      12,
+      640,
+      632
+     ],
+     "reason": "low confidence",
+     "best_good_score": 0.282,
+     "best_poor_score": 0.254,
+     "covered_by_others": 0.0,
+     "cut_off_by_photo": true,
+     "height_share": 0.968
+    },
+    {
+     "photo": "ath_valid_a00075.jpg",
+     "worker": 0,
+     "box": [
+      208,
+      23,
+      556,
+      610
+     ],
+     "reason": "low confidence",
+     "best_good_score": 0.24,
+     "best_poor_score": 0.108,
+     "covered_by_others": 0.0,
+     "cut_off_by_photo": false,
+     "height_share": 0.916
+    },
+    {
+     "photo": "ath_valid_a00076.jpg",
+     "worker": 0,
+     "box": [
+      79,
+      0,
+      434,
+      635
+     ],
+     "reason": "low confidence",
+     "best_good_score": 0.252,
+     "best_poor_score": 0.201,
+     "covered_by_others": 0.0,
+     "cut_off_by_photo": true,
+     "height_share": 0.992
+    },
+    {
+     "photo": "ath_valid_a00077.jpg",
+     "worker": 0,
+     "box": [
+      85,
+      79,
+      569,
+      640
+     ],
+     "reason": "low confidence",
+     "best_good_score": 0.237,
+     "best_poor_score": 0.114,
+     "covered_by_others": 0.0,
+     "cut_off_by_photo": true,
+     "height_share": 0.877
+    },
+    {
+     "photo": "ath_valid_a00078.jpg",
+     "worker": 0,
+     "box": [
+      5,
+      0,
+      396,
+      636
+     ],
+     "reason": "low confidence",
+     "best_good_score": 0.247,
+     "best_poor_score": 0.113,
+     "covered_by_others": 0.0,
+     "cut_off_by_photo": true,
+     "height_share": 0.994
+    },
+    {
+     "photo": "ath_valid_a00087.jpg",
+     "worker": 0,
+     "box": [
+      46,
+      9,
+      174,
+      599
+     ],
+     "reason": "wrong box",
+     "best_good_score": 0.266,
+     "best_poor_score": 0.361,
+     "covered_by_others": 0.03,
+     "cut_off_by_photo": false,
+     "height_share": 0.921
+    },
+    {
+     "photo": "ath_valid_a00089.jpg",
+     "worker": 1,
+     "box": [
+      0,
+      121,
+      256,
+      548
+     ],
+     "reason": "wrong box",
+     "best_good_score": 0.253,
+     "best_poor_score": 0.403,
+     "covered_by_others": 0.13,
+     "cut_off_by_photo": true,
+     "height_share": 0.667
+    },
+    {
+     "photo": "ath_valid_a00089.jpg",
+     "worker": 2,
+     "box": [
+      161,
+      191,
+      241,
+      339
+     ],
+     "reason": "low confidence",
+     "best_good_score": 0.197,
+     "best_poor_score": 0.238,
+     "covered_by_others": 1.0,
+     "cut_off_by_photo": false,
+     "height_share": 0.232
+    },
+    {
+     "photo": "ath_valid_a00089.jpg",
+     "worker": 3,
+     "box": [
+      213,
+      180,
+      289,
+      523
+     ],
+     "reason": "low confidence",
+     "best_good_score": 0.185,
+     "best_poor_score": 0.166,
+     "covered_by_others": 0.56,
+     "cut_off_by_photo": false,
+     "height_share": 0.536
+    },
+    {
+     "photo": "ath_valid_a00089.jpg",
+     "worker": 4,
+     "box": [
+      399,
+      117,
+      640,
+      554
+     ],
+     "reason": "low confidence",
+     "best_good_score": 0.205,
+     "best_poor_score": 0.158,
+     "covered_by_others": 0.11,
+     "cut_off_by_photo": true,
+     "height_share": 0.684
+    },
+    {
+     "photo": "ath_valid_a00091.jpg",
+     "worker": 1,
+     "box": [
+      50,
+      1,
+      218,
+      640
+     ],
+     "reason": "low confidence",
+     "best_good_score": 0.297,
+     "best_poor_score": 0.269,
+     "covered_by_others": 0.1,
+     "cut_off_by_photo": true,
+     "height_share": 0.998
+    },
+    {
+     "photo": "ath_valid_a00091.jpg",
+     "worker": 2,
+     "box": [
+      197,
+      98,
+      308,
+      638
+     ],
+     "reason": "wrong box",
+     "best_good_score": 0.31,
+     "best_poor_score": 0.314,
+     "covered_by_others": 0.19,
+     "cut_off_by_photo": true,
+     "height_share": 0.844
+    },
+    {
+     "photo": "ath_valid_a00094.jpg",
+     "worker": 0,
+     "box": [
+      305,
+      45,
+      523,
+      633
+     ],
+     "reason": "low confidence",
+     "best_good_score": 0.252,
+     "best_poor_score": 0.258,
+     "covered_by_others": 0.0,
+     "cut_off_by_photo": false,
+     "height_share": 0.919
+    },
+    {
+     "photo": "ath_valid_a00095.jpg",
+     "worker": 0,
+     "box": [
+      393,
+      1,
+      556,
+      636
+     ],
+     "reason": "low confidence",
+     "best_good_score": 0.179,
+     "best_poor_score": 0.124,
+     "covered_by_others": 0.01,
+     "cut_off_by_photo": true,
+     "height_share": 0.993
+    },
+    {
+     "photo": "ath_valid_a00095.jpg",
+     "worker": 2,
+     "box": [
+      45,
+      0,
+      273,
+      638
+     ],
+     "reason": "low confidence",
+     "best_good_score": 0.234,
+     "best_poor_score": 0.133,
+     "covered_by_others": 0.08,
+     "cut_off_by_photo": true,
+     "height_share": 0.997
+    },
+    {
+     "photo": "ath_valid_a00096.jpg",
+     "worker": 0,
+     "box": [
+      227,
+      57,
+      423,
+      634
+     ],
+     "reason": "wrong box",
+     "best_good_score": 0.278,
+     "best_poor_score": 0.399,
+     "covered_by_others": 0.0,
+     "cut_off_by_photo": false,
+     "height_share": 0.901
+    },
+    {
+     "photo": "ath_valid_a00098.jpg",
+     "worker": 0,
+     "box": [
+      482,
+      424,
+      594,
+      639
+     ],
+     "reason": "low confidence",
+     "best_good_score": 0.131,
+     "best_poor_score": 0.264,
+     "covered_by_others": 0.4,
+     "cut_off_by_photo": true,
+     "height_share": 0.336
+    },
+    {
+     "photo": "ath_valid_a00098.jpg",
+     "worker": 3,
+     "box": [
+      251,
+      189,
+      365,
+      640
+     ],
+     "reason": "low confidence",
+     "best_good_score": 0.244,
+     "best_poor_score": 0.216,
+     "covered_by_others": 0.14,
+     "cut_off_by_photo": true,
+     "height_share": 0.705
+    },
+    {
+     "photo": "ath_valid_a00099.jpeg",
+     "worker": 0,
+     "box": [
+      418,
+      121,
+      630,
+      538
+     ],
+     "reason": "low confidence",
+     "best_good_score": 0.19,
+     "best_poor_score": 0.264,
+     "covered_by_others": 0.18,
+     "cut_off_by_photo": false,
+     "height_share": 0.652
+    },
+    {
+     "photo": "ath_valid_a00100.jpg",
+     "worker": 0,
+     "box": [
+      15,
+      1,
+      640,
+      640
+     ],
+     "reason": "low confidence",
+     "best_good_score": 0.249,
+     "best_poor_score": 0.162,
+     "covered_by_others": 0.0,
+     "cut_off_by_photo": true,
+     "height_share": 0.999
+    },
+    {
+     "photo": "ath_valid_a00105.jpg",
+     "worker": 1,
+     "box": [
+      30,
+      48,
+      259,
+      637
+     ],
+     "reason": "low confidence",
+     "best_good_score": 0.182,
+     "best_poor_score": 0.151,
+     "covered_by_others": 0.18,
+     "cut_off_by_photo": false,
+     "height_share": 0.921
+    },
+    {
+     "photo": "ath_valid_a00105.jpg",
+     "worker": 2,
+     "box": [
+      467,
+      13,
+      640,
+      640
+     ],
+     "reason": "low confidence",
+     "best_good_score": 0.203,
+     "best_poor_score": 0.233,
+     "covered_by_others": 0.0,
+     "cut_off_by_photo": true,
+     "height_share": 0.979
+    },
+    {
+     "photo": "ath_valid_a00106.jpg",
+     "worker": 1,
+     "box": [
+      132,
+      91,
+      194,
+      366
+     ],
+     "reason": "matched to another worker",
+     "best_good_score": 0.704,
+     "best_poor_score": 0.044,
+     "covered_by_others": 0.64,
+     "cut_off_by_photo": false,
+     "height_share": 0.43
+    },
+    {
+     "photo": "ath_valid_a00106.jpg",
+     "worker": 4,
+     "box": [
+      91,
+      306,
+      189,
+      558
+     ],
+     "reason": "low confidence",
+     "best_good_score": 0.252,
+     "best_poor_score": 0.101,
+     "covered_by_others": 0.14,
+     "cut_off_by_photo": false,
+     "height_share": 0.395
+    },
+    {
+     "photo": "ath_valid_a00106.jpg",
+     "worker": 5,
+     "box": [
+      278,
+      295,
+      377,
+      502
+     ],
+     "reason": "weak and wrong box",
+     "best_good_score": 0.0,
+     "best_poor_score": 0.238,
+     "covered_by_others": 0.18,
+     "cut_off_by_photo": false,
+     "height_share": 0.323
+    },
+    {
+     "photo": "ath_valid_a00108.jpg",
+     "worker": 0,
+     "box": [
+      109,
+      35,
+      551,
+      640
+     ],
+     "reason": "low confidence",
+     "best_good_score": 0.233,
+     "best_poor_score": 0.232,
+     "covered_by_others": 0.0,
+     "cut_off_by_photo": true,
+     "height_share": 0.945
+    },
+    {
+     "photo": "ath_valid_a00110.jpeg",
+     "worker": 0,
+     "box": [
+      85,
+      54,
+      543,
+      636
+     ],
+     "reason": "low confidence",
+     "best_good_score": 0.267,
+     "best_poor_score": 0.134,
+     "covered_by_others": 0.0,
+     "cut_off_by_photo": false,
+     "height_share": 0.909
+    },
+    {
+     "photo": "ath_valid_a00112.jpg",
+     "worker": 0,
+     "box": [
+      23,
+      105,
+      556,
+      544
+     ],
+     "reason": "low confidence",
+     "best_good_score": 0.263,
+     "best_poor_score": 0.194,
+     "covered_by_others": 0.0,
+     "cut_off_by_photo": false,
+     "height_share": 0.686
+    },
+    {
+     "photo": "ath_valid_a00114.jpeg",
+     "worker": 0,
+     "box": [
+      290,
+      103,
+      640,
+      378
+     ],
+     "reason": "low confidence",
+     "best_good_score": 0.207,
+     "best_poor_score": 0.247,
+     "covered_by_others": 0.0,
+     "cut_off_by_photo": true,
+     "height_share": 0.43
+    },
+    {
+     "photo": "ath_valid_a00116.jpeg",
+     "worker": 0,
+     "box": [
+      3,
+      67,
+      638,
+      577
+     ],
+     "reason": "low confidence",
+     "best_good_score": 0.221,
+     "best_poor_score": 0.261,
+     "covered_by_others": 0.0,
+     "cut_off_by_photo": true,
+     "height_share": 0.798
+    },
+    {
+     "photo": "ath_valid_a00117.jpg",
+     "worker": 0,
+     "box": [
+      192,
+      402,
+      330,
+      516
+     ],
+     "reason": "weak and wrong box",
+     "best_good_score": 0.048,
+     "best_poor_score": 0.11,
+     "covered_by_others": 0.12,
+     "cut_off_by_photo": false,
+     "height_share": 0.178
+    },
+    {
+     "photo": "ath_valid_a00117.jpg",
+     "worker": 2,
+     "box": [
+      392,
+      301,
+      478,
+      449
+     ],
+     "reason": "weak and wrong box",
+     "best_good_score": 0.0,
+     "best_poor_score": 0.143,
+     "covered_by_others": 0.13,
+     "cut_off_by_photo": false,
+     "height_share": 0.232
+    },
+    {
+     "photo": "ath_valid_a00118.jpeg",
+     "worker": 0,
+     "box": [
+      96,
+      57,
+      564,
+      623
+     ],
+     "reason": "low confidence",
+     "best_good_score": 0.225,
+     "best_poor_score": 0.234,
+     "covered_by_others": 0.0,
+     "cut_off_by_photo": false,
+     "height_share": 0.884
+    },
+    {
+     "photo": "ath_valid_a00120.jpeg",
+     "worker": 0,
+     "box": [
+      0,
+      140,
+      395,
+      532
+     ],
+     "reason": "low confidence",
+     "best_good_score": 0.131,
+     "best_poor_score": 0.124,
+     "covered_by_others": 0.0,
+     "cut_off_by_photo": true,
+     "height_share": 0.612
+    },
+    {
+     "photo": "ath_valid_a00121.jpg",
+     "worker": 0,
+     "box": [
+      126,
+      89,
+      472,
+      573
+     ],
+     "reason": "low confidence",
+     "best_good_score": 0.217,
+     "best_poor_score": 0.185,
+     "covered_by_others": 0.0,
+     "cut_off_by_photo": false,
+     "height_share": 0.756
+    },
+    {
+     "photo": "ath_valid_a00122.jpg",
+     "worker": 0,
+     "box": [
+      559,
+      86,
+      640,
+      639
+     ],
+     "reason": "low confidence",
+     "best_good_score": 0.205,
+     "best_poor_score": 0.11,
+     "covered_by_others": 0.0,
+     "cut_off_by_photo": true,
+     "height_share": 0.864
+    },
+    {
+     "photo": "ath_valid_a00126.jpg",
+     "worker": 0,
+     "box": [
+      161,
+      13,
+      457,
+      633
+     ],
+     "reason": "low confidence",
+     "best_good_score": 0.23,
+     "best_poor_score": 0.175,
+     "covered_by_others": 0.0,
+     "cut_off_by_photo": false,
+     "height_share": 0.969
+    },
+    {
+     "photo": "ath_valid_a00127.jpg",
+     "worker": 0,
+     "box": [
+      68,
+      0,
+      620,
+      633
+     ],
+     "reason": "low confidence",
+     "best_good_score": 0.146,
+     "best_poor_score": 0.153,
+     "covered_by_others": 0.0,
+     "cut_off_by_photo": true,
+     "height_share": 0.99
+    },
+    {
+     "photo": "ath_valid_a00128.jpg",
+     "worker": 0,
+     "box": [
+      146,
+      21,
+      633,
+      624
+     ],
+     "reason": "low confidence",
+     "best_good_score": 0.119,
+     "best_poor_score": 0.153,
+     "covered_by_others": 0.0,
+     "cut_off_by_photo": false,
+     "height_share": 0.942
+    },
+    {
+     "photo": "ath_valid_a00129.jpeg",
+     "worker": 0,
+     "box": [
+      187,
+      84,
+      413,
+      516
+     ],
+     "reason": "low confidence",
+     "best_good_score": 0.298,
+     "best_poor_score": 0.24,
+     "covered_by_others": 0.0,
+     "cut_off_by_photo": false,
+     "height_share": 0.675
+    },
+    {
+     "photo": "ath_valid_a00130.jpg",
+     "worker": 0,
+     "box": [
+      34,
+      222,
+      640,
+      432
+     ],
+     "reason": "wrong box",
+     "best_good_score": 0.4,
+     "best_poor_score": 0.575,
+     "covered_by_others": 0.0,
+     "cut_off_by_photo": true,
+     "height_share": 0.327
+    },
+    {
+     "photo": "ath_valid_a00131.jpg",
+     "worker": 0,
+     "box": [
+      54,
+      161,
+      640,
+      371
+     ],
+     "reason": "wrong box",
+     "best_good_score": 0.314,
+     "best_poor_score": 0.323,
+     "covered_by_others": 0.0,
+     "cut_off_by_photo": true,
+     "height_share": 0.329
+    },
+    {
+     "photo": "ath_valid_a00132.jpg",
+     "worker": 0,
+     "box": [
+      5,
+      121,
+      328,
+      575
+     ],
+     "reason": "low confidence",
+     "best_good_score": 0.196,
+     "best_poor_score": 0.082,
+     "covered_by_others": 0.0,
+     "cut_off_by_photo": false,
+     "height_share": 0.71
+    },
+    {
+     "photo": "ath_valid_a00136.jpg",
+     "worker": 0,
+     "box": [
+      267,
+      220,
+      525,
+      358
+     ],
+     "reason": "weak and wrong box",
+     "best_good_score": 0.07,
+     "best_poor_score": 0.254,
+     "covered_by_others": 0.0,
+     "cut_off_by_photo": false,
+     "height_share": 0.216
+    },
+    {
+     "photo": "ath_valid_a00137.jpg",
+     "worker": 0,
+     "box": [
+      261,
+      311,
+      586,
+      435
+     ],
+     "reason": "wrong box",
+     "best_good_score": 0.234,
+     "best_poor_score": 0.554,
+     "covered_by_others": 0.0,
+     "cut_off_by_photo": false,
+     "height_share": 0.193
+    },
+    {
+     "photo": "ath_valid_a00138.jpg",
+     "worker": 4,
+     "box": [
+      428,
+      159,
+      470,
+      384
+     ],
+     "reason": "low confidence",
+     "best_good_score": 0.198,
+     "best_poor_score": 0.155,
+     "covered_by_others": 0.34,
+     "cut_off_by_photo": false,
+     "height_share": 0.352
+    },
+    {
+     "photo": "ath_valid_a00139.jpg",
+     "worker": 3,
+     "box": [
+      420,
+      171,
+      487,
+      614
+     ],
+     "reason": "wrong box",
+     "best_good_score": 0.345,
+     "best_poor_score": 0.377,
+     "covered_by_others": 0.12,
+     "cut_off_by_photo": false,
+     "height_share": 0.691
+    },
+    {
+     "photo": "ath_valid_a00140.jpg",
+     "worker": 0,
+     "box": [
+      180,
+      149,
+      565,
+      507
+     ],
+     "reason": "low confidence",
+     "best_good_score": 0.241,
+     "best_poor_score": 0.197,
+     "covered_by_others": 0.0,
+     "cut_off_by_photo": false,
+     "height_share": 0.56
+    },
+    {
+     "photo": "ath_valid_a00143.jpeg",
+     "worker": 0,
+     "box": [
+      415,
+      120,
+      640,
+      537
+     ],
+     "reason": "low confidence",
+     "best_good_score": 0.295,
+     "best_poor_score": 0.228,
+     "covered_by_others": 0.0,
+     "cut_off_by_photo": true,
+     "height_share": 0.652
+    },
+    {
+     "photo": "ath_valid_a00143.jpeg",
+     "worker": 1,
+     "box": [
+      8,
+      115,
+      282,
+      544
+     ],
+     "reason": "wrong box",
+     "best_good_score": 0.236,
+     "best_poor_score": 0.302,
+     "covered_by_others": 0.0,
+     "cut_off_by_photo": false,
+     "height_share": 0.671
+    },
+    {
+     "photo": "ath_valid_a00150.jpg",
+     "worker": 1,
+     "box": [
+      75,
+      57,
+      431,
+      623
+     ],
+     "reason": "low confidence",
+     "best_good_score": 0.169,
+     "best_poor_score": 0.284,
+     "covered_by_others": 0.04,
+     "cut_off_by_photo": false,
+     "height_share": 0.885
+    },
+    {
+     "photo": "ath_valid_a00152.jpeg",
+     "worker": 0,
+     "box": [
+      304,
+      105,
+      636,
+      529
+     ],
+     "reason": "low confidence",
+     "best_good_score": 0.261,
+     "best_poor_score": 0.131,
+     "covered_by_others": 0.03,
+     "cut_off_by_photo": false,
+     "height_share": 0.663
+    },
+    {
+     "photo": "ath_valid_a00152.jpeg",
+     "worker": 1,
+     "box": [
+      17,
+      100,
+      315,
+      532
+     ],
+     "reason": "low confidence",
+     "best_good_score": 0.154,
+     "best_poor_score": 0.115,
+     "covered_by_others": 0.03,
+     "cut_off_by_photo": false,
+     "height_share": 0.675
+    },
+    {
+     "photo": "ath_valid_a00157.jpg",
+     "worker": 1,
+     "box": [
+      230,
+      239,
+      329,
+      569
+     ],
+     "reason": "wrong box",
+     "best_good_score": 0.578,
+     "best_poor_score": 0.691,
+     "covered_by_others": 0.11,
+     "cut_off_by_photo": false,
+     "height_share": 0.515
+    },
+    {
+     "photo": "ath_valid_a00158.jpeg",
+     "worker": 0,
+     "box": [
+      401,
+      122,
+      561,
+      532
+     ],
+     "reason": "low confidence",
+     "best_good_score": 0.287,
+     "best_poor_score": 0.27,
+     "covered_by_others": 0.49,
+     "cut_off_by_photo": false,
+     "height_share": 0.639
+    },
+    {
+     "photo": "ath_valid_a00165.jpg",
+     "worker": 0,
+     "box": [
+      283,
+      125,
+      436,
+      491
+     ],
+     "reason": "low confidence",
+     "best_good_score": 0.297,
+     "best_poor_score": 0.264,
+     "covered_by_others": 0.36,
+     "cut_off_by_photo": false,
+     "height_share": 0.572
+    },
+    {
+     "photo": "ath_valid_a00165.jpg",
+     "worker": 2,
+     "box": [
+      177,
+      198,
+      255,
+      427
+     ],
+     "reason": "wrong box",
+     "best_good_score": 0.213,
+     "best_poor_score": 0.426,
+     "covered_by_others": 0.0,
+     "cut_off_by_photo": false,
+     "height_share": 0.357
+    },
+    {
+     "photo": "ath_valid_a00165.jpg",
+     "worker": 3,
+     "box": [
+      259,
+      204,
+      332,
+      340
+     ],
+     "reason": "low confidence",
+     "best_good_score": 0.254,
+     "best_poor_score": 0.155,
+     "covered_by_others": 0.67,
+     "cut_off_by_photo": false,
+     "height_share": 0.214
+    },
+    {
+     "photo": "ath_valid_a00165.jpg",
+     "worker": 4,
+     "box": [
+      364,
+      176,
+      476,
+      457
+     ],
+     "reason": "low confidence",
+     "best_good_score": 0.157,
+     "best_poor_score": 0.159,
+     "covered_by_others": 0.65,
+     "cut_off_by_photo": false,
+     "height_share": 0.44
+    },
+    {
+     "photo": "ath_valid_a00167.jpg",
+     "worker": 0,
+     "box": [
+      107,
+      182,
+      640,
+      397
+     ],
+     "reason": "weak and wrong box",
+     "best_good_score": 0.05,
+     "best_poor_score": 0.211,
+     "covered_by_others": 0.0,
+     "cut_off_by_photo": true,
+     "height_share": 0.336
+    }
+   ]
+  }
+ }
+}

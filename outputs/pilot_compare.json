@@ -1,0 +1,359 @@
+{
+ "77 photos": {
+  "photos": 77,
+  "scenes": 73,
+  "labelled": {
+   "person": 251,
+   "hard hat": 220,
+   "safety vest": 113
+  },
+  "scores": {
+   "version 2 of 24 December": {
+    "person": 75.1,
+    "hard hat": 83.2,
+    "safety vest": 79.7,
+    "mean": 79.34
+   },
+   "old_43": {
+    "person": 76.0,
+    "hard hat": 82.1,
+    "safety vest": 79.5,
+    "mean": 79.19
+   },
+   "new_43": {
+    "person": 78.3,
+    "hard hat": 82.0,
+    "safety vest": 81.9,
+    "mean": 80.74
+   },
+   "new_44": {
+    "person": 77.5,
+    "hard hat": 85.3,
+    "safety vest": 79.8,
+    "mean": 80.85
+   },
+   "longer_old_43": {
+    "person": 76.1,
+    "hard hat": 82.1,
+    "safety vest": 82.1,
+    "mean": 80.08
+   },
+   "longer_new_43": {
+    "person": 78.2,
+    "hard hat": 82.5,
+    "safety vest": 77.2,
+    "mean": 79.28
+   }
+  },
+  "differences": {
+   "new photos (2 runs against 2)": {
+    "person": [
+     2.3,
+     -0.7,
+     6.0
+    ],
+    "hard hat": [
+     1.0,
+     -2.0,
+     4.4
+    ],
+    "safety vest": [
+     1.3,
+     -1.7,
+     5.2
+    ],
+    "mean": [
+     1.5,
+     -0.7,
+     4.8
+    ]
+   },
+   "longer pretraining": {
+    "person": [
+     0.1,
+     -2.9,
+     3.8
+    ],
+    "hard hat": [
+     -0.0,
+     -6.2,
+     7.1
+    ],
+    "safety vest": [
+     2.6,
+     -2.3,
+     7.5
+    ],
+    "mean": [
+     0.9,
+     -1.8,
+     4.3
+    ]
+   },
+   "both": {
+    "person": [
+     2.2,
+     -1.9,
+     6.6
+    ],
+    "hard hat": [
+     0.4,
+     -9.5,
+     9.2
+    ],
+    "safety vest": [
+     -2.3,
+     -8.0,
+     3.8
+    ],
+    "mean": [
+     0.1,
+     -4.2,
+     5.3
+    ]
+   },
+   "new photos after longer pretraining": {
+    "person": [
+     2.1,
+     -1.6,
+     6.5
+    ],
+    "hard hat": [
+     0.4,
+     -8.2,
+     8.8
+    ],
+    "safety vest": [
+     -4.9,
+     -9.1,
+     -0.8
+    ],
+    "mean": [
+     -0.8,
+     -4.4,
+     3.0
+    ]
+   }
+  }
+ },
+ "plant photos": {
+  "photos": 300,
+  "scenes": 40,
+  "labelled": {
+   "person": 398
+  },
+  "scores": {
+   "version 2 of 24 December": {
+    "person": 80.8,
+    "mean": 80.76
+   },
+   "old_43": {
+    "person": 81.0,
+    "mean": 80.97
+   },
+   "new_43": {
+    "person": 81.5,
+    "mean": 81.46
+   },
+   "new_44": {
+    "person": 81.8,
+    "mean": 81.77
+   },
+   "longer_old_43": {
+    "person": 83.1,
+    "mean": 83.07
+   },
+   "longer_new_43": {
+    "person": 83.2,
+    "mean": 83.18
+   }
+  },
+  "differences": {
+   "new photos (2 runs against 2)": {
+    "person": [
+     0.7,
+     -1.0,
+     2.8
+    ],
+    "mean": [
+     0.7,
+     -1.0,
+     2.8
+    ]
+   },
+   "longer pretraining": {
+    "person": [
+     2.1,
+     -0.0,
+     4.7
+    ],
+    "mean": [
+     2.1,
+     -0.0,
+     4.7
+    ]
+   },
+   "both": {
+    "person": [
+     2.2,
+     -1.1,
+     5.7
+    ],
+    "mean": [
+     2.2,
+     -1.1,
+     5.7
+    ]
+   },
+   "new photos after longer pretraining": {
+    "person": [
+     0.1,
+     -2.8,
+     2.6
+    ],
+    "mean": [
+     0.1,
+     -2.8,
+     2.6
+    ]
+   }
+  }
+ },
+ "SH17": {
+  "photos": 300,
+  "scenes": 300,
+  "labelled": {
+   "person": 473,
+   "hard hat": 19,
+   "safety vest": 9
+  },
+  "scores": {
+   "version 2 of 24 December": {
+    "person": 88.9,
+    "hard hat": 53.8,
+    "safety vest": 51.3,
+    "mean": 64.65
+   },
+   "old_43": {
+    "person": 87.2,
+    "hard hat": 49.2,
+    "safety vest": 58.2,
+    "mean": 64.85
+   },
+   "new_43": {
+    "person": 87.9,
+    "hard hat": 52.8,
+    "safety vest": 61.4,
+    "mean": 67.36
+   },
+   "new_44": {
+    "person": 86.9,
+    "hard hat": 54.0,
+    "safety vest": 40.4,
+    "mean": 60.44
+   },
+   "longer_old_43": {
+    "person": 90.1,
+    "hard hat": 52.3,
+    "safety vest": 77.5,
+    "mean": 73.31
+   },
+   "longer_new_43": {
+    "person": 91.1,
+    "hard hat": 53.7,
+    "safety vest": 72.9,
+    "mean": 72.56
+   }
+  },
+  "differences": {
+   "new photos (2 runs against 2)": {
+    "person": [
+     -0.6,
+     -1.8,
+     0.5
+    ],
+    "hard hat": [
+     2.0,
+     -4.0,
+     7.8
+    ],
+    "safety vest": [
+     -3.9,
+     -15.0,
+     6.0
+    ],
+    "mean": [
+     -0.8,
+     -5.3,
+     2.7
+    ]
+   },
+   "longer pretraining": {
+    "person": [
+     3.0,
+     0.5,
+     5.4
+    ],
+    "hard hat": [
+     3.1,
+     -4.4,
+     12.8
+    ],
+    "safety vest": [
+     19.3,
+     -0.2,
+     50.0
+    ],
+    "mean": [
+     8.5,
+     1.1,
+     18.0
+    ]
+   },
+   "both": {
+    "person": [
+     3.9,
+     1.5,
+     6.3
+    ],
+    "hard hat": [
+     4.5,
+     -3.1,
+     13.5
+    ],
+    "safety vest": [
+     14.7,
+     -9.7,
+     45.7
+    ],
+    "mean": [
+     7.7,
+     -1.2,
+     18.0
+    ]
+   },
+   "new photos after longer pretraining": {
+    "person": [
+     0.9,
+     -0.6,
+     2.4
+    ],
+    "hard hat": [
+     1.4,
+     -4.5,
+     7.1
+    ],
+    "safety vest": [
+     -4.6,
+     -22.4,
+     0.6
+    ],
+    "mean": [
+     -0.8,
+     -7.3,
+     2.2
+    ]
+   }
+  }
+ }
+}

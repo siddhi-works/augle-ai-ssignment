@@ -1,0 +1,74 @@
+{
+ "atharion_test": {
+  "photos": 43,
+  "S new labels": {
+   "AP50": 0.794
+  },
+  "S carried": {
+   "AP50": 0.772,
+   "minus S new labels": -0.022,
+   "95% interval": [
+    -0.049,
+    -0.001
+   ],
+   "verdict": "worse"
+  },
+  "M carried": {
+   "AP50": 0.758,
+   "minus S new labels": -0.036,
+   "95% interval": [
+    -0.064,
+    -0.007
+   ],
+   "verdict": "worse"
+  }
+ },
+ "sfchd_unseen": {
+  "photos": 300,
+  "S new labels": {
+   "AP50": 0.878
+  },
+  "S carried": {
+   "AP50": 0.867,
+   "minus S new labels": -0.011,
+   "95% interval": [
+    -0.023,
+    0.001
+   ],
+   "verdict": "not shown"
+  },
+  "M carried": {
+   "AP50": 0.925,
+   "minus S new labels": 0.047,
+   "95% interval": [
+    0.028,
+    0.068
+   ],
+   "verdict": "better"
+  }
+ },
+ "sh17_val": {
+  "photos": 300,
+  "S new labels": {
+   "AP50": 0.707
+  },
+  "S carried": {
+   "AP50": 0.706,
+   "minus S new labels": -0.002,
+   "95% interval": [
+    -0.047,
+    0.05
+   ],
+   "verdict": "not shown"
+  },
+  "M carried": {
+   "AP50": 0.688,
+   "minus S new labels": -0.02,
+   "95% interval": [
+    -0.111,
+    0.089
+   ],
+   "verdict": "not shown"
+  }
+ }
+}

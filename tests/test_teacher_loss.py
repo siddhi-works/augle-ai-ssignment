@@ -102,3 +102,80 @@ def test_a_query_count_that_does_not_add_up_stops_the_training():
     with pytest.raises(ValueError, match="queries"):
         model.loss_function(already_split, [], "cpu", torch.zeros(1, NORMAL, 4), SimpleNamespace(num_queries=NORMAL),
                             denoising_meta_values={"dn_num_split": [12, NORMAL]})
+
+
+def tiny_dfine():
+    """A small D-FINE with random weights, two decoder layers and 20 normal queries."""
+    from transformers import DFineConfig, DFineForObjectDetection, HGNetV2Config
+    torch.manual_seed(0)
+    backbone = HGNetV2Config(
+        stem_channels=[3, 8, 16], hidden_sizes=[16, 32, 32, 32], embedding_size=16, depths=[1, 1, 1, 1],
+        stage_in_channels=[16, 32, 32, 32], stage_mid_channels=[8, 8, 8, 8], stage_out_channels=[32, 32, 32, 32],
+        stage_num_blocks=[1, 1, 1, 1], stage_downsample=[False, True, True, True], stage_light_block=[False] * 4,
+        stage_kernel_size=[3, 3, 3, 3], stage_numb_of_layers=[1, 1, 1, 1], out_features=["stage2", "stage3", "stage4"])
+    return DFineForObjectDetection(DFineConfig(
+        num_labels=3, backbone_config=backbone, encoder_in_channels=[32, 32, 32], encoder_hidden_dim=32, d_model=32,
+        decoder_in_channels=[32, 32, 32], decoder_layers=2, encoder_ffn_dim=32, decoder_ffn_dim=32, num_queries=NORMAL,
+        num_denoising=10, decoder_attention_heads=2, encoder_attention_heads=2, hidden_expansion=1.0)).train()
+
+
+def test_dfine_main_loss_sees_only_the_normal_queries(monkeypatch):
+    from transformers.loss.loss_rt_detr import RTDetrHungarianMatcher
+    plain = forward(tiny_dfine()).loss_dict
+    seen, match = [], RTDetrHungarianMatcher.forward
+
+    def counting(self, outputs, targets):
+        seen.append(outputs["logits"].shape[1])
+        return match(self, outputs, targets)
+    monkeypatch.setattr(RTDetrHungarianMatcher, "forward", counting)
+    model = tiny_dfine()
+    loss_in_full_precision(model, "cpu")
+    out = forward(model)
+    assert out.logits.shape[1] > NORMAL and seen and set(seen) == {NORMAL}
+    for name in set(plain) - set(main_terms(plain)):
+        assert torch.allclose(out.loss_dict[name], plain[name]), name
+    out.loss.backward()
+    assert all(torch.isfinite(p.grad).all() for p in model.parameters() if p.grad is not None)
+
+
+def test_dfine_is_the_same_after_saving(tmp_path):
+    from teacher import load_model
+    model = tiny_dfine().eval()
+    model.save_pretrained(tmp_path)
+    again = load_model(tmp_path).eval()
+    pixels = torch.rand(1, 3, 128, 128, generator=torch.Generator().manual_seed(1))
+    with torch.no_grad():
+        one, two = model(pixel_values=pixels), again(pixel_values=pixels)
+    assert torch.allclose(one.logits, two.logits) and torch.allclose(one.pred_boxes, two.pred_boxes)
+
+
+def with_known(model, known):
+    """forward(), but the second photo says which of its classes were labelled."""
+    original = model.loss_function
+
+    def loss(logits, labels, *args, **kwargs):
+        labels = [dict(labels[0], known=torch.ones(3, dtype=torch.bool)), dict(labels[1], known=torch.tensor(known))]
+        return original(logits, labels, *args, **kwargs)
+    model.loss_function = loss
+    return forward(model)
+
+
+@pytest.mark.parametrize("make", [lambda: tiny_teacher(num_denoising=10), tiny_dfine])
+def test_a_class_that_was_not_labelled_teaches_nothing(make):
+    def class_gradient(known):
+        model = make()
+        loss_in_full_precision(model, "cpu")
+        out = with_known(model, known)
+        out.logits.retain_grad(), out.intermediate_logits.retain_grad(), out.enc_topk_logits.retain_grad()
+        out.loss.backward()
+        return [g.grad for g in (out.intermediate_logits, out.enc_topk_logits)]
+    for all_known, hidden in zip(class_gradient([True] * 3), class_gradient([False, True, True])):
+        assert all_known[1][..., 0].abs().sum() > 0  # normally the empty class is pushed down
+        assert hidden[1][..., 0].abs().sum() == 0  # not labelled: left alone
+        assert hidden[1][..., 1:].abs().sum() > 0 and hidden[0][..., 0].abs().sum() > 0  # everything else still learns
+
+
+def test_training_ends_in_time():
+    from teacher import epochs_that_fit
+    assert epochs_that_fit(1.0, 300, 26) == 11  # 12 would leave nothing for a slower epoch
+    assert epochs_that_fit(3.0, 200, 26) == 26 and epochs_that_fit(0.01, 300, 26) == 1

@@ -1,0 +1,10 @@
+{
+ "what": "computed after the final test from its saved boxes; no part of the two comparisons that count",
+ "differences": {
+  "chosen pair minus RT-DETR, one box per object, 95% interval": [
+   0.014,
+   -0.002,
+   0.028
+  ]
+ }
+}

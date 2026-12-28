@@ -1,0 +1,562 @@
+{
+ "runs/best.pt (2d5b06e75848)": {
+  "all": {
+   "photos": 169,
+   "mAP50": 0.71,
+   "person": 0.555,
+   "hard hat": 0.772,
+   "safety vest": 0.804,
+   "people found at 0.3": 181,
+   "people": 356,
+   "precision, recall at the app's cut-offs": {
+    "person": [
+     0.6373,
+     0.5084
+    ],
+    "hard hat": [
+     0.9129,
+     0.712
+    ],
+    "safety vest": [
+     0.8594,
+     0.75
+    ]
+   }
+  },
+  "shared with round 1 training": {
+   "photos": 91,
+   "mAP50": 0.922,
+   "person": 0.89,
+   "hard hat": 0.938,
+   "safety vest": 0.937,
+   "people found at 0.3": 96,
+   "people": 111,
+   "precision, recall at the app's cut-offs": {
+    "person": [
+     0.8205,
+     0.8649
+    ],
+    "hard hat": [
+     0.96,
+     0.932
+    ],
+    "safety vest": [
+     0.9474,
+     0.8911
+    ]
+   }
+  },
+  "shared only with data added in round 2": {
+   "photos": 28,
+   "mAP50": 0.823,
+   "person": 0.71,
+   "hard hat": 0.904,
+   "safety vest": 0.854,
+   "people found at 0.3": 31,
+   "people": 45,
+   "precision, recall at the app's cut-offs": {
+    "person": [
+     0.5345,
+     0.6889
+    ],
+    "hard hat": [
+     0.8947,
+     0.85
+    ],
+    "safety vest": [
+     0.8125,
+     0.7429
+    ]
+   }
+  },
+  "unsure": {
+   "photos": 7,
+   "mAP50": 0.716,
+   "person": 0.705,
+   "hard hat": 0.743,
+   "safety vest": 0.701,
+   "people found at 0.3": 20,
+   "people": 33,
+   "precision, recall at the app's cut-offs": {
+    "person": [
+     0.8,
+     0.6061
+    ],
+    "hard hat": [
+     0.9286,
+     0.65
+    ],
+    "safety vest": [
+     0.9375,
+     0.625
+    ]
+   }
+  },
+  "no shared scene seen": {
+   "photos": 43,
+   "mAP50": 0.471,
+   "person": 0.254,
+   "hard hat": 0.591,
+   "safety vest": 0.568,
+   "people found at 0.3": 34,
+   "people": 167,
+   "precision, recall at the app's cut-offs": {
+    "person": [
+     0.4048,
+     0.2036
+    ],
+    "hard hat": [
+     0.8533,
+     0.5079
+    ],
+    "safety vest": [
+     0.6939,
+     0.5667
+    ]
+   }
+  },
+  "new to the round 1 model": {
+   "photos": 71,
+   "mAP50": 0.561,
+   "person": 0.351,
+   "hard hat": 0.665,
+   "safety vest": 0.668,
+   "people found at 0.3": 65,
+   "people": 212,
+   "precision, recall at the app's cut-offs": {
+    "person": [
+     0.4577,
+     0.3066
+    ],
+    "hard hat": [
+     0.8673,
+     0.5904
+    ],
+    "safety vest": [
+     0.7407,
+     0.6316
+    ]
+   }
+  }
+ },
+ "models/ppe_cnn_round2_D.pt (413c53fdbf3a)": {
+  "all": {
+   "photos": 169,
+   "mAP50": 0.749,
+   "person": 0.593,
+   "hard hat": 0.801,
+   "safety vest": 0.851,
+   "people found at 0.3": 180,
+   "people": 356,
+   "precision, recall at the app's cut-offs": {
+    "person": [
+     0.7287,
+     0.5056
+    ],
+    "hard hat": [
+     0.918,
+     0.7249
+    ],
+    "safety vest": [
+     0.9474,
+     0.7364
+    ]
+   }
+  },
+  "shared with round 1 training": {
+   "photos": 91,
+   "mAP50": 0.929,
+   "person": 0.878,
+   "hard hat": 0.949,
+   "safety vest": 0.961,
+   "people found at 0.3": 87,
+   "people": 111,
+   "precision, recall at the app's cut-offs": {
+    "person": [
+     0.8286,
+     0.7838
+    ],
+    "hard hat": [
+     0.9794,
+     0.9223
+    ],
+    "safety vest": [
+     0.9674,
+     0.8812
+    ]
+   }
+  },
+  "shared only with data added in round 2": {
+   "photos": 28,
+   "mAP50": 0.887,
+   "person": 0.82,
+   "hard hat": 0.928,
+   "safety vest": 0.912,
+   "people found at 0.3": 30,
+   "people": 45,
+   "precision, recall at the app's cut-offs": {
+    "person": [
+     0.7692,
+     0.6667
+    ],
+    "hard hat": [
+     0.8718,
+     0.85
+    ],
+    "safety vest": [
+     0.9032,
+     0.8
+    ]
+   }
+  },
+  "unsure": {
+   "photos": 7,
+   "mAP50": 0.817,
+   "person": 0.77,
+   "hard hat": 0.843,
+   "safety vest": 0.838,
+   "people found at 0.3": 21,
+   "people": 33,
+   "precision, recall at the app's cut-offs": {
+    "person": [
+     0.8077,
+     0.6364
+    ],
+    "hard hat": [
+     0.9643,
+     0.675
+    ],
+    "safety vest": [
+     1.0,
+     0.6667
+    ]
+   }
+  },
+  "no shared scene seen": {
+   "photos": 43,
+   "mAP50": 0.51,
+   "person": 0.285,
+   "hard hat": 0.62,
+   "safety vest": 0.624,
+   "people found at 0.3": 42,
+   "people": 167,
+   "precision, recall at the app's cut-offs": {
+    "person": [
+     0.5455,
+     0.2515
+    ],
+    "hard hat": [
+     0.85,
+     0.5397
+    ],
+    "safety vest": [
+     0.9062,
+     0.4833
+    ]
+   }
+  },
+  "new to the round 1 model": {
+   "photos": 71,
+   "mAP50": 0.611,
+   "person": 0.406,
+   "hard hat": 0.696,
+   "safety vest": 0.73,
+   "people found at 0.3": 72,
+   "people": 212,
+   "precision, recall at the app's cut-offs": {
+    "person": [
+     0.6207,
+     0.3396
+    ],
+    "hard hat": [
+     0.8571,
+     0.6145
+    ],
+    "safety vest": [
+     0.9048,
+     0.6
+    ]
+   }
+  }
+ },
+ "runs/best_500own.pt (3e25dd84cc21)": {
+  "all": {
+   "photos": 169,
+   "mAP50": 0.306,
+   "person": 0.166,
+   "hard hat": 0.322,
+   "safety vest": 0.431,
+   "people found at 0.3": 57,
+   "people": 356,
+   "precision, recall at the app's cut-offs": {
+    "person": [
+     0.3202,
+     0.1601
+    ],
+    "hard hat": [
+     0.6529,
+     0.2557
+    ],
+    "safety vest": [
+     0.7917,
+     0.1727
+    ]
+   }
+  },
+  "shared with round 1 training": {
+   "photos": 91,
+   "mAP50": 0.34,
+   "person": 0.117,
+   "hard hat": 0.397,
+   "safety vest": 0.505,
+   "people found at 0.3": 15,
+   "people": 111,
+   "precision, recall at the app's cut-offs": {
+    "person": [
+     0.2027,
+     0.1351
+    ],
+    "hard hat": [
+     0.6923,
+     0.2621
+    ],
+    "safety vest": [
+     0.7059,
+     0.1188
+    ]
+   }
+  },
+  "shared only with data added in round 2": {
+   "photos": 28,
+   "mAP50": 0.427,
+   "person": 0.284,
+   "hard hat": 0.354,
+   "safety vest": 0.643,
+   "people found at 0.3": 12,
+   "people": 45,
+   "precision, recall at the app's cut-offs": {
+    "person": [
+     0.4444,
+     0.2667
+    ],
+    "hard hat": [
+     0.6111,
+     0.275
+    ],
+    "safety vest": [
+     1.0,
+     0.3714
+    ]
+   }
+  },
+  "unsure": {
+   "photos": 7,
+   "mAP50": 0.348,
+   "person": 0.36,
+   "hard hat": 0.431,
+   "safety vest": 0.253,
+   "people found at 0.3": 7,
+   "people": 33,
+   "precision, recall at the app's cut-offs": {
+    "person": [
+     0.5833,
+     0.2121
+    ],
+    "hard hat": [
+     0.7857,
+     0.275
+    ],
+    "safety vest": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "no shared scene seen": {
+   "photos": 43,
+   "mAP50": 0.237,
+   "person": 0.159,
+   "hard hat": 0.247,
+   "safety vest": 0.306,
+   "people found at 0.3": 23,
+   "people": 167,
+   "precision, recall at the app's cut-offs": {
+    "person": [
+     0.3538,
+     0.1377
+    ],
+    "hard hat": [
+     0.6,
+     0.2381
+    ],
+    "safety vest": [
+     0.7647,
+     0.2167
+    ]
+   }
+  },
+  "new to the round 1 model": {
+   "photos": 71,
+   "mAP50": 0.29,
+   "person": 0.185,
+   "hard hat": 0.267,
+   "safety vest": 0.417,
+   "people found at 0.3": 35,
+   "people": 212,
+   "precision, recall at the app's cut-offs": {
+    "person": [
+     0.3804,
+     0.1651
+    ],
+    "hard hat": [
+     0.6029,
+     0.247
+    ],
+    "safety vest": [
+     0.8667,
+     0.2737
+    ]
+   }
+  }
+ },
+ "teacher_{set}.json (a4ca4f5cd806)": {
+  "all": {
+   "photos": 169,
+   "mAP50": 0.891,
+   "person": 0.849,
+   "hard hat": 0.9,
+   "safety vest": 0.925,
+   "people found at 0.3": 308,
+   "people": 356,
+   "precision, recall at the app's cut-offs": {
+    "person": [
+     0.6769,
+     0.8652
+    ],
+    "hard hat": [
+     0.8937,
+     0.8706
+    ],
+    "safety vest": [
+     0.7363,
+     0.9136
+    ]
+   }
+  },
+  "shared with round 1 training": {
+   "photos": 91,
+   "mAP50": 0.971,
+   "person": 0.973,
+   "hard hat": 0.969,
+   "safety vest": 0.97,
+   "people found at 0.3": 107,
+   "people": 111,
+   "precision, recall at the app's cut-offs": {
+    "person": [
+     0.9224,
+     0.964
+    ],
+    "hard hat": [
+     0.9608,
+     0.9515
+    ],
+    "safety vest": [
+     0.9143,
+     0.9505
+    ]
+   }
+  },
+  "shared only with data added in round 2": {
+   "photos": 28,
+   "mAP50": 0.935,
+   "person": 0.936,
+   "hard hat": 0.9,
+   "safety vest": 0.968,
+   "people found at 0.3": 44,
+   "people": 45,
+   "precision, recall at the app's cut-offs": {
+    "person": [
+     0.6377,
+     0.9778
+    ],
+    "hard hat": [
+     0.8,
+     0.9
+    ],
+    "safety vest": [
+     0.8293,
+     0.9714
+    ]
+   }
+  },
+  "unsure": {
+   "photos": 7,
+   "mAP50": 0.903,
+   "person": 0.895,
+   "hard hat": 0.91,
+   "safety vest": 0.904,
+   "people found at 0.3": 31,
+   "people": 33,
+   "precision, recall at the app's cut-offs": {
+    "person": [
+     0.5962,
+     0.9394
+    ],
+    "hard hat": [
+     0.8837,
+     0.95
+    ],
+    "safety vest": [
+     0.6774,
+     0.875
+    ]
+   }
+  },
+  "no shared scene seen": {
+   "photos": 43,
+   "mAP50": 0.783,
+   "person": 0.706,
+   "hard hat": 0.839,
+   "safety vest": 0.805,
+   "people found at 0.3": 126,
+   "people": 167,
+   "precision, recall at the app's cut-offs": {
+    "person": [
+     0.578,
+     0.7545
+    ],
+    "hard hat": [
+     0.8739,
+     0.7698
+    ],
+    "safety vest": [
+     0.5208,
+     0.8333
+    ]
+   }
+  },
+  "new to the round 1 model": {
+   "photos": 71,
+   "mAP50": 0.826,
+   "person": 0.756,
+   "hard hat": 0.85,
+   "safety vest": 0.872,
+   "people found at 0.3": 170,
+   "people": 212,
+   "precision, recall at the app's cut-offs": {
+    "person": [
+     0.5923,
+     0.8019
+    ],
+    "hard hat": [
+     0.8526,
+     0.8012
+    ],
+    "safety vest": [
+     0.6131,
+     0.8842
+    ]
+   }
+  }
+ }
+}

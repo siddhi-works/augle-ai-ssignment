@@ -1,0 +1,629 @@
+dataset,photo,label id,class,box x1 y1 x2 y2,why
+atharion,ath_train_a00046.jpg,4923,hard hat,"[320.2, 59.5, 532.7, 380.5]",hard hat over half the person's height
+atharion,ath_train_a00047.jpg,4926,safety vest,"[340.0, 294.0, 356.0, 331.0]",safety vest on no labelled person
+atharion,ath_train_a00047.jpg,4927,hard hat,"[343.8, 268.8, 356.2, 286.3]",hard hat on no labelled person
+atharion,ath_train_a00072.jpg,5011,person,"[477.0, 333.0, 480.0, 346.0]",under 3 px at the model's size
+atharion,ath_train_a00101.jpeg,5103,safety vest,"[343.6, 339.3, 374.0, 390.7]",safety vest on no labelled person
+atharion,ath_train_a00101.jpeg,5106,safety vest,"[0.1, 313.0, 37.3, 415.5]",safety vest on no labelled person
+atharion,ath_train_a00101.jpeg,5111,hard hat,"[346.4, 317.3, 376.7, 344.9]",hard hat on no labelled person
+atharion,ath_train_a00101.jpeg,5113,hard hat,"[0.0, 247.9, 22.1, 311.6]",hard hat on no labelled person
+atharion,ath_train_a00197.jpg,5474,safety vest,"[671.3, 296.7, 793.6, 388.1]",photo not square: boxes may be shifted
+atharion,ath_train_a00197.jpg,5475,safety vest,"[768.0, 302.1, 883.6, 385.4]",photo not square: boxes may be shifted
+atharion,ath_train_a00197.jpg,5476,safety vest,"[836.6, 306.6, 940.0, 395.3]",photo not square: boxes may be shifted
+atharion,ath_train_a00197.jpg,5477,safety vest,"[878.2, 278.8, 989.8, 401.6]",photo not square: boxes may be shifted
+atharion,ath_train_a00197.jpg,5478,person,"[879.7, 268.4, 987.1, 418.8]",photo not square: boxes may be shifted
+atharion,ath_train_a00197.jpg,5479,person,"[841.8, 290.9, 930.3, 438.5]",photo not square: boxes may be shifted
+atharion,ath_train_a00197.jpg,5480,person,"[774.3, 283.9, 856.5, 431.5]",photo not square: boxes may be shifted
+atharion,ath_train_a00197.jpg,5481,person,"[688.0, 288.1, 799.6, 430.0]",photo not square: boxes may be shifted
+atharion,ath_train_a00197.jpg,5482,person,"[561.5, 295.1, 683.7, 439.9]",photo not square: boxes may be shifted
+atharion,ath_train_a00197.jpg,5483,person,"[479.4, 278.3, 580.5, 441.3]",photo not square: boxes may be shifted
+atharion,ath_train_a00197.jpg,5484,person,"[331.9, 265.6, 487.8, 444.1]",photo not square: boxes may be shifted
+atharion,ath_train_a00197.jpg,5485,person,"[222.3, 275.5, 334.0, 435.7]",photo not square: boxes may be shifted
+atharion,ath_train_a00197.jpg,5486,person,"[112.7, 274.1, 205.4, 428.6]",photo not square: boxes may be shifted
+atharion,ath_train_a00197.jpg,5487,safety vest,"[120.3, 298.5, 180.8, 364.8]",photo not square: boxes may be shifted
+atharion,ath_train_a00197.jpg,5488,safety vest,"[168.7, 301.2, 239.9, 374.7]",photo not square: boxes may be shifted
+atharion,ath_train_a00197.jpg,5489,safety vest,"[234.5, 299.4, 316.5, 363.9]",photo not square: boxes may be shifted
+atharion,ath_train_a00197.jpg,5490,safety vest,"[303.1, 293.1, 363.5, 362.1]",photo not square: boxes may be shifted
+atharion,ath_train_a00197.jpg,5491,safety vest,"[331.3, 298.5, 432.1, 386.3]",photo not square: boxes may be shifted
+atharion,ath_train_a00197.jpg,5492,safety vest,"[406.5, 308.4, 487.2, 392.6]",photo not square: boxes may be shifted
+atharion,ath_train_a00197.jpg,5493,safety vest,"[468.4, 290.4, 571.8, 377.4]",photo not square: boxes may be shifted
+atharion,ath_train_a00197.jpg,5494,safety vest,"[573.2, 298.5, 682.0, 396.2]",photo not square: boxes may be shifted
+atharion,ath_train_a00202.jpg,5538,safety vest,"[13.4, 164.2, 175.0, 375.1]",photo not square: boxes may be shifted
+atharion,ath_train_a00202.jpg,5539,safety vest,"[117.6, 178.7, 261.4, 403.0]",photo not square: boxes may be shifted
+atharion,ath_train_a00202.jpg,5540,safety vest,"[252.8, 181.6, 376.7, 348.7]",photo not square: boxes may be shifted
+atharion,ath_train_a00202.jpg,5541,safety vest,"[301.3, 193.4, 416.6, 394.3]",photo not square: boxes may be shifted
+atharion,ath_train_a00202.jpg,5542,safety vest,"[412.4, 184.6, 558.7, 351.6]",photo not square: boxes may be shifted
+atharion,ath_train_a00202.jpg,5543,safety vest,"[554.2, 175.8, 704.9, 307.8]",photo not square: boxes may be shifted
+atharion,ath_train_a00202.jpg,5544,safety vest,"[616.1, 313.7, 784.5, 482.0]",photo not square: boxes may be shifted
+atharion,ath_train_a00202.jpg,5545,safety vest,"[851.0, 215.3, 1024.0, 439.7]",photo not square: boxes may be shifted
+atharion,ath_train_a00202.jpg,5546,person,"[0.0, 119.9, 156.1, 520.3]",photo not square: boxes may be shifted
+atharion,ath_train_a00202.jpg,5547,person,"[104.9, 137.3, 248.3, 463.3]",photo not square: boxes may be shifted
+atharion,ath_train_a00202.jpg,5548,person,"[249.8, 165.3, 371.2, 475.8]",photo not square: boxes may be shifted
+atharion,ath_train_a00202.jpg,5549,person,"[336.1, 174.0, 385.9, 268.8]",photo not square: boxes may be shifted
+atharion,ath_train_a00202.jpg,5550,person,"[421.0, 157.6, 546.8, 438.1]",photo not square: boxes may be shifted
+atharion,ath_train_a00202.jpg,5551,person,"[543.9, 148.9, 672.6, 410.1]",photo not square: boxes may be shifted
+atharion,ath_train_a00202.jpg,5552,person,"[611.2, 301.7, 778.0, 479.7]",photo not square: boxes may be shifted
+atharion,ath_train_a00202.jpg,5553,person,"[823.3, 176.0, 1003.3, 506.8]",photo not square: boxes may be shifted
+atharion,ath_train_a00208.jpg,5587,person,"[503.2, 122.3, 975.3, 570.4]",photo not square: boxes may be shifted
+atharion,ath_train_a00208.jpg,5588,person,"[150.8, 132.6, 563.1, 564.6]",photo not square: boxes may be shifted
+atharion,ath_train_a00208.jpg,5589,person,"[2.1, 174.0, 215.1, 428.9]",photo not square: boxes may be shifted
+atharion,ath_train_a00211.jpg,5599,person,"[204.1, 99.6, 580.9, 1002.0]",photo not square: boxes may be shifted
+atharion,ath_train_a00214.jpg,5628,person,"[159.6, 233.8, 577.7, 666.8]",photo not square: boxes may be shifted
+atharion,ath_train_a00214.jpg,5629,person,"[431.4, 93.7, 810.1, 670.2]",photo not square: boxes may be shifted
+atharion,ath_train_a00216.jpg,5642,hard hat,"[446.1, 155.2, 487.7, 182.8]",hard hat on no labelled person
+atharion,ath_train_a00216.jpg,5643,hard hat,"[478.0, 180.0, 516.8, 221.7]",hard hat on no labelled person
+atharion,ath_train_a00216.jpg,5654,hard hat,"[62.3, 119.1, 83.2, 137.2]",hard hat on no labelled person
+atharion,ath_train_a00216.jpg,5669,safety vest,"[58.3, 127.4, 88.6, 174.6]",safety vest on no labelled person
+atharion,ath_train_a00217.jpg,5676,person,"[35.7, 390.5, 457.4, 713.3]",photo not square: boxes may be shifted
+atharion,ath_train_a00217.jpg,5677,person,"[592.9, 69.2, 1014.6, 474.3]",photo not square: boxes may be shifted
+atharion,ath_train_a00217.jpg,5678,person,"[470.8, 402.7, 892.6, 725.5]",photo not square: boxes may be shifted
+atharion,ath_train_a00217.jpg,5679,person,"[782.2, 667.6, 1020.9, 838.2]",photo not square: boxes may be shifted
+atharion,ath_train_a00226.jpg,5738,safety vest,"[616.0, 283.2, 858.2, 485.3]",photo not square: boxes may be shifted
+atharion,ath_train_a00226.jpg,5739,person,"[616.0, 147.0, 1020.7, 577.2]",photo not square: boxes may be shifted
+atharion,ath_train_a00226.jpg,5740,person,"[424.2, 150.2, 617.6, 569.6]",photo not square: boxes may be shifted
+atharion,ath_train_a00226.jpg,5741,person,"[58.5, 107.0, 414.4, 566.4]",photo not square: boxes may be shifted
+atharion,ath_train_a00227.jpg,5742,person,"[128.4, 243.8, 229.2, 391.3]",photo not square: boxes may be shifted
+atharion,ath_train_a00227.jpg,5743,person,"[224.3, 252.3, 355.9, 497.4]",photo not square: boxes may be shifted
+atharion,ath_train_a00227.jpg,5744,person,"[364.1, 257.2, 557.5, 519.3]",photo not square: boxes may be shifted
+atharion,ath_train_a00229.jpg,5750,hard hat,"[95.5, 196.8, 202.3, 296.4]",hard hat over half the person's height
+atharion,ath_train_a00235.jpg,5803,safety vest,"[140.0, 311.6, 338.1, 458.5]","two boxes, nearly the same place"
+atharion,ath_train_a00236.jpg,5813,safety vest,"[166.2, 237.0, 437.8, 482.0]",safety vest on no labelled person
+atharion,ath_train_a00236.jpg,5815,hard hat,"[454.4, 153.7, 572.2, 232.7]",hard hat on no labelled person
+atharion,ath_train_a00236.jpg,5816,hard hat,"[569.4, 286.8, 620.5, 396.3]",hard hat over half the person's height
+atharion,ath_train_a00236.jpg,5820,hard hat,"[158.0, 135.7, 279.8, 231.4]",hard hat on no labelled person
+atharion,ath_train_a00236.jpg,5821,hard hat,"[92.7, 155.2, 194.0, 231.3]",hard hat on no labelled person
+atharion,ath_train_a00236.jpg,5823,hard hat,"[16.7, 138.5, 81.8, 263.1]",hard hat on no labelled person
+atharion,ath_train_a00238.jpg,5858,hard hat,"[468.2, 182.8, 497.3, 216.2]",hard hat on no labelled person
+atharion,ath_train_a00244.jpg,5903,safety vest,"[138.5, 339.3, 182.8, 478.0]",safety vest on no labelled person
+atharion,ath_train_a00244.jpg,5920,hard hat,"[141.4, 310.4, 169.1, 340.9]",hard hat on no labelled person
+atharion,ath_train_a00262.jpg,6007,person,"[72.0, 20.8, 594.2, 631.6]","two boxes, nearly the same place"
+atharion,ath_train_a00263.jpg,6010,person,"[326.9, 33.2, 583.3, 630.4]","two boxes, nearly the same place"
+atharion,ath_train_a00263.jpg,6015,person,"[95.1, 44.5, 295.4, 637.7]","two boxes, nearly the same place"
+atharion,ath_train_a00264.jpg,6021,person,"[105.3, 51.2, 515.7, 634.2]","two boxes, nearly the same place"
+atharion,ath_train_a00265.jpg,6024,person,"[79.2, 0.0, 513.9, 637.4]","two boxes, nearly the same place"
+atharion,ath_train_a00267.jpg,6033,person,"[72.0, 0.0, 581.2, 640.0]","two boxes, nearly the same place"
+atharion,ath_train_a00268.jpg,6037,person,"[24.6, 0.6, 532.0, 640.0]","two boxes, nearly the same place"
+atharion,ath_train_a00269.jpg,6039,person,"[103.4, 47.6, 473.2, 633.7]","two boxes, nearly the same place"
+atharion,ath_train_a00270.jpg,6051,person,"[499.1, 149.3, 633.9, 640.0]","two boxes, nearly the same place"
+atharion,ath_train_a00270.jpg,6052,person,"[380.8, 151.2, 532.4, 398.9]","two boxes, nearly the same place"
+atharion,ath_train_a00270.jpg,6053,person,"[70.2, 171.5, 282.6, 637.4]","two boxes, nearly the same place"
+atharion,ath_train_a00271.jpg,6074,person,"[216.1, 254.7, 280.6, 432.5]","two boxes, nearly the same place"
+atharion,ath_train_a00271.jpg,6075,person,"[67.9, 228.0, 135.1, 468.4]","two boxes, nearly the same place"
+atharion,ath_train_a00271.jpg,6076,person,"[0.0, 226.2, 84.5, 523.6]","two boxes, nearly the same place"
+atharion,ath_train_a00271.jpg,6078,person,"[272.3, 243.7, 350.6, 487.7]","two boxes, nearly the same place"
+atharion,ath_train_a00271.jpg,6079,person,"[143.4, 232.6, 230.0, 502.4]","two boxes, nearly the same place"
+atharion,ath_train_a00271.jpg,6081,person,"[478.6, 141.0, 635.6, 563.2]","two boxes, nearly the same place"
+atharion,ath_train_a00271.jpg,6083,person,"[349.5, 230.4, 426.5, 533.9]","two boxes, nearly the same place"
+atharion,ath_train_a00272.jpg,6090,person,"[77.4, 9.8, 542.7, 636.8]","two boxes, nearly the same place"
+atharion,ath_train_a00273.jpg,6096,person,"[126.8, 18.1, 529.2, 640.0]","two boxes, nearly the same place"
+atharion,ath_train_a00273.jpg,6097,person,"[114.4, 22.1, 525.8, 640.0]","two boxes, nearly the same place"
+atharion,ath_train_a00274.jpg,6107,person,"[37.5, 88.0, 220.7, 551.2]","two boxes, nearly the same place"
+atharion,ath_train_a00274.jpg,6108,person,"[252.1, 70.6, 392.0, 543.9]","two boxes, nearly the same place"
+atharion,ath_train_a00274.jpg,6109,person,"[404.0, 42.9, 542.1, 549.4]","two boxes, nearly the same place"
+atharion,ath_train_a00274.jpg,6110,safety vest,"[55.9, 170.0, 204.2, 519.0]","two boxes, nearly the same place"
+atharion,ath_train_a00274.jpg,6111,safety vest,"[267.7, 149.7, 376.4, 474.8]","two boxes, nearly the same place"
+atharion,ath_train_a00274.jpg,6112,safety vest,"[413.2, 138.7, 520.0, 457.3]","two boxes, nearly the same place"
+atharion,ath_train_a00275.jpeg,6116,person,"[2.4, 115.8, 638.7, 588.8]","two boxes, nearly the same place"
+atharion,ath_train_a00276.jpg,6120,person,"[115.8, 26.3, 482.3, 637.8]","two boxes, nearly the same place"
+atharion,ath_train_a00277.jpg,6124,person,"[112.1, 2.4, 550.4, 484.9]","two boxes, nearly the same place"
+atharion,ath_train_a00278.jpg,6127,person,"[237.3, 37.4, 412.3, 592.7]","two boxes, nearly the same place"
+atharion,ath_train_a00279.jpg,6131,person,"[116.7, 40.2, 425.2, 541.1]","two boxes, nearly the same place"
+atharion,ath_train_a00280.jpg,6136,person,"[44.0, 31.0, 587.8, 630.4]","two boxes, nearly the same place"
+atharion,ath_train_a00281.jpg,6140,person,"[36.6, 16.2, 583.6, 640.0]","two boxes, nearly the same place"
+atharion,ath_train_a00282.jpg,6144,person,"[151.7, 7.0, 400.3, 566.9]","two boxes, nearly the same place"
+atharion,ath_train_a00283.jpg,6147,person,"[204.2, 86.5, 415.3, 639.6]","two boxes, nearly the same place"
+atharion,ath_train_a00284.jpg,6158,person,"[390.6, 158.9, 638.7, 504.0]","two boxes, nearly the same place"
+atharion,ath_train_a00284.jpg,6159,person,"[239.6, 186.6, 433.8, 508.7]","two boxes, nearly the same place"
+atharion,ath_train_a00284.jpg,6160,person,"[11.6, 140.4, 259.7, 513.3]","two boxes, nearly the same place"
+atharion,ath_train_a00285.jpg,6164,person,"[276.9, 47.5, 411.4, 619.4]","two boxes, nearly the same place"
+atharion,ath_train_a00286.jpg,6168,person,"[247.4, 185.1, 392.2, 582.6]","two boxes, nearly the same place"
+atharion,ath_train_a00287.jpg,6172,person,"[308.2, 3.3, 637.0, 530.1]","two boxes, nearly the same place"
+atharion,ath_train_a00287.jpg,6175,person,"[126.8, 0.0, 423.3, 633.2]","two boxes, nearly the same place"
+atharion,ath_train_a00287.jpg,6178,person,"[0.0, 58.8, 239.7, 599.6]","two boxes, nearly the same place"
+atharion,ath_train_a00288.jpg,6186,person,"[316.5, 0.0, 640.0, 637.8]","two boxes, nearly the same place"
+atharion,ath_train_a00288.jpg,6187,person,"[19.1, 18.1, 300.9, 639.6]","two boxes, nearly the same place"
+atharion,ath_train_a00288.jpg,6188,person,"[193.4, 182.0, 435.3, 630.4]","two boxes, nearly the same place"
+atharion,ath_train_a00289.jpg,6197,person,"[0.7, 17.1, 371.8, 597.3]","two boxes, nearly the same place"
+atharion,ath_train_a00289.jpg,6198,person,"[302.8, 129.6, 640.0, 636.5]","two boxes, nearly the same place"
+atharion,ath_train_a00290.jpg,6202,person,"[401.4, 63.4, 557.0, 621.1]","two boxes, nearly the same place"
+atharion,ath_train_a00291.jpg,6206,person,"[107.1, 205.1, 513.9, 638.1]","two boxes, nearly the same place"
+atharion,ath_train_a00292.jpg,6218,person,"[321.1, 82.9, 628.3, 640.0]","two boxes, nearly the same place"
+atharion,ath_train_a00292.jpg,6219,person,"[227.2, 86.2, 517.8, 640.0]","two boxes, nearly the same place"
+atharion,ath_train_a00292.jpg,6220,person,"[119.5, 29.5, 336.7, 633.5]","two boxes, nearly the same place"
+atharion,ath_train_a00292.jpg,6221,person,"[0.0, 6.4, 267.4, 639.6]","two boxes, nearly the same place"
+atharion,ath_train_a00292.jpg,6222,person,"[370.6, 111.2, 598.6, 630.4]","two boxes, nearly the same place"
+atharion,ath_train_a00293.jpg,6225,person,"[288.9, 66.5, 552.4, 628.8]","two boxes, nearly the same place"
+atharion,ath_train_a00294.jpeg,6229,person,"[111.8, 29.5, 493.9, 581.1]","two boxes, nearly the same place"
+atharion,ath_train_a00295.jpg,6233,person,"[51.7, 100.4, 452.3, 604.2]","two boxes, nearly the same place"
+atharion,ath_train_a00343.jpeg,6425,safety vest,"[471.3, 140.2, 474.4, 144.2]",under 3 px at the model's size
+atharion,ath_train_a00390.jpg,6583,hard hat,"[219.4, 161.5, 270.2, 199.1]",hard hat on no labelled person
+atharion,ath_train_a00391.jpg,6600,safety vest,"[143.2, 302.7, 235.7, 430.7]",safety vest on no labelled person
+atharion,ath_train_a00391.jpg,6607,hard hat,"[208.2, 263.1, 260.1, 299.7]",hard hat on no labelled person
+atharion,ath_train_a00394.jpg,6646,hard hat,"[525.1, 315.6, 587.5, 424.3]",hard hat on no labelled person
+atharion,ath_train_a00394.jpg,6653,hard hat,"[140.1, 66.5, 251.6, 137.4]",hard hat on no labelled person
+atharion,ath_train_a00394.jpg,6658,hard hat,"[589.5, 324.8, 640.0, 433.5]",hard hat on no labelled person
+atharion,ath_train_a00408.jpg,6730,hard hat,"[295.5, 244.3, 320.9, 272.7]",hard hat on no labelled person
+atharion,ath_train_a00408.jpg,6735,safety vest,"[292.6, 279.7, 332.1, 358.9]",safety vest on no labelled person
+atharion,ath_train_a00509.jpeg,7069,safety vest,"[57.5, 254.0, 77.5, 295.4]",safety vest on no labelled person
+atharion,ath_train_a00517.jpeg,7093,hard hat,"[240.2, 418.2, 310.0, 475.0]",hard hat on no labelled person
+atharion,ath_train_a00517.jpeg,7094,hard hat,"[295.4, 384.4, 359.9, 434.3]",hard hat on no labelled person
+atharion,ath_train_a00531.jpg,7149,safety vest,"[383.0, 220.3, 482.7, 479.6]",safety vest on no labelled person
+atharion,ath_train_a00531.jpg,7152,hard hat,"[441.6, 178.0, 490.7, 245.6]",hard hat on no labelled person
+atharion,ath_train_a00557.jpg,7275,safety vest,"[372.5, 342.7, 475.1, 471.3]",safety vest on no labelled person
+atharion,ath_train_a00557.jpg,7276,hard hat,"[426.3, 283.0, 479.8, 333.6]",hard hat on no labelled person
+atharion,ath_train_a00557.jpg,7277,hard hat,"[298.1, 248.8, 351.5, 299.5]",hard hat on no labelled person
+atharion,ath_train_a00557.jpg,7280,safety vest,"[254.1, 304.7, 356.7, 433.3]",safety vest on no labelled person
+atharion,ath_train_a00558.jpg,7285,hard hat,"[568.2, 185.7, 618.3, 270.0]",hard hat on no labelled person
+atharion,ath_train_a00558.jpg,7286,hard hat,"[481.3, 155.4, 532.7, 242.3]",hard hat on no labelled person
+atharion,ath_train_a00558.jpg,7288,hard hat,"[426.0, 26.3, 495.8, 117.2]",hard hat on no labelled person
+atharion,ath_train_a00558.jpg,7289,hard hat,"[266.7, 51.4, 336.5, 146.2]",hard hat on no labelled person
+atharion,ath_train_a00590.jpg,7443,hard hat,"[211.3, 337.1, 241.6, 362.1]",hard hat on no labelled person
+atharion,ath_train_a00596.jpg,7469,hard hat,"[506.3, 325.3, 605.1, 445.1]",hard hat on no labelled person
+atharion,ath_train_a00598.jpg,7478,hard hat,"[92.8, 103.1, 119.2, 129.4]",hard hat on no labelled person
+atharion,ath_train_a00598.jpg,7479,hard hat,"[46.7, 105.7, 69.1, 138.7]",hard hat on no labelled person
+atharion,ath_train_a00598.jpg,7484,hard hat,"[133.6, 147.9, 181.1, 190.0]",hard hat on no labelled person
+atharion,ath_train_a00598.jpg,7486,hard hat,"[232.4, 84.7, 274.6, 138.7]",hard hat on no labelled person
+atharion,ath_train_a00598.jpg,7494,hard hat,"[127.1, 113.6, 150.8, 145.2]",hard hat on no labelled person
+atharion,ath_train_a00600.jpg,7513,hard hat,"[160.0, 80.3, 183.7, 108.0]",hard hat on no labelled person
+atharion,ath_train_a00667.jpg,7745,hard hat,"[286.8, 121.8, 379.5, 176.0]","two boxes, nearly the same place"
+atharion,ath_train_a00667.jpg,7746,safety vest,"[253.4, 213.4, 421.2, 394.7]","two boxes, nearly the same place"
+atharion,ath_train_a00668.jpg,7750,safety vest,"[265.4, 209.4, 416.8, 368.7]","two boxes, nearly the same place"
+atharion,ath_train_a00668.jpg,7751,hard hat,"[304.9, 137.0, 383.9, 188.3]","two boxes, nearly the same place"
+atharion,ath_train_a00669.jpg,7755,hard hat,"[124.6, 257.7, 187.1, 332.4]","two boxes, nearly the same place"
+atharion,ath_train_a00669.jpg,7756,safety vest,"[207.9, 229.9, 379.5, 360.2]","two boxes, nearly the same place"
+atharion,ath_train_a00670.jpg,7760,safety vest,"[275.7, 146.9, 385.0, 383.6]","two boxes, nearly the same place"
+atharion,ath_train_a00670.jpg,7761,hard hat,"[287.7, 53.1, 356.2, 120.2]","two boxes, nearly the same place"
+atharion,ath_train_a00679.jpg,7789,hard hat,"[293.7, 268.7, 354.6, 329.6]",hard hat on no labelled person
+chv,chv_train_00022.jpg,9312,hard hat,"[209.0, 122.0, 280.0, 209.0]",hard hat on no labelled person
+chv,chv_train_00063.jpg,9530,hard hat,"[141.0, 101.0, 164.0, 136.0]",hard hat on no labelled person
+chv,chv_train_00063.jpg,9532,hard hat,"[82.0, 94.0, 159.0, 194.0]",hard hat on no labelled person
+chv,chv_train_00081.jpg,9717,hard hat,"[2663.0, 1134.0, 3000.0, 1406.0]",hard hat on no labelled person
+chv,chv_train_00091.jpg,9777,safety vest,"[19.0, 926.0, 430.0, 1663.0]",safety vest on no labelled person
+chv,chv_train_00091.jpg,9779,safety vest,"[3574.0, 1922.0, 3715.0, 2300.0]",safety vest on no labelled person
+chv,chv_train_00126.jpg,10036,hard hat,"[1.0, 117.0, 16.0, 137.0]",hard hat on no labelled person
+chv,chv_train_00148.jpg,10154,hard hat,"[702.0, 498.0, 748.0, 521.0]",hard hat on no labelled person
+chv,chv_train_00162.jpg,10225,safety vest,"[867.0, 165.0, 902.0, 184.0]",safety vest on no labelled person
+chv,chv_train_00179.jpg,10353,hard hat,"[244.0, 239.0, 270.0, 264.0]",hard hat on no labelled person
+chv,chv_train_00179.jpg,10371,safety vest,"[552.0, 122.0, 561.0, 136.0]","two boxes, nearly the same place"
+chv,chv_train_00192.jpg,10466,hard hat,"[252.0, 468.0, 323.0, 533.0]",hard hat on no labelled person
+chv,chv_train_00192.jpg,10469,hard hat,"[464.0, 516.0, 535.0, 533.0]",hard hat on no labelled person
+chv,chv_train_00192.jpg,10476,person,"[464.0, 298.0, 559.0, 516.0]","two boxes, nearly the same place"
+chv,chv_train_00196.jpg,10526,hard hat,"[249.0, 575.0, 257.0, 583.0]",hard hat on no labelled person
+chv,chv_train_00199.jpg,10538,hard hat,"[1043.0, 298.0, 1106.0, 335.0]",hard hat on no labelled person
+chv,chv_train_00201.jpg,10545,hard hat,"[1.0, 1.0, 110.0, 140.0]",hard hat on no labelled person
+chv,chv_train_00255.jpg,10873,hard hat,"[3353.0, 1135.0, 3438.0, 1198.0]",hard hat on no labelled person
+chv,chv_train_00255.jpg,10875,hard hat,"[2775.0, 1220.0, 2820.0, 1246.0]",hard hat on no labelled person
+chv,chv_train_00255.jpg,10876,hard hat,"[1194.0, 1150.0, 1227.0, 1172.0]",under 3 px at the model's size
+chv,chv_train_00255.jpg,10881,safety vest,"[2760.0, 1268.0, 2812.0, 1324.0]",safety vest on no labelled person
+chv,chv_train_00275.jpg,11021,hard hat,"[1.0, 99.0, 43.0, 149.0]",hard hat over half the person's height
+chv,chv_train_00278.jpg,11049,hard hat,"[86.0, 756.0, 128.0, 781.0]",hard hat on no labelled person
+chv,chv_train_00278.jpg,11052,hard hat,"[1035.0, 347.0, 1052.0, 370.0]",hard hat on no labelled person
+chv,chv_train_00291.jpg,11147,hard hat,"[1050.0, 1206.0, 1076.0, 1223.0]",under 3 px at the model's size
+chv,chv_train_00291.jpg,11151,hard hat,"[1466.0, 1344.0, 1491.0, 1377.0]",hard hat on no labelled person
+chv,chv_train_00291.jpg,11154,hard hat,"[1642.0, 1247.0, 1659.0, 1270.0]",under 3 px at the model's size
+chv,chv_train_00291.jpg,11155,hard hat,"[1530.0, 1248.0, 1544.0, 1267.0]",under 3 px at the model's size
+chv,chv_train_00291.jpg,11166,hard hat,"[2282.0, 680.0, 2304.0, 697.0]",under 3 px at the model's size
+chv,chv_train_00291.jpg,11171,hard hat,"[2860.0, 1306.0, 2882.0, 1324.0]",hard hat on no labelled person
+chv,chv_train_00297.jpg,11201,safety vest,"[1740.0, 1029.0, 2717.0, 2155.0]",safety vest on no labelled person
+chv,chv_train_00321.jpg,11342,hard hat,"[768.0, 155.0, 1113.0, 496.0]",hard hat on no labelled person
+chv,chv_train_00321.jpg,11343,hard hat,"[9.0, 119.0, 339.0, 391.0]",hard hat on no labelled person
+chv,chv_train_00321.jpg,11344,hard hat,"[324.0, 73.0, 633.0, 327.0]",hard hat on no labelled person
+chv,chv_train_00321.jpg,11345,hard hat,"[63.0, 320.0, 399.0, 694.0]",hard hat on no labelled person
+chv,chv_train_00334.jpg,11429,hard hat,"[317.0, 56.0, 565.0, 237.0]",hard hat on no labelled person
+chv,chv_train_00339.jpg,11459,safety vest,"[833.0, 318.0, 944.0, 467.0]","two boxes, nearly the same place"
+chv,chv_train_00348.jpg,11514,hard hat,"[2398.0, 1378.0, 2459.0, 1421.0]",hard hat on no labelled person
+chv,chv_train_00381.jpg,11703,hard hat,"[126.0, 87.0, 145.0, 100.0]",hard hat on no labelled person
+chv,chv_train_00388.jpg,11745,hard hat,"[547.0, 188.0, 556.0, 197.0]",under 3 px at the model's size
+chv,chv_train_00395.jpg,11834,hard hat,"[1067.0, 60.0, 1085.0, 71.0]",under 3 px at the model's size
+chv,chv_train_00405.jpg,11930,safety vest,"[919.0, 222.0, 954.0, 237.0]",safety vest on no labelled person
+chv,chv_train_00408.jpg,11972,safety vest,"[2.0, 1.0, 57.0, 189.0]",safety vest on no labelled person
+chv,chv_train_00421.jpg,12087,hard hat,"[374.0, 470.0, 394.0, 487.0]",hard hat on no labelled person
+chv,chv_train_00421.jpg,12088,hard hat,"[495.0, 464.0, 527.0, 480.0]",hard hat on no labelled person
+chv,chv_train_00444.jpg,12209,hard hat,"[88.0, 33.0, 128.0, 66.0]",hard hat on no labelled person
+chv,chv_train_00487.jpg,12468,hard hat,"[646.0, 485.0, 661.0, 491.0]",under 3 px at the model's size
+chv,chv_train_00541.jpg,12771,hard hat,"[1269.0, 638.0, 1336.0, 699.0]",hard hat on no labelled person
+chv,chv_train_00588.jpg,13083,hard hat,"[522.0, 147.0, 539.0, 162.0]",hard hat on no labelled person
+chv,chv_train_00594.jpg,13111,hard hat,"[195.0, 199.0, 225.0, 223.0]",hard hat on no labelled person
+chv,chv_train_00594.jpg,13113,hard hat,"[276.0, 216.0, 291.0, 230.0]",hard hat on no labelled person
+chv,chv_train_00594.jpg,13115,hard hat,"[414.0, 222.0, 443.0, 242.0]",hard hat on no labelled person
+chv,chv_train_00594.jpg,13122,safety vest,"[417.0, 260.0, 429.0, 287.0]",safety vest on no labelled person
+chv,chv_train_00600.jpg,13194,safety vest,"[634.0, 310.0, 933.0, 681.0]",safety vest on no labelled person
+chv,chv_train_00600.jpg,13195,hard hat,"[580.0, 82.0, 761.0, 179.0]",hard hat on no labelled person
+chv,chv_train_00603.jpg,13204,hard hat,"[144.0, 549.0, 209.0, 585.0]",hard hat on no labelled person
+chv,chv_train_00621.jpg,13325,hard hat,"[156.0, 38.0, 191.0, 77.0]",hard hat on no labelled person
+chv,chv_train_00691.jpg,13757,hard hat,"[85.0, 206.0, 130.0, 238.0]",hard hat on no labelled person
+chv,chv_train_00708.jpg,13852,hard hat,"[510.0, 103.0, 1026.0, 473.0]",hard hat on no labelled person
+chv,chv_train_00717.jpg,13900,hard hat,"[124.0, 94.0, 308.0, 233.0]",hard hat on no labelled person
+chv,chv_train_00717.jpg,13904,safety vest,"[903.0, 232.0, 964.0, 314.0]",safety vest on no labelled person
+chv,chv_train_00718.jpg,13905,hard hat,"[240.0, 62.0, 566.0, 329.0]",hard hat on no labelled person
+chv,chv_train_00756.jpg,14104,hard hat,"[1570.0, 474.0, 1597.0, 485.0]",under 3 px at the model's size
+chv,chv_train_00756.jpg,14104,hard hat,"[1570.0, 474.0, 1597.0, 485.0]",hard hat on no labelled person
+chv,chv_train_00776.jpg,14250,hard hat,"[398.0, 635.0, 450.0, 687.0]",hard hat on no labelled person
+chv,chv_train_00777.jpg,14272,person,"[830.0, 58.0, 1058.0, 608.0]","two boxes, nearly the same place"
+chv,chv_train_00792.jpg,14370,safety vest,"[246.0, 175.0, 290.0, 271.0]",safety vest on no labelled person
+chv,chv_train_00798.jpg,14428,hard hat,"[35.0, 319.0, 78.0, 345.0]",hard hat on no labelled person
+chv,chv_train_00803.jpg,14473,hard hat,"[707.0, 398.0, 864.0, 531.0]",hard hat on no labelled person
+chv,chv_train_00805.jpg,14499,hard hat,"[359.0, 67.0, 393.0, 85.0]",hard hat on no labelled person
+chv,chv_train_00863.jpg,14930,hard hat,"[591.0, 1130.0, 869.0, 1356.0]",hard hat on no labelled person
+chv,chv_train_00863.jpg,14941,hard hat,"[688.0, 1067.0, 862.0, 1152.0]",hard hat on no labelled person
+chv,chv_train_00863.jpg,14942,hard hat,"[943.0, 1305.0, 1196.0, 1356.0]",hard hat on no labelled person
+chv,chv_train_00868.jpg,14962,hard hat,"[119.0, 340.0, 249.0, 439.0]",hard hat on no labelled person
+chv,chv_train_00897.jpg,15143,hard hat,"[105.0, 186.0, 126.0, 201.0]",hard hat on no labelled person
+chv,chv_train_00897.jpg,15151,person,"[120.0, 177.0, 167.0, 397.0]","two boxes, nearly the same place"
+chv,chv_train_00907.jpg,15232,hard hat,"[579.0, 331.0, 628.0, 362.0]",hard hat on no labelled person
+chv,chv_train_00909.jpg,15242,hard hat,"[422.0, 172.0, 437.0, 188.0]",hard hat on no labelled person
+chv,chv_train_00909.jpg,15243,hard hat,"[311.0, 210.0, 333.0, 229.0]",hard hat on no labelled person
+chv,chv_train_00922.jpg,15380,hard hat,"[303.0, 198.0, 355.0, 246.0]",hard hat on no labelled person
+chv,chv_train_00965.jpg,15715,safety vest,"[581.0, 352.0, 620.0, 451.0]",safety vest on no labelled person
+chv,chv_train_00977.jpg,15814,hard hat,"[148.0, 155.0, 159.0, 163.0]",hard hat on no labelled person
+chv,chv_train_01004.jpg,16004,hard hat,"[358.0, 289.0, 381.0, 310.0]",hard hat on no labelled person
+chv,chv_train_01029.jpg,16147,hard hat,"[655.0, 814.0, 1993.0, 3168.0]",hard hat on no labelled person
+chv,chv_train_01029.jpg,16148,safety vest,"[1.0, 9.0, 1034.0, 2371.0]",safety vest on no labelled person
+chv,chv_train_01040.jpg,16215,hard hat,"[93.0, 93.0, 104.0, 98.0]",hard hat on no labelled person
+chv,chv_train_01040.jpg,16217,hard hat,"[214.0, 98.0, 222.0, 104.0]",hard hat on no labelled person
+chv,chv_train_01040.jpg,16218,hard hat,"[80.0, 71.0, 91.0, 77.0]",hard hat on no labelled person
+chv,chv_train_01044.jpg,16235,hard hat,"[116.0, 199.0, 123.0, 208.0]",hard hat on no labelled person
+chv,chv_train_01044.jpg,16236,hard hat,"[149.0, 248.0, 159.0, 254.0]",hard hat on no labelled person
+chv,chv_train_01049.jpg,16263,hard hat,"[264.0, 104.0, 285.0, 121.0]",hard hat on no labelled person
+chv,chv_valid_00021.jpg,16493,hard hat,"[178.0, 130.0, 280.0, 211.0]",hard hat on no labelled person
+chv,chv_valid_00034.jpg,16578,hard hat,"[123.0, 599.0, 132.0, 605.0]",under 3 px at the model's size
+chv,chv_valid_00034.jpg,16595,hard hat,"[102.0, 598.0, 110.0, 604.0]",under 3 px at the model's size
+chv,chv_valid_00086.jpg,16967,safety vest,"[1.0, 273.0, 122.0, 1353.0]",safety vest on no labelled person
+chv,chv_valid_00093.jpg,16999,hard hat,"[228.0, 247.0, 250.0, 260.0]",hard hat on no labelled person
+chv,chv_valid_00093.jpg,17006,hard hat,"[398.0, 140.0, 411.0, 147.0]",hard hat on no labelled person
+chv,chv_valid_00093.jpg,17012,hard hat,"[517.0, 211.0, 537.0, 227.0]",hard hat on no labelled person
+chv,chv_valid_00104.jpg,17114,hard hat,"[1113.0, 603.0, 1175.0, 651.0]",hard hat on no labelled person
+chv,chv_valid_00115.jpg,17207,person,"[203.0, 213.0, 254.0, 272.0]","two boxes, nearly the same place"
+sh17,sh17_train_00089.jpg,17419,hard hat,"[0.2, 40.0, 616.4, 526.9]",hard hat on no labelled person
+sh17,sh17_train_00263.jpg,17767,hard hat,"[215.4, 575.8, 225.7, 587.1]",hard hat on no labelled person
+sh17,sh17_train_00544.jpg,18289,person,"[228.2, 301.4, 612.0, 853.0]","two boxes, nearly the same place"
+sh17,sh17_train_00601.jpg,18385,safety vest,"[476.1, 779.7, 520.2, 830.2]",safety vest on no labelled person
+sh17,sh17_train_00643.jpg,18461,person,"[580.6, 222.3, 949.2, 823.1]","two boxes, nearly the same place"
+sh17,sh17_train_00655.jpg,18490,person,"[180.1, 206.2, 555.3, 665.2]","two boxes, nearly the same place"
+sh17,sh17_train_00771.jpg,18708,safety vest,"[24.3, 454.9, 51.2, 549.7]",safety vest on no labelled person
+sh17,sh17_train_00771.jpg,18711,hard hat,"[5.8, 408.2, 34.3, 442.1]",hard hat on no labelled person
+sh17,sh17_train_00771.jpg,18713,safety vest,"[241.8, 456.2, 296.5, 564.8]",safety vest on no labelled person
+sh17,sh17_train_00824.jpg,18793,person,"[888.1, 412.7, 1280.0, 960.0]","two boxes, nearly the same place"
+sh17,sh17_train_00929.jpg,18964,hard hat,"[949.4, 180.5, 1050.0, 287.7]",hard hat on no labelled person
+sh17,sh17_train_00929.jpg,18965,hard hat,"[331.5, 146.7, 385.5, 209.5]",hard hat on no labelled person
+sh17,sh17_train_00934.jpg,18978,hard hat,"[968.6, 501.5, 991.5, 519.8]",hard hat on no labelled person
+sh17,sh17_train_00934.jpg,18979,hard hat,"[1202.4, 481.6, 1228.1, 501.0]",hard hat on no labelled person
+sh17,sh17_train_01065.jpg,19247,safety vest,"[0.0, 739.4, 17.8, 766.5]",safety vest on no labelled person
+sh17,sh17_train_01065.jpg,19253,safety vest,"[155.6, 607.9, 161.6, 615.4]",under 3 px at the model's size
+sh17,sh17_train_01065.jpg,19254,safety vest,"[174.7, 607.9, 181.1, 616.1]",under 3 px at the model's size
+sh17,sh17_train_01065.jpg,19255,safety vest,"[208.0, 599.1, 212.9, 606.5]",under 3 px at the model's size
+sh17,sh17_train_01065.jpg,19255,safety vest,"[208.0, 599.1, 212.9, 606.5]",safety vest on no labelled person
+sh17,sh17_train_01065.jpg,19256,safety vest,"[212.4, 605.1, 218.0, 612.9]",under 3 px at the model's size
+sh17,sh17_train_01065.jpg,19257,safety vest,"[269.2, 607.2, 275.6, 617.1]",under 3 px at the model's size
+sh17,sh17_train_01065.jpg,19258,safety vest,"[267.1, 598.8, 272.3, 607.5]",under 3 px at the model's size
+sh17,sh17_train_01065.jpg,19259,safety vest,"[281.2, 605.4, 287.7, 611.7]",under 3 px at the model's size
+sh17,sh17_train_01065.jpg,19259,safety vest,"[281.2, 605.4, 287.7, 611.7]",safety vest on no labelled person
+sh17,sh17_train_01065.jpg,19260,safety vest,"[325.1, 635.1, 332.2, 645.8]",under 3 px at the model's size
+sh17,sh17_train_01065.jpg,19262,safety vest,"[364.9, 606.5, 370.1, 614.7]",under 3 px at the model's size
+sh17,sh17_train_01065.jpg,19262,safety vest,"[364.9, 606.5, 370.1, 614.7]",safety vest on no labelled person
+sh17,sh17_train_01065.jpg,19263,safety vest,"[599.3, 665.7, 608.7, 671.6]",under 3 px at the model's size
+sh17,sh17_train_01065.jpg,19265,safety vest,"[657.8, 606.8, 663.9, 616.6]",under 3 px at the model's size
+sh17,sh17_train_01065.jpg,19266,safety vest,"[690.8, 612.6, 697.8, 619.4]",under 3 px at the model's size
+sh17,sh17_train_01065.jpg,19266,safety vest,"[690.8, 612.6, 697.8, 619.4]",safety vest on no labelled person
+sh17,sh17_train_01065.jpg,19267,safety vest,"[690.5, 604.7, 695.2, 610.5]",under 3 px at the model's size
+sh17,sh17_train_01065.jpg,19267,safety vest,"[690.5, 604.7, 695.2, 610.5]",safety vest on no labelled person
+sh17,sh17_train_01065.jpg,19268,safety vest,"[682.1, 598.1, 687.5, 605.8]",under 3 px at the model's size
+sh17,sh17_train_01065.jpg,19268,safety vest,"[682.1, 598.1, 687.5, 605.8]",safety vest on no labelled person
+sh17,sh17_train_01065.jpg,19269,safety vest,"[681.9, 611.5, 687.0, 616.8]",under 3 px at the model's size
+sh17,sh17_train_01065.jpg,19269,safety vest,"[681.9, 611.5, 687.0, 616.8]",safety vest on no labelled person
+sh17,sh17_train_01065.jpg,19270,safety vest,"[723.3, 620.6, 728.9, 627.8]",under 3 px at the model's size
+sh17,sh17_train_01065.jpg,19270,safety vest,"[723.3, 620.6, 728.9, 627.8]",safety vest on no labelled person
+sh17,sh17_train_01065.jpg,19271,safety vest,"[732.2, 619.9, 738.0, 627.4]",under 3 px at the model's size
+sh17,sh17_train_01065.jpg,19272,safety vest,"[736.4, 610.3, 744.3, 616.8]",under 3 px at the model's size
+sh17,sh17_train_01065.jpg,19272,safety vest,"[736.4, 610.3, 744.3, 616.8]",safety vest on no labelled person
+sh17,sh17_train_01065.jpg,19273,safety vest,"[733.1, 609.1, 737.3, 615.9]",under 3 px at the model's size
+sh17,sh17_train_01065.jpg,19273,safety vest,"[733.1, 609.1, 737.3, 615.9]",safety vest on no labelled person
+sh17,sh17_train_01065.jpg,19274,safety vest,"[753.7, 612.6, 757.9, 621.5]",under 3 px at the model's size
+sh17,sh17_train_01065.jpg,19275,safety vest,"[757.2, 613.3, 762.8, 622.7]",under 3 px at the model's size
+sh17,sh17_train_01065.jpg,19276,safety vest,"[763.0, 615.9, 769.1, 625.5]",under 3 px at the model's size
+sh17,sh17_train_01065.jpg,19277,safety vest,"[771.2, 615.7, 776.8, 624.6]",under 3 px at the model's size
+sh17,sh17_train_01065.jpg,19279,safety vest,"[804.0, 617.5, 810.3, 623.8]",under 3 px at the model's size
+sh17,sh17_train_01065.jpg,19279,safety vest,"[804.0, 617.5, 810.3, 623.8]",safety vest on no labelled person
+sh17,sh17_train_01065.jpg,19280,safety vest,"[811.0, 615.2, 815.7, 625.0]",under 3 px at the model's size
+sh17,sh17_train_01065.jpg,19280,safety vest,"[811.0, 615.2, 815.7, 625.0]",safety vest on no labelled person
+sh17,sh17_train_01065.jpg,19281,safety vest,"[815.4, 615.7, 818.9, 623.8]",under 3 px at the model's size
+sh17,sh17_train_01065.jpg,19281,safety vest,"[815.4, 615.7, 818.9, 623.8]",safety vest on no labelled person
+sh17,sh17_train_01065.jpg,19282,safety vest,"[819.2, 613.1, 824.3, 622.7]",under 3 px at the model's size
+sh17,sh17_train_01065.jpg,19282,safety vest,"[819.2, 613.1, 824.3, 622.7]",safety vest on no labelled person
+sh17,sh17_train_01065.jpg,19283,safety vest,"[906.4, 599.5, 911.8, 607.2]",under 3 px at the model's size
+sh17,sh17_train_01065.jpg,19283,safety vest,"[906.4, 599.5, 911.8, 607.2]",safety vest on no labelled person
+sh17,sh17_train_01065.jpg,19284,safety vest,"[922.3, 587.1, 926.1, 594.4]",under 3 px at the model's size
+sh17,sh17_train_01065.jpg,19284,safety vest,"[922.3, 587.1, 926.1, 594.4]",safety vest on no labelled person
+sh17,sh17_train_01065.jpg,19286,safety vest,"[982.2, 577.1, 987.4, 584.6]",under 3 px at the model's size
+sh17,sh17_train_01065.jpg,19288,safety vest,"[881.4, 738.2, 889.4, 744.7]",under 3 px at the model's size
+sh17,sh17_train_01065.jpg,19288,safety vest,"[881.4, 738.2, 889.4, 744.7]",safety vest on no labelled person
+sh17,sh17_train_01065.jpg,19289,safety vest,"[891.9, 722.8, 898.0, 734.7]",under 3 px at the model's size
+sh17,sh17_train_01065.jpg,19289,safety vest,"[891.9, 722.8, 898.0, 734.7]",safety vest on no labelled person
+sh17,sh17_train_01065.jpg,19290,safety vest,"[258.9, 826.3, 270.6, 843.6]",safety vest on no labelled person
+sh17,sh17_train_01065.jpg,19292,safety vest,"[1181.1, 692.4, 1188.1, 698.0]",under 3 px at the model's size
+sh17,sh17_train_01065.jpg,19292,safety vest,"[1181.1, 692.4, 1188.1, 698.0]",safety vest on no labelled person
+sh17,sh17_train_01065.jpg,19293,safety vest,"[1254.5, 594.2, 1257.8, 599.3]",under 3 px at the model's size
+sh17,sh17_train_01065.jpg,19293,safety vest,"[1254.5, 594.2, 1257.8, 599.3]",safety vest on no labelled person
+sh17,sh17_train_01065.jpg,19294,safety vest,"[128.9, 586.9, 133.1, 593.9]",under 3 px at the model's size
+sh17,sh17_train_01065.jpg,19294,safety vest,"[128.9, 586.9, 133.1, 593.9]",safety vest on no labelled person
+sh17,sh17_train_01065.jpg,19295,safety vest,"[838.1, 503.4, 841.9, 509.3]",under 3 px at the model's size
+sh17,sh17_train_01065.jpg,19295,safety vest,"[838.1, 503.4, 841.9, 509.3]",safety vest on no labelled person
+sh17,sh17_train_01065.jpg,19296,hard hat,"[104.8, 636.2, 109.2, 642.1]",under 3 px at the model's size
+sh17,sh17_train_01065.jpg,19297,hard hat,"[158.8, 734.2, 164.2, 739.4]",under 3 px at the model's size
+sh17,sh17_train_01065.jpg,19298,hard hat,"[13.1, 738.2, 17.3, 742.9]",under 3 px at the model's size
+sh17,sh17_train_01065.jpg,19298,hard hat,"[13.1, 738.2, 17.3, 742.9]",hard hat on no labelled person
+sh17,sh17_train_01065.jpg,19299,hard hat,"[315.3, 630.2, 319.8, 634.4]",under 3 px at the model's size
+sh17,sh17_train_01065.jpg,19300,hard hat,"[261.1, 817.7, 268.3, 824.9]",under 3 px at the model's size
+sh17,sh17_train_01065.jpg,19300,hard hat,"[261.1, 817.7, 268.3, 824.9]",hard hat on no labelled person
+sh17,sh17_train_01065.jpg,19301,hard hat,"[138.0, 635.5, 142.0, 639.0]",under 3 px at the model's size
+sh17,sh17_train_01065.jpg,19302,hard hat,"[189.2, 633.4, 193.4, 638.6]",under 3 px at the model's size
+sh17,sh17_train_01065.jpg,19303,hard hat,"[357.4, 631.8, 361.9, 636.0]",under 3 px at the model's size
+sh17,sh17_train_01065.jpg,19304,hard hat,"[1112.5, 769.5, 1119.8, 775.8]",under 3 px at the model's size
+sh17,sh17_train_01065.jpg,19305,hard hat,"[1019.9, 709.4, 1025.0, 715.5]",under 3 px at the model's size
+sh17,sh17_train_01065.jpg,19306,hard hat,"[963.7, 707.1, 967.5, 711.8]",under 3 px at the model's size
+sh17,sh17_train_01065.jpg,19322,person,"[701.1, 616.8, 707.6, 638.8]",under 3 px at the model's size
+sh17,sh17_train_01065.jpg,19325,person,"[646.3, 614.5, 653.8, 624.8]",under 3 px at the model's size
+sh17,sh17_train_01065.jpg,19330,person,"[1103.4, 608.4, 1109.7, 628.1]",under 3 px at the model's size
+sh17,sh17_train_01065.jpg,19333,person,"[1225.5, 544.6, 1231.1, 558.4]",under 3 px at the model's size
+sh17,sh17_train_01065.jpg,19335,person,"[980.1, 611.7, 987.1, 634.1]",under 3 px at the model's size
+sh17,sh17_train_01065.jpg,19336,person,"[1212.6, 556.7, 1218.9, 570.5]",under 3 px at the model's size
+sh17,sh17_train_01065.jpg,19337,person,"[1188.3, 544.6, 1192.5, 554.6]",under 3 px at the model's size
+sh17,sh17_train_01065.jpg,19339,person,"[710.9, 595.6, 716.5, 608.4]",under 3 px at the model's size
+sh17,sh17_train_01065.jpg,19340,person,"[676.0, 595.3, 682.8, 608.9]",under 3 px at the model's size
+sh17,sh17_train_01065.jpg,19341,person,"[669.5, 595.8, 675.6, 608.9]",under 3 px at the model's size
+sh17,sh17_train_01065.jpg,19342,person,"[785.5, 599.5, 792.5, 608.9]",under 3 px at the model's size
+sh17,sh17_train_01065.jpg,19343,person,"[778.9, 600.0, 784.8, 608.4]",under 3 px at the model's size
+sh17,sh17_train_01065.jpg,19344,person,"[771.5, 600.9, 777.5, 610.3]",under 3 px at the model's size
+sh17,sh17_train_01065.jpg,19345,person,"[756.0, 609.1, 763.3, 634.4]",under 3 px at the model's size
+sh17,sh17_train_01065.jpg,19346,person,"[762.8, 609.8, 770.1, 632.7]",under 3 px at the model's size
+sh17,sh17_train_01065.jpg,19347,person,"[751.6, 610.8, 758.1, 629.7]",under 3 px at the model's size
+sh17,sh17_train_01065.jpg,19348,person,"[606.3, 594.4, 610.5, 600.9]",under 3 px at the model's size
+sh17,sh17_train_01065.jpg,19352,person,"[379.2, 774.7, 386.4, 806.5]",under 3 px at the model's size
+sh17,sh17_train_01065.jpg,19355,person,"[313.0, 630.2, 320.2, 658.9]",under 3 px at the model's size
+sh17,sh17_train_01065.jpg,19359,person,"[328.2, 597.0, 335.7, 616.4]",under 3 px at the model's size
+sh17,sh17_train_01065.jpg,19360,person,"[445.1, 595.1, 451.2, 610.5]",under 3 px at the model's size
+sh17,sh17_train_01065.jpg,19362,person,"[430.9, 603.7, 436.7, 614.3]",under 3 px at the model's size
+sh17,sh17_train_01065.jpg,19366,person,"[947.8, 738.7, 958.1, 745.2]",under 3 px at the model's size
+sh17,sh17_train_01065.jpg,19368,person,"[849.4, 609.6, 856.8, 629.0]",under 3 px at the model's size
+sh17,sh17_train_01065.jpg,19373,person,"[825.0, 591.1, 831.1, 607.9]",under 3 px at the model's size
+sh17,sh17_train_01065.jpg,19375,person,"[770.3, 615.7, 777.5, 628.5]",under 3 px at the model's size
+sh17,sh17_train_01065.jpg,19376,person,"[750.9, 594.4, 756.5, 604.9]",under 3 px at the model's size
+sh17,sh17_train_01065.jpg,19377,person,"[514.9, 611.0, 520.5, 621.0]",under 3 px at the model's size
+sh17,sh17_train_01065.jpg,19378,person,"[509.5, 611.7, 514.6, 620.6]",under 3 px at the model's size
+sh17,sh17_train_01065.jpg,19379,person,"[268.8, 604.9, 276.3, 625.3]",under 3 px at the model's size
+sh17,sh17_train_01065.jpg,19380,person,"[170.8, 591.3, 175.2, 600.9]",under 3 px at the model's size
+sh17,sh17_train_01065.jpg,19382,person,"[32.3, 602.8, 39.8, 614.7]",under 3 px at the model's size
+sh17,sh17_train_01065.jpg,19383,person,"[928.9, 543.2, 933.8, 553.5]",under 3 px at the model's size
+sh17,sh17_train_01065.jpg,19384,person,"[909.0, 587.6, 916.0, 597.4]",under 3 px at the model's size
+sh17,sh17_train_01065.jpg,19385,person,"[769.4, 493.4, 774.7, 506.7]",under 3 px at the model's size
+sh17,sh17_train_01168.jpg,19565,person,"[171.3, 169.9, 602.6, 804.9]","two boxes, nearly the same place"
+sh17,sh17_train_01308.jpg,19759,hard hat,"[10.2, 279.2, 126.0, 356.5]",hard hat on no labelled person
+sh17,sh17_train_01308.jpg,19761,hard hat,"[298.6, 278.0, 401.8, 358.6]",hard hat on no labelled person
+sh17,sh17_train_01308.jpg,19762,hard hat,"[197.0, 216.3, 311.0, 305.1]",hard hat on no labelled person
+sh17,sh17_train_01308.jpg,19764,safety vest,"[361.2, 385.1, 433.7, 637.2]",safety vest on no labelled person
+sh17,sh17_train_01308.jpg,19765,safety vest,"[188.0, 354.4, 390.4, 643.5]",safety vest on no labelled person
+sh17,sh17_train_01308.jpg,19766,safety vest,"[0.0, 405.8, 141.4, 621.9]",safety vest on no labelled person
+sh17,sh17_train_01326.jpg,19810,person,"[949.2, 522.3, 954.6, 537.1]",under 3 px at the model's size
+sh17,sh17_train_01326.jpg,19812,person,"[999.3, 491.0, 1006.3, 503.2]",under 3 px at the model's size
+sh17,sh17_train_01326.jpg,19813,person,"[993.9, 463.0, 999.8, 474.6]",under 3 px at the model's size
+sh17,sh17_train_01326.jpg,19814,person,"[985.9, 462.5, 992.2, 475.7]",under 3 px at the model's size
+sh17,sh17_train_01326.jpg,19815,person,"[972.5, 462.3, 979.0, 475.5]",under 3 px at the model's size
+sh17,sh17_train_01326.jpg,19816,person,"[963.3, 464.0, 967.0, 476.2]",under 3 px at the model's size
+sh17,sh17_train_01326.jpg,19817,person,"[955.0, 461.8, 961.7, 475.5]",under 3 px at the model's size
+sh17,sh17_train_01326.jpg,19818,person,"[947.1, 457.4, 954.4, 476.7]",under 3 px at the model's size
+sh17,sh17_train_01326.jpg,19820,person,"[929.9, 464.0, 936.3, 478.6]",under 3 px at the model's size
+sh17,sh17_train_01326.jpg,19821,person,"[913.2, 524.2, 919.1, 542.3]",under 3 px at the model's size
+sh17,sh17_train_01326.jpg,19822,person,"[919.0, 525.8, 926.4, 544.2]",under 3 px at the model's size
+sh17,sh17_train_01326.jpg,19823,person,"[927.3, 523.1, 934.1, 543.0]",under 3 px at the model's size
+sh17,sh17_train_01326.jpg,19824,person,"[784.7, 530.4, 791.3, 544.2]",under 3 px at the model's size
+sh17,sh17_train_01339.jpg,19850,hard hat,"[994.3, 546.1, 1013.1, 559.5]",hard hat on no labelled person
+sh17,sh17_train_01429.jpg,20024,hard hat,"[699.1, 433.0, 733.9, 471.1]",hard hat on no labelled person
+sh17,sh17_train_01435.jpg,20038,hard hat,"[452.3, 615.4, 458.7, 621.4]",under 3 px at the model's size
+sh17,sh17_train_01435.jpg,20039,hard hat,"[508.2, 614.6, 516.7, 621.0]",under 3 px at the model's size
+sh17,sh17_train_01435.jpg,20041,hard hat,"[974.5, 620.1, 983.0, 626.5]",under 3 px at the model's size
+sh17,sh17_train_01566.jpg,20330,person,"[1128.4, 21.4, 1134.9, 31.3]",under 3 px at the model's size
+sh17,sh17_train_01616.jpg,20425,safety vest,"[0.4, 764.9, 113.1, 844.0]",safety vest on no labelled person
+sh17,sh17_train_01754.jpg,20679,person,"[811.7, 124.4, 1280.0, 853.0]","two boxes, nearly the same place"
+sh17,sh17_train_01768.jpg,20706,person,"[795.3, 277.7, 970.9, 600.1]","two boxes, nearly the same place"
+sh17,sh17_train_01809.jpg,20762,safety vest,"[433.0, 576.9, 441.4, 583.6]",under 3 px at the model's size
+sh17,sh17_train_01809.jpg,20763,safety vest,"[522.2, 605.8, 527.7, 613.6]",under 3 px at the model's size
+sh17,sh17_train_01809.jpg,20764,safety vest,"[544.1, 563.3, 550.8, 571.0]",under 3 px at the model's size
+sh17,sh17_train_01809.jpg,20765,hard hat,"[523.9, 602.7, 527.0, 606.5]",under 3 px at the model's size
+sh17,sh17_train_01809.jpg,20767,person,"[521.5, 601.7, 528.6, 622.2]",under 3 px at the model's size
+sh17,sh17_train_01809.jpg,20768,person,"[544.4, 560.5, 551.3, 576.7]",under 3 px at the model's size
+sh17,sh17_train_01977.jpg,21049,hard hat,"[402.7, 106.3, 486.3, 194.4]",hard hat on no labelled person
+sh17,sh17_train_01977.jpg,21050,hard hat,"[624.6, 122.0, 686.5, 197.7]",hard hat on no labelled person
+sh17,sh17_train_01977.jpg,21051,hard hat,"[34.4, 149.7, 69.1, 179.9]",hard hat on no labelled person
+sh17,sh17_train_01977.jpg,21052,hard hat,"[318.8, 144.6, 352.6, 189.3]",hard hat on no labelled person
+sh17,sh17_train_01977.jpg,21053,hard hat,"[984.2, 106.9, 1095.8, 210.1]",hard hat on no labelled person
+sh17,sh17_train_02165.jpg,21410,person,"[264.3, 386.6, 285.9, 497.1]","two boxes, nearly the same place"
+sh17,sh17_train_02295.jpg,21679,person,"[85.4, 61.8, 987.8, 854.0]","two boxes, nearly the same place"
+sh17,sh17_train_02451.jpg,21955,hard hat,"[557.5, 523.8, 562.5, 528.3]",under 3 px at the model's size
+sh17,sh17_train_02451.jpg,21956,hard hat,"[608.3, 554.3, 613.7, 560.3]",under 3 px at the model's size
+sh17,sh17_train_02451.jpg,21957,hard hat,"[701.3, 620.3, 709.5, 627.3]",under 3 px at the model's size
+sh17,sh17_train_02451.jpg,21958,hard hat,"[606.7, 578.7, 614.0, 584.8]",under 3 px at the model's size
+sh17,sh17_train_02532.jpg,22130,safety vest,"[1145.3, 348.9, 1280.0, 768.3]",safety vest on no labelled person
+sh17,sh17_train_02572.jpg,22194,person,"[453.6, 0.2, 1279.5, 334.3]","two boxes, nearly the same place"
+sh17,sh17_train_02643.jpg,22311,person,"[462.9, 47.3, 1108.0, 853.0]","two boxes, nearly the same place"
+sh17,sh17_train_02685.jpg,22390,hard hat,"[542.4, 120.7, 759.3, 331.7]",hard hat on no labelled person
+sh17,sh17_train_02685.jpg,22391,hard hat,"[737.9, 53.6, 1034.2, 249.0]",hard hat on no labelled person
+sh17,sh17_train_02705.jpg,22438,person,"[0.3, 157.6, 442.4, 850.0]","two boxes, nearly the same place"
+sh17,sh17_train_02775.jpg,22570,person,"[72.1, 628.3, 854.0, 1280.0]","two boxes, nearly the same place"
+sh17,sh17_train_02783.jpg,22589,person,"[0.2, 0.2, 1261.0, 848.9]","two boxes, nearly the same place"
+sh17,sh17_train_02933.jpg,22848,person,"[839.8, 359.9, 973.9, 651.8]","two boxes, nearly the same place"
+sh17,sh17_train_02936.jpg,22854,person,"[55.3, 35.8, 424.3, 689.4]","two boxes, nearly the same place"
+sh17,sh17_train_02993.jpg,22957,person,"[220.6, 451.6, 336.0, 632.9]","two boxes, nearly the same place"
+sh17,sh17_train_03004.jpg,22976,person,"[346.0, 0.2, 1073.7, 853.0]","two boxes, nearly the same place"
+sh17,sh17_train_03038.jpg,23076,hard hat,"[75.4, 487.0, 99.8, 508.4]",hard hat on no labelled person
+sh17,sh17_train_03049.jpg,23092,hard hat,"[776.2, 128.0, 845.3, 204.4]",hard hat on no labelled person
+sh17,sh17_train_03049.jpg,23093,hard hat,"[1200.6, 13.3, 1280.0, 121.1]",hard hat on no labelled person
+sh17,sh17_train_03049.jpg,23094,hard hat,"[372.2, 101.1, 418.4, 168.5]",hard hat on no labelled person
+sh17,sh17_train_03070.jpg,23139,person,"[577.9, 484.9, 676.5, 732.0]","two boxes, nearly the same place"
+sh17,sh17_train_03106.jpg,23204,person,"[9.4, 16.3, 1280.0, 960.0]","two boxes, nearly the same place"
+sh17,sh17_train_03127.jpg,23239,hard hat,"[700.6, 315.9, 851.0, 423.1]",hard hat on no labelled person
+sh17,sh17_train_03127.jpg,23240,hard hat,"[883.1, 245.6, 947.1, 286.3]",hard hat on no labelled person
+sh17,sh17_train_03127.jpg,23241,safety vest,"[862.4, 309.6, 937.5, 406.1]",safety vest on no labelled person
+sh17,sh17_train_03127.jpg,23242,safety vest,"[658.1, 464.5, 861.3, 790.0]",safety vest on no labelled person
+sh17,sh17_train_03139.jpg,23256,hard hat,"[651.3, 566.4, 654.7, 569.0]",under 3 px at the model's size
+sh17,sh17_train_03139.jpg,23257,hard hat,"[756.3, 622.5, 759.0, 625.5]",under 3 px at the model's size
+sh17,sh17_train_03139.jpg,23258,hard hat,"[719.8, 616.9, 722.8, 619.1]",under 3 px at the model's size
+sh17,sh17_train_03139.jpg,23259,hard hat,"[702.3, 615.9, 704.9, 618.6]",under 3 px at the model's size
+sh17,sh17_train_03139.jpg,23260,hard hat,"[711.3, 621.6, 714.5, 623.8]",under 3 px at the model's size
+sh17,sh17_train_03139.jpg,23261,person,"[566.2, 533.6, 569.6, 542.9]",under 3 px at the model's size
+sh17,sh17_train_03139.jpg,23262,person,"[593.5, 558.9, 597.8, 565.8]",under 3 px at the model's size
+sh17,sh17_train_03139.jpg,23263,person,"[643.4, 565.3, 647.7, 577.1]",under 3 px at the model's size
+sh17,sh17_train_03139.jpg,23264,person,"[650.5, 565.8, 654.9, 576.6]",under 3 px at the model's size
+sh17,sh17_train_03139.jpg,23265,person,"[656.4, 565.3, 662.0, 576.2]",under 3 px at the model's size
+sh17,sh17_train_03139.jpg,23266,person,"[701.0, 615.7, 707.8, 631.9]",under 3 px at the model's size
+sh17,sh17_train_03139.jpg,23267,person,"[711.0, 621.4, 716.4, 630.6]",under 3 px at the model's size
+sh17,sh17_train_03139.jpg,23268,person,"[719.8, 616.1, 724.3, 630.8]",under 3 px at the model's size
+sh17,sh17_train_03139.jpg,23269,person,"[730.5, 619.9, 736.9, 627.2]",under 3 px at the model's size
+sh17,sh17_train_03139.jpg,23270,person,"[734.9, 613.1, 740.5, 626.7]",under 3 px at the model's size
+sh17,sh17_train_03139.jpg,23271,person,"[749.0, 612.7, 754.8, 627.6]",under 3 px at the model's size
+sh17,sh17_train_03139.jpg,23272,person,"[746.7, 612.5, 748.8, 627.2]",under 3 px at the model's size
+sh17,sh17_train_03139.jpg,23273,person,"[755.0, 621.4, 761.0, 638.5]",under 3 px at the model's size
+sh17,sh17_train_03139.jpg,23274,person,"[795.7, 591.1, 800.9, 600.1]",under 3 px at the model's size
+sh17,sh17_train_03139.jpg,23275,person,"[729.6, 585.2, 734.5, 598.0]",under 3 px at the model's size
+sh17,sh17_train_03139.jpg,23276,person,"[720.4, 588.6, 726.2, 599.4]",under 3 px at the model's size
+sh17,sh17_train_03147.jpg,23288,person,"[102.4, 0.0, 853.0, 1279.8]","two boxes, nearly the same place"
+sh17,sh17_train_03179.jpg,23351,person,"[617.8, 790.2, 625.1, 807.9]",under 3 px at the model's size
+sh17,sh17_train_03182.jpg,23367,person,"[525.1, 372.4, 684.3, 805.4]","two boxes, nearly the same place"
+sh17,sh17_train_03222.jpg,23450,person,"[557.5, 545.9, 560.5, 549.7]",under 3 px at the model's size
+sh17,sh17_train_03261.jpg,23521,hard hat,"[54.6, 0.0, 59.9, 4.1]",under 3 px at the model's size
+sh17,sh17_train_03434.jpg,23827,hard hat,"[370.1, 694.4, 485.9, 763.7]",hard hat on no labelled person
+sh17,sh17_train_03434.jpg,23828,safety vest,"[335.6, 791.7, 489.3, 1012.2]",safety vest on no labelled person
+sh17,sh17_train_03434.jpg,23829,safety vest,"[212.2, 784.4, 348.1, 1026.0]",safety vest on no labelled person
+sh17,sh17_train_03481.jpg,23913,person,"[403.5, 807.8, 410.3, 832.9]",under 3 px at the model's size
+sh17,sh17_train_03481.jpg,23914,person,"[401.2, 719.5, 406.9, 736.5]",under 3 px at the model's size
+sh17,sh17_train_03481.jpg,23915,person,"[405.6, 692.3, 409.5, 706.9]",under 3 px at the model's size
+sh17,sh17_train_03481.jpg,23916,person,"[378.7, 738.0, 385.5, 756.6]",under 3 px at the model's size
+sh17,sh17_train_03481.jpg,23917,person,"[412.9, 740.7, 416.3, 756.1]",under 3 px at the model's size
+sh17,sh17_train_03481.jpg,23918,person,"[410.8, 806.8, 417.1, 833.5]",under 3 px at the model's size
+sh17,sh17_train_03481.jpg,23919,person,"[394.4, 721.0, 399.1, 738.0]",under 3 px at the model's size
+sh17,sh17_train_03535.jpg,24003,hard hat,"[642.7, 479.1, 647.0, 483.4]",under 3 px at the model's size
+sh17,sh17_train_03535.jpg,24003,hard hat,"[642.7, 479.1, 647.0, 483.4]",hard hat on no labelled person
+sh17,sh17_train_03607.jpg,24168,hard hat,"[847.0, 493.8, 865.7, 513.6]",hard hat on no labelled person
+sh17,sh17_train_03607.jpg,24169,hard hat,"[1041.3, 487.4, 1058.8, 504.3]",hard hat on no labelled person
+sh17,sh17_train_03607.jpg,24172,hard hat,"[486.1, 372.1, 501.4, 389.3]",hard hat on no labelled person
+sh17,sh17_train_03619.jpg,24197,person,"[423.2, 24.8, 853.4, 1140.5]","two boxes, nearly the same place"
+sh17,sh17_train_03648.jpg,24244,hard hat,"[558.6, 364.1, 571.9, 371.0]",under 3 px at the model's size
+sh17,sh17_train_03653.jpg,24259,hard hat,"[683.1, 398.3, 703.7, 417.8]",hard hat on no labelled person
+sh17,sh17_train_04087.jpg,25104,hard hat,"[860.8, 481.4, 903.1, 511.2]",hard hat on no labelled person
+sh17,sh17_train_04159.jpg,25251,person,"[712.8, 747.5, 720.0, 772.7]",under 3 px at the model's size
+sh17,sh17_train_04159.jpg,25275,person,"[670.1, 413.8, 676.9, 427.3]",under 3 px at the model's size
+sh17,sh17_train_04159.jpg,25276,person,"[712.9, 384.8, 719.4, 395.4]",under 3 px at the model's size
+sh17,sh17_train_04159.jpg,25283,person,"[617.6, 322.9, 623.1, 347.1]",under 3 px at the model's size
+sh17,sh17_train_04159.jpg,25284,person,"[622.9, 322.7, 628.6, 345.6]",under 3 px at the model's size
+sh17,sh17_train_04159.jpg,25285,person,"[631.5, 327.3, 638.9, 348.9]",under 3 px at the model's size
+sh17,sh17_train_04159.jpg,25286,person,"[638.9, 322.7, 645.9, 345.8]",under 3 px at the model's size
+sh17,sh17_train_04165.jpg,25300,safety vest,"[970.8, 290.8, 1129.6, 480.9]",safety vest on no labelled person
+sh17,sh17_train_04240.jpg,25437,hard hat,"[1226.0, 740.6, 1231.7, 746.0]",under 3 px at the model's size
+sh17,sh17_train_04388.jpg,25692,hard hat,"[15.5, 605.6, 107.7, 678.9]",hard hat on no labelled person
+sh17,sh17_train_04388.jpg,25693,hard hat,"[334.1, 529.3, 555.8, 700.0]",hard hat on no labelled person
+sh17,sh17_train_04434.jpg,25805,person,"[0.0, 217.8, 387.4, 727.0]","two boxes, nearly the same place"
+sh17,sh17_train_04439.jpg,25823,hard hat,"[702.5, 94.2, 879.5, 230.1]",hard hat on no labelled person
+sh17,sh17_train_04516.jpg,25967,safety vest,"[1049.4, 540.4, 1084.7, 559.5]",safety vest on no labelled person
+sh17,sh17_train_04516.jpg,25968,safety vest,"[608.1, 628.9, 643.4, 658.7]",safety vest on no labelled person
+sh17,sh17_train_04521.jpg,25998,person,"[369.4, 592.9, 373.9, 614.1]",under 3 px at the model's size
+sh17,sh17_train_04521.jpg,25999,person,"[364.9, 594.6, 370.0, 614.6]",under 3 px at the model's size
+sh17,sh17_train_04521.jpg,26000,person,"[362.4, 592.9, 367.5, 613.5]",under 3 px at the model's size
+sh17,sh17_train_04521.jpg,26001,person,"[357.4, 595.4, 361.6, 614.1]",under 3 px at the model's size
+sh17,sh17_train_04521.jpg,26002,person,"[354.1, 594.8, 358.5, 613.0]",under 3 px at the model's size
+sh17,sh17_train_04521.jpg,26003,person,"[348.2, 592.9, 354.6, 611.3]",under 3 px at the model's size
+sh17,sh17_train_04521.jpg,26004,person,"[325.1, 593.7, 329.8, 603.8]",under 3 px at the model's size
+sh17,sh17_train_04521.jpg,26005,person,"[318.7, 590.4, 324.5, 607.9]",under 3 px at the model's size
+sh17,sh17_train_04521.jpg,26006,person,"[309.7, 588.4, 316.2, 606.3]",under 3 px at the model's size
+sh17,sh17_train_04521.jpg,26008,person,"[181.5, 553.9, 188.7, 580.1]",under 3 px at the model's size
+sh17,sh17_train_04521.jpg,26010,person,"[162.5, 554.4, 169.5, 578.1]",under 3 px at the model's size
+sh17,sh17_train_04521.jpg,26012,person,"[145.0, 545.8, 151.9, 570.6]",under 3 px at the model's size
+sh17,sh17_train_04630.jpg,26182,safety vest,"[1169.9, 624.0, 1242.5, 785.7]",safety vest on no labelled person
+sh17,sh17_train_04637.jpg,26193,hard hat,"[384.1, 668.1, 390.2, 673.5]",under 3 px at the model's size
+sh17,sh17_train_04637.jpg,26194,hard hat,"[479.2, 678.1, 485.0, 686.4]",under 3 px at the model's size
+sh17,sh17_train_04637.jpg,26195,hard hat,"[513.6, 626.0, 518.4, 631.5]",under 3 px at the model's size
+sh17,sh17_train_04637.jpg,26196,hard hat,"[556.7, 596.6, 563.7, 604.4]",under 3 px at the model's size
+sh17,sh17_train_04637.jpg,26197,hard hat,"[614.2, 602.7, 621.2, 610.2]",under 3 px at the model's size
+sh17,sh17_train_04637.jpg,26199,hard hat,"[176.7, 524.2, 182.2, 529.2]",under 3 px at the model's size
+sh17,sh17_train_04637.jpg,26200,hard hat,"[546.1, 456.8, 549.5, 460.7]",under 3 px at the model's size
+sh17,sh17_train_04637.jpg,26200,hard hat,"[546.1, 456.8, 549.5, 460.7]",hard hat on no labelled person
+sh17,sh17_train_04637.jpg,26201,hard hat,"[538.6, 459.6, 541.6, 462.1]",under 3 px at the model's size
+sh17,sh17_train_04637.jpg,26201,hard hat,"[538.6, 459.6, 541.6, 462.1]",hard hat on no labelled person
+sh17,sh17_train_04637.jpg,26202,hard hat,"[535.8, 457.7, 538.3, 462.0]",under 3 px at the model's size
+sh17,sh17_train_04637.jpg,26202,hard hat,"[535.8, 457.7, 538.3, 462.0]",hard hat on no labelled person
+sh17,sh17_train_04637.jpg,26203,hard hat,"[533.1, 459.3, 535.9, 461.8]",under 3 px at the model's size
+sh17,sh17_train_04637.jpg,26203,hard hat,"[533.1, 459.3, 535.9, 461.8]",hard hat on no labelled person
+sh17,sh17_train_04637.jpg,26204,hard hat,"[631.1, 456.8, 633.6, 460.1]",under 3 px at the model's size
+sh17,sh17_train_04637.jpg,26205,hard hat,"[620.0, 456.5, 622.5, 459.4]",under 3 px at the model's size
+sh17,sh17_train_04637.jpg,26206,hard hat,"[601.4, 672.0, 608.0, 681.8]",under 3 px at the model's size
+sh17,sh17_train_04637.jpg,26207,hard hat,"[903.3, 638.5, 908.4, 642.6]",under 3 px at the model's size
+sh17,sh17_train_04637.jpg,26208,hard hat,"[879.5, 584.1, 885.3, 589.4]",under 3 px at the model's size
+sh17,sh17_train_04637.jpg,26209,hard hat,"[862.7, 582.8, 866.1, 586.3]",under 3 px at the model's size
+sh17,sh17_train_04637.jpg,26210,hard hat,"[902.8, 688.9, 909.2, 696.2]",under 3 px at the model's size
+sh17,sh17_train_04637.jpg,26211,hard hat,"[915.2, 622.4, 921.2, 627.1]",under 3 px at the model's size
+sh17,sh17_train_04637.jpg,26212,hard hat,"[916.2, 578.9, 921.2, 583.5]",under 3 px at the model's size
+sh17,sh17_train_04637.jpg,26213,hard hat,"[856.7, 301.2, 861.1, 304.9]",under 3 px at the model's size
+sh17,sh17_train_04637.jpg,26213,hard hat,"[856.7, 301.2, 861.1, 304.9]",hard hat on no labelled person
+sh17,sh17_train_04637.jpg,26214,hard hat,"[913.4, 323.9, 917.5, 327.3]",under 3 px at the model's size
+sh17,sh17_train_04637.jpg,26214,hard hat,"[913.4, 323.9, 917.5, 327.3]",hard hat on no labelled person
+sh17,sh17_train_04637.jpg,26215,hard hat,"[940.5, 327.8, 944.1, 331.1]",under 3 px at the model's size
+sh17,sh17_train_04637.jpg,26215,hard hat,"[940.5, 327.8, 944.1, 331.1]",hard hat on no labelled person
+sh17,sh17_train_04637.jpg,26216,hard hat,"[883.9, 676.2, 890.9, 682.8]",under 3 px at the model's size
+sh17,sh17_train_04637.jpg,26217,hard hat,"[935.0, 686.8, 942.0, 694.0]",under 3 px at the model's size
+sh17,sh17_train_04637.jpg,26218,hard hat,"[924.4, 627.1, 929.1, 631.8]",under 3 px at the model's size
+sh17,sh17_train_04637.jpg,26219,hard hat,"[1070.9, 461.5, 1073.9, 464.1]",under 3 px at the model's size
+sh17,sh17_train_04637.jpg,26220,hard hat,"[1022.0, 461.5, 1024.5, 464.5]",under 3 px at the model's size
+sh17,sh17_train_04637.jpg,26221,hard hat,"[981.9, 562.2, 984.2, 566.1]",under 3 px at the model's size
+sh17,sh17_train_04637.jpg,26221,hard hat,"[981.9, 562.2, 984.2, 566.1]",hard hat on no labelled person
+sh17,sh17_train_04637.jpg,26222,hard hat,"[856.2, 572.8, 860.0, 576.9]",under 3 px at the model's size
+sh17,sh17_train_04637.jpg,26223,hard hat,"[874.5, 560.8, 878.3, 564.4]",under 3 px at the model's size
+sh17,sh17_train_04637.jpg,26223,hard hat,"[874.5, 560.8, 878.3, 564.4]",hard hat on no labelled person
+sh17,sh17_train_04637.jpg,26224,hard hat,"[810.3, 572.0, 814.1, 576.1]",under 3 px at the model's size
+sh17,sh17_train_04637.jpg,26224,hard hat,"[810.3, 572.0, 814.1, 576.1]",hard hat on no labelled person
+sh17,sh17_train_04637.jpg,26242,safety vest,"[879.7, 589.2, 887.0, 601.3]",under 3 px at the model's size
+sh17,sh17_train_04637.jpg,26244,safety vest,"[861.7, 587.4, 867.2, 595.5]",under 3 px at the model's size
+sh17,sh17_train_04637.jpg,26245,hard hat,"[493.8, 459.4, 496.9, 463.2]",under 3 px at the model's size
+sh17,sh17_train_04637.jpg,26245,hard hat,"[493.8, 459.4, 496.9, 463.2]",hard hat on no labelled person
+sh17,sh17_train_04637.jpg,26246,hard hat,"[553.0, 370.8, 555.0, 373.4]",under 3 px at the model's size
+sh17,sh17_train_04637.jpg,26246,hard hat,"[553.0, 370.8, 555.0, 373.4]",hard hat on no labelled person
+sh17,sh17_train_04637.jpg,26247,hard hat,"[540.5, 371.1, 543.4, 373.9]",under 3 px at the model's size
+sh17,sh17_train_04637.jpg,26247,hard hat,"[540.5, 371.1, 543.4, 373.9]",hard hat on no labelled person
+sh17,sh17_train_04637.jpg,26248,safety vest,"[895.9, 490.4, 903.4, 496.7]",under 3 px at the model's size
+sh17,sh17_train_04637.jpg,26249,hard hat,"[893.6, 489.9, 896.1, 493.4]",under 3 px at the model's size
+sh17,sh17_train_04637.jpg,26250,safety vest,"[793.6, 456.8, 798.3, 462.1]",under 3 px at the model's size
+sh17,sh17_train_04637.jpg,26250,safety vest,"[793.6, 456.8, 798.3, 462.1]",safety vest on no labelled person
+sh17,sh17_train_04637.jpg,26251,safety vest,"[855.6, 304.8, 862.0, 312.3]",under 3 px at the model's size
+sh17,sh17_train_04637.jpg,26251,safety vest,"[855.6, 304.8, 862.0, 312.3]",safety vest on no labelled person
+sh17,sh17_train_04637.jpg,26252,safety vest,"[875.5, 314.2, 881.6, 320.4]",under 3 px at the model's size
+sh17,sh17_train_04637.jpg,26252,safety vest,"[875.5, 314.2, 881.6, 320.4]",safety vest on no labelled person
+sh17,sh17_train_04637.jpg,26253,safety vest,"[939.1, 332.0, 943.6, 338.9]",under 3 px at the model's size
+sh17,sh17_train_04637.jpg,26253,safety vest,"[939.1, 332.0, 943.6, 338.9]",safety vest on no labelled person
+sh17,sh17_train_04637.jpg,26254,hard hat,"[896.4, 475.4, 900.2, 478.8]",under 3 px at the model's size
+sh17,sh17_train_04637.jpg,26255,hard hat,"[567.8, 755.6, 576.6, 762.0]",under 3 px at the model's size
+sh17,sh17_train_04637.jpg,26256,hard hat,"[928.8, 573.8, 932.0, 576.4]",under 3 px at the model's size
+sh17,sh17_train_04637.jpg,26256,hard hat,"[928.8, 573.8, 932.0, 576.4]",hard hat on no labelled person
+sh17,sh17_train_04637.jpg,26266,person,"[628.1, 456.0, 633.6, 464.3]",under 3 px at the model's size
+sh17,sh17_train_04637.jpg,26267,person,"[618.8, 457.1, 625.0, 465.4]",under 3 px at the model's size
+sh17,sh17_train_04637.jpg,26278,person,"[860.8, 581.0, 868.3, 596.8]",under 3 px at the model's size
+sh17,sh17_train_04637.jpg,26281,person,"[906.2, 475.7, 912.8, 495.7]",under 3 px at the model's size
+sh17,sh17_train_04637.jpg,26282,person,"[1021.7, 461.3, 1026.3, 470.7]",under 3 px at the model's size
+sh17,sh17_train_04637.jpg,26283,person,"[1070.9, 462.0, 1074.1, 466.2]",under 3 px at the model's size
+sh17,sh17_train_04637.jpg,26286,safety vest,"[906.9, 479.3, 912.7, 486.2]",under 3 px at the model's size
+sh17,sh17_train_04637.jpg,26287,safety vest,"[895.8, 478.8, 901.1, 487.9]",under 3 px at the model's size
+sh17,sh17_train_04801.jpg,26601,hard hat,"[707.0, 234.5, 716.5, 242.0]",under 3 px at the model's size
+sh17,sh17_train_04841.jpg,26684,person,"[752.0, 173.6, 1182.1, 853.0]","two boxes, nearly the same place"
+sh17,sh17_train_04870.jpg,26748,hard hat,"[232.6, 97.5, 323.2, 154.3]",hard hat on no labelled person
+sh17,sh17_train_04898.jpg,26783,person,"[0.3, 104.3, 671.2, 851.4]","two boxes, nearly the same place"
+sh17,sh17_train_04977.jpg,26911,hard hat,"[799.0, 530.0, 830.3, 549.7]",hard hat on no labelled person
+sh17,sh17_train_04977.jpg,26912,hard hat,"[492.4, 488.3, 524.4, 512.3]",hard hat on no labelled person
+sh17,sh17_train_05287.jpg,27486,person,"[474.2, 664.4, 478.6, 669.7]",under 3 px at the model's size
+sh17,sh17_train_05287.jpg,27502,person,"[634.4, 875.6, 641.9, 893.6]",under 3 px at the model's size
+sh17,sh17_train_05498.jpg,27910,hard hat,"[286.7, 572.4, 334.0, 607.6]",hard hat on no labelled person
+sh17,sh17_train_05498.jpg,27911,hard hat,"[285.7, 434.1, 317.5, 486.2]",hard hat on no labelled person
+sh17,sh17_train_05633.jpg,28162,person,"[546.2, 566.4, 552.6, 583.4]",under 3 px at the model's size
+sh17,sh17_train_05633.jpg,28164,person,"[552.0, 567.4, 556.1, 581.4]",under 3 px at the model's size
+sh17,sh17_train_05638.jpg,28177,hard hat,"[0.2, 333.0, 40.6, 355.5]",hard hat on no labelled person
+sh17,sh17_train_05703.jpg,28298,person,"[0.2, 11.1, 785.5, 854.0]","two boxes, nearly the same place"
+sh17,sh17_train_05855.jpg,28594,person,"[627.8, 436.9, 634.7, 455.6]",under 3 px at the model's size
+sh17,sh17_train_05927.jpg,28713,person,"[0.2, 0.2, 436.3, 1210.8]","two boxes, nearly the same place"
+sh17,sh17_train_06120.jpg,29062,person,"[535.8, 228.4, 937.3, 882.0]","two boxes, nearly the same place"
+sh17,sh17_train_06126.jpg,29076,person,"[339.3, 271.6, 853.0, 1277.0]","two boxes, nearly the same place"
+sh17,sh17_train_06450.jpg,29678,person,"[620.8, 420.0, 627.7, 444.0]",under 3 px at the model's size

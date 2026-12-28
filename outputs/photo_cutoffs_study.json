@@ -1,0 +1,130 @@
+{
+ "boxes": "halves_joined_s95",
+ "rule": "all photos are counted together. A person's cut-off has the highest F2 (finding counts twice as much, because a person\nwho is not found hides a violation), a hat's and a vest's the highest F1. Of cut-offs within 0.005 of the best, the lowest is\ntaken for a person and the highest for a hat or vest, because a hat that is not there hides a violation too.",
+ "chosen": {
+  "person": 0.45,
+  "hard hat": 0.6,
+  "safety vest": 0.65
+ },
+ "at chosen": {
+  "person": {
+   "43 photos": {
+    "labelled": 167,
+    "precision": 0.788,
+    "recall": 0.737,
+    "F": 0.7464
+   },
+   "plant cameras": {
+    "labelled": 398,
+    "precision": 0.8,
+    "recall": 0.935,
+    "F": 0.9042
+   },
+   "SH17": {
+    "labelled": 473,
+    "precision": 0.859,
+    "recall": 0.939,
+    "F": 0.9215
+   },
+   "all": {
+    "labelled": 1038,
+    "precision": 0.825,
+    "recall": 0.905,
+    "F": 0.8875
+   }
+  },
+  "hard hat": {
+   "43 photos": {
+    "labelled": 126,
+    "precision": 0.967,
+    "recall": 0.69,
+    "F": 0.8056
+   },
+   "SH17": {
+    "labelled": 19,
+    "precision": 0.524,
+    "recall": 0.579,
+    "F": 0.55
+   },
+   "all": {
+    "labelled": 145,
+    "precision": 0.883,
+    "recall": 0.676,
+    "F": 0.7656
+   }
+  },
+  "safety vest": {
+   "43 photos": {
+    "labelled": 60,
+    "precision": 0.88,
+    "recall": 0.733,
+    "F": 0.8
+   },
+   "SH17": {
+    "labelled": 9,
+    "precision": 0.556,
+    "recall": 0.556,
+    "F": 0.5556
+   },
+   "all": {
+    "labelled": 69,
+    "precision": 0.831,
+    "recall": 0.71,
+    "F": 0.7656
+   }
+  }
+ },
+ "F": {
+  "person": {
+   "0.1": 0.3665,
+   "0.15": 0.5802,
+   "0.2": 0.7155,
+   "0.25": 0.7956,
+   "0.3": 0.8415,
+   "0.35": 0.8645,
+   "0.4": 0.88,
+   "0.45": 0.8875,
+   "0.5": 0.8874,
+   "0.55": 0.8826,
+   "0.6": 0.8666,
+   "0.65": 0.8444,
+   "0.7": 0.8197,
+   "0.75": 0.7695,
+   "0.8": 0.6945
+  },
+  "hard hat": {
+   "0.1": 0.3423,
+   "0.15": 0.4972,
+   "0.2": 0.5953,
+   "0.25": 0.6495,
+   "0.3": 0.6944,
+   "0.35": 0.7359,
+   "0.4": 0.7658,
+   "0.45": 0.7697,
+   "0.5": 0.7692,
+   "0.55": 0.7704,
+   "0.6": 0.7656,
+   "0.65": 0.7429,
+   "0.7": 0.6725,
+   "0.75": 0.5222,
+   "0.8": 0.3182
+  },
+  "safety vest": {
+   "0.1": 0.2016,
+   "0.15": 0.3289,
+   "0.2": 0.4251,
+   "0.25": 0.5263,
+   "0.3": 0.6349,
+   "0.35": 0.6517,
+   "0.4": 0.6826,
+   "0.45": 0.7215,
+   "0.5": 0.7568,
+   "0.55": 0.7571,
+   "0.6": 0.7519,
+   "0.65": 0.7656,
+   "0.7": 0.7438,
+   "0.75": 0.6606,
+   "0.8": 0.5263
+  }
+ }
+}

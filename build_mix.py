@@ -28,6 +28,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
 from analysis.check_public import duplicates  # noqa: E402
+from paths import STORE  # noqa: E402
 from prepare_public import apply_helmet_review, load  # noqa: E402
 
 TESTS = ["chv_test", "sh17_val", "sfchd_train", "sfchd_val"]
@@ -44,7 +45,7 @@ def dataset_of(name, file_name):
 # ------------------------------------------------------------------------- run
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("public", nargs="?", default="D:/Downloads new/ppe_datasets")
+    parser.add_argument("public", nargs="?", default=f"{STORE}/ppe_datasets")
     parser.add_argument("--sets", nargs="+", default=["chv_train", "chv_valid", "sh17_train",
                                                               "hfppe_train", "hfppe_valid", "hfppe_test"])
     parser.add_argument("--out", default="data_mix")
