@@ -19,7 +19,16 @@ import numpy as np
 import torch
 from torch import distributed as dist
 
-from detector_v2 import DetectorV2, decode_v2, loss_v2, place, ready, start_from
+from detector_v2 import STRIDE, DetectorV2, decode_v2, loss_v2, place, places, ready, start_from
+
+
+def relight(image):
+    """Light, contrast and a little colour shift, for 8 of 10 photos."""
+    if random.random() >= 0.8:
+        return image
+    gain = random.uniform(0.6, 1.4) * np.array([random.uniform(0.9, 1.1) for _ in range(3)])
+    table = np.clip((np.arange(256)[:, None] - 128) * gain + 128 + random.uniform(-30, 30), 0, 255).astype(np.uint8)
+    return cv2.LUT(image, table[None])
 
 
 class CocoPhotos(torch.utils.data.Dataset):
@@ -55,10 +64,8 @@ class CocoPhotos(torch.utils.data.Dataset):
             flip = random.random() < 0.5
             dx, dy = (random.uniform(min(0, self.size - s * scale), max(0, self.size - s * scale)) for s in (width, height))
         image = place(image, self.size, scale, dx, dy, flip)
-        if self.train and random.random() < 0.8:  # light, contrast and a little colour shift
-            gain = random.uniform(0.6, 1.4) * np.array([random.uniform(0.9, 1.1) for _ in range(3)])
-            table = np.clip((np.arange(256)[:, None] - 128) * gain + 128 + random.uniform(-30, 30), 0, 255).astype(np.uint8)
-            image = cv2.LUT(image, table[None])
+        if self.train:
+            image = relight(image)
         x, y, w, h, c = objects.T
         x1 = (width - x - w if flip else x) * scale + dx
         full = np.stack([x1, y * scale + dy, x1 + w * scale, (y + h) * scale + dy], 1)
@@ -182,9 +189,16 @@ def fit(plain, ema, loader, sampler, args, rank, world, device, extra, groups=No
             break
         for group, lr in zip(optimizer.param_groups, top):
             group["lr"] = lr * min(1, (step + 1) / warmup) * (0.01 + 0.99 * 0.5 * (1 + math.cos(math.pi * share)))
+        if hasattr(loader.dataset, "progress"):
+            loader.dataset.progress.fill_(share)
+        blank = unknown(index) if unknown else None
+        sure = labels >= 0  # below 0: a place where class -label - 1 may be present, but nobody can tell
+        if not sure.all():
+            blank = places(boxes[~sure], -labels[~sure] - 1, photo[~sure], len(images), plain.num_classes, *(s // STRIDE for s in images.shape[1:3]))
+            boxes, labels, photo = boxes[sure], labels[sure], photo[sure]
         with torch.autocast(device.type, enabled=device.type == "cuda"):
             out = model(ready(images, device))
-        loss, parts = loss_v2(out, boxes.to(device), labels.to(device), photo.to(device), unknown(index).to(device) if unknown else None)
+        loss, parts = loss_v2(out, boxes.to(device), labels.to(device), photo.to(device), None if blank is None else blank.to(device))
         optimizer.zero_grad(set_to_none=True)
         scaler.scale(loss).backward()
         scaler.unscale_(optimizer)

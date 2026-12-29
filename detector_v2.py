@@ -143,6 +143,15 @@ def encode(boxes, labels, photo, batch, num_classes, box_classes, height, width)
     return heat.view(batch, num_classes, height, width), (g // box_classes, g % box_classes, y, x), boxes[winner], weight
 
 
+def places(boxes, labels, photo, batch, num_classes, height, width):
+    """B x C x H x W, 1 at the cells whose middle lies in one of these boxes (N x 4 px) of that photo and class."""
+    mask = torch.zeros(batch, num_classes, height, width)
+    cells = (boxes / STRIDE - 0.5).ceil().clamp(min=0).long().tolist()
+    for (x1, y1, x2, y2), c, p in zip(cells, labels.tolist(), photo.tolist()):
+        mask[p, c, y1:y2, x1:x2] = 1
+    return mask
+
+
 def corners(side, x, y):
     """Boxes (x1, y1, x2, y2 in px) from the cells x, y and the distances to the four sides."""
     px, py = (x + 0.5) * STRIDE, (y + 0.5) * STRIDE
