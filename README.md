@@ -1,0 +1,24 @@
+# Inspection assurance
+
+Can we trust what an AI safety inspection decided? This project checks which workers a model missed, compares two
+configurations, and repeats a decision under another rule. **Work in progress. The client in it is invented.**
+
+## Run it
+
+Needs Python 3.13 and PostgreSQL 17.
+
+```
+python -m venv .venv
+.venv/Scripts/pip install -c requirements.lock -e ".[dev]"
+copy .env.example .env                        (then put in your own passwords)
+.venv/Scripts/python scripts/setup_database.py
+.venv/Scripts/uvicorn assure.api.app:app      (http://127.0.0.1:8000, API pages under /docs)
+.venv/Scripts/pytest
+```
+
+How it is built and why: [docs/architecture.md](docs/architecture.md).
+
+## Limits
+
+The detectors may be used for non-commercial purposes only, because part of their training photos is CC BY-NC-SA 4.0.
+No result here certifies that a place is safe.

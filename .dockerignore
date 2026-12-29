@@ -1,0 +1,8 @@
+*
+!src
+!migrations
+!alembic.ini
+!models.json
+!pyproject.toml
+!requirements.lock
+**/__pycache__
