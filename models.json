@@ -1,0 +1,82 @@
+[
+  {
+    "sha256": "d3cbcbc895b7f7a9944077b4e0ffd0e3c2891423f7c9a26f6227197515fa4bfe",
+    "manifest": {
+      "name": "own-cnn-v2",
+      "weights": [
+        "90bc6f850c80091fb67d9f58df4d20a278dd1333a2ee6b25e574b5f9e6c0ff4d"
+      ],
+      "code": {
+        "detector_v2.py": "6e6ad4b44e4e02aacc109bea4706067e45bb0bb0d3aa16f4fd2a7fdb3b61dfb3",
+        "own_detector.py": "5f2f909162cdcf8b329ef112d1c06f43b3d40a92dec5756c5e36ead8449cb710",
+        "photo_detector.py": "8aed9aadce2aaf15b836c7ccd068b095b31bf218e9381e1dc31787953638fb50"
+      },
+      "settings": {},
+      "input": {
+        "size": 640,
+        "passes": "whole photo"
+      },
+      "lowest_score": 0.05,
+      "finds": [
+        "person",
+        "hard_hat",
+        "safety_vest",
+        "hivis_jacket"
+      ],
+      "judges": [
+        "person",
+        "hard_hat",
+        "safety_vest"
+      ],
+      "cutoffs": {
+        "person": 0.25,
+        "hard_hat": 0.35,
+        "safety_vest": 0.25
+      },
+      "licence": "Non-commercial use only: part of the training photos is CC BY-NC-SA 4.0"
+    }
+  },
+  {
+    "sha256": "f452499ec1296b5ee7e6f737073427246c78c7945d9be2b1b7a9c689488f2ce1",
+    "manifest": {
+      "name": "photo-pair",
+      "weights": [
+        "91bbad6397563bf5bf682df7562946e44e6c93a13a455e1bea4c4766e0697061",
+        "851d2826343b6224559df73c1d2bab48b9cf0b4e7468ce618fb4e0b01e34f2b1"
+      ],
+      "code": {
+        "photo_detector.py": "8aed9aadce2aaf15b836c7ccd068b095b31bf218e9381e1dc31787953638fb50"
+      },
+      "settings": {
+        "rtdetr/config.json": "f70e0e4a6f94f571dbef187a51ba9fae38e6ed43f27fc8f4a6630991fcf54ca2",
+        "rtdetr/preprocessor_config.json": "ad23fcbc83d9a6d60dc1982d1db56ec128da9621b8344cee8ef948f95ad7d551",
+        "dfine/config.json": "9cd94e869a2eb1c7483424023a9411e4d11fea9f235a0362c409bb470619bbd4",
+        "dfine/preprocessor_config.json": "ad23fcbc83d9a6d60dc1982d1db56ec128da9621b8344cee8ef948f95ad7d551"
+      },
+      "input": {
+        "passes": "whole photo and two enlarged halves",
+        "joined": "weighted box fusion, overlap 0.6"
+      },
+      "lowest_score": 0.02,
+      "finds": [
+        "person",
+        "hard_hat",
+        "safety_vest",
+        "hivis_jacket"
+      ],
+      "judges": [
+        "person",
+        "hard_hat",
+        "safety_vest",
+        "hivis_jacket"
+      ],
+      "cutoffs": {
+        "person": 0.45,
+        "hard_hat": 0.6,
+        "safety_vest": 0.65,
+        "hivis_jacket": 0.4
+      },
+      "licence": "Non-commercial use only: part of the training photos is CC BY-NC-SA 4.0"
+    }
+  }
+]
