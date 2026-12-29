@@ -1338,3 +1338,65 @@ mAP = score from 0 to 1 for finding objects. NMS = removing overlapping duplicat
 * **The weak point of the app:** about one in ten people without a hat or a vest is told to wear one (24 hats, 24 vests). These photos were chosen with many look-alikes and bare heads, so the share on a site can differ.
 * **Limits:** labels by image models, open photos and no site cameras, persons just under the agreement limit (D125). mAP50 is saved with the scores but is not a result (D124).
 * **These photos are used up for choosing cut-offs.** Whoever tunes on them ends their use as a closed test.
+
+### D129. What holds the own CNN back: not light or blur, but new scenes, crowds and tiny people (2026-12-29)
+* **Photo quality, judged by a person:** 60 training people, chosen for the darkest, brightest, most blurred, flattest and smallest. 48 good, 6 poor, 3 bad, 3 hidden. Nearly all dark, bright and blurred ones are easy to judge; all 3 bad ones are under 9 px wide at 640 px. **Decision: photos are not removed for light or blur. What counts is size.**
+* **Where version 2 misses people** (0.25, overlap 0.5): 70 of 251 on the 77 development photos, 77 of 472 on SH17, 62 of 398 on plant photos. Small people are missed in 62 to 67% of the cases on the first two. Clear people who overlap another one by more than 30%: 28 of 57 missed, others 20 of 151.
+* Of the 48 clear people missed on the development photos, 24 have a box in the right place with too low a score, 13 a bad box, 11 nothing. The photo pair finds 27 of the 48. So the network is unsure on new scenes more than it is blind.
+* **Tried and dropped:** marking people by the head instead of the middle (the head is covered just as often: 54 and 55% missed); two enlarged halves for version 2 (person mAP50 73.6 against 74.1, 175 against 174 people found at 50 false boxes).
+* **SH17 validation is no new scene:** 233 of its 300 test photos have a training photo within 20 picture numbers on the photo site they come from, so mostly the same photo shoot. By chance it would be about 1%. It stays a guard against losses, not a proof of progress. People found are close anyway (84% near, 82% other).
+* **Limits:** small development set; causes were counted, not proven by training. D132 is the test.
+
+### D130. A second look at every hat does not pass (2026-12-29)
+* **Idea:** a small classifier looks at each shown hat again, enlarged, and removes caps, hoods and bare heads. Trained on 6,317 training crops, threshold frozen at 95% of the real hats on held-out photo shoots.
+* **Test on 208 photos** of the Hard Hats collection with at least one bare head, never trained on by either system. 66 finds were judged by a person without seeing the check's opinion, the others follow the labels.
+
+  | Check on the features of | System | Real hats kept (limit 95%) | False hats left | Higher cut-off with as many real hats |
+  |---|---|---|---|---|
+  | own CNN | own CNN version 2 | 435 of 480, 90.6% | 5 of 17 | 8 |
+  | D-FINE | own CNN version 2 | 440 of 480, 91.7% | 5 of 17 | 8 |
+  | own CNN | photo pair | 434 of 474, 91.6% | 5 of 6 | 3 |
+  | D-FINE | photo pair | 443 of 474, 93.5% | 4 of 6 | 3 |
+
+* **Decision: the apps stay as they are.** Every version loses more than 5% of the real hats. For the pair a higher cut-off does the same or better. The development photos were not looked at any more, because the rule had already failed.
+* **Limits:** few false hats (17 and 6). The photos hold mostly bare heads and few caps, so look-alikes are tested less than wished.
+
+### D131. Vests found by the photo pair may not teach unchecked (2026-12-29)
+* 120 finds on the new photos, judged by a person. Rule fixed before: 59 of 60 sure vests must be right. **50 of 60 are** (5 are jackets, 5 neither). Of 30 sure jackets 12 are right, and 5 of 30 people without a find do wear something.
+* **Decision:** only garments that a person has confirmed teach. 500 more are being judged, one per photo.
+
+### D132. Training test "careful" and "mosaic", fixed before the start (2026-12-29)
+* **Status: dropped before any run, see D133.** It was queued once and withdrawn before it ran.
+* **Careful:** places that nobody can judge cost nothing: people under 10 px and hats and vests under 5 px after scaling, what is left of objects cut off by the edge, and "don't know" boxes. Before, these counted as background, or the whole photo was left out (228 photos).
+* **Mosaic:** the same, and half of the pictures are made of four photos, except in the last 15% of the training. More people and more scenes per step.
+* All else as in the controls (80.7 and 80.9). **Marks of D106:** mean gain of at least 3 points, both runs above both controls, 95% interval above 0, SH17 and plant people lose at most 1 point. A kind that gains less than 1 point with its first seed gets no second one.
+* False hats of these runs and of the controls are counted only on the 100 bare-head photos of D130 that are not in the training list (108 are).
+* Without the new options the training is unchanged, compared picture by picture. That covers the pictures and boxes that go in; the training step has new code only for marked places.
+
+### D133. The next training: longer start, judged garments, more crowds; "careful" and "mosaic" are dropped (CPU only, 2026-12-29)
+* **Why the plan of D132 is dropped** (12,000 pictures per kind, real loading code): the size mask of "careful" removes 1.7% of the people, all of them under 10 px, although the controls find 75% of the 12 people of 5 to 10 px on plant photos. That PPE cannot be judged does not mean that the person cannot. "Mosaic" shows more and smaller objects, but the share of crowded people stays at 15%. A paper on crowds measures 0.9 and 1.9 points AP50 less with mosaic than its strong baselines (arXiv 2211.12110, Table 1).
+* **D112 is corrected in one point.** The longer COCO start was stopped by mAP50 (+0.9). Per worker it looks better, but with the new list its mAP50 is 1.5 points under the controls and its vest AP50 the lowest of all runs (77.2):
+
+  | Run | Hat and vest both right, of 200 | People with a false "worn" | Crowded people found, of 137 | Free people found, of 535 | "Vest" on other clothes, of 75 |
+  |---|---|---|---|---|---|
+  | old_43 | 132 | 9 | 85 | 476 | 22 |
+  | new_43 | 130 | 12 | 87 | 478 | 18 |
+  | new_44 | 125 | 12 | 86 | 479 | 20 |
+  | longer_old_43 | 135 | 12 | 96 | 484 | 23 |
+  | longer_new_43 | 139 | 11 | 101 | 494 | 18 |
+
+  Two runs against two: +6.0 workers (-4.0 to 15.5), on SH17 +8.5 crowded people (3.0 to 15.0) at equal false boxes. Seen after the fact, so a fresh seed decides.
+* **Crowds:** on photos it was trained on, new_43 finds 73% of the crowded and 93% of the free people, longer_new_43 79 and 97%. So new scenes alone cannot close the gap.
+* **Clothes:** with the rules of the app new_43 shows a vest on 47 and longer_new_43 on 43 of 185 garments that a person judged to be none.
+* **500 judged garments** (`prepare_garments.py`, `data_v8`): 303 teach, 174 are held out by name, 23 unclear ones are left out. Known is only the inside of the judged box, the rest of the photo stays "don't know" for vests and jackets.
+* **Averaged weights of the two controls fail** (rule written before): mAP50 79.2, both right 29 of 200, because the hat and vest outputs start from different random numbers.
+* **Code:** each change has its own switch (`--ignore`, `--mosaic`, `--crowds`, `--judged`). With all of them off 150 of 150 photos give the same picture and boxes as before. A failed run ends the job.
+* **Plan, waits for a review and a yes:** first one run alone, a second seed of the longer start (about 0.85 GPU hours). It passes with more than 132 of 200 workers right, at least 92 of 137 crowded people, at most 12 people with a false "worn", mAP50 of at least 80.3 and vest AP50 of at least 80.5. Only then garments x3, crowds x3 and both (about 2.6 hours). The worker numbers became the main measure after the longer runs were seen, so mAP50 stays as a floor.
+
+### D134. Two runs over night: seven own CNN runs, and D-FINE-L twice (rules fixed before any result, 2026-12-29)
+* **D133 overstated the longer start.** When every run may have at most 50 false people and 12 people with a false "worn", its gain is +4.5 workers of 200 with the new list and -1 with the old one, not +11.5. A good part was the cut-off. The gain on crowded people was measured at equal false boxes and stays.
+* **Silent failures:** of 108 people who lack a hat or a vest, the photo pair never finds 19 and tells 5 "all worn". The own CNN: 25 to 29 and 5 to 7. Finding people is the larger lever.
+* **Correction to D113 and D114:** the numbers per worker of the photo pair (137 of 200 right, 36 false people, 7 with a false "worn", 24 silent failures) come from whole photos. The app also looks at two enlarged halves. Measured that way on the same 77 photos: 137 right, 41 false people, 9 with a false "worn", 27 silent failures, mAP50 89.0 instead of 87.2. So the halves find more people but make no more workers right.
+* **Plan of D133 replaced:** no gate in the night. Short and longer start, each with garments x3, crowds x3 and both, all with seed 44, plus the second seed of the longer start. So every effect is seen from both starts. A photo with a crowd and a judged garment gets the larger factor, not the product.
+* **Photo detector:** D-FINE-L with the labels and recipe of the D-FINE-S in the app, seeds 42 and 43 side by side.
+* **Signals needed, short form:** start +4 of 200 workers at equal false people and +5 of 137 crowded people; garments 6 of 75 fewer vests on other clothes; crowds +7 of 137; D-FINE-L in the pair, both seeds, at least 142 of 200 (now 137) without more false "worn" or silent failures. A signal is no adoption: that needs fresh seeds.
