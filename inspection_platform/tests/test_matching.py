@@ -74,9 +74,14 @@ def test_a_photo_in_another_size_gives_the_same_pairs() -> None:
 
 @pytest.mark.parametrize(
     ("complete", "unsure", "state"),
-    [(True, False, State.POSSIBLE_MISS), (True, True, State.NOT_CLAIMED), (False, False, State.NOT_CLAIMED)],
+    [
+        (True, False, State.POSSIBLE_MISS),
+        (False, False, State.POSSIBLE_MISS),  # somebody saw this worker, whatever is true for the rest of the photo
+        (True, True, State.NOT_CLAIMED),
+        (False, True, State.NOT_CLAIMED),
+    ],
 )
-def test_a_miss_is_claimed_only_after_a_complete_and_sure_review(complete: bool, unsure: bool, state: State) -> None:
+def test_a_miss_is_claimed_only_for_a_sure_tap(complete: bool, unsure: bool, state: State) -> None:
     assert run([tap(1, 500, 500, unsure=unsure)], [], complete=complete) == {(1, None): state}
 
 

@@ -10,7 +10,7 @@ from fastapi.responses import HTMLResponse, RedirectResponse
 from pydantic import ValidationError
 
 from assure import store
-from assure.api.actions import add_photo, decide
+from assure.api.actions import add_photo, decide, look
 from assure.api.security import COOKIE, Anyone, Manager, Uploader, Visitor, data, log_in
 from assure.auth import LIFETIME
 from assure.contract import Login
@@ -189,7 +189,7 @@ def picture(number: UUID, width: int, height: int, workers: list[dict[str, Any]]
         )
     return (
         f'<div class="photo"><img src="/inspections/{number}/photo" width="{width}" height="{height}"'
-        f' alt="The uploaded photo with {len(workers)} numbered workers">'
+        f' alt="The uploaded photo{f" with {len(workers)} numbered workers" if workers else ""}">'
         f'<svg viewBox="0 0 {width} {height}" aria-hidden="true">{shapes}</svg></div>'
     )
 
@@ -238,10 +238,7 @@ def run_section(found: dict[str, Any], run: dict[str, Any], who: Visitor) -> str
 
 @pages.get("/inspections/{number}")
 def show_inspection(request: Request, who: Anyone, number: UUID) -> HTMLResponse:
-    with data(request, who) as c:
-        found = store.inspection(c, number)
-    if found is None:
-        raise HTTPException(404, "This inspection does not exist.")
+    found = look(request, who, number)
     policy = found["policy"]
     groups = [" or ".join(ITEMS[k].lower() for k in group) for group in policy["rule"]["requires"]] if policy else []
     facts = {
@@ -254,7 +251,13 @@ def show_inspection(request: Request, who: Anyone, number: UUID) -> HTMLResponse
         facts["Changed on upload"] = escape(found["changes"])
     top = f"<section><dl>{''.join(f'<dt>{k}</dt><dd>{v}</dd>' for k, v in facts.items())}</dl></section>"
     busy = any(r["state"] in ("waiting", "taken") for r in found["runs"])
-    return page("Inspection", top + "".join(run_section(found, r, who) for r in found["runs"]), who, refresh=busy)
+    if found["hidden"]:
+        states = "".join(f"<dt>{escape(r['detector'])}</dt><dd>{mark(STATES, r['state'])}</dd>" for r in found["runs"])
+        note = "<p>What the models saw is shown after you have saved your own answer.</p>"
+        body = f"<section>{note}<dl>{states}</dl>{picture(number, found['width'], found['height'], [])}</section>"
+    else:
+        body = "".join(run_section(found, r, who) for r in found["runs"])
+    return page("Inspection", top + body, who, refresh=busy)
 
 
 @pages.post("/runs/{run}/decide")

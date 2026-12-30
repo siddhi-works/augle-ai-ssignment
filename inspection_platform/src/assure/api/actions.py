@@ -1,12 +1,16 @@
 """What both the JSON routes and the pages do."""
 
 import logging
+from collections.abc import Iterator
+from contextlib import contextmanager
 from datetime import UTC, datetime, timedelta
+from typing import Any
 from uuid import UUID
 
 from fastapi import HTTPException, Request, UploadFile
+from sqlalchemy import Connection
 
-from assure import store
+from assure import reviews, store
 from assure.api.security import Visitor, data
 from assure.photos import LARGEST, BadPhotoError, read_photo
 
@@ -41,6 +45,41 @@ def add_photo(
             return store.add_inspection(c, place, photo, moment, key, [known[m] for m in dict.fromkeys(models)])
     except store.ConflictError as problem:
         raise HTTPException(409, str(problem)) from None
+
+
+SHOWN_BEFORE = {"id", "source", "detector", "detector_sha256", "state"}  # tells nothing about what the model saw
+
+
+def must_answer_first(c: Connection, who: Visitor, number: UUID) -> bool:
+    """A reviewer sees nothing of a model or of another reviewer before giving an own answer."""
+    return who.role == "reviewer" and not reviews.has_answered(c, number, who.member)
+
+
+@contextmanager
+def open_case(request: Request, who: Visitor, number: UUID) -> Iterator[Connection]:
+    """A connection for questions about results of this photo, if the visitor may already see them."""
+    with data(request, who) as c:
+        if store.photo_size(c, number) is None:
+            raise HTTPException(404, "This inspection does not exist.")
+        if must_answer_first(c, who, number):
+            raise HTTPException(
+                403, "Please save your own answer first. Then you see what the others and the models saw."
+            )
+        yield c
+
+
+def look(request: Request, who: Visitor, number: UUID) -> dict[str, Any]:
+    """One inspection as this visitor may see it. The routes and the pages both use this."""
+    with data(request, who) as c:
+        found = store.inspection(c, number)
+        if found is None:
+            raise HTTPException(404, "This inspection does not exist.")
+        found["hidden"] = must_answer_first(c, who, number)
+    if found["hidden"]:
+        found["runs"] = [
+            {k: v if k in SHOWN_BEFORE else None for k, v in run.items()} | {"workers": []} for run in found["runs"]
+        ]
+    return found
 
 
 def decide(request: Request, who: Visitor, run: UUID) -> int:

@@ -1,5 +1,6 @@
-"""All SQL of the application. Every function gets a connection that already has the scope of the login.
+"""The SQL for photos, jobs, results and decisions. Reviews and comparisons have their own files.
 
+Every function gets a connection that already has the scope of the login.
 The text of the queries is fixed. What comes from outside is always a parameter.
 """
 
@@ -246,16 +247,20 @@ def save_failure(c: Connection, run: UUID, member: UUID, fence: int, error: str,
 
 
 # ---------------------------------------------------------------- policy and decisions
-def policy_for(c: Connection, site: UUID, moment: datetime, name: str = "clothing") -> RowMapping | None:
-    """The version that counted at this moment. The start belongs to it, the end does not. A rule of the site wins."""
+# The version that counted when the photo i was taken. The start belongs to it, the end does not. A rule of the site wins.
+POLICY_THEN = (
+    "select v.id, v.version, v.rule from policy_version v where v.name = :name"
+    " and (v.site_id = i.site_id or v.site_id is null) and v.valid_from <= i.captured_at"
+    " and (v.valid_until is null or v.valid_until > i.captured_at) order by v.site_id nulls last limit 1"
+)
+
+
+def policy_for(c: Connection, inspection: UUID, name: str = "clothing") -> RowMapping | None:
     return one(
         c,
-        "select id, version, rule, valid_from, valid_until from policy_version where name = :name"
-        " and (site_id = :s or site_id is null) and valid_from <= :at and (valid_until is null or valid_until > :at)"
-        " order by site_id nulls last limit 1",
+        f"select p.* from inspection i cross join lateral ({POLICY_THEN}) p where i.id = :i",
+        i=inspection,
         name=name,
-        s=site,
-        at=moment,
     )
 
 
@@ -263,13 +268,12 @@ def decide_run(c: Connection, run: UUID) -> int | None:
     """Applies the policy of the day of the photo. Doing it again adds nothing. None: this run is not visible."""
     about = one(
         c,
-        "select r.organisation_id, r.site_id, i.captured_at from run r"
-        " join inspection i on i.id = r.inspection_id where r.id = :r",
+        "select organisation_id, site_id, inspection_id from run where id = :r",
         r=run,
     )
     if about is None:
         return None
-    version = policy_for(c, about["site_id"], about["captured_at"])
+    version = policy_for(c, about["inspection_id"])
     if version is None:
         raise ConflictError("No policy was valid on the day of this photo.")
     rule, new = PolicyRule.model_validate(version["rule"]), []
@@ -315,7 +319,7 @@ def inspections(c: Connection, most: int = 50) -> list[dict[str, Any]]:
 def inspection(c: Connection, number: UUID) -> dict[str, Any] | None:
     about = one(
         c,
-        "select i.id, i.captured_at, i.recorded_at, i.external_key, s.name as site, s.id as site_id,"
+        "select i.id, i.captured_at, i.recorded_at, i.external_key, s.name as site,"
         " s.timezone, m.sha256 as photo,"
         " to_char(i.captured_at at time zone s.timezone, 'DD Mon YYYY, HH24:MI') as captured_local,"
         " m.width, m.height, m.changes from inspection i join site s on s.id = i.site_id join media m on m.id = i.media_id"
@@ -324,7 +328,7 @@ def inspection(c: Connection, number: UUID) -> dict[str, Any] | None:
     )
     if about is None:
         return None
-    version = policy_for(c, about["site_id"], about["captured_at"])
+    version = policy_for(c, number)
     runs = rows(
         c,
         f"select r.id, r.source, d.name as detector, d.sha256 as detector_sha256, {STATE} as state, j.attempts,"
@@ -334,7 +338,7 @@ def inspection(c: Connection, number: UUID) -> dict[str, Any] | None:
         i=number,
     )
     return {
-        **{k: v for k, v in about.items() if k != "site_id"},
+        **about,
         "policy": {"version": version["version"], "rule": version["rule"]} if version else None,
         "runs": [{**r, "workers": _workers(c, r["id"], version)} for r in runs],
     }
@@ -366,6 +370,16 @@ def _workers(c: Connection, run: UUID, version: RowMapping | None) -> list[dict[
         }
         for e in lines
     ]
+
+
+def photo_size(c: Connection, number: UUID) -> RowMapping | None:
+    """Also the test whether this inspection is visible at all."""
+    return one(
+        c,
+        "select i.organisation_id as o, i.site_id as s, m.width as w, m.height as h"
+        " from inspection i join media m on m.id = i.media_id where i.id = :i",
+        i=number,
+    )
 
 
 def photo(c: Connection, number: UUID) -> RowMapping | None:

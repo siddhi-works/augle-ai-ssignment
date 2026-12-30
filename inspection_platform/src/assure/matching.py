@@ -15,7 +15,7 @@ from numpy.typing import NDArray
 
 from assure.contract import Box, Observation, Tap
 
-METHOD = "taps-1"
+METHOD = "taps-2"  # since 2: a sure tap without a box is a miss even if the rest of the photo was not checked
 NOBODY = 1e3  # price of a tap without a box; the largest distance in a box is 0.71, so a pair is always cheaper
 OUTSIDE = 1e9
 
@@ -25,7 +25,7 @@ class State(StrEnum):
     AMBIGUOUS = "ambiguous"
     POSSIBLE_MISS = "possible_miss"
     POSSIBLE_EXTRA = "possible_extra"
-    NOT_CLAIMED = "not_claimed"  # nothing fits, but the reviewer did not check the whole photo or was not sure
+    NOT_CLAIMED = "not_claimed"  # a tap that was not sure, or a box in a photo that was not checked completely
 
 
 @dataclass(frozen=True)
@@ -97,7 +97,7 @@ def match(
         candidates = tuple(people[b].id for b in np.flatnonzero(fits[t]))
         if t not in pairs:
             state = State.AMBIGUOUS if candidates else State.POSSIBLE_MISS
-            if state is State.POSSIBLE_MISS and (tap.unsure or not complete):
+            if state is State.POSSIBLE_MISS and tap.unsure:
                 state = State.NOT_CLAIMED
             result.append(Match(state, tap.id, None, candidates))
             continue

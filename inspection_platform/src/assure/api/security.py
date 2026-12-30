@@ -93,6 +93,7 @@ def only(*roles: str) -> Callable[[Visitor], Visitor]:
 
 Anyone = Annotated[Visitor, Depends(only("inspector", "reviewer", "manager"))]
 Uploader = Annotated[Visitor, Depends(only("inspector", "manager"))]
+Reviewer = Annotated[Visitor, Depends(only("reviewer"))]
 Manager = Annotated[Visitor, Depends(only("manager"))]
 Machine = Annotated[Visitor, Depends(only("worker"))]
 

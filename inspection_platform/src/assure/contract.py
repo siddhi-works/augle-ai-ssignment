@@ -90,16 +90,57 @@ class Evidence(Record):
     hivis_jacket: Seen
 
 
+Checked = Literal[Seen.WORN, Seen.NOT_WORN, Seen.UNCLEAR]  # the only answers a person can give
+
+
+class CheckedPerson(Tap):
+    """What a reviewer says about one tapped person."""
+
+    hard_hat: Checked
+    safety_vest: Checked
+    hivis_jacket: Checked
+
+    def evidence(self) -> Evidence:
+        return Evidence(
+            person=self.id, hard_hat=self.hard_hat, safety_vest=self.safety_vest, hivis_jacket=self.hivis_jacket
+        )
+
+
+class NewReview(Record):
+    """All people of one photo. A correction sends all of them again and says from which revision it started."""
+
+    base: int = Field(ge=0, le=1000)  # 0: the first answer
+    complete: bool  # was the whole photo checked
+    reason: str | None = Field(default=None, min_length=1, max_length=500)
+    people: tuple[CheckedPerson, ...] = Field(max_length=300)
+
+    @model_validator(mode="after")
+    def fits_together(self) -> Self:
+        if len({p.id for p in self.people}) != len(self.people):
+            raise ValueError("a person is in the list twice")
+        if (self.base > 0) != (self.reason is not None):
+            raise ValueError("a correction needs a reason, a first answer has none")
+        return self
+
+
 class PolicyRule(Record):
     """All groups are required. Within a group one item is enough."""
 
-    requires: tuple[tuple[Kind, ...], ...]
+    requires: tuple[tuple[Kind, ...], ...] = Field(max_length=10)
 
     @model_validator(mode="after")
     def names_only_equipment(self) -> Self:
         if not self.requires or any(not group or Kind.PERSON in group for group in self.requires):
             raise ValueError("every group needs at least one item of equipment")
         return self
+
+
+class Trial(Record):
+    """A rule that counts for nobody: what would change with it?"""
+
+    model: str
+    rule: PolicyRule
+    worker_rules: Literal["today-1", "candidate-1"] = "today-1"
 
 
 class Decision(Record):

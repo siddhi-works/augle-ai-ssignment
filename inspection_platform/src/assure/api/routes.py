@@ -6,10 +6,10 @@ from uuid import UUID
 from fastapi import APIRouter, Form, HTTPException, Request, Response, UploadFile
 from pydantic import AwareDatetime
 
-from assure import store
-from assure.api.actions import add_photo, decide, decide_after_result
-from assure.api.security import Anyone, Machine, Manager, Uploader, data, log_in
-from assure.contract import Job, Login, RunFailure, RunResult, TakeJob
+from assure import checks, replay, reviews, store
+from assure.api.actions import add_photo, decide, decide_after_result, look, open_case
+from assure.api.security import Anyone, Machine, Manager, Reviewer, Uploader, data, log_in
+from assure.contract import Job, Login, NewReview, RunFailure, RunResult, TakeJob, Trial
 
 api = APIRouter(prefix="/api")
 
@@ -56,16 +56,84 @@ def new_inspection(
 
 @api.get("/inspections/{number}")
 def inspection(request: Request, who: Anyone, number: UUID) -> dict[str, Any]:
-    with data(request, who) as c:
-        found = store.inspection(c, number)
-    if found is None:
-        raise HTTPException(404, "This inspection does not exist.")
-    return found
+    return look(request, who, number)
 
 
 @api.post("/runs/{run}/decide")
 def decide_again(request: Request, who: Manager, run: UUID) -> dict[str, int]:
     return {"workers": decide(request, who, run)}
+
+
+# ---------------------------------------------------------------- reviews and comparisons
+@api.post("/inspections/{number}/reviews", status_code=201)
+def new_review(request: Request, response: Response, who: Reviewer, number: UUID, body: NewReview) -> dict[str, int]:
+    """201 for a new answer, 200 if exactly this one was sent before."""
+    try:
+        with data(request, who) as c:
+            saved = reviews.save(c, number, who.member, body)
+    except store.ConflictError as problem:
+        raise HTTPException(409, str(problem)) from None
+    if saved is None:
+        raise HTTPException(404, "This inspection does not exist.")
+    response.status_code = 201 if saved[1] else 200
+    return {"revision": saved[0]}
+
+
+@api.get("/inspections/{number}/reviews")
+def all_reviews(request: Request, who: Anyone, number: UUID) -> list[dict[str, Any]]:
+    with open_case(request, who, number) as c:
+        return reviews.all_of(c, number)
+
+
+@api.get("/inspections/{number}/against-person")
+def against_person(
+    request: Request, who: Anyone, number: UUID, run: UUID, rules: checks.Rules = "today-1", corrected: bool = False
+) -> dict[str, Any]:
+    """What this run found, missed and called wrong, measured by the answer of a person."""
+    with open_case(request, who, number) as c:
+        wanted = [w for w in checks.cases(c, inspection=number) if w.run == run]
+        if not wanted:
+            raise HTTPException(404, "This run does not exist or has no result.")
+        return checks.against_person(c, wanted, rules, corrected)
+
+
+@api.get("/inspections/{number}/compare")
+def compare_runs(
+    request: Request,
+    who: Anyone,
+    number: UUID,
+    left: UUID,
+    right: UUID,
+    left_rules: checks.Rules = "today-1",
+    right_rules: checks.Rules = "today-1",
+) -> dict[str, Any]:
+    with open_case(request, who, number) as c:
+        found = checks.two_runs(c, number, (left, left_rules), (right, right_rules))
+    if found is None:
+        raise HTTPException(404, "One of the runs does not exist or has no result.")
+    return found
+
+
+@api.get("/summary")
+def summary(
+    request: Request, who: Manager, model: str, rules: checks.Rules = "today-1", corrected: bool = False
+) -> dict[str, Any]:
+    """The same numbers over all photos of the manager's sites."""
+    if model not in request.app.state.detectors:
+        raise HTTPException(422, f"Choose one model: {', '.join(request.app.state.detectors)}.")
+    with data(request, who) as c:
+        wanted = checks.cases(c, detector=request.app.state.detectors[model])
+        return {"model": model} | checks.against_person(c, wanted, rules, corrected)
+
+
+@api.post("/replay")
+def try_a_rule(request: Request, who: Manager, body: Trial) -> dict[str, Any]:
+    """What would change with another rule. Saves nothing: a real decision never changes because of a trial."""
+    if body.model not in request.app.state.detectors:
+        raise HTTPException(422, f"Choose one model: {', '.join(request.app.state.detectors)}.")
+    with data(request, who) as c:
+        wanted = checks.cases(c, detector=request.app.state.detectors[body.model])
+        return {"model": body.model} | replay.over(c, wanted, body.rule, body.worker_rules)
 
 
 # ---------------------------------------------------------------- for the worker

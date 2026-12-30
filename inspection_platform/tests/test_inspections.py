@@ -10,7 +10,7 @@ import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy import Engine, text
 
-from assure import policy, store
+from assure import auth, policy, store
 from assure.api import security
 from assure.api.app import app
 from assure.auth import hash_password
@@ -20,7 +20,9 @@ from tests.conftest import Place
 from tests.samples import png
 
 PASSWORD = "a password for tests"
-HASH = hash_password(PASSWORD)
+with pytest.MonkeyPatch.context() as cheap:  # test_auth.py tests the real strength; here a login only has to work
+    cheap.setattr(auth, "N", 2**4)
+    HASH = hash_password(PASSWORD)
 SHA = {m.name: key for key, m in detectors().items()}
 PERSON = {"kind": "person", "score": 0.9, "box": {"x1": 10, "y1": 0, "x2": 40, "y2": 80}}
 HAT = {"kind": "hard_hat", "score": 0.8, "box": {"x1": 20, "y1": 0, "x2": 30, "y2": 8}}
