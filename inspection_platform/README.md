@@ -5,15 +5,23 @@ configurations, and repeats a decision under another rule. **Work in progress. T
 
 ## Run it
 
-Needs Python 3.13 and PostgreSQL 17.
+Needs Python 3.13 and PostgreSQL 17. All commands run inside this folder.
 
 ```
 python -m venv .venv
 .venv/Scripts/pip install -c requirements.lock -e ".[dev]"
 copy .env.example .env                        (then put in your own passwords)
 .venv/Scripts/python scripts/setup_database.py
+.venv/Scripts/python scripts/seed_demo.py     (an invented company; its passwords are written to .env)
 .venv/Scripts/uvicorn assure.api.app:app      (http://127.0.0.1:8000, API pages under /docs)
 .venv/Scripts/pytest
+```
+
+The models run in a second program with its own environment (PyTorch, transformers, OpenCV, Pillow, httpx, pydantic). Put the
+places of the weights in `.env`, then:
+
+```
+.venv-worker/Scripts/python worker/main.py --once
 ```
 
 How it is built and why: [docs/architecture.md](docs/architecture.md).
