@@ -14,6 +14,7 @@ from sqlalchemy import Connection, RowMapping, text
 
 from assure import evidence, policy
 from assure.contract import (
+    Box,
     Evidence,
     Job,
     Kind,
@@ -230,6 +231,20 @@ def save_result(
     return "saved"
 
 
+def observations(c: Connection, run: UUID) -> list[Observation]:
+    """The raw boxes in the order of the detector. The rules depend on that order."""
+    return [
+        Observation(
+            id=o["id"],
+            kind=o["kind"],
+            score=o["score"],
+            colour_ok=o["colour_ok"],
+            box=Box(x1=o["x1"], y1=o["y1"], x2=o["x2"], y2=o["y2"]),
+        )
+        for o in rows(c, "select * from observation where run_id = :r order by ordinal", r=run)
+    ]
+
+
 def save_failure(c: Connection, run: UUID, member: UUID, fence: int, error: str, again: bool) -> str | None:
     job = _held(c, run, member, fence)
     if job is None:
@@ -303,14 +318,18 @@ STATE = (
 )
 
 
-def inspections(c: Connection, most: int = 50) -> list[dict[str, Any]]:
+def inspections(c: Connection, reviewer: UUID | None = None, most: int = 50) -> list[dict[str, Any]]:
+    """For a reviewer the models stay empty until the own answer: two of them would tell that the first one hesitated."""
     found = rows(
         c,
         "select i.id, i.captured_at, i.recorded_at, s.name as site, s.timezone,"
         " to_char(i.captured_at at time zone s.timezone, 'DD Mon YYYY, HH24:MI') as captured_local,"
+        " case when cast(:reviewer as uuid) is null or exists (select 1 from review v where v.inspection_id = i.id"
+        "   and v.reviewer_id = :reviewer) then"
         f" (select array_agg({STATE} order by d.name) from run r join job j on j.run_id = r.id"
-        "   join detector d on d.sha256 = r.detector_sha256 where r.inspection_id = i.id) as states"
+        "   join detector d on d.sha256 = r.detector_sha256 where r.inspection_id = i.id) end as states"
         " from inspection i join site s on s.id = i.site_id order by i.recorded_at desc, i.id limit :most",
+        reviewer=reviewer,
         most=most,
     )
     return [dict(r) for r in found]

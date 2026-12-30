@@ -98,6 +98,7 @@ class World:
 def world(running: TestClient, owner: Engine, place: Place) -> World:
     running.cookies.clear()
     app.state.planner = None
+    app.state.second_check = False
     with owner.begin() as c:
         store.sync_detectors(c, detectors())
     return World(running, owner, place)

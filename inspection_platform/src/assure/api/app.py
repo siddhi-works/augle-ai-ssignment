@@ -11,7 +11,7 @@ from fastapi.exception_handlers import http_exception_handler
 from fastapi.responses import HTMLResponse, JSONResponse, RedirectResponse
 from sqlalchemy.exc import SQLAlchemyError
 
-from assure import __version__
+from assure import __version__, gemini
 from assure.api.pages import page, pages
 from assure.api.routes import api
 from assure.config import setting
@@ -32,7 +32,9 @@ async def life(app: FastAPI) -> AsyncIterator[None]:
     app.state.engine = connect(setting("ASSURE_APP_URL"))
     app.state.manifests = detectors()
     app.state.detectors = {m.name: key for key, m in app.state.manifests.items()}
-    app.state.planner = None  # no language model is connected yet
+    key = setting("ASSURE_GEMINI_KEY", "")  # without it the assistant is switched off, and everything else works
+    app.state.planner = gemini.planner(key, setting("ASSURE_GEMINI_MODEL", gemini.MODELS)) if key else None
+    app.state.second_check = setting("ASSURE_SECOND_CHECK", "off") == "on"
     app.state.started = datetime.now(UTC)
     yield
     app.state.engine.dispose()

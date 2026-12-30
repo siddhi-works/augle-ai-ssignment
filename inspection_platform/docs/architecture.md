@@ -4,7 +4,7 @@
 screens  ->  API (no model library)  ->  PostgreSQL
                      ^
                      |  jobs, photos, results
-              worker on a site computer (holds the detectors)
+              worker on a site computer (holds the detectors, keeps photos and results while offline)
 ```
 
 | Decision | Why | What it costs |
@@ -76,7 +76,34 @@ missed, and who wrote it. A sum over the content is no signature, and the receip
 **Questions in words.** A language model may only choose from a fixed menu: count decisions, measure against a person, try a
 rule, find a clause, refuse. It gets the names of models and sites and no results, and it writes neither SQL nor numbers. What
 does not fit the menu is a refusal. A wrong choice therefore gives a right answer to another question, so every answer repeats
-the question as it was understood. The menu also works without a language model; none is connected yet. The search in the rules
+the question as it was understood. The menu also works without a language model. The search in the rules
 compares words and not meanings: if only some of the words fit, the answer says that it may be the wrong clause.
+
+Gemini fills in the menu if a key is set. The question and the names of models and sites go to Google, no result and no photo.
+If one of its models is busy the next one is asked. Days like "last week" are counted by the program and only copied by the
+model. In a trial it once left out the day of a question in Hindi. The task was made clearer, but it can happen again: then the
+answer says "on all days", which only somebody who reads that line will notice. How often it understands a question correctly
+is not measured yet.
+
+## At the site and in the middle
+
+| Decision | Why | What it costs |
+|---|---|---|
+| The own CNN as an ONNX file, in full precision | Same answers as the tested weights, 1.6 times faster, no PyTorch | A larger file (50 MB instead of 25 MB) |
+| The 8 bit file is not used, although it is 3 times faster and 4 times smaller | It lost 5 of 176 found people on the development photos. A missed worker is the worst error | Speed that we could have had |
+| Photos and results lie on the disk of the worker until the website has them | A broken connection or a restart loses nothing | Photos lie on one more computer, and each worker needs its own folder |
+| Results that wait are sent before new work is fetched | Otherwise the website could give out a job again whose result is here already | |
+| While photos wait, a silent website is asked only once per round | Waiting for it would stop the work | |
+| A second check by the bigger model exists, but is switched off | Its rule failed its own test | |
+
+**Limit of working offline.** A job belongs to a worker for five minutes. After a longer break another worker may get it, and then
+the first answer that arrives counts. The photo has to reach the website first, so new photos cannot be taken in offline.
+
+**The second check.** The idea: the small model judges everything, and the bigger one only looks at photos on which the small
+one hesitated, found nobody or shows a faint trace of somebody, and at a fixed sample. On 77 development photos with 96
+violations the small model alone noticed 67 and the bigger one on all photos 71. The simple rule brought back none of these 4,
+the wider one all 4 but it needed 70% of the photos, and neither was clearly better than photos chosen by luck. Four workers
+are too few to judge a rule, so this means "not shown". 14 workers with a violation are found by neither model, and no second
+check repairs that.
 
 The numbers of a comparison use taps. They are a measure of their own and are never mixed with the scores of the detectors' tests.

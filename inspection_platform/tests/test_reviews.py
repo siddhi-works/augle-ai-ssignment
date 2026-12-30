@@ -49,8 +49,9 @@ def test_a_reviewer_sees_no_result_before_the_own_answer(world: World) -> None:
 
     # the second reviewer sees neither the model nor the first reviewer, in no form
     seen = world.look(second, number)
-    assert seen["hidden"] and seen["runs"][0]["state"] == "done" and seen["runs"][0]["workers"] == []
-    assert seen["runs"][0]["boxes"] is None
+    assert seen["hidden"] and seen["runs"] == [] and seen["second_check"] is None
+    (line,) = [i for i in world.http.get("/api/inspections", headers=second).json() if i["id"] == number]
+    assert line["states"] is None
     page = world.http.get(f"/inspections/{number}", headers=second)
     assert page.status_code == 200 and "after you have saved your own answer" in page.text
     for word in SECRET_WORDS:

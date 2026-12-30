@@ -10,7 +10,7 @@ from fastapi.responses import HTMLResponse, RedirectResponse
 from pydantic import ValidationError
 
 from assure import store
-from assure.api.actions import add_photo, decide, look
+from assure.api.actions import add_photo, all_inspections, decide, look
 from assure.api.security import COOKIE, Anyone, Manager, Uploader, Visitor, data, log_in
 from assure.auth import LIFETIME
 from assure.contract import Login
@@ -115,7 +115,7 @@ def logout() -> Response:
 # ---------------------------------------------------------------- list and upload
 def list_page(request: Request, who: Visitor, message: str | None = None, status: int = 200) -> HTMLResponse:
     with data(request, who) as c:
-        found, places = store.inspections(c), store.sites(c)
+        found, places = all_inspections(c, who), store.sites(c)
     lines = "".join(
         f'<tr><td><a href="/inspections/{i["id"]}">{escape(i["captured_local"])}</a></td><td>{escape(i["site"])}</td>'
         f"<td>{', '.join(mark(STATES, s) for s in i['states'] or [])}</td></tr>"
@@ -252,9 +252,8 @@ def show_inspection(request: Request, who: Anyone, number: UUID) -> HTMLResponse
     top = f"<section><dl>{''.join(f'<dt>{k}</dt><dd>{v}</dd>' for k, v in facts.items())}</dl></section>"
     busy = any(r["state"] in ("waiting", "taken") for r in found["runs"])
     if found["hidden"]:
-        states = "".join(f"<dt>{escape(r['detector'])}</dt><dd>{mark(STATES, r['state'])}</dd>" for r in found["runs"])
         note = "<p>What the models saw is shown after you have saved your own answer.</p>"
-        body = f"<section>{note}<dl>{states}</dl>{picture(number, found['width'], found['height'], [])}</section>"
+        body = f"<section>{note}{picture(number, found['width'], found['height'], [])}</section>"
     else:
         body = "".join(run_section(found, r, who) for r in found["runs"])
     return page("Inspection", top + body, who, refresh=busy)

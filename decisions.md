@@ -1499,3 +1499,31 @@ mAP = score from 0 to 1 for finding objects. NMS = removing overlapping duplicat
 * **Speed** (laptop on battery, 4 threads, 45 photos each, in turns): median 480 ms against 770 ms, 1.6 times faster. Start 0.5 s against 10.0 s (median of three, in turns), memory at most 300 MB against 431 MB. The file is larger (50 MB against 25 MB), because the original is stored in half precision.
 * **Result, 8 bit: inside the marks, not adopted.** 243 ms, 13 MB, 126 of 200 workers right against 128, false "worn" the same. But the marks forgot the people found: 171 of 251 against 176, and 59 false people against 51. A missed worker is the worst error here. The full file also gives the same answers as the tested weights, so the earlier tests stay valid for it; the 8 bit file would need a closed test of its own.
 * **Correction on the way:** the first comparison showed a difference of 6.5. The file was right, the comparison ran with the network in training mode.
+
+### D144. Which photos get a second check by the photo pair: rule and marks fixed before measuring (2026-12-30)
+* **Question:** the own CNN judges every photo at the site. How much of the difference to the photo pair comes back if only some photos go to the pair, and how many have to go?
+* **Rule A:** a photo is sent if the own CNN found nobody, or if a worker's answer is "a person has to look", or if it falls into a fixed sample of 10% (chosen by the photo's fingerprint, so it cannot be steered).
+* **Rule B:** rule A, or a weak person box: score from 0.10 to the cut-off 0.25, overlapping no counted person by half or more. Reason: a worker who is missed does not make the model unsure, and this is the only trace of one.
+* **Counted per worker on the 77 development photos, with the clothing rule of the platform** (hard hat, and vest or hi-vis jacket). "Noticed" means that a worker with a real violation is found and called a violation or sent to a person. If a photo is sent, the pair's answer counts alone.
+* **A rule passes if** at least half of the difference in noticed violations between "own CNN alone" and "pair on every photo" comes back, at most 60% of the photos are sent, and it brings back more than the same number of photos chosen by luck. B replaces A only if (share of the difference that comes back minus share of photos sent) is larger.
+* **Limits:** these photos were used for many choices, so this is no proof for new places. The 161 closed photos are not touched.
+* **Result: neither rule passed. The second check stays switched off.** 77 development photos, 96 workers with a violation:
+
+| | noticed | called a violation | sent to a person | called OK | not found | false alarms (of 109) | photos sent |
+|---|---|---|---|---|---|---|---|
+| own CNN alone | 67 | 31 | 36 | 5 | 24 | 4 | 0 |
+| pair on every photo | 71 | 71 | 0 | 8 | 17 | 18 | 77 |
+| rule A | 67 | 67 | 0 | 8 | 21 | 15 | 45 (58%) |
+| rule B | 71 | 71 | 0 | 8 | 17 | 19 | 54 (70%) |
+
+* **Rule A** brings nothing back (0 of 4), photos chosen by luck bring back 61% on average. It finds 3 more workers, but the pair calls 3 OK that the own CNN had sent to a person. **Rule B** brings back all 4, but needs more than the 60% allowed and is not clearly better than luck (as good by luck in 42 of 100 draws).
+* **Weakness of the marks:** the whole difference is 4 workers. That is too small to judge any rule, and it should have been counted before the marks were set. So this says "not shown", not "useless".
+* **Seen, but not a goal set before:** with the pair almost nobody has to be looked at by a person (36 violations and 18 workers in order before), at the price of 11 more false alarms. The own CNN cannot judge jackets, so every worker without a visible vest becomes a question.
+* **The larger loss is common to both:** 14 of 96 workers with a violation are found by neither model. A second check cannot repair that. The pair finds 10 whom the own CNN misses, and misses 3 whom it finds.
+* **Not done:** no other rule was tried on these photos. An idea for new photos only: a worker whom the first model sent to a person stays with the person, even if the pair says OK.
+
+### D145. Gemini fills in the menu of the assistant (2026-12-30)
+* **What it may do:** choose from the fixed menu. It gets the question and the names of models and sites, no results and no photos. Everything it sends back is checked like input from a stranger.
+* **Two small quick models, one after the other** (3.5 Flash-Lite, then 2.5 Flash). The larger ones were overloaded this evening and gave no answer within 20 seconds.
+* **Tried on 13 practice questions**, also in Hindi, with a wish to delete something and an attempt to change its rules. Four things went wrong and were corrected in the task: it mixed up "what the model said" and "how good the model is", counted a date in 2020, gave a list instead of an object, and left out "yesterday" in Hindi. The task was tuned on these questions, so they show nothing about its quality.
+* **Not measured:** how often it understands correctly. 24 other questions, written by the owner of the product, are for that.

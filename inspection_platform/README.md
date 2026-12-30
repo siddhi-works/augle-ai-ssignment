@@ -56,6 +56,8 @@ If the connection breaks, it goes on with up to 50 photos that it has fetched al
 
 Measured on a laptop, not on a real edge device.
 
+**Questions in words** need a key for Gemini in `ASSURE_GEMINI_KEY`. Without it everything else works.
+
 How it is built and why: [docs/architecture.md](docs/architecture.md).
 
 ## Limits

@@ -57,6 +57,7 @@ def doors(world: World) -> tuple[dict[tuple[str, str], Door], set[str]]:
         ("GET", "/api/sites"): Door("inspector", "/api/sites", get, empty=True),
         ("GET", "/api/inspections"): Door("inspector", "/api/inspections", get, empty=True),
         ("GET", "/api/summary"): Door("manager", "/api/summary?model=photo-pair", get, empty=True),
+        ("GET", "/api/second-check"): Door("manager", "/api/second-check", get, empty=True),
         ("POST", "/api/replay"): Door("manager", "/api/replay", {"json": ONLY_A_HAT}, empty=True),
         ("POST", "/api/replay/grid"): Door("manager", "/api/replay/grid", {"json": ONLY_A_HAT}, empty=True),
         ("POST", "/api/plan"): Door("manager", "/api/plan", {"json": COUNT}, empty=True),

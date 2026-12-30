@@ -8,14 +8,16 @@ from uuid import UUID
 from fastapi import APIRouter, Form, HTTPException, Request, Response, UploadFile
 from pydantic import AwareDatetime
 
-from assure import assistant, checks, replay, reviews, store, trace
+from assure import assistant, checks, replay, reviews, second, store, trace
 from assure.api.actions import (
     add_photo,
+    all_inspections,
     decide,
     decide_after_result,
     look,
     open_case,
     open_run,
+    second_check_after_result,
 )
 from assure.api.security import Anyone, Machine, Manager, Reviewer, Uploader, data, log_in
 from assure.contract import Job, Login, NewReview, RunFailure, RunResult, TakeJob, Trial
@@ -44,7 +46,7 @@ def sites(request: Request, who: Anyone) -> list[dict[str, Any]]:
 @api.get("/inspections")
 def inspections(request: Request, who: Anyone) -> list[dict[str, Any]]:
     with data(request, who) as c:
-        return store.inspections(c)
+        return all_inspections(c, who)
 
 
 @api.post("/inspections", status_code=201)
@@ -169,6 +171,15 @@ def summary(
         return {"model": model, "photos_without_a_result": checks.unfinished(c, detector)} | found
 
 
+@api.get("/second-check")
+def second_check(request: Request, who: Manager, corrected: bool = False) -> dict[str, Any]:
+    """What the small model at the site loses, and how much of it comes back with the second check."""
+    with data(request, who) as c:
+        return second.report(
+            c, "own-cnn-v2-edge", request.app.state.detectors, corrected, request.app.state.second_check
+        )
+
+
 @api.post("/replay")
 def try_a_rule(request: Request, who: Manager, body: Trial) -> dict[str, Any]:
     """What would change with another rule. Saves nothing: a real decision never changes because of a trial."""
@@ -242,6 +253,7 @@ def job_result(request: Request, who: Machine, run: UUID, body: RunResult) -> di
     if state is None:
         raise HTTPException(404, "This job does not exist.")
     decide_after_result(request, who, run)  # its own transaction
+    second_check_after_result(request, who, run)
     return {"state": state}
 
 

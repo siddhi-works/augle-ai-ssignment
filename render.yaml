@@ -13,3 +13,5 @@ services:
         sync: false
       - key: ASSURE_TOKEN_SECRET
         generateValue: true
+      - key: ASSURE_GEMINI_KEY  # may stay empty: then the assistant is off
+        sync: false

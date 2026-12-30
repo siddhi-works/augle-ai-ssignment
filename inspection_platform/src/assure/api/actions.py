@@ -10,7 +10,7 @@ from uuid import UUID
 from fastapi import HTTPException, Request, UploadFile
 from sqlalchemy import Connection
 
-from assure import checks, reviews, store
+from assure import checks, reviews, second, store
 from assure.api.security import Visitor, data
 from assure.photos import LARGEST, BadPhotoError, read_photo
 
@@ -48,7 +48,6 @@ def add_photo(
 
 
 ANSWER_FIRST = "Please save your own answer first. Then you see what the others and the models saw."
-SHOWN_BEFORE = {"id", "source", "detector", "detector_sha256", "state"}  # tells nothing about what the model saw
 
 
 def must_answer_first(c: Connection, who: Visitor, number: UUID) -> bool:
@@ -79,6 +78,10 @@ def open_run(request: Request, who: Visitor, run: UUID) -> Iterator[tuple[Connec
         yield c, case
 
 
+def all_inspections(c: Connection, who: Visitor) -> list[dict[str, Any]]:
+    return store.inspections(c, who.member if who.role == "reviewer" else None)
+
+
 def look(request: Request, who: Visitor, number: UUID) -> dict[str, Any]:
     """One inspection as this visitor may see it. The routes and the pages both use this."""
     with data(request, who) as c:
@@ -86,10 +89,10 @@ def look(request: Request, who: Visitor, number: UUID) -> dict[str, Any]:
         if found is None:
             raise HTTPException(404, "This inspection does not exist.")
         found["hidden"] = must_answer_first(c, who, number)
+        shown = request.app.state.second_check and not found["hidden"]
+        found["second_check"] = second.about(c, number) if shown else None
     if found["hidden"]:
-        found["runs"] = [
-            {k: v if k in SHOWN_BEFORE else None for k, v in run.items()} | {"workers": []} for run in found["runs"]
-        ]
+        found["runs"] = []  # not even which models: a second one would tell that the first one hesitated
     return found
 
 
@@ -115,3 +118,14 @@ def decide_after_result(request: Request, who: Visitor, run: UUID) -> None:
         log.warning("run %s has no decision yet: %s", run, problem.detail)
     except Exception:
         log.exception("run %s has no decision yet", run)
+
+
+def second_check_after_result(request: Request, who: Visitor, run: UUID) -> None:
+    """Asked again with every repeated message, so a break between the two steps loses nothing."""
+    if not request.app.state.second_check:
+        return
+    try:
+        with data(request, who) as c:
+            second.ask(c, run, request.app.state.detectors)
+    except Exception:
+        log.exception("run %s: the second check could not be asked for", run)
