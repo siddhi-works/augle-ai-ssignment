@@ -46,3 +46,23 @@ the website's role can also set the scope. So neither a user's text nor a langua
 **Tapped people.** A reviewer taps each worker once. A tap can belong to a box only if it lies in it. As many pairs as
 possible come first, then the smallest distance. If a tap has several boxes or a box has several taps, a person settles it.
 It is never counted as right or wrong by itself.
+
+## A person against the model
+
+| Decision | Why | What it costs |
+|---|---|---|
+| A reviewer sees nothing of a model or of other reviewers before saving an own answer. The server holds it back, not only the page | Who has seen the answer of the model tends to agree with it | It binds the account, not the human: somebody with two accounts could look |
+| A correction is a new revision with a reason, and the first answer stays the one that is measured | The first answer is the only one given without seeing the model | Corrected numbers have to be asked for |
+| Person and model go through the same safety rule | Both answers mean the same | A mistake in the rule hits both sides |
+| Without an answer of a person there are no numbers. The result says so, it does not show 0 | "0 missed" would look like good news | Empty screens at the beginning |
+| Every worker ends in one group: caught, sent to a person, called OK, not found, unclear link, not claimed | The groups add up to the total, and each number names its cases | Longer results |
+| A surely tapped worker without a box is a miss, even if the rest of the photo was not checked. An extra box is only claimed if the whole photo was checked | Somebody saw this worker. But a box without a tap may be a real worker the person did not get to | Two different conditions to explain |
+| "Caught for another reason" is counted as well | A model can be right by luck, for example with a missing hat that is there | |
+| Two models are joined by overlap (at least half of the joined area), one run under two rule versions by the box itself | Neighbours that only touch are not the same worker | Very different boxes of one worker count as two |
+| An import key is made from site, time and photo, not from the file name | A renamed or copied file is not a second case | The same photo with another time is another case |
+
+**Replay: another rule on the same evidence.** The saved evidence is judged a second time, no model runs again and nothing
+is saved, so a trial can never be mistaken for a real decision. The answer names each worker who would change, and says
+that workers whom the model missed are missing here too. Only managers can use it.
+
+These numbers use taps. They are a measure of their own and are never mixed with the scores of the detectors' tests.

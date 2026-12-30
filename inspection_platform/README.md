@@ -17,6 +17,13 @@ copy .env.example .env                        (then put in your own passwords)
 .venv/Scripts/pytest
 ```
 
+A whole folder of photos with a `photos.csv` (columns `file` and `captured_at`) goes in with one command. It writes a receipt
+with one line per file and can be started again if it was stopped:
+
+```
+.venv/Scripts/python scripts/import_folder.py FOLDER --site "Riverside flats"
+```
+
 The models run in a second program with its own environment (PyTorch, transformers, OpenCV, Pillow, httpx, pydantic). Put the
 places of the weights in `.env`, then:
 
