@@ -136,6 +136,50 @@ class RunRequest(Record):
     contract: Literal["1.0"] = CONTRACT
 
 
+class Found(Record):
+    """One box as the worker sends it. Its number is its place in the list."""
+
+    kind: Kind
+    score: Share
+    box: Box
+    colour_ok: bool | None = None
+
+
+class TakeJob(Record):
+    detectors: tuple[Digest, ...] = Field(min_length=1, max_length=20)
+
+
+class Job(Record):
+    """The work a worker has taken. `fence` grows with each taking: an old number can no longer write."""
+
+    run: UUID
+    inspection: UUID
+    detector: Digest
+    photo: Digest
+    width: int
+    height: int
+    fence: int
+    lease_until: AwareDatetime
+
+
+class RunResult(Record):
+    fence: int
+    milliseconds: int = Field(ge=0, le=86_400_000)
+    device: str = Field(min_length=1, max_length=100)
+    found: tuple[Found, ...] = Field(max_length=5000)
+
+
+class RunFailure(Record):
+    fence: int
+    error: str = Field(min_length=1, max_length=500)
+    again: bool  # False: trying again would not help, for example with a photo that cannot be opened
+
+
+class Login(Record):
+    email: str = Field(min_length=3, max_length=200)
+    password: str = Field(min_length=1, max_length=200)
+
+
 class Health(Record):
     status: Literal["ok", "degraded"]
     database: bool

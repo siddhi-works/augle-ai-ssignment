@@ -25,20 +25,31 @@ build-backend = "setuptools.build_meta"
 where = ["src"]
 
 [tool.pytest.ini_options]
-pythonpath = ["src"]
+pythonpath = ["src", "worker"]
 testpaths = ["tests"]
 
 [tool.ruff]
 line-length = 120
-extend-exclude = ["worker"]
+# the tested files of the detectors and the worker rules stay exactly as they were tested
+extend-exclude = ["worker/detector_v2.py", "worker/own_detector.py", "worker/photo_detector.py", "src/assure/worker_rules.py"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP", "S", "SIM", "RUF"]
 
+[tool.ruff.lint.pycodestyle]
+max-line-length = 130  # for SQL and sentences
+
 [tool.ruff.lint.per-file-ignores]
-"tests/*" = ["S101", "S106", "S311", "S608"]
+"src/assure/api/pages.py" = ["E501"]
+"src/assure/store.py" = ["S608"]  # two queries share a fixed piece of SQL; values from outside are always parameters
+"tests/*" = ["S101", "S105", "S106", "S311", "S608"]
 
 [tool.mypy]
 strict = true
-mypy_path = "src"
-files = ["src", "tests", "scripts"]
+mypy_path = ["src", "worker"]
+files = ["src", "tests", "scripts", "worker/loop.py"]
+untyped_calls_exclude = ["assure.worker_rules"]
+
+[[tool.mypy.overrides]]
+module = "assure.worker_rules"
+ignore_errors = true
