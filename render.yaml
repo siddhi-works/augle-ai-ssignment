@@ -5,6 +5,7 @@ services:
     runtime: docker
     rootDir: inspection_platform
     plan: free
+    region: singapore
     healthCheckPath: /health
     autoDeployTrigger: checksPass
     envVars:

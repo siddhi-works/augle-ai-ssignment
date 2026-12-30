@@ -29,6 +29,9 @@ def prepare(admin: str, owner: str, app: str) -> None:
             known = raw.execute("select 1 from pg_roles where rolname = %s", [url.username]).fetchone()
             verb = "alter" if known else "create"
             raw.execute(sql.SQL(verb + " role {} login password {}").format(role, sql.Literal(url.password)))
+        if not raw.execute("select rolsuper from pg_roles where rolname = current_user").fetchone()[0]:
+            # a hosted database gives no superuser, and only a member of the owner may create a database for it
+            raw.execute(sql.SQL("grant {} to current_user with inherit true, set true").format(owner_role))
         if not raw.execute("select 1 from pg_database where datname = %s", [target.database]).fetchone():
             raw.execute(sql.SQL("create database {} owner {}").format(database, owner_role))
         raw.execute(sql.SQL("revoke all on database {} from public").format(database))
