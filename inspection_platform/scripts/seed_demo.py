@@ -1,4 +1,4 @@
-"""Fills the database with an invented company: two sites, four accounts, two versions of the clothing rule.
+"""Fills the database with an invented company: two sites, four accounts and the clothing rule.
 
 python scripts/seed_demo.py       can be run again: what is there stays, only passwords follow .env
 
@@ -28,11 +28,9 @@ PEOPLE = {
     "manager": ("Mira Manager", SITES),
     "worker": ("Computer that runs the models", SITES),
 }
-# From the first day at 00:00 in Goa up to, but not including, the first day of the next version.
+# version, rule, valid from (included), valid until (not included; None: still valid), words
 RULES = (
-    ("1", [["hard_hat"], ["safety_vest"]], "2026-01-01 00:00+05:30", "2026-12-01 00:00+05:30",
-     "Everybody on site wears a hard hat and a safety vest. A hi-vis jacket does not replace the vest."),
-    ("2", [["hard_hat"], ["safety_vest", "hivis_jacket"]], "2026-12-01 00:00+05:30", None,
+    ("1", [["hard_hat"], ["safety_vest", "hivis_jacket"]], "2026-01-01 00:00+05:30", None,
      "Everybody on site wears a hard hat and either a safety vest or a hi-vis jacket with sleeves."),
 )  # fmt: skip
 

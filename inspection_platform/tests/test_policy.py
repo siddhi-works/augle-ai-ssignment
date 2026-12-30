@@ -1,7 +1,7 @@
 """The clothing rule as a table: first the table, then the code in src/assure/policy.py.
 
-One line is one worker: what is known about the hat, the vest and the jacket, then the right answer under version 1
-(hat and vest) and under version 2 (hat, and vest or jacket).
+One line is one worker: what is known about the hat, the vest and the jacket, then the right answer. The rule asks
+for a hard hat, and for a safety vest or a hi-vis jacket.
 """
 
 from uuid import UUID
@@ -15,32 +15,29 @@ WORN, NOT_SEEN, NOT_WORN = Seen.WORN, Seen.NOT_SEEN, Seen.NOT_WORN
 UNCLEAR, UNSUPPORTED = Seen.UNCLEAR, Seen.UNSUPPORTED
 OK, VIOLATION, CHECK = Result.OK, Result.VIOLATION, Result.CHECK
 
-VERSION_1 = PolicyRule(requires=((Kind.HARD_HAT,), (Kind.SAFETY_VEST,)))
-VERSION_2 = PolicyRule(requires=((Kind.HARD_HAT,), (Kind.SAFETY_VEST, Kind.HIVIS_JACKET)))
+RULE = PolicyRule(requires=((Kind.HARD_HAT,), (Kind.SAFETY_VEST, Kind.HIVIS_JACKET)))
 
-TABLE: list[tuple[Seen, Seen, Seen, Result, Result]] = [
-    # hat, vest, jacket, version 1, version 2
-    (WORN, WORN, NOT_SEEN, OK, OK),
-    (WORN, NOT_SEEN, WORN, VIOLATION, OK),
-    (NOT_SEEN, WORN, NOT_SEEN, VIOLATION, VIOLATION),
-    (WORN, NOT_SEEN, NOT_SEEN, VIOLATION, VIOLATION),
-    (WORN, NOT_SEEN, UNSUPPORTED, VIOLATION, CHECK),
-    (WORN, WORN, UNSUPPORTED, OK, OK),
-    (UNCLEAR, WORN, NOT_SEEN, CHECK, CHECK),
-    (UNCLEAR, NOT_SEEN, NOT_SEEN, VIOLATION, VIOLATION),
-    (UNCLEAR, UNCLEAR, UNCLEAR, CHECK, CHECK),
-    (NOT_WORN, WORN, NOT_WORN, VIOLATION, VIOLATION),
+TABLE: list[tuple[Seen, Seen, Seen, Result]] = [
+    # hat, vest, jacket, answer
+    (WORN, WORN, NOT_SEEN, OK),
+    (WORN, NOT_SEEN, WORN, OK),
+    (NOT_SEEN, WORN, NOT_SEEN, VIOLATION),
+    (WORN, NOT_SEEN, NOT_SEEN, VIOLATION),
+    (WORN, NOT_SEEN, UNSUPPORTED, CHECK),
+    (WORN, WORN, UNSUPPORTED, OK),
+    (UNCLEAR, WORN, NOT_SEEN, CHECK),
+    (UNCLEAR, NOT_SEEN, NOT_SEEN, VIOLATION),
+    (UNCLEAR, UNCLEAR, UNCLEAR, CHECK),
+    (NOT_WORN, WORN, NOT_WORN, VIOLATION),
 ]
 
 
-@pytest.mark.parametrize(("hat", "vest", "jacket", "first", "second"), TABLE)
-def test_the_table(hat: Seen, vest: Seen, jacket: Seen, first: Result, second: Result) -> None:
+@pytest.mark.parametrize(("hat", "vest", "jacket", "answer"), TABLE)
+def test_the_table(hat: Seen, vest: Seen, jacket: Seen, answer: Result) -> None:
     worker = Evidence(person=UUID(int=1), hard_hat=hat, safety_vest=vest, hivis_jacket=jacket)
-    assert decide(worker, VERSION_1).result is first
-    assert decide(worker, VERSION_2).result is second
+    assert decide(worker, RULE).result is answer
 
 
 def test_the_reasons_name_only_what_is_not_fine() -> None:
     worker = Evidence(person=UUID(int=1), hard_hat=WORN, safety_vest=NOT_SEEN, hivis_jacket=UNSUPPORTED)
-    assert decide(worker, VERSION_1).reasons == ("safety vest not seen",)
-    assert decide(worker, VERSION_2).reasons == ("safety vest not seen, hivis jacket unsupported",)
+    assert decide(worker, RULE).reasons == ("safety vest not seen, hivis jacket unsupported",)
