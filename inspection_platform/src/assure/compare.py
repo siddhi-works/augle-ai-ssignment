@@ -106,36 +106,33 @@ FINE = VIOLATIONS | {"false_alarm": Outcome.VIOLATION, "right": Outcome.OK}
 del FINE["caught"], FINE["called_ok"]
 
 
-def count(cases: Iterable[tuple[UUID, Row]]) -> dict[str, Any]:
-    """Each number together with its workers: (inspection, tap or box)."""
-    found: dict[tuple[Result | None, Outcome], list[dict[str, UUID | None]]] = defaultdict(list)
-    lucky: list[dict[str, UUID | None]] = []
-    extra: list[dict[str, Any]] = []
-    workers: dict[Result, list[dict[str, UUID | None]]] = {r: [] for r in Result}
-    for inspection, row in cases:
-        where = {"inspection": inspection, "tap": row.tap, "box": row.box}
-        if row.person_says is None:
-            extra.append(where | {"outcome": row.outcome})
-            continue
-        workers[row.person_says].append(where)
-        found[row.person_says, row.outcome].append(where)
+def number(cases: Sequence[Any]) -> dict[str, Any]:
+    """A number never travels without the cases it counts."""
+    return {"count": len(cases), "cases": list(cases)}
+
+
+def count(lines: Iterable[tuple[Mapping[str, Any], Row]]) -> dict[str, Any]:
+    """`lines`: where each row comes from, and the row. A case is that place together with its tap and box."""
+    found: dict[tuple[Result | None, Outcome], list[dict[str, Any]]] = defaultdict(list)
+    lucky = []
+    for where, row in lines:
+        case = {**where, "tap": row.tap, "box": row.box}
+        found[row.person_says, row.outcome].append(case)
         if row.same_reason is False:
-            lucky.append(where)
+            lucky.append(case)
 
-    def part(says: Result, names: Mapping[str, Outcome]) -> dict[str, Any]:
-        cases = {name: found[says, outcome] for name, outcome in names.items()}
-        return {"workers": len(workers[says])} | {k: {"count": len(v), "cases": v} for k, v in cases.items()}
+    def says(result: Result | None, *outcomes: Outcome) -> dict[str, Any]:
+        return number([case for outcome in outcomes or Outcome for case in found[result, outcome]])
 
-    unclaimed = (Outcome.UNCLEAR_LINK, Outcome.NOT_CLAIMED)
-    only_model = [e for e in extra if e["outcome"] not in unclaimed]
-    open_boxes = [e for e in extra if e["outcome"] in unclaimed]
+    unclear = (Outcome.UNCLEAR_LINK, Outcome.NOT_CLAIMED)
     return {
-        "violations": part(Result.VIOLATION, VIOLATIONS)
-        | {"caught_for_another_reason": {"count": len(lucky), "cases": lucky}},  # a part of "caught"
-        "fine": part(Result.OK, FINE),
-        "person_cannot_tell": {"count": len(workers[Result.CHECK]), "cases": workers[Result.CHECK]},
-        "only_the_model_shows_somebody": {"count": len(only_model), "cases": only_model},
-        "boxes_without_a_clear_worker": {"count": len(open_boxes), "cases": open_boxes},
+        "violations": {"workers": says(Result.VIOLATION)}
+        | {name: says(Result.VIOLATION, outcome) for name, outcome in VIOLATIONS.items()}
+        | {"caught_for_another_reason": number(lucky)},  # a part of "caught"
+        "fine": {"workers": says(Result.OK)} | {name: says(Result.OK, outcome) for name, outcome in FINE.items()},
+        "person_cannot_tell": says(Result.CHECK),
+        "only_the_model_shows_somebody": says(None, *(o for o in Outcome if o not in unclear)),
+        "boxes_without_a_clear_worker": says(None, *unclear),
     }
 
 

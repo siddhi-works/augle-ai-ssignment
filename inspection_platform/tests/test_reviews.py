@@ -133,7 +133,7 @@ def test_without_an_answer_there_are_no_numbers_and_never_zeros(world: World) ->
         assert said["photos_without_an_answer"] == [number]
     send(world, world.person("reviewer"), number, answer())  # looked at the whole photo: nobody is there
     said = world.http.get("/api/summary?model=own-cnn-v2", headers=boss).json()
-    assert said["numbers"]["violations"]["workers"] == 0
+    assert said["numbers"]["violations"]["workers"]["count"] == 0
     assert said["numbers"]["only_the_model_shows_somebody"]["count"] == 1
 
 
@@ -143,8 +143,9 @@ def test_a_missed_worker_is_counted_and_named(world: World) -> None:
     send(world, world.person("reviewer"), number, answer(here, away))
     said = world.http.get(f"/api/inspections/{number}/against-person?run={run}", headers=world.person("manager")).json()
     bad = said["numbers"]["violations"]
-    assert (bad["workers"], bad["called_ok"]["count"], bad["worker_not_found"]["count"]) == (2, 1, 1)
-    assert bad["worker_not_found"]["cases"] == [{"inspection": number, "tap": away["id"], "box": None}]
+    assert (bad["workers"]["count"], bad["called_ok"]["count"], bad["worker_not_found"]["count"]) == (2, 1, 1)
+    (case,) = bad["worker_not_found"]["cases"]
+    assert (case["inspection"], case["run"], case["tap"], case["box"]) == (number, run, away["id"], None)
 
 
 def test_the_summary_is_for_managers_and_ends_at_the_company(world: World, stranger: Any) -> None:
@@ -161,7 +162,12 @@ def test_two_versions_of_the_worker_rules_use_the_same_boxes(world: World) -> No
     number, run = checked_photo(world)
     path = f"/api/inspections/{number}/compare?left={run}&right={run}&right_rules={list(evidence.RULES)[1]}"
     said = world.http.get(path, headers=world.person("manager")).json()
-    assert said["numbers"] == {"both_found": 1, "only_left": 0, "only_right": 0, "different_decision": 0}
+    assert {k: v["count"] for k, v in said["numbers"].items()} == {
+        "both_found": 1,
+        "only_left": 0,
+        "only_right": 0,
+        "different_decision": 0,
+    }
     assert said["workers"][0]["left"] == said["workers"][0]["right"]
     bad = f"/api/inspections/{number}/compare?left={run}&right={uuid4()}"
     assert world.http.get(bad, headers=world.person("manager")).status_code == 404

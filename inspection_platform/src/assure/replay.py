@@ -5,7 +5,6 @@ Nothing is saved. The real decisions stay as they are, and a trial can never be 
 
 from collections import defaultdict
 from collections.abc import Sequence
-from itertools import groupby
 from typing import Any
 from uuid import UUID
 
@@ -13,10 +12,15 @@ from sqlalchemy import Connection
 
 from assure import evidence, policy
 from assure.checks import Case, sides
+from assure.compare import number
 from assure.contract import PolicyRule, Result
 from assure.store import rows
 
-LIMIT = "A replay shows only workers that the model found. Workers it missed are missing here as well."
+NOT_PASSED = (
+    "The worker rules candidate-1 did not pass their closed test (+2.0 points, interval -0.5 to 4.7)."
+    " They are shown for comparison and decide nothing."
+)
+LIMIT = "Only workers that the model found are counted. Workers it missed are missing here as well."
 
 
 def saved_results(c: Connection, runs: Sequence[UUID]) -> dict[tuple[UUID, UUID], Result]:
@@ -34,8 +38,9 @@ def saved_results(c: Connection, runs: Sequence[UUID]) -> dict[tuple[UUID, UUID]
 def over(c: Connection, wanted: Sequence[Case], trial: PolicyRule, worker_rules: str) -> dict[str, Any]:
     shown = sides(c, wanted, worker_rules)
     saved = saved_results(c, [w.run for w in wanted]) if worker_rules == evidence.APPLIED else {}
-    changed, outdated = [], []
-    same = dict.fromkeys(Result, 0)
+    same: dict[str, list[Any]] = {r.value: [] for r in Result}
+    changed: dict[tuple[str, str], list[Any]] = defaultdict(list)
+    outdated = []
     for case in wanted:
         if case.rule is None:
             continue
@@ -45,31 +50,40 @@ def over(c: Connection, wanted: Sequence[Case], trial: PolicyRule, worker_rules:
             if saved.get((case.run, person), now.result) is not now.result:
                 outdated.append(where)  # the code of the rule has changed since: apply the rule again first
             if now.result is then.result:
-                same[now.result] += 1
+                same[now.result.value].append(where)
             else:
                 why = {"real_reasons": now.reasons, "trial_reasons": then.reasons}
-                changed.append(where | {"real": now.result, "trial": then.result} | why)
-
-    def direction(line: dict[str, Any]) -> tuple[str, str]:
-        return line["real"].value, line["trial"].value
-
-    groups = [
-        {"real": real, "trial": other, "count": len(cases := list(lines)), "workers": cases}
-        for (real, other), lines in groupby(sorted(changed, key=direction), key=direction)
-    ]
+                changed[now.result.value, then.result.value].append(where | why)
     per_photo: dict[UUID, int] = defaultdict(int)
     for w in wanted:
         per_photo[w.inspection] += len(shown[w.run].people)
     return {
         "worker_rules": worker_rules,
         "trial_rule": trial.model_dump(mode="json"),
-        "changed": len(changed),
-        "of_workers": len(changed) + sum(same.values()),
-        "groups": groups,
-        "same": same,
+        "changed": number([case for cases in changed.values() for case in cases]),
+        "groups": [{"real": a, "trial": b, **number(cases)} for (a, b), cases in sorted(changed.items())],
+        "same": {result: number(cases) for result, cases in same.items()},
         "limit": LIMIT,
         "photos": len(per_photo),
         "photos_without_any_worker_found": [i for i, n in per_photo.items() if n == 0],
         "photos_without_a_policy": [w.inspection for w in wanted if w.rule is None],
         "saved_decision_is_outdated": outdated,
     }
+
+
+def grid(c: Connection, wanted: Sequence[Case], trial: PolicyRule) -> dict[str, Any]:
+    """Both versions of the worker rules, each under the real rule and the trial rule: same boxes, four answers."""
+    cells = []
+    for worker_rules in evidence.RULES:
+        shown = sides(c, wanted, worker_rules)
+        for name in ("real", "trial"):
+            found: dict[str, list[Any]] = {r.value: [] for r in Result}
+            for case in wanted:
+                rule = case.rule and (case.rule if name == "real" else trial)
+                for person, seen in shown[case.run].evidence.items() if rule else ():
+                    assert rule is not None  # noqa: S101
+                    where = {"inspection": case.inspection, "run": case.run, "box": person}
+                    found[policy.decide(seen, rule).result.value].append(where)
+            cells.append({"worker_rules": worker_rules, "rule": name} | {k: number(v) for k, v in found.items()})
+    left_out = [w.inspection for w in wanted if w.rule is None]
+    return {"cells": cells, "photos_without_a_policy": left_out, "limit": LIMIT, "note": NOT_PASSED}

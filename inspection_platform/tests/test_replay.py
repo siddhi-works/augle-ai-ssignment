@@ -16,7 +16,7 @@ def place_of(x: float) -> dict[str, float]:
     return {"x1": x, "y1": 0, "x2": x + 30, "y2": 80}
 
 
-def company(world: World) -> str:
+def company(world: World, photo: bytes | None = None) -> str:
     """One photo with three workers: hat and vest, only a hat, nothing at all. (number of the inspection)"""
     with world.owner.begin() as c:
         c.execute(
@@ -26,7 +26,7 @@ def company(world: World) -> str:
             ),
             {"o": world.place.organisation, "r": RULE, "c": world.place.policy_clause, "m": world.place.member},
         )
-    number: str = world.upload(world.person("inspector"), model=["photo-pair"]).json()["id"]
+    number: str = world.upload(world.person("inspector"), photo, model=["photo-pair"]).json()["id"]
     worker = world.person("worker")
     job = world.take(worker, "photo-pair")
     vest = {"kind": "safety_vest", "score": 0.9, "box": {"x1": 3, "y1": 20, "x2": 27, "y2": 50}}
@@ -40,6 +40,10 @@ def replay(world: World, who: dict[str, str], **change: Any) -> Any:
     return world.http.post("/api/replay", json=ONLY_A_HAT | change, headers=who)
 
 
+def same(said: Any) -> dict[str, int]:
+    return {result: found["count"] for result, found in said["same"].items()}
+
+
 def decisions(world: World) -> list[Any]:
     with world.owner.begin() as c:
         return list(c.execute(text("select * from decision order by id")).all())
@@ -49,19 +53,20 @@ def test_the_changed_worker_is_named_and_the_real_decision_stays(world: World) -
     number = company(world)
     before, seen = decisions(world), world.look(world.person("manager"), number)
     said = replay(world, world.person("manager")).json()
-    assert (said["changed"], said["of_workers"], said["same"]) == (1, 3, {"ok": 1, "violation": 1, "check": 0})
+    assert said["changed"]["count"] == 1 and same(said) == {"ok": 1, "violation": 1, "check": 0}
     (group,) = said["groups"]
     assert (group["real"], group["trial"], group["count"]) == ("violation", "ok", 1)
-    assert group["workers"][0]["inspection"] == number
-    assert group["workers"][0]["real_reasons"] == ["safety vest not seen, hivis jacket not seen"]
+    assert group["cases"][0]["inspection"] == number
+    assert group["cases"][0]["real_reasons"] == ["safety vest not seen, hivis jacket not seen"]
     assert "missed are missing here as well" in said["limit"]
     assert decisions(world) == before and world.look(world.person("manager"), number) == seen
 
 
 def test_the_own_rule_as_a_trial_changes_nothing(world: World) -> None:
     company(world)
-    said = replay(world, world.person("manager"), rule={"requires": [["safety_vest", "hivis_jacket"], ["hard_hat"]]})
-    assert (said.json()["changed"], said.json()["groups"], said.json()["of_workers"]) == (0, [], 3)
+    turned = {"requires": [["safety_vest", "hivis_jacket"], ["hard_hat"]]}
+    said = replay(world, world.person("manager"), rule=turned).json()
+    assert said["changed"]["count"] == 0 and said["groups"] == [] and sum(same(said).values()) == 3
 
 
 def test_a_trial_can_also_be_stricter(world: World) -> None:
@@ -108,7 +113,7 @@ def test_only_the_manager_of_this_company_may_try_a_rule(world: World, stranger:
     company(world)
     for role in ("inspector", "reviewer", "worker"):
         assert replay(world, world.person(role)).status_code == 403
-    assert replay(world, world.person("manager", stranger)).json()["of_workers"] == 0
+    assert sum(same(replay(world, world.person("manager", stranger)).json()).values()) == 0
     wrongs: tuple[dict[str, Any], ...] = (
         {"model": "other"},
         {"rule": {"requires": []}},

@@ -25,6 +25,9 @@ def prepare(admin: str, owner: str, app: str) -> None:
     with engine.connect() as connection:
         raw = connection.connection.driver_connection
         assert raw is not None  # noqa: S101
+        raw.execute(
+            "select pg_advisory_lock(hashtext('assure setup'))"
+        )  # one set-up at a time; ends with the connection
         for url, role in ((target, owner_role), (user, app_role)):
             known = raw.execute("select 1 from pg_roles where rolname = %s", [url.username]).fetchone()
             verb = "alter" if known else "create"

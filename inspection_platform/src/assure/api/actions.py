@@ -10,7 +10,7 @@ from uuid import UUID
 from fastapi import HTTPException, Request, UploadFile
 from sqlalchemy import Connection
 
-from assure import reviews, store
+from assure import checks, reviews, store
 from assure.api.security import Visitor, data
 from assure.photos import LARGEST, BadPhotoError, read_photo
 
@@ -47,6 +47,7 @@ def add_photo(
         raise HTTPException(409, str(problem)) from None
 
 
+ANSWER_FIRST = "Please save your own answer first. Then you see what the others and the models saw."
 SHOWN_BEFORE = {"id", "source", "detector", "detector_sha256", "state"}  # tells nothing about what the model saw
 
 
@@ -62,10 +63,20 @@ def open_case(request: Request, who: Visitor, number: UUID) -> Iterator[Connecti
         if store.photo_size(c, number) is None:
             raise HTTPException(404, "This inspection does not exist.")
         if must_answer_first(c, who, number):
-            raise HTTPException(
-                403, "Please save your own answer first. Then you see what the others and the models saw."
-            )
+            raise HTTPException(403, ANSWER_FIRST)
         yield c
+
+
+@contextmanager
+def open_run(request: Request, who: Visitor, run: UUID) -> Iterator[tuple[Connection, checks.Case]]:
+    """The same for one finished run. Its own photo decides, so nobody gets in with the number of another one."""
+    with data(request, who) as c:
+        case = next(iter(checks.cases(c, run=run)), None)
+        if case is None:
+            raise HTTPException(404, "This run does not exist or has no result.")
+        if must_answer_first(c, who, case.inspection):
+            raise HTTPException(403, ANSWER_FIRST)
+        yield c, case
 
 
 def look(request: Request, who: Visitor, number: UUID) -> dict[str, Any]:

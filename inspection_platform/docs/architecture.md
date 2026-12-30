@@ -65,4 +65,12 @@ It is never counted as right or wrong by itself.
 is saved, so a trial can never be mistaken for a real decision. The answer names each worker who would change, and says
 that workers whom the model missed are missing here too. Only managers can use it.
 
-These numbers use taps. They are a measure of their own and are never mixed with the scores of the detectors' tests.
+**From a number to its workers.** A number is never sent alone: it always carries its cases. Each case can be opened and shows
+the photo, the boxes, the answer of the person, the rule with its text, and the decision. The photo that owns the run decides
+who may open it, so the number of another photo gives no way around the rules. Photos without a result are listed as well.
+
+**A receipt.** It holds the raw boxes, the description of the model, the rule and the decisions. A small program works out the
+workers and the decisions again and compares them. What the receipt cannot show: that the boxes are right, that nobody was
+missed, and who wrote it. A sum over the content is no signature, and the receipt says so itself.
+
+The numbers of a comparison use taps. They are a measure of their own and are never mixed with the scores of the detectors' tests.

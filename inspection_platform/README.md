@@ -24,6 +24,12 @@ with one line per file and can be started again if it was stopped:
 .venv/Scripts/python scripts/import_folder.py FOLDER --site "Riverside flats"
 ```
 
+Every decision can be taken along as a receipt and worked out again on any computer, without the website and its database:
+
+```
+.venv/Scripts/python scripts/check_receipt.py receipt.json photo.jpg
+```
+
 The models run in a second program with its own environment (PyTorch, transformers, OpenCV, Pillow, httpx, pydantic). Put the
 places of the weights in `.env`, then:
 

@@ -1,13 +1,21 @@
 """The routes for programs, among them the worker. Answers are JSON."""
 
+import json
 from typing import Annotated, Any
 from uuid import UUID
 
 from fastapi import APIRouter, Form, HTTPException, Request, Response, UploadFile
 from pydantic import AwareDatetime
 
-from assure import checks, replay, reviews, store
-from assure.api.actions import add_photo, decide, decide_after_result, look, open_case
+from assure import checks, replay, reviews, store, trace
+from assure.api.actions import (
+    add_photo,
+    decide,
+    decide_after_result,
+    look,
+    open_case,
+    open_run,
+)
 from assure.api.security import Anyone, Machine, Manager, Reviewer, Uploader, data, log_in
 from assure.contract import Job, Login, NewReview, RunFailure, RunResult, TakeJob, Trial
 
@@ -114,26 +122,67 @@ def compare_runs(
     return found
 
 
+@api.get("/runs/{run}/worker")
+def one_worker(
+    request: Request,
+    who: Anyone,
+    run: UUID,
+    box: UUID | None = None,
+    review: UUID | None = None,
+    tap: UUID | None = None,
+    rules: checks.Rules = "today-1",
+) -> dict[str, Any]:
+    """Everything behind one case of a number: photo, boxes, the person's answer, the rule with its text, the decision."""
+    with open_run(request, who, run) as (c, case):
+        found = trace.worker(c, case, rules, box=box, review=review, tap=tap)
+    if found is None:
+        raise HTTPException(404, "There is no such worker in this run.")
+    return found
+
+
+@api.get("/runs/{run}/receipt")
+def receipt(request: Request, who: Anyone, run: UUID) -> Response:
+    """A file that scripts/check_receipt.py can check without this website."""
+    with open_run(request, who, run) as (c, case):
+        content = trace.receipt_of(c, case)
+    name = {"Content-Disposition": f'attachment; filename="receipt-{run}.json"'}
+    return Response(json.dumps(content, ensure_ascii=False, indent=1), media_type="application/json", headers=name)
+
+
+def detector_of(request: Request, model: str) -> str:
+    known: dict[str, str] = request.app.state.detectors
+    if model not in known:
+        raise HTTPException(422, f"Choose one model: {', '.join(known)}.")
+    return known[model]
+
+
 @api.get("/summary")
 def summary(
     request: Request, who: Manager, model: str, rules: checks.Rules = "today-1", corrected: bool = False
 ) -> dict[str, Any]:
     """The same numbers over all photos of the manager's sites."""
-    if model not in request.app.state.detectors:
-        raise HTTPException(422, f"Choose one model: {', '.join(request.app.state.detectors)}.")
+    detector = detector_of(request, model)
     with data(request, who) as c:
-        wanted = checks.cases(c, detector=request.app.state.detectors[model])
-        return {"model": model} | checks.against_person(c, wanted, rules, corrected)
+        found = checks.against_person(c, checks.cases(c, detector=detector), rules, corrected)
+        return {"model": model, "photos_without_a_result": checks.unfinished(c, detector)} | found
 
 
 @api.post("/replay")
 def try_a_rule(request: Request, who: Manager, body: Trial) -> dict[str, Any]:
     """What would change with another rule. Saves nothing: a real decision never changes because of a trial."""
-    if body.model not in request.app.state.detectors:
-        raise HTTPException(422, f"Choose one model: {', '.join(request.app.state.detectors)}.")
+    detector = detector_of(request, body.model)
     with data(request, who) as c:
-        wanted = checks.cases(c, detector=request.app.state.detectors[body.model])
-        return {"model": body.model} | replay.over(c, wanted, body.rule, body.worker_rules)
+        found = replay.over(c, checks.cases(c, detector=detector), body.rule, body.worker_rules)
+        return {"model": body.model, "photos_without_a_result": checks.unfinished(c, detector)} | found
+
+
+@api.post("/replay/grid")
+def four_answers(request: Request, who: Manager, body: Trial) -> dict[str, Any]:
+    """Two versions of the worker rules times two safety rules, on the same boxes."""
+    detector = detector_of(request, body.model)
+    with data(request, who) as c:
+        found = replay.grid(c, checks.cases(c, detector=detector), body.rule)
+        return {"model": body.model, "photos_without_a_result": checks.unfinished(c, detector)} | found
 
 
 # ---------------------------------------------------------------- for the worker
