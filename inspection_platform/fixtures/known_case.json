@@ -1,0 +1,365 @@
+{
+ "about": "Invented. No real person, place or model.",
+ "source": "synthetic",
+ "width": 1000,
+ "height": 800,
+ "observations": [
+  {
+   "id": "00000000-0000-0001-0000-000000000001",
+   "kind": "person",
+   "score": 0.95,
+   "box": {
+    "x1": 50,
+    "y1": 200,
+    "x2": 150,
+    "y2": 500
+   },
+   "colour_ok": null
+  },
+  {
+   "id": "00000000-0000-0001-0000-000000000002",
+   "kind": "person",
+   "score": 0.9299999999999999,
+   "box": {
+    "x1": 200,
+    "y1": 200,
+    "x2": 300,
+    "y2": 500
+   },
+   "colour_ok": null
+  },
+  {
+   "id": "00000000-0000-0001-0000-000000000003",
+   "kind": "person",
+   "score": 0.9099999999999999,
+   "box": {
+    "x1": 350,
+    "y1": 200,
+    "x2": 450,
+    "y2": 500
+   },
+   "colour_ok": null
+  },
+  {
+   "id": "00000000-0000-0001-0000-000000000004",
+   "kind": "person",
+   "score": 0.8899999999999999,
+   "box": {
+    "x1": 500,
+    "y1": 200,
+    "x2": 600,
+    "y2": 500
+   },
+   "colour_ok": null
+  },
+  {
+   "id": "00000000-0000-0001-0000-000000000005",
+   "kind": "person",
+   "score": 0.87,
+   "box": {
+    "x1": 650,
+    "y1": 200,
+    "x2": 770,
+    "y2": 520
+   },
+   "colour_ok": null
+  },
+  {
+   "id": "00000000-0000-0001-0000-000000000006",
+   "kind": "person",
+   "score": 0.85,
+   "box": {
+    "x1": 730,
+    "y1": 190,
+    "x2": 830,
+    "y2": 480
+   },
+   "colour_ok": null
+  },
+  {
+   "id": "00000000-0000-0001-0000-000000000007",
+   "kind": "person",
+   "score": 0.83,
+   "box": {
+    "x1": 900,
+    "y1": 600,
+    "x2": 925,
+    "y2": 660
+   },
+   "colour_ok": null
+  },
+  {
+   "id": "00000000-0000-0001-0000-000000000008",
+   "kind": "person",
+   "score": 0.5,
+   "box": {
+    "x1": 20,
+    "y1": 600,
+    "x2": 80,
+    "y2": 780
+   },
+   "colour_ok": null
+  },
+  {
+   "id": "00000000-0000-0001-0000-000000000009",
+   "kind": "hard_hat",
+   "score": 0.92,
+   "box": {
+    "x1": 80,
+    "y1": 195,
+    "x2": 120,
+    "y2": 230
+   },
+   "colour_ok": null
+  },
+  {
+   "id": "00000000-0000-0001-0000-00000000000a",
+   "kind": "safety_vest",
+   "score": 0.9,
+   "box": {
+    "x1": 60,
+    "y1": 260,
+    "x2": 140,
+    "y2": 380
+   },
+   "colour_ok": null
+  },
+  {
+   "id": "00000000-0000-0001-0000-00000000000b",
+   "kind": "hard_hat",
+   "score": 0.91,
+   "box": {
+    "x1": 230,
+    "y1": 195,
+    "x2": 270,
+    "y2": 230
+   },
+   "colour_ok": null
+  },
+  {
+   "id": "00000000-0000-0001-0000-00000000000c",
+   "kind": "hivis_jacket",
+   "score": 0.85,
+   "box": {
+    "x1": 205,
+    "y1": 250,
+    "x2": 295,
+    "y2": 380
+   },
+   "colour_ok": true
+  },
+  {
+   "id": "00000000-0000-0001-0000-00000000000d",
+   "kind": "hard_hat",
+   "score": 0.88,
+   "box": {
+    "x1": 430,
+    "y1": 370,
+    "x2": 470,
+    "y2": 405
+   },
+   "colour_ok": null
+  },
+  {
+   "id": "00000000-0000-0001-0000-00000000000e",
+   "kind": "safety_vest",
+   "score": 0.89,
+   "box": {
+    "x1": 360,
+    "y1": 260,
+    "x2": 440,
+    "y2": 380
+   },
+   "colour_ok": null
+  },
+  {
+   "id": "00000000-0000-0001-0000-00000000000f",
+   "kind": "safety_vest",
+   "score": 0.8,
+   "box": {
+    "x1": 610,
+    "y1": 400,
+    "x2": 680,
+    "y2": 440
+   },
+   "colour_ok": null
+  },
+  {
+   "id": "00000000-0000-0001-0000-000000000010",
+   "kind": "hard_hat",
+   "score": 0.93,
+   "box": {
+    "x1": 690,
+    "y1": 195,
+    "x2": 730,
+    "y2": 230
+   },
+   "colour_ok": null
+  },
+  {
+   "id": "00000000-0000-0001-0000-000000000011",
+   "kind": "safety_vest",
+   "score": 0.9,
+   "box": {
+    "x1": 665,
+    "y1": 260,
+    "x2": 755,
+    "y2": 390
+   },
+   "colour_ok": null
+  },
+  {
+   "id": "00000000-0000-0001-0000-000000000012",
+   "kind": "hard_hat",
+   "score": 0.84,
+   "box": {
+    "x1": 760,
+    "y1": 185,
+    "x2": 800,
+    "y2": 218
+   },
+   "colour_ok": null
+  }
+ ],
+ "review": {
+  "complete": true,
+  "blind": true,
+  "taps": [
+   {
+    "id": "00000000-0000-0002-0000-000000000001",
+    "x": 0.1,
+    "y": 0.42,
+    "unsure": false,
+    "hard_hat": "worn",
+    "safety_vest": "worn",
+    "hivis_jacket": "not_worn",
+    "name": "complete",
+    "why": "wears a hat and a vest"
+   },
+   {
+    "id": "00000000-0000-0002-0000-000000000002",
+    "x": 0.25,
+    "y": 0.42,
+    "unsure": false,
+    "hard_hat": "worn",
+    "safety_vest": "not_worn",
+    "hivis_jacket": "worn",
+    "name": "jacket",
+    "why": "a hi-vis jacket instead of a vest"
+   },
+   {
+    "id": "00000000-0000-0002-0000-000000000003",
+    "x": 0.4,
+    "y": 0.42,
+    "unsure": false,
+    "hard_hat": "not_worn",
+    "safety_vest": "worn",
+    "hivis_jacket": "not_worn",
+    "name": "carried hat",
+    "why": "holds the hat at the hip"
+   },
+   {
+    "id": "00000000-0000-0002-0000-000000000004",
+    "x": 0.55,
+    "y": 0.42,
+    "unsure": false,
+    "hard_hat": "not_worn",
+    "safety_vest": "not_worn",
+    "hivis_jacket": "not_worn",
+    "name": "bare",
+    "why": "vest lies on a table next to them"
+   },
+   {
+    "id": "00000000-0000-0002-0000-000000000005",
+    "x": 0.7,
+    "y": 0.44,
+    "unsure": false,
+    "hard_hat": "worn",
+    "safety_vest": "worn",
+    "hivis_jacket": "not_worn",
+    "name": "front",
+    "why": "stands in front of the next one"
+   },
+   {
+    "id": "00000000-0000-0002-0000-000000000006",
+    "x": 0.755,
+    "y": 0.41,
+    "unsure": false,
+    "hard_hat": "worn",
+    "safety_vest": "not_worn",
+    "hivis_jacket": "not_worn",
+    "name": "behind",
+    "why": "their tap also lies in the box of the one in front"
+   },
+   {
+    "id": "00000000-0000-0002-0000-000000000007",
+    "x": 0.93,
+    "y": 0.3,
+    "unsure": false,
+    "hard_hat": "not_worn",
+    "safety_vest": "not_worn",
+    "hivis_jacket": "not_worn",
+    "name": "missed",
+    "why": "the detector does not see them"
+   },
+   {
+    "id": "00000000-0000-0002-0000-000000000008",
+    "x": 0.9125,
+    "y": 0.78,
+    "unsure": false,
+    "hard_hat": "unclear",
+    "safety_vest": "unclear",
+    "hivis_jacket": "unclear",
+    "name": "far",
+    "why": "too small to judge"
+   }
+  ]
+ },
+ "matches": [
+  {
+   "tap": "00000000-0000-0002-0000-000000000001",
+   "box": "00000000-0000-0001-0000-000000000001",
+   "state": "matched"
+  },
+  {
+   "tap": "00000000-0000-0002-0000-000000000002",
+   "box": "00000000-0000-0001-0000-000000000002",
+   "state": "matched"
+  },
+  {
+   "tap": "00000000-0000-0002-0000-000000000003",
+   "box": "00000000-0000-0001-0000-000000000003",
+   "state": "matched"
+  },
+  {
+   "tap": "00000000-0000-0002-0000-000000000004",
+   "box": "00000000-0000-0001-0000-000000000004",
+   "state": "matched"
+  },
+  {
+   "tap": "00000000-0000-0002-0000-000000000005",
+   "box": "00000000-0000-0001-0000-000000000005",
+   "state": "ambiguous"
+  },
+  {
+   "tap": "00000000-0000-0002-0000-000000000006",
+   "box": "00000000-0000-0001-0000-000000000006",
+   "state": "ambiguous"
+  },
+  {
+   "tap": "00000000-0000-0002-0000-000000000007",
+   "box": null,
+   "state": "possible_miss"
+  },
+  {
+   "tap": "00000000-0000-0002-0000-000000000008",
+   "box": "00000000-0000-0001-0000-000000000007",
+   "state": "matched"
+  },
+  {
+   "tap": null,
+   "box": "00000000-0000-0001-0000-000000000008",
+   "state": "possible_extra"
+  }
+ ]
+}

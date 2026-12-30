@@ -1,0 +1,156 @@
+"""The shapes that all parts of the system exchange. A field may be added; an existing one never changes its meaning."""
+
+import hashlib
+import json
+from enum import StrEnum
+from typing import Annotated, Any, Literal, Self
+from uuid import UUID
+
+from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, model_validator
+
+CONTRACT: Literal["1.0"] = "1.0"
+
+Share = Annotated[float, Field(ge=0, le=1)]
+Digest = Annotated[str, Field(pattern=r"^[0-9a-f]{64}$")]
+
+
+class Kind(StrEnum):
+    PERSON = "person"
+    HARD_HAT = "hard_hat"
+    SAFETY_VEST = "safety_vest"
+    HIVIS_JACKET = "hivis_jacket"
+
+
+class Seen(StrEnum):
+    """What is known about one item of one worker."""
+
+    WORN = "worn"
+    NOT_SEEN = "not_seen"  # a model that can judge this kind found none: no proof that it is missing
+    NOT_WORN = "not_worn"  # a person looked and it is not there
+    UNCLEAR = "unclear"  # too small, hidden, or the evidence contradicts itself
+    UNSUPPORTED = "unsupported"  # this model cannot judge this kind: never the same as missing
+
+
+class Result(StrEnum):
+    OK = "ok"
+    VIOLATION = "violation"
+    CHECK = "check"  # a person has to look
+
+
+class Source(StrEnum):
+    LIVE = "live"
+    SAVED = "saved"
+    SYNTHETIC = "synthetic"
+
+
+class Record(BaseModel):
+    model_config = ConfigDict(frozen=True, extra="forbid")
+
+
+class Box(Record):
+    """Corners in the pixels of the upright photo."""
+
+    x1: float
+    y1: float
+    x2: float
+    y2: float
+
+    @model_validator(mode="after")
+    def has_an_area(self) -> Self:
+        if self.x2 <= self.x1 or self.y2 <= self.y1:
+            raise ValueError("a box needs a width and a height above 0")
+        return self
+
+
+class Observation(Record):
+    """One box exactly as the detector gave it, before cut-offs and rules."""
+
+    id: UUID
+    kind: Kind
+    score: Share
+    box: Box
+    colour_ok: bool | None = None  # only for jackets of the photo pair: did the neon check accept it
+
+
+class Tap(Record):
+    """One person marked by a reviewer, near the middle of the visible upper body."""
+
+    id: UUID
+    x: Share
+    y: Share
+    unsure: bool = False
+
+
+class Evidence(Record):
+    """What one run says about one worker, before any policy."""
+
+    person: UUID
+    hard_hat: Seen
+    safety_vest: Seen
+    hivis_jacket: Seen
+
+
+class PolicyRule(Record):
+    """All groups are required. Within a group one item is enough."""
+
+    requires: tuple[tuple[Kind, ...], ...]
+
+    @model_validator(mode="after")
+    def names_only_equipment(self) -> Self:
+        if not self.requires or any(not group or Kind.PERSON in group for group in self.requires):
+            raise ValueError("every group needs at least one item of equipment")
+        return self
+
+
+class Decision(Record):
+    result: Result
+    reasons: tuple[str, ...]
+
+
+class ModelManifest(Record):
+    """Everything that can change the raw boxes of a detector."""
+
+    name: str
+    weights: tuple[Digest, ...] = Field(min_length=1)
+    code: dict[str, Digest]
+    settings: dict[str, Digest]  # files next to the weights: size, normalisation, names of the classes
+    input: dict[str, Any]
+    lowest_score: Share
+    finds: tuple[Kind, ...]
+    judges: tuple[Kind, ...]  # kinds whose absence means something; the others give "unsupported"
+    cutoffs: dict[Kind, Share]
+    licence: str
+
+    @model_validator(mode="after")
+    def judges_what_it_finds(self) -> Self:
+        if not set(self.judges) <= set(self.finds) or set(self.cutoffs) != set(self.judges):
+            raise ValueError("a detector judges only kinds it finds, each with a cut-off")
+        return self
+
+
+class RunRequest(Record):
+    inspection: UUID
+    photo: Digest
+    manifest: Digest
+    source: Source
+    contract: Literal["1.0"] = CONTRACT
+
+
+class Health(Record):
+    status: Literal["ok", "degraded"]
+    database: bool
+
+
+class Version(Record):
+    version: str
+    commit: str
+    contract: str
+    schema_revision: str | None
+    models: dict[str, str]
+    started: AwareDatetime
+
+
+def fingerprint(value: BaseModel) -> str:
+    """The same content gives the same 64 characters, whatever the order of the fields."""
+    text = json.dumps(value.model_dump(mode="json"), sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+    return hashlib.sha256(text.encode()).hexdigest()

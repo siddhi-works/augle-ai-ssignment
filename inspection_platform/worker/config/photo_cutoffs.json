@@ -1,0 +1,12 @@
+{
+ "91bbad639756+851d2826343b": {
+  "model": "RT-DETR-R18 (round 2) joined with D-FINE-S trained on the corrected labels, both with enlarged halves",
+  "cutoffs": {
+   "person": 0.45,
+   "hard hat": 0.6,
+   "safety vest": 0.65,
+   "hi-vis jacket": 0.4
+  },
+  "source": "outputs/photo_cutoffs_study.json, rule in decisions.md D99. Three development sets, not an independent test. The jacket value is chosen by hand (decisions.md, D102)."
+ }
+}

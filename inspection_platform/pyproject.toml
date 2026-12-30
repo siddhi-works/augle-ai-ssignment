@@ -1,0 +1,44 @@
+[project]
+name = "assure"
+version = "0.1.0"
+description = "Checks how well an AI safety inspection works, and replays its decisions under other rules"
+requires-python = ">=3.13"
+dependencies = [
+    "fastapi>=0.120",
+    "uvicorn>=0.40",
+    "pydantic>=2.12",
+    "sqlalchemy>=2.0",
+    "alembic>=1.17",
+    "psycopg[binary]>=3.2",
+    "numpy>=2.2",
+    "python-multipart>=0.0.20",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=9", "httpx>=0.28", "ruff>=0.14", "mypy>=1.19"]
+
+[build-system]
+requires = ["setuptools>=80"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+extend-exclude = ["worker"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "S", "SIM", "RUF"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S101", "S106", "S311", "S608"]
+
+[tool.mypy]
+strict = true
+mypy_path = "src"
+files = ["src", "tests", "scripts"]
