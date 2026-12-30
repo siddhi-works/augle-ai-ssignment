@@ -1,3 +1,4 @@
+# Checks of the inspection platform
 name: checks
 on:
   push:
@@ -8,6 +9,10 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
+defaults:
+  run:
+    working-directory: inspection_platform
+
 jobs:
   quality:
     runs-on: ubuntu-latest
@@ -15,7 +20,7 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
-        with: { python-version: "3.13", cache: pip, cache-dependency-path: requirements.lock }
+        with: { python-version: "3.13", cache: pip, cache-dependency-path: inspection_platform/requirements.lock }
       - run: pip install -c requirements.lock -e ".[dev]"
       - run: ruff format --check .
       - run: ruff check .
@@ -37,7 +42,7 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
-        with: { python-version: "3.13", cache: pip, cache-dependency-path: requirements.lock }
+        with: { python-version: "3.13", cache: pip, cache-dependency-path: inspection_platform/requirements.lock }
       - run: pip install -c requirements.lock -e ".[dev]"
       - run: python scripts/setup_database.py
       - run: pytest -q

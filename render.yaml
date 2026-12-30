@@ -1,11 +1,14 @@
-# The website on Render. The two secret values are typed in on Render's own page, never here.
+# The website on Render. The database address is typed in on Render's own page, never here.
 services:
   - type: web
     name: inspection-assurance
     runtime: docker
+    rootDir: inspection_platform
     plan: free
     healthCheckPath: /health
     autoDeployTrigger: checksPass
     envVars:
       - key: ASSURE_APP_URL
         sync: false
+      - key: ASSURE_TOKEN_SECRET
+        generateValue: true
