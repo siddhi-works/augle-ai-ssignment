@@ -1488,3 +1488,14 @@ mAP = score from 0 to 1 for finding objects. NMS = removing overlapping duplicat
 * **What:** the platform that tests and explains the detectors goes into the folder `inspection_platform`, with its own commits.
 * **Why:** it uses the detectors of this repository, and one history shows how the work grew.
 * **Checked before use:** on 29 demo photos the platform gives the same evidence per worker as the app, for the own CNN and for the photo pair.
+
+### D143. The own CNN for a computer at the site: marks fixed before measuring (2026-12-30)
+* **Goal:** version 2 without PyTorch, so that a small computer at the site can judge photos. The bigger photo pair stays as a second check.
+* **Edge file (ONNX, full precision) passes if:** on the 29 demo photos and the 77 development photos every box from a score of 0.05 has a partner within 0.5 px and 0.002 in score (boxes whose score lies within 0.002 of 0.05 may be missing), the answers per worker are the same on every photo, and it runs without PyTorch being installed or loaded.
+* **It may be called faster only if** the median time for a whole photo, both with 4 threads and in turns, is at least 1.3 times shorter than with PyTorch.
+* **Smaller file (8 bit) replaces it only if:** at least 1.5 times faster than the full one, at most 2 of 200 workers fewer with hat and vest both right, and at most 1 more false "worn". Its ranges are set on 100 training photos, never on photos of a test. Cut-offs are not chosen again.
+* **Not claimed:** a test on a real edge device. Everything is measured on one laptop.
+* **Result, full precision: passed.** 106 photos, 2,145 boxes: largest difference 0.0004 px and 0.000001 in score, no box missing or added, the same answers per worker on every photo. Without PyTorch in memory.
+* **Speed** (laptop on battery, 4 threads, 45 photos each, in turns): median 480 ms against 770 ms, 1.6 times faster. Start 0.5 s against 10.0 s (median of three, in turns), memory at most 300 MB against 431 MB. The file is larger (50 MB against 25 MB), because the original is stored in half precision.
+* **Result, 8 bit: inside the marks, not adopted.** 243 ms, 13 MB, 126 of 200 workers right against 128, false "worn" the same. But the marks forgot the people found: 171 of 251 against 176, and 59 false people against 51. A missed worker is the worst error here. The full file also gives the same answers as the tested weights, so the earlier tests stay valid for it; the 8 bit file would need a closed test of its own.
+* **Correction on the way:** the first comparison showed a difference of 6.5. The file was right, the comparison ran with the network in training mode.

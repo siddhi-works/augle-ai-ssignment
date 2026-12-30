@@ -37,6 +37,43 @@
     }
   },
   {
+    "sha256": "1207f2830fe97c932f41b00080d7be7a1e889bb8ae5e266f56db4a30c6005f42",
+    "manifest": {
+      "name": "own-cnn-v2-edge",
+      "weights": [
+        "6f822be14ab06f5d580ced2db29e300f42b8a0e3d90683bbb4be7a6f198c4344"
+      ],
+      "code": {
+        "edge_detector.py": "a21c8095ce735407daea8859801753c5e981e5e519865b35ad939c8ae39a0a30"
+      },
+      "settings": {},
+      "input": {
+        "size": 640,
+        "passes": "whole photo",
+        "runs on": "ONNX Runtime",
+        "made from": "90bc6f850c80091fb67d9f58df4d20a278dd1333a2ee6b25e574b5f9e6c0ff4d"
+      },
+      "lowest_score": 0.05,
+      "finds": [
+        "person",
+        "hard_hat",
+        "safety_vest",
+        "hivis_jacket"
+      ],
+      "judges": [
+        "person",
+        "hard_hat",
+        "safety_vest"
+      ],
+      "cutoffs": {
+        "person": 0.25,
+        "hard_hat": 0.35,
+        "safety_vest": 0.25
+      },
+      "licence": "Non-commercial use only: part of the training photos is CC BY-NC-SA 4.0"
+    }
+  },
+  {
     "sha256": "f452499ec1296b5ee7e6f737073427246c78c7945d9be2b1b7a9c689488f2ce1",
     "manifest": {
       "name": "photo-pair",

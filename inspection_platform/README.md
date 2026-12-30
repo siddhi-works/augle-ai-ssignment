@@ -37,6 +37,25 @@ places of the weights in `.env`, then:
 .venv-worker/Scripts/python worker/main.py --once
 ```
 
+**On a small computer at the site** the own CNN runs without PyTorch: only onnxruntime, OpenCV, numpy, Pillow, httpx and
+pydantic. The file is written once on a computer with PyTorch, and its place goes into `ASSURE_EDGE_WEIGHTS`:
+
+```
+.venv-worker/Scripts/python worker/export_edge.py ppe_cnn_v2.pt ppe_cnn_v2_edge.onnx
+.venv-worker/Scripts/python worker/main.py --ahead 50
+```
+
+If the connection breaks, it goes on with up to 50 photos that it has fetched already, and sends the results later.
+
+| Own CNN, one photo, 4 threads of a laptop processor | PyTorch | Edge file |
+|---|---|---|
+| Median time | 770 ms | 480 ms |
+| Memory at most | 431 MB | 300 MB |
+| Start | 10 s | 0.5 s |
+| Answers per worker on 106 photos | | the same on all |
+
+Measured on a laptop, not on a real edge device.
+
 How it is built and why: [docs/architecture.md](docs/architecture.md).
 
 ## Limits

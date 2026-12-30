@@ -1,6 +1,6 @@
 """Writes models.json: every detector named by the fingerprints of its weights and code.
 
-python scripts/make_manifest.py --cnn WEIGHTS.pt --pair RTDETR/model.safetensors DFINE/model.safetensors
+python scripts/make_manifest.py --cnn WEIGHTS.pt --edge WEIGHTS.onnx --pair RTDETR/model.safetensors DFINE/model.safetensors
 """
 
 import argparse
@@ -35,6 +35,7 @@ def cutoffs(table: str, key: str, size: str | None = None) -> dict[Kind, float]:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--cnn", type=Path, required=True)
+    parser.add_argument("--edge", type=Path, required=True)
     parser.add_argument("--pair", type=Path, nargs=2, required=True)
     args = parser.parse_args()
     code = {
@@ -61,6 +62,18 @@ def main() -> None:
             cutoffs=own,
             licence=LICENCE,
         ),  # it also finds jackets, but that was never tested: no cut-off, so it does not judge them
+        ModelManifest(
+            name="own-cnn-v2-edge",
+            weights=(digest(args.edge),),
+            code={"edge_detector.py": digest(ROOT / "worker" / "edge_detector.py", code=True)},
+            settings={},
+            input={"size": 640, "passes": "whole photo", "runs on": "ONNX Runtime", "made from": cnn},
+            lowest_score=0.05,
+            finds=tuple(Kind),
+            judges=tuple(own),
+            cutoffs=own,
+            licence=LICENCE,
+        ),
         ModelManifest(
             name="photo-pair",
             weights=tuple(pair),

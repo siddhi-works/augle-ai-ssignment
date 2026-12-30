@@ -13,17 +13,44 @@ from urllib.parse import urlsplit
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 import httpx  # noqa: E402
-import torch  # noqa: E402
 from loop import Detector, Website, work  # noqa: E402
-from models import own_cnn, photo_pair  # noqa: E402
+from shelf import Shelf  # noqa: E402
 
 from assure.config import setting  # noqa: E402
+from assure.contract import ModelManifest  # noqa: E402
 from assure.registry import detectors  # noqa: E402
+
+WEIGHTS = {  # a detector works on this computer if the place of its weights is set
+    "own-cnn-v2": "ASSURE_CNN_WEIGHTS",
+    "own-cnn-v2-edge": "ASSURE_EDGE_WEIGHTS",
+    "photo-pair": "ASSURE_PAIR_WEIGHTS",
+}
+
+
+def load(name: str, model: ModelManifest, where: Path) -> tuple[Detector, str]:
+    """(detector, what it runs on). PyTorch is only loaded if a detector needs it."""
+    if name == "own-cnn-v2-edge":
+        import onnxruntime
+        from edge import edge_cnn
+
+        return edge_cnn(model, where), f"CPU, ONNX Runtime {onnxruntime.__version__}"
+    import torch
+    from models import own_cnn, photo_pair
+
+    return {"own-cnn-v2": own_cnn, "photo-pair": photo_pair}[name](model, where), f"CPU, PyTorch {torch.__version__}"
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--once", action="store_true")
+    parser.add_argument(
+        "--ahead",
+        type=int,
+        default=1,
+        choices=range(1, 101),
+        metavar="1..100",
+        help="photos kept here in case the connection breaks: not more than this computer judges in five minutes",
+    )
     args = parser.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(message)s")
     logging.getLogger("httpx").setLevel(logging.WARNING)
@@ -32,26 +59,24 @@ def main() -> None:
     if parts.scheme != "https" and parts.hostname not in ("127.0.0.1", "localhost"):
         raise SystemExit("ASSURE_API has to start with https, or the password could be read on the way.")
     ready: dict[str, Detector] = {}
-    for name, loader, where in (
-        ("own-cnn-v2", own_cnn, setting("ASSURE_CNN_WEIGHTS", "") or None),
-        ("photo-pair", photo_pair, setting("ASSURE_PAIR_WEIGHTS", "") or None),
-    ):
-        if where:
-            sha, model = next((s, m) for s, m in detectors(ROOT / "models.json").items() if m.name == name)
-            ready[sha] = loader(model, Path(where))
+    devices: dict[str, str] = {}
+    for sha, model in detectors(ROOT / "models.json").items():
+        name = model.name
+        if where := setting(WEIGHTS[name], ""):
+            ready[sha], devices[sha] = load(name, model, Path(where))
             logging.info("%s is ready (%s)", name, sha[:12])
     if not ready:
-        raise SystemExit("No weights. Set ASSURE_CNN_WEIGHTS or ASSURE_PAIR_WEIGHTS in .env.")
+        raise SystemExit(f"No weights. Set one of {', '.join(WEIGHTS.values())} in .env.")
     with httpx.Client(base_url=address, timeout=60) as http:
         website = Website(
             http, setting("ASSURE_DEMO_WORKER_EMAIL", "worker@demo.example"), setting("ASSURE_DEMO_WORKER_PASSWORD")
         )
-        website.log_in()
-        work(website, ready, f"CPU, PyTorch {torch.__version__}", once=args.once)
+        shelf = Shelf(Path(setting("ASSURE_SITE_FOLDER", "") or ROOT / ".site"))
+        work(website, ready, devices, shelf, args.ahead, args.once)
 
 
 if __name__ == "__main__":
     try:
         main()
     except KeyboardInterrupt:
-        print("Stopped. A job that was not finished is given out again after five minutes.")
+        print("Stopped. What is not finished lies on this computer and goes on with the next start.")

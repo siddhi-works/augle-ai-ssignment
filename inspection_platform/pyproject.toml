@@ -12,10 +12,11 @@ dependencies = [
     "psycopg[binary]>=3.2",
     "numpy>=2.2",
     "python-multipart>=0.0.20",
+    "httpx>=0.28",
 ]
 
 [project.optional-dependencies]
-dev = ["pytest>=9", "httpx>=0.28", "ruff>=0.14", "mypy>=1.19"]
+dev = ["pytest>=9", "ruff>=0.14", "mypy>=1.19"]
 
 [build-system]
 requires = ["setuptools>=80"]
@@ -47,7 +48,8 @@ max-line-length = 130  # for SQL and sentences
 [tool.mypy]
 strict = true
 mypy_path = ["src", "worker", "scripts"]
-files = ["src", "tests", "scripts", "worker/loop.py"]
+exclude = ["tests/test_edge.py"]  # it needs the untyped packages of the worker
+files = ["src", "tests", "scripts", "worker/loop.py", "worker/shelf.py"]
 untyped_calls_exclude = ["assure.worker_rules"]
 
 [[tool.mypy.overrides]]

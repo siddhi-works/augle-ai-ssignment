@@ -24,7 +24,7 @@ def site(addresses: tuple[str, str], monkeypatch: pytest.MonkeyPatch) -> Iterato
 def test_the_site_says_what_is_running(site: TestClient) -> None:
     answer = site.get("/version").json()
     assert answer["schema_revision"] == "0001"
-    assert set(answer["models"]) == {"own-cnn-v2", "photo-pair"}
+    assert set(answer["models"]) == {"own-cnn-v2", "own-cnn-v2-edge", "photo-pair"}
     assert all(re.fullmatch("[0-9a-f]{64}", key) for key in answer["models"].values())
     assert site.get("/health").json() == {"status": "ok", "database": True}
 
