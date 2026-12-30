@@ -16,6 +16,7 @@ from assure.api.app import app
 def site(addresses: tuple[str, str], monkeypatch: pytest.MonkeyPatch) -> Iterator[TestClient]:
     monkeypatch.setenv("ASSURE_APP_URL", addresses[1])
     monkeypatch.setenv("ASSURE_COMMIT", "<b>abc</b>")
+    monkeypatch.setenv("ASSURE_TOKEN_SECRET", "")
     with TestClient(app) as client:
         yield client
 

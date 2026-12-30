@@ -6,49 +6,68 @@ from contextlib import asynccontextmanager
 from datetime import UTC, datetime
 from html import escape
 
-from fastapi import FastAPI, Request, Response
-from fastapi.responses import HTMLResponse
+from fastapi import FastAPI, HTTPException, Request, Response
+from fastapi.exception_handlers import http_exception_handler
+from fastapi.responses import HTMLResponse, JSONResponse, RedirectResponse
 from sqlalchemy.exc import SQLAlchemyError
 
 from assure import __version__
+from assure.api.pages import page, pages
+from assure.api.routes import api
 from assure.config import setting
 from assure.contract import CONTRACT, Health, Version
 from assure.db import connect, revision
 from assure.registry import detectors
 
 log = logging.getLogger("assure")
-STYLE = (
-    "body{font:17px/1.55 system-ui,sans-serif;max-width:44rem;margin:12vh auto;padding:0 1.2rem;color:#14212b}"
-    "h1{line-height:1.2}dt{color:#4a5866}dd{margin:0 0 .7rem;font-weight:600;overflow-wrap:anywhere}"
+LARGEST_REQUEST = 16_000_000
+ALLOWED = (  # no scripts at all, and nothing from other sites
+    "default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; form-action 'self'; base-uri 'none';"
+    " frame-ancestors 'none'"
 )
-
-PAGE = """<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
-<title>Inspection assurance</title><style>{style}</style>
-<h1>Can we trust what the inspection AI decided?</h1>
-<p>This site will show which workers a model missed, which rule was used, and how to repeat a decision.
-It is being built, and the client in it is invented.</p>
-<dl>{facts}</dl></html>"""
 
 
 @asynccontextmanager
 async def life(app: FastAPI) -> AsyncIterator[None]:
     app.state.engine = connect(setting("ASSURE_APP_URL"))
-    app.state.detectors = {m.name: key for key, m in detectors().items()}
+    app.state.manifests = detectors()
+    app.state.detectors = {m.name: key for key, m in app.state.manifests.items()}
     app.state.started = datetime.now(UTC)
     yield
     app.state.engine.dispose()
 
 
 app = FastAPI(title="Inspection assurance", version=__version__, lifespan=life)
+app.include_router(api)
+app.include_router(pages)
 
 
 @app.middleware("http")
 async def safe_headers(request: Request, call_next):  # type: ignore[no-untyped-def]
+    if request.method not in ("GET", "HEAD"):  # before anything of the body is read
+        length = request.headers.get("content-length", "")
+        if not length.isdigit():
+            return JSONResponse({"detail": "The request has to say how long it is."}, 411)
+        if int(length) > LARGEST_REQUEST:
+            return JSONResponse({"detail": "The photo is larger than 15 MB."}, 413)
     response = await call_next(request)
+    if request.url.path not in ("/docs", "/redoc"):  # these two load their scripts from elsewhere
+        response.headers["Content-Security-Policy"] = ALLOWED
+    response.headers["Cache-Control"] = "no-store"
     response.headers["X-Content-Type-Options"] = "nosniff"
     response.headers["Referrer-Policy"] = "same-origin"
     response.headers["X-Frame-Options"] = "DENY"
     return response
+
+
+@app.exception_handler(HTTPException)
+async def refused(request: Request, problem: HTTPException) -> Response:
+    """Programs get JSON. People get the login page or a sentence."""
+    if request.url.path.startswith("/api"):
+        return await http_exception_handler(request, problem)
+    if problem.status_code == 401:
+        return RedirectResponse("/login", 303)
+    return page("This did not work", f"<p>{escape(str(problem.detail))}</p>", status=problem.status_code)
 
 
 def _revision(request: Request) -> str | None:
@@ -79,9 +98,15 @@ def version(request: Request) -> Version:
 
 
 @app.get("/", response_class=HTMLResponse, include_in_schema=False)
-def home(request: Request) -> str:
+def home(request: Request) -> HTMLResponse:
     now = version(request)
     tables = f"ready, tables {escape(now.schema_revision)}" if now.schema_revision else "not reachable"
     facts = {"Version": f"{now.version} ({escape(now.commit[:12])})", "Database": tables}
     facts |= {escape(name): key[:12] for name, key in now.models.items()}
-    return PAGE.format(style=STYLE, facts="".join(f"<dt>{name}</dt><dd>{value}</dd>" for name, value in facts.items()))
+    lines = "".join(f"<dt>{name}</dt><dd>{value}</dd>" for name, value in facts.items())
+    return page(
+        "Can we trust what the inspection AI decided?",
+        "<p>This site shows what a model saw on a photo, which rule was used, and how to repeat a decision. "
+        'It is being built, and the client in it is invented.</p><p><a href="/login">Log in</a></p>'
+        f"<section><dl>{lines}</dl></section>",
+    )
