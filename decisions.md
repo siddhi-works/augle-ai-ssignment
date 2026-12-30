@@ -1400,3 +1400,91 @@ mAP = score from 0 to 1 for finding objects. NMS = removing overlapping duplicat
 * **Plan of D133 replaced:** no gate in the night. Short and longer start, each with garments x3, crowds x3 and both, all with seed 44, plus the second seed of the longer start. So every effect is seen from both starts. A photo with a crowd and a judged garment gets the larger factor, not the product.
 * **Photo detector:** D-FINE-L with the labels and recipe of the D-FINE-S in the app, seeds 42 and 43 side by side.
 * **Signals needed, short form:** start +4 of 200 workers at equal false people and +5 of 137 crowded people; garments 6 of 75 fewer vests on other clothes; crowds +7 of 137; D-FINE-L in the pair, both seeds, at least 142 of 200 (now 137) without more false "worn" or silent failures. A signal is no adoption: that needs fresh seeds.
+
+### D135. Night runs: a larger photo detector gives a signal, no change to the own CNN does (2026-12-29)
+* **D-FINE-L instead of D-FINE-S in the photo pair passes the rule of D134 with both seeds** (77 photos, 200 workers; cut-offs chosen on the same photos, for S in the same way):
+
+  | Pair | Both right | False people | False "worn" | Silent failures | mAP50 |
+  |---|---|---|---|---|---|
+  | S, whole photo | 137 | 36 | 5 | 21 | 87.2 |
+  | L seed 42 / 43, whole photo | 151 / 149 | 34 / 35 | 6 / 7 | 22 / 24 | 89.3 / 89.1 |
+  | S, with halves (the app) | 132 | 31 | 5 | 24 | 89.0 |
+  | L seed 42 / 43, with halves | 148 / 144 | 33 / 33 | 3 / 5 | 22 / 23 | 89.9 / 90.6 |
+
+* **How sure:** with cut-offs from one half of the photos and the score from the other, L keeps +10 to +15 workers. Drawing photos at random, three of four 95% intervals still include 0. Silent failures do not improve. SH17 people 94.4 to 95.6 / 95.7, plant people 91.4 to 93.4 / 93.5, SH17 hard hats (19 only) 62.8 to 63.9 / 60.6.
+* **Checked for leaks:** no photo of the three evaluation sets is among the 8,952 training photos, by name, content or near copy. But 205 of 300 SH17 photos are within 5 picture numbers of a training photo, and SH17 has only 9 counted vests. The plant gain is measured without halves, where S already reaches 94.7 with them, so it may be smaller in the app. L also has other public start weights than S: not only the size changed.
+* **Own CNN, four pairs each:** garments x3 0.5 fewer vests on other clothes (6 needed), crowds x3 5.25 more crowded people (7 needed): both fail. The longer start gives +4.25 workers and +10.25 crowded people but mAP50 -1.15 (at most -1 allowed): it fails too. Outside the rule it finds people better on SH17 (+3.3) and plant photos (+2.5), hats on the 77 photos lose 1.6. One pretrained checkpoint per start and one seed, so four pairs are not four proofs.
+* **People only one detector sees:** with halves, boxes above 0.7 from one detector alone that the pair hides: 13 with S, 7 of them real missed workers; 17 and 18 with L, 10 and 11 real. A candidate for "please check", to be tested on new photos.
+* **Nothing is adopted.** L needs photos that were not used for choices, the longer start needs fresh seeds.
+
+### D136. New rules from boxes to workers, tested on saved boxes only (2026-12-29)
+* **Two faults of the app:** a far worker inside the outline of a near one is deleted as a double box, and a vest near the feet or a hat at the side of the chest counts as worn, because only the centre in the zone matters.
+* **New rules** (`worker_rules.py`, not used by the apps): a person box is a double only if more than 70% of the smaller box is shared **and** the overlap (IoU) is more than 0.4. Hats and vests are given out for the whole photo together, each near its usual place. Farther away than 99% of the worn items in the training labels means nobody's. Small workers keep their own item. The limits and the choice were written down before scoring.
+* **Result, 77 photos with halves** (used many times, so a signal only):
+
+  | | Both right of 200 | False people | False "worn" | Wrong all-clear | Missed, lacking PPE, of 108 |
+  |---|---|---|---|---|---|
+  | The app | 137 | 41 | 9 | 7 | 20 |
+  | Same models and cut-offs, new rules | 147 | 48 | 7 | 5 | 15 |
+  | RT-DETR + D-FINE-L, old rules | 148 | 33 | 3 | 1 | 21 |
+  | RT-DETR + D-FINE-L, new rules | 154 | 39 | 3 | 2 | 15 |
+
+* **Per worker** (`worker_trace.py`): the rules alone help 15 workers, none does only worse, one is mixed. 7 more found people have no label; in the pictures 5 of them are clearly real people. With the larger model 30 do only better, 13 only worse and 6 are mixed.
+* **Checked without these photos:** of 26,543 people in training photos with several people the old duplicate rule would delete up to 1,465, the new one up to 317.
+* **Rejected:** a matching that hands out as many items as possible. It scores one worker more, but a stray hat can make a bare worker look safe.
+* **Open:** the closed photos and new sites. The apps stay as they are.
+
+### D137. Second test on the 161 closed photos, fixed before the run (2026-12-29)
+* **Status: prepared, not run.** The photos were scored once before (D128). None of the settings here was chosen with those results.
+* **Step 1:** the saved boxes of the app with the new rules of D136, against the app. **Step 2, only if step 1 passes:** RT-DETR + D-FINE-L (seed 42) with the new rules at 0.55 / 0.6 / 0.75 / 0.4, against the app. D-FINE-L alone (0.65 / 0.5 / 0.75 / 0.4) is described only.
+* **Pass mark, both steps:** the rule of D120, and also the upper end for missed workers who lack a hat or a vest below 2 points.
+* **The larger detector replaces the rules alone** only if it passes and is ahead in the plain counts. In a simulation these photos prove it better than the rules alone in 15% of the cases at most, so that proof is not asked for.
+* **Chance to pass** if half of the effect on the 77 photos is real: about 30 to 60% for step 1 and 10 to 25% for the larger detector. "Failed" will mean "not shown".
+* **Rehearsed on the 77 photos:** the same numbers as in D136, and the boxes agree with the app's own detector within 0.01 px. Scripts, weights and settings are frozen by SHA-256.
+
+### D138. Second test on the 161 photos: the new rules do not pass, nothing changes (2026-12-29)
+* **Run once** as fixed in D137. The app gave its known numbers first (331, 42, 25).
+
+  | Overlap 0.5 | Both right of 453 | False "worn" of 433 | Missed, lacking PPE, of 433 | Wrong all-clear | False people |
+  |---|---|---|---|---|---|
+  | The app | 331 | 42 | 48 | 20 | 25 |
+  | Same boxes, new rules | 340 | 39 | 35 | 18 | 32 |
+  | Difference in points, 95% interval | +2.0 (-0.5 to 4.7) | -0.7 (-1.6 to 0.0) | -3.0 (-5.2 to -1.2) | -0.5 (-1.2 to 0.0) | +7 people (2 to 13) |
+
+* **Decision: not passed.** The interval of "both right" includes 0. Nothing is adopted, and step 2 (RT-DETR + D-FINE-L) was not run on these photos.
+* **Smaller than on the 77 photos:** +5.0 points there, +2.0 here. The 77 photos were used many times and look too good.
+* **Fewer missed workers without full PPE** is clear in this test, but it was one of several side measures and not the pass mark. The mark is not changed afterwards. False people went up.
+* **Per worker:** 24 only better, 6 only worse. All 18 workers who are no longer missed were lost at the old rule for double boxes. All 6 worse ones lose a hat that is really worn. In 4 cases the hat lies farther from the usual place than the limit of the new matching (0.52 to 0.60, limit 0.49); 3 of these hats go to a small neighbour. In 2 cases a person box that only the new rule for double boxes keeps takes the hat. So both parts have a price. Found after the test: ideas for other photos.
+* **What is left:** with the new rules 75 of 671 people are not found. For 67 of them a detector has a box, but its score is under the cut-off. On the 77 photos it is the same: 32 of 37. "Please check" for such people is an idea to try there.
+* **These photos can no longer decide** about these rules or this larger detector.
+
+### D139. Why the own CNN stays near 80, free ideas that failed, and the next test (2026-12-29)
+* **Points lost on the 77 photos** (one error gone at a time; the numbers overlap and do not add up): boxes that do not fit cost version 2 8.0 points, D-FINE-L 4.3; objects without a box of overlap 0.5 cost 9.8 against 2.6; right boxes ranked too low 9.4 against 7.7. Fit and coverage separate the own CNN from the pretrained detectors, ranking does so much less.
+* **Not the reason alone:** the number of weights (D-FINE-S has 10.2 million and 85.3), longer COCO training (D112, D135), photos shown often (version 2's recipe shows an Atharion photo 69 to 87 times, D-FINE-L saw it about 40 times).
+* **Tried on saved networks and boxes, marks fixed before, all failed:** a mirrored view (+0.6, 1.5 needed), mirror and three sizes (+2.4, 3.0 needed, 7 times slower), agreement of neighbour cells (+0.9, 1.0 needed), a hat without an owner calls its person (for the pair no better than a lower cut-off; for the own CNN better than that, but under the marks), the own CNN as judge when the two detectors disagree (141 of 200 workers right, plain cut-offs 143).
+* **D-FINE-L as teacher on these photos:** finds above 0.8 match a label in 92 to 98% of the cases, finds from 0.6 to 0.7 in 38 to 39%. Some of the others are real people without a label (D117). A teacher should therefore pass on the chance of being right, and the chances have to be set on other photos, by a person's answers.
+* **Correction of D105:** "87 views" means how often one photo is shown in training, not views of a scene. That SH17 shows no gap is weak proof for variety, because most of its test photos are close to training photos (D129).
+* **Proposed, not started:** 2 x 2 test with strong picture changes and with D-FINE-L as teacher on all 3,707 new photos, seeds 43 and 44, the two existing runs with new photos (80.7 and 80.9) as controls. Pass: at least 3 points on the average of four pairs, all four positive, 95% interval above 0, at most 1 point lost on SH17 and plant people and 2 on vests. 1.5 to 3 points with all four positive is a signal without a claim.
+
+### D140. The next training test after its review: sure labels first, one main question (2026-12-29)
+* **Replaces the design in D139.** Nothing was trained.
+* **Counted on saved boxes of the 77 photos:** 24 people are missed by both runs with new photos, 36 are found with a best score under 0.25 and 77 under 0.5. D-FINE-L gives 4, 9 and 24 of them 0.8 or more.
+* **Box fit:** D-FINE-L has 45 people and 20 hats at 0.8 or more that overlap the label by less than 0.75. RT-DETR draws nearly the same box in 95 to 96% of these cases. Looked at 24 people and 20 hats: mostly the label has a wide border. Not blind, so a person has to judge it. Until then AP75 on these labels decides nothing.
+* **Agreement of views or models does not show the fit** (0.50 is a coin): whole photo against enlarged half 0.64, 0.61 and 0.50, RT-DETR 0.61, 0.52 and 0.61 for people, hats and vests.
+* **Labels of the teacher have three states:** sure (object and box), doubtful (costs nothing), nothing seen (background). The code for areas that cost nothing exists. A zone for doubtful places missed its mark in D139, because only 4 to 10% of the finds there match a label. It is used only if it halves the people taught as background in 40 scenes that a person marks first.
+* **Audit before any training:** 210 boxes in three score bands (from photos that do not teach this kind today; a band teaches with at least 33 of 35 right objects and 31 of 35 good fits, else today's labels stay), 40 scenes (at most 10% of the people taught as background), 50 blind pairs "label or teacher".
+* **Runs:** picture changes (A), teacher (T) and both, seed 43 first, then 44. Main question, fixed now: A+T against the two existing runs. Strong signal: at least 3 points, both runs above both old ones, 95% interval above 0, guards kept. From 1.5 points: inconclusive, no claim. Photo luck alone is about 2.8 points for this comparison.
+* **Guards:** hats and vests lose at most 2 points, people on SH17 and plant cameras at most 1, at most 3 more vests on other clothes and 3 more false "worn".
+* **Product test, apart from this:** main mark "missing items noticed", candidate RT-DETR with D-FINE-L, the new double-box rule and the old matching. New places are kept out of all training from now on.
+
+### D141. Strong picture changes make the own CNN worse (2026-12-30)
+* **Audit first:** people drawn by D-FINE-L did not reach the limits in any score band, so its labels were not used and only the picture changes were trained.
+* **Two runs, seeds 43 and 44, 8,360 steps, same labels, photos and start weights as the two old runs.** On the 77 photos 79.3 and 77.2 mAP50 against 80.7 and 80.9: -2.5 points (95% interval -5.0 to -0.6). At least +1.5 was needed to go on.
+* **By kind:** people -3.2, hats -0.2, vests -4.2. People on plant cameras -3.9, on SH17 +0.3. Two of the guards are broken (vests, plant cameras).
+* **Per worker:** hat and vest both right for 127.5 of 200 workers on average, as before.
+* **Decision: not continued in this form.** The training error at the end is higher (0.72 against 0.57). A longer training may help, but this was not tested.
+
+### D142. The inspection platform becomes part of this repository (2026-12-30)
+* **What:** the platform that tests and explains the detectors goes into the folder `inspection_platform`, with its own commits.
+* **Why:** it uses the detectors of this repository, and one history shows how the work grew.
+* **Checked before use:** on 29 demo photos the platform gives the same evidence per worker as the app, for the own CNN and for the photo pair.

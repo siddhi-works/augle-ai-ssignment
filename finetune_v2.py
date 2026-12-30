@@ -11,6 +11,7 @@
 import json
 import math
 import random
+from collections import Counter
 from pathlib import Path
 
 import cv2
@@ -20,8 +21,10 @@ from torch import distributed as dist
 
 from detector_v2 import DetectorV2, decode_v2, load, place, ready, start_from
 from pretrain_v2 import CocoPhotos, arguments, fit, loader_for, relight, set_up, together
+from strong_changes import change
 
 BIASED = {"own"}  # labelled by a model, not by people
+NEON = {"safety vest", "hi-vis jacket"}  # their colour is part of what they are
 
 
 class PPEPhotos(CocoPhotos):
@@ -53,13 +56,14 @@ class CarefulPhotos(PPEPhotos):
       "rests"     the visible rest of objects that are mostly cut off by the edge
       "doubtful"  "don't know" boxes; without it a photo that has one is left out
     mosaic: share of the pictures made of four photos; none in the last 15% of the training.
+    strong: strong picture changes (strong_changes.py). In a picture without colour, nobody can tell a safety vest or a hi-vis jacket from other clothes, so those classes cost nothing there.
     A photo with "judged" ({"box": x, y, w, h, "classes": ids}): one garment that a person looked at. Inside that box those classes are known,
     in the rest of the photo they stay unknown."""
 
     SMALLEST = {"person": 10.0}  # px, the shorter side
     ITEM = 5.0
 
-    def __init__(self, coco, names, folder, size, ignore=(), mosaic=0.0, weights=None):
+    def __init__(self, coco, names, folder, size, ignore=(), mosaic=0.0, weights=None, strong=False):
         doubtful = [a for a in coco["annotations"] if a.get("ignore") or a["category_id"] <= 0] if "doubtful" in ignore else []
         out = {id(a) for a in doubtful}
         super().__init__({**coco, "annotations": [a for a in coco["annotations"] if id(a) not in out]}, names, folder, size, True)
@@ -68,7 +72,7 @@ class CarefulPhotos(PPEPhotos):
             for c in range(len(self.classes)) if a["category_id"] <= 0 else [a["category_id"] - 1]:
                 self.vague.setdefault(a["image_id"], []).append([*a["bbox"], c])
         self.smallest = np.array([self.SMALLEST.get(c, self.ITEM) for c in self.classes]) * ("tiny" in ignore)
-        self.rests, self.mosaic, self.chances = "rests" in ignore, mosaic, weights
+        self.rests, self.mosaic, self.chances, self.strong = "rests" in ignore, mosaic, weights, strong
         self.progress = torch.zeros(1).share_memory_()  # filled by fit, read by the loading processes
 
     def part(self, index, window, low, high):
@@ -121,7 +125,16 @@ class CarefulPhotos(PPEPhotos):
             parts = [self.part(index, (0, 0, size, size), 0.5, 1.8)]
             picture = parts[0][0]
         boxes, labels = (np.concatenate([p[k] for p in parts]) for k in (1, 2))
-        return (torch.from_numpy(np.ascontiguousarray(relight(picture)[:, :, ::-1])), torch.from_numpy(boxes.astype(np.float32)),
+        picture = relight(picture)
+        if self.strong:
+            whole = (boxes[:, 2:] - boxes[:, :2] >= size).all(1)  # a class without labels in this photo: a copy of it costs nothing
+            picture, grey = change(picture, boxes[labels >= 0], boxes[(labels < 0) & ~whole])
+            if grey:
+                neon = [k for k, name in enumerate(self.classes) if name in NEON]
+                keep = ~np.isin(np.where(labels < 0, -labels - 1, labels), neon)
+                boxes = np.concatenate([boxes[keep], np.float32([[0, 0, size, size]] * len(neon)).reshape(-1, 4)])
+                labels = np.concatenate([labels[keep], -np.int64(neon).reshape(-1) - 1])
+        return (torch.from_numpy(np.ascontiguousarray(picture[:, :, ::-1])), torch.from_numpy(boxes.astype(np.float32)),
                 torch.from_numpy(labels.astype(np.int64)), index)
 
 
@@ -162,12 +175,16 @@ def train(args):
     val = set(json.loads(args.annotations.with_name("val_files.json").read_text(encoding="utf-8")))
     names = sorted(i["file_name"] for i in coco["images"] if i["file_name"] not in val and i.get("dataset") not in BIASED and (i.get("labeled", [1]) or "judged" in i))
     names = set(names[:args.limit] if args.limit else names)
-    careful = args.ignore or args.mosaic or any("judged" in i for i in coco["images"])
-    data = CarefulPhotos(coco, names, args.images, args.size, args.ignore, args.mosaic) if careful else PPEPhotos(coco, names, args.images, args.size, True)
+    if "doubtful" in coco and "doubtful" not in args.ignore:
+        raise SystemExit("these labels need --ignore doubtful: without it every photo with a doubtful place would be left out")
+    careful = args.ignore or args.mosaic or args.strong or any("judged" in i for i in coco["images"])
+    data = CarefulPhotos(coco, names, args.images, args.size, args.ignore, args.mosaic, strong=args.strong) if careful else PPEPhotos(coco, names, args.images, args.size, True)
     weights = mix_weights(data.images, parse_mix(args.mix)) if args.mix else np.ones(len(data)) / len(data)
     weights = draw_more(weights, data, args.crowds, args.judged)
     if careful:
         data.chances = weights.tolist()
+    if rank == 0:
+        print("photos:", dict(Counter(i.get("dataset", "") for i in data.images)), "| OpenCV", cv2.__version__, flush=True)
     sampler = mix_sampler(weights, max(args.batch, len(data) // world), args.seed + rank)
     torch.manual_seed(args.seed)
     plain, ema = (DetectorV2(len(data.classes)).to(device) for _ in range(2))
@@ -230,6 +247,7 @@ def main():
     parser.add_argument("--mix", default="", help="share of each dataset, such as sh17=0.4,chv=0.3,atharion=0.2,hfppe=0.1")
     parser.add_argument("--ignore", nargs="*", default=[], choices=["tiny", "rests", "doubtful"], help="places that cost nothing (CarefulPhotos)")
     parser.add_argument("--mosaic", type=float, default=0.0, help="share of the pictures made of four photos")
+    parser.add_argument("--strong", action="store_true", help="strong picture changes (strong_changes.py)")
     parser.add_argument("--crowds", type=float, default=1.0, help="photos with people who cover each other are drawn this many times as often within their dataset")
     parser.add_argument("--judged", type=float, default=1.0, help="the same for photos with a garment that a person judged")
     args = parser.parse_args()

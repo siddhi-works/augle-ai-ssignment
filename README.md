@@ -5,6 +5,9 @@ Two detectors: my own CNN, trained from random weights (12.5M parameters, mAP@0.
 of pretrained open-source detectors fine-tuned here (**0.913**). An LLM agent answers questions about the data.
 On photos that share no known scene with the training data the scores are lower, see [Results](#results).
 
+**In progress:** [inspection_platform](inspection_platform/README.md), a platform that tests what such a detector misses and
+repeats its decisions under another rule. The client in it is invented.
+
 ## Setup and run
 
 ```
@@ -132,20 +135,25 @@ not a final test. The labels have faults; places with a missing label are added 
 | | mAP@0.5 | People found | Workers with hat and vest both right |
 |---|---|---|---|
 | **Own CNN, version 2** | 79.4 | 70.1% | 64.0% |
-| **Photo pair**, cut-offs of the app | **88.2** | 78.1% | 68.5% |
-| Photo pair, cut-offs 0.1 lower | same | 82.1% | 74.5% |
+| **Photo pair**, whole photo, cut-offs of the app | **88.2** | 78.1% | 68.5% |
+| Photo pair, whole photo, cut-offs 0.1 lower | same | 82.1% | 74.5% |
 
 * **Per worker** (`worker_eval.py`): 200 people judged on both items; a worker who is not found counts as wrong. Good box
   scores hide this: 88 for boxes is only 68.5% of workers fully right.
-* **Lower cut-offs have a price:** people wrongly said to wear an item rise from 7 to 12, false people from 36 to 55. The app keeps the
+* **The app also looks at two enlarged halves of a photo.** Measured that way the pair finds 81.3% of the people and gets the same 68.5% of the workers right,
+  with 41 instead of 36 false people and 9 instead of 7 people wrongly said to wear an item.
+* **Lower cut-offs have a price** (whole photos)**:** people wrongly said to wear an item rise from 7 to 12, false people from 36 to 55. The app keeps the
   careful cut-offs.
 * The score of the pair moves between 87.1 and 89.0 with the way label faults are handled.
 * The lead of the pair per worker is clear only if boxes must fit well: 7.0 points at overlap 0.5 (0.6 to 13.7), 2.0 at 0.3 (-4.9 to 8.9),
   compared with the best newer training run of the own CNN at a similar number of false people.
 * Newer trainings of the own CNN gained 0.9 to 1.5 points and did not reach the mark set before, so version 2 stays.
-* A closed test from new places is being prepared. **Performance at a new site is not verified.**
+* **161 closed photos** from an open photo collection (453 workers judged, labels by image models): the photo pair with the app's settings gets hat and vest both right for
+  73.1% (67.6 to 78.7) and wrongly says "worn" for 9.7% of the people who lack an item. Own CNN version 2: 60.3% and 16.4%. New rules that join boxes to
+  workers were tested there too: 75.1%, not a proven gain (+2.0 points, -0.5 to 4.7), so the app does not use them.
+* **Performance at a real site is not verified.**
 
-Rules, intervals and failed attempts: `decisions.md`, D94 to D119.
+Rules, intervals and failed attempts: `decisions.md`, D94 to D138.
 
 ### First version (round 1)
 
