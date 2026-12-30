@@ -1,13 +1,14 @@
 """The routes for programs, among them the worker. Answers are JSON."""
 
 import json
+import logging
 from typing import Annotated, Any
 from uuid import UUID
 
 from fastapi import APIRouter, Form, HTTPException, Request, Response, UploadFile
 from pydantic import AwareDatetime
 
-from assure import checks, replay, reviews, store, trace
+from assure import assistant, checks, replay, reviews, store, trace
 from assure.api.actions import (
     add_photo,
     decide,
@@ -19,6 +20,7 @@ from assure.api.actions import (
 from assure.api.security import Anyone, Machine, Manager, Reviewer, Uploader, data, log_in
 from assure.contract import Job, Login, NewReview, RunFailure, RunResult, TakeJob, Trial
 
+log = logging.getLogger("assure")
 api = APIRouter(prefix="/api")
 
 
@@ -183,6 +185,30 @@ def four_answers(request: Request, who: Manager, body: Trial) -> dict[str, Any]:
     with data(request, who) as c:
         found = replay.grid(c, checks.cases(c, detector=detector), body.rule)
         return {"model": body.model, "photos_without_a_result": checks.unfinished(c, detector)} | found
+
+
+# ---------------------------------------------------------------- questions
+@api.post("/plan")
+def run_plan(request: Request, who: Manager, body: assistant.Plan) -> dict[str, Any]:
+    """The menu of the assistant without a language model: it works even if that one is switched off."""
+    with data(request, who) as c:
+        return assistant.answer(c, body, assistant.menu(c, request.app.state.detectors))
+
+
+@api.post("/ask")
+def ask(request: Request, who: Manager, body: assistant.Question) -> dict[str, Any]:
+    planner: assistant.Planner | None = request.app.state.planner
+    if planner is None:
+        raise HTTPException(503, "The assistant is switched off. All reports work without it.")
+    with data(request, who) as c:
+        menu = assistant.menu(c, request.app.state.detectors)
+    try:  # without a connection to the database, because this can take long
+        text = planner(body.question, menu)
+    except Exception:
+        log.exception("the language model did not answer")
+        raise HTTPException(503, "The assistant cannot be reached. All reports work without it.") from None
+    with data(request, who) as c:
+        return assistant.ask(c, text, menu)
 
 
 # ---------------------------------------------------------------- for the worker

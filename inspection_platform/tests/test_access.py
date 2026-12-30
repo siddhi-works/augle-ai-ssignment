@@ -21,6 +21,9 @@ __all__ = ["running", "world"]  # fixtures
 OPEN = {"/health", "/version", "/", "/login", "/logout", "/api/login"}
 OPEN |= {"/openapi.json", "/docs", "/docs/oauth2-redirect", "/redoc"}  # they show the shapes, no data
 NOTHING = {403, 404}
+COUNT = {
+    "steps": [{"do": "decisions", "model": "photo-pair", "result": "violation"}, {"do": "clause", "words": "vest"}]
+}
 FORM = {"captured_at": "2026-12-30T09:00:00+05:30", "key": "a", "model": "own-cnn-v2"}
 
 
@@ -47,6 +50,7 @@ def doors(world: World) -> tuple[dict[tuple[str, str], Door], set[str]]:
     held = {"fence": job["fence"]}
     result = held | {"milliseconds": 1, "device": "x", "found": []}
     photo = {"photo": ("p.png", png(shade=9))}
+    world.http.app.state.planner = lambda question, menu: json.dumps(COUNT)  # type: ignore[attr-defined]
     get: dict[str, Any] = {}
     found = {
         ("GET", "/api/me"): Door("inspector", "/api/me", get, empty=True),
@@ -55,6 +59,8 @@ def doors(world: World) -> tuple[dict[tuple[str, str], Door], set[str]]:
         ("GET", "/api/summary"): Door("manager", "/api/summary?model=photo-pair", get, empty=True),
         ("POST", "/api/replay"): Door("manager", "/api/replay", {"json": ONLY_A_HAT}, empty=True),
         ("POST", "/api/replay/grid"): Door("manager", "/api/replay/grid", {"json": ONLY_A_HAT}, empty=True),
+        ("POST", "/api/plan"): Door("manager", "/api/plan", {"json": COUNT}, empty=True),
+        ("POST", "/api/ask"): Door("manager", "/api/ask", {"json": {"question": "How many violations?"}}, empty=True),
         ("GET", "/inspections"): Door("inspector", "/inspections", get, empty=True),
         ("GET", "/api/inspections/{number}"): Door("inspector", f"/api/inspections/{number}", get),
         ("GET", "/api/inspections/{number}/reviews"): Door("inspector", f"/api/inspections/{number}/reviews", get),

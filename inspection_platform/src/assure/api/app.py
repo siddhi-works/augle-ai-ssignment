@@ -32,6 +32,7 @@ async def life(app: FastAPI) -> AsyncIterator[None]:
     app.state.engine = connect(setting("ASSURE_APP_URL"))
     app.state.manifests = detectors()
     app.state.detectors = {m.name: key for key, m in app.state.manifests.items()}
+    app.state.planner = None  # no language model is connected yet
     app.state.started = datetime.now(UTC)
     yield
     app.state.engine.dispose()

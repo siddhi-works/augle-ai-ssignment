@@ -1,4 +1,4 @@
-"""Fills the database with an invented company: two sites, four accounts and the clothing rule.
+"""Fills the database with an invented company: two sites, four accounts and a few safety rules.
 
 python scripts/seed_demo.py       can be run again: what is there stays, only passwords follow .env
 
@@ -33,6 +33,26 @@ RULES = (
     ("1", [["hard_hat"], ["safety_vest", "hivis_jacket"]], "2026-01-01 00:00+05:30", None,
      "Everybody on site wears a hard hat and either a safety vest or a hi-vis jacket with sleeves."),
 )  # fmt: skip
+
+# more invented rules of the same book, only to search in: they decide nothing (section, page, words)
+OTHER_CLAUSES = (
+    ("2.1 Visitors", 1, "Visitors report at the gate and are accompanied by a site engineer at all times."),
+    ("4.3 Damaged equipment", 1, "A cracked or painted hard hat is taken out of use and replaced on the same day."),
+    (
+        "4.4 Who provides equipment",
+        1,
+        "The company provides hard hats and vests free of charge, also for subcontractors.",
+    ),
+    ("5.1 Work at height", 2, "Above two metres a safety harness is worn and tied to a fixed point."),
+    ("5.2 Ladders", 2, "A ladder is tied at the top and stands one metre above the landing."),
+    ("6.1 Vehicles", 2, "Nobody walks behind a reversing vehicle. A flagman guides every reversing vehicle."),
+    ("7.1 Photos", 3, "Photos are taken for safety checks only and never to judge the work of a single person."),
+    (
+        "7.2 Unclear photos",
+        3,
+        "If a photo does not show clearly what a worker wears, a safety officer looks at it on site.",
+    ),
+)
 
 
 def private(name: str) -> str:
@@ -78,12 +98,15 @@ def seed(c: Connection, passwords: dict[str, str]) -> None:
                 text("insert into member_site values (:o, :m, :s) on conflict do nothing"),
                 {"o": org, "m": members[role], "s": places[site]},
             )
+    book: dict[str, object] = {"organisation_id": org, "document": "Site safety rules (invented)"}
+    for section, page, words in OTHER_CLAUSES:
+        about: dict[str, object] = {"document_version": "1", "section": section, "page": page, "body": words}
+        number("clause", "organisation_id document document_version section", book | about)
     for version, groups, start, end, words in RULES:
         clause = number(
             "clause",
             "organisation_id document document_version section",
-            {"organisation_id": org, "document": "Site safety rules (invented)", "document_version": version}
-            | {"section": "4.2 Clothing", "page": 1, "body": words},
+            book | {"document_version": version, "section": "4.2 Clothing", "page": 1, "body": words},
         )
         number(
             "policy_version",

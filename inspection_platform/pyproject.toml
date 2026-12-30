@@ -41,7 +41,7 @@ max-line-length = 130  # for SQL and sentences
 
 [tool.ruff.lint.per-file-ignores]
 "src/assure/api/pages.py" = ["E501"]
-"src/assure/{store,checks,trace}.py" = ["S608"]  # some queries share fixed pieces of SQL; values from outside are always parameters
+"src/assure/{store,checks,trace,assistant}.py" = ["S608"]  # some queries share fixed pieces of SQL; values from outside are always parameters
 "tests/*" = ["S101", "S105", "S106", "S311", "S608"]
 
 [tool.mypy]

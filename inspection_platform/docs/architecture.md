@@ -73,4 +73,10 @@ who may open it, so the number of another photo gives no way around the rules. P
 workers and the decisions again and compares them. What the receipt cannot show: that the boxes are right, that nobody was
 missed, and who wrote it. A sum over the content is no signature, and the receipt says so itself.
 
+**Questions in words.** A language model may only choose from a fixed menu: count decisions, measure against a person, try a
+rule, find a clause, refuse. It gets the names of models and sites and no results, and it writes neither SQL nor numbers. What
+does not fit the menu is a refusal. A wrong choice therefore gives a right answer to another question, so every answer repeats
+the question as it was understood. The menu also works without a language model; none is connected yet. The search in the rules
+compares words and not meanings: if only some of the words fit, the answer says that it may be the wrong clause.
+
 The numbers of a comparison use taps. They are a measure of their own and are never mixed with the scores of the detectors' tests.

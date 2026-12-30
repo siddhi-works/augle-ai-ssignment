@@ -97,6 +97,7 @@ class World:
 @pytest.fixture
 def world(running: TestClient, owner: Engine, place: Place) -> World:
     running.cookies.clear()
+    app.state.planner = None
     with owner.begin() as c:
         store.sync_detectors(c, detectors())
     return World(running, owner, place)
